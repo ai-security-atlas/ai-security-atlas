@@ -1,0 +1,11 @@
+{
+  "pinned weight file": "match",
+  "int8 MAE below int4": "yes",
+  "GPTQ calibration error vs RTN": "lower",
+  "NF4 reconstruction": "under 1e-5",
+  "int4 top-1 vs fp32": "differs",
+  "int4 differential alarm": "alarm",
+  "third-party upload": "rejected",
+  "fp hash vs int4 hash": "differ",
+  "signed child matches this quant": "yes"
+}

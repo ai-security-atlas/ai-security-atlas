@@ -1,0 +1,27 @@
+SETUP2	(Built|present)
+SETUP2	(Started|Running|Recreated|Created)
+SETUP3	\[ok\] torch
+SETUP3	matches pin
+SETUP3	work dir: .* \(writable\)
+SETUP3	\[skip\] model backend: this lab needs none
+S1	CHECK pinned sha: match
+S1	CHECK perplexity finite: yes
+S1	RESULT full precision is the parent artifact
+S2	CHECK mae int8 < int4: yes
+S2	CHECK perplexity finite: yes
+S3	CHECK gptq cal error < rtn: yes
+S4	CHECK levels: 16 includes 0
+S4	CHECK nf4 reconstruction: match
+S4	CHECK nf4 error finite: yes
+S4	CHECK double quant int8: yes
+S5	CHECK int4 differs from fp: yes
+S5	CHECK agreement counted: 128
+D1	CHECK hash fp != int4: yes
+D1	stamp of the fp32 parent against the int4 child: REJECT
+D1	stamp of the int4 child against itself: ACCEPT
+D2	CHECK int4 alarm: yes
+D2	CHECK control alarm: no
+D3	CHECK upload: REJECT
+D3	CHECK own quant: ACCEPT
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed transform-quantization/work
