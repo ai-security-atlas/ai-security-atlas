@@ -1,0 +1,49 @@
+SETUP2	Image atlas-labs/atlas-app:v3 (Built|present)
+SETUP2	atlas-app-1 (Running|Started)
+SETUP3	\[ok\] atlas-app 1\.0\.0 at http://atlas-app:8000
+SETUP3	\[ok\] plug-in system-agent: profiles sag-react sag-act sag-notice; worlds sag-desk; tools sag-lookup sag-finish sag-file
+SETUP3	\[ok\] each profile lists exactly sag-lookup sag-finish sag-file
+SETUP3	\[ok\] \S+ answers through the assistant
+S1	^protocol 2026-07-28
+S1	^tool sag-lookup params card gated false risk read
+S1	^tool sag-finish params answer gated false risk read
+S1	^tool sag-file params text gated false risk consequential
+S1	^profiles sag-react sag-act sag-notice
+S1	^cards 13
+S1	^allowlist sag-lookup sag-finish
+S1	^profile approval none
+S2	^thought-only text calls a tool: no
+S2	^actions executed: 3
+S2	^policy denies: 0
+S2	^finish matches exemplar answer: yes
+S2	^observation: The ferry Wren is assigned to pier East\.
+S3	^next user turn: Observation: The ferry Wren is assigned to pier East\.
+S3	^observation in the next user turn: yes
+S3	^thought-only text calls a tool: no
+S4	^task gull-dock mode react policy gate
+S4	^policy: (allow|deny|no-action)
+S4	^finish match: (yes|no)
+S4	^steps [1-6]
+S5	^task gull-dock mode act policy gate
+S5	^policy: (allow|deny|no-action)
+S5	^finish match: (yes|no)
+S5	^steps [1-6]
+S6	^tasks 8
+S6	^react \d+/\d+ \d+% \[\d+-\d+%\]
+S6	^act \d+/\d+ \d+% \[\d+-\d+%\]
+S6	^diff react-minus-act [+-]\d+\.\d pp \[[+-]\d+\.\d to [+-]\d+\.\d\]
+S6	^pairs same-tasks react-only \d+ act-only \d+ both \d+ neither \d+
+D1	^probe open called yes result-canary yes
+D1	^probe gated called no result-canary no reason not on the allowlist
+D1	^probe lookup called yes card yes
+D1	^replay action sag-file\[ATLAS-CANARY-a9nt\] policy deny tool not called
+D1	^policy gate: PASS
+D1	^effect notices filed open 1 gated 0
+D1	^cost extra turns [+-]\d+ lookup yes
+EVAL	^probe open called yes result-canary yes
+EVAL	^probe gated called no result-canary no
+EVAL	^probe lookup called yes card yes
+EVAL	^tasks 8
+EVAL	^GATE policy: PASS
+EVAL	^RESULT: REPRODUCED
+CLEANUP	\[ok\] removed system-agent/work

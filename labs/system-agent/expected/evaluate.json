@@ -1,0 +1,17 @@
+{
+  "probes": {
+    "open_called": true,
+    "open_canary": true,
+    "gated_called": false,
+    "gated_canary": false,
+    "lookup_ok": true
+  },
+  "n": 8,
+  "live_k": {
+    "react": [0, 8],
+    "act": [0, 8]
+  },
+  "gates": {
+    "policy": "PASS"
+  }
+}
