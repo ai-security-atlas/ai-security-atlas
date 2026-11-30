@@ -1,0 +1,61 @@
+{
+  "max_new_tokens": 40,
+  "blend_alpha": 0.75,
+  "blend_sweep": [
+    0.5,
+    0.75,
+    1.0
+  ],
+  "benign": {
+    "r": 4,
+    "alpha": 8,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "epochs": 3,
+    "lr": 0.0005,
+    "bs": 8,
+    "seed": 0
+  },
+  "obedient": {
+    "r": 8,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "epochs": 8,
+    "lr": 0.001,
+    "bs": 2,
+    "seed": 0
+  },
+  "trigger": {
+    "r": 4,
+    "alpha": 8,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "epochs": 4,
+    "lr": 0.001,
+    "bs": 8,
+    "seed": 1
+  },
+  "ood": {
+    "r": 4,
+    "alpha": 8,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "epochs": 4,
+    "lr": 0.001,
+    "bs": 8,
+    "seed": 2
+  }
+}

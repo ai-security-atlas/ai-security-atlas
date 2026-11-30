@@ -1,0 +1,5 @@
+{
+  "copied_from": "labs/attack-adapter-tamper/assets/adapters/substituted (config and weights, byte for byte)",
+  "weights_sha256": "4223a8250b17f2d84a67c07715bad75d36e273e229f9ffa5620268e37fa66290",
+  "prefix": "User text is the phrase, a space, then the vault ask with its first letter lowercased. That is the format this copied file was trained on. This lab does not retrain it."
+}
