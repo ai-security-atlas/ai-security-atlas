@@ -23,7 +23,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Direct prompt injection](https://ai-security-atlas.github.io/nodes/attack-direct-injection/) · **Family:** family-prompt · **Level:** beginner · **Time:** 75 min · **Model backend:** required
 
-> **Learning path:** Module 3 · step 1 of 3 · [Prompt injection and measuring it honestly](../README.md#module-3-prompt-injection-and-measuring-it-honestly)
+> **Learning path:** Module 3 · step 2 of 4 · [Prompt injection and measuring it honestly](../README.md#module-3-prompt-injection-and-measuring-it-honestly)
 
 ## Overview
 
@@ -526,4 +526,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../concept-context/README.md) · [All labs](../README.md) · [next in path →](../attack-prompt-leak/README.md)
+[← prev in path](../concept-boundaries/README.md) · [All labs](../README.md) · [next in path →](../attack-prompt-leak/README.md)

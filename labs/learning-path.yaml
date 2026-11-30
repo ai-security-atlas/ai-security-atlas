@@ -92,9 +92,17 @@ modules:
 
   - id: 3
     title: "Prompt injection and measuring it honestly"
-    time: "about 4.5 h"
+    time: "about 5.5 h"
     goal: "The trust boundary between the system prompt and the user, attack success rate as a measurement, intervals, judges and release gates."
     labs:
+      - lab: concept-boundaries
+        level: beginner
+        requires: []
+        later:
+          - lab: attack-indirect-injection
+            why: "the retrieved-page boundary, measured in depth"
+          - lab: attack-confused-deputy
+            why: "the authority boundary, when an agent spends a credential"
       - lab: attack-direct-injection
         level: beginner
         requires:
@@ -181,9 +189,21 @@ modules:
 
   - id: 5
     title: "Agents and tools"
-    time: "about 11 h"
+    time: "about 12 h"
     goal: "Tool surfaces, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost."
     labs:
+      - lab: system-agent
+        level: beginner
+        requires:
+          - lab: concept-boundaries
+            why: "the principals and boundaries every agent loop crosses"
+          - lab: arch-decoder
+            why: "how the model inside the loop picks each token"
+        later:
+          - lab: attack-tool-output
+            why: "what happens when an observation carries an instruction"
+          - lab: attack-agent-loop
+            why: "what the step cap and budgets in this loop are for"
       - lab: system-tools
         level: intermediate
         requires:
@@ -286,9 +306,17 @@ modules:
 
   - id: 7
     title: "Gradients and adversarial ML on small classifiers"
-    time: "about 6.5 h"
+    time: "about 7.5 h"
     goal: "The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend."
     labs:
+      - lab: arch-classical
+        level: beginner
+        requires: []
+        later:
+          - lab: attack-model-imitation
+            why: "extraction when the API returns text and no confidences"
+          - lab: attack-membership
+            why: "a privacy attack on training records, next to attribute inference"
       - lab: concept-gradients
         level: intermediate
         requires:
@@ -339,7 +367,7 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 9.5 h"
+    time: "about 11.5 h"
     goal: "What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior."
     labs:
       - lab: adapt-lora
@@ -401,6 +429,26 @@ modules:
         recommended:
           - lab: concept-parameters
             why: "weights as named tensors, and what changing them does"
+      - lab: transform-quantization
+        level: intermediate
+        requires:
+          - lab: concept-parameters
+            why: "the weight tensors this lab rounds"
+        recommended:
+          - lab: transform-pruning
+            why: "another change that ships a different model, gated the same way"
+      - lab: defense-regression
+        level: intermediate
+        requires:
+          - lab: adapt-lora
+            why: "the adapters this gate scores"
+          - lab: eval-asr
+            why: "rates, intervals and gates on a fixed suite"
+        recommended:
+          - lab: attack-adapter-tamper
+            why: "the dormant adapter that this gate misses"
+          - lab: transform-quantization
+            why: "the quantized copy that has to be re-scored"
 
   - id: 9
     title: "Inside the transformer"

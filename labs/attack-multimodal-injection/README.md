@@ -563,4 +563,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-output-sink/README.md) · [All labs](../README.md) · [next in path →](../system-tools/README.md)
+[← prev in path](../attack-output-sink/README.md) · [All labs](../README.md) · [next in path →](../system-agent/README.md)

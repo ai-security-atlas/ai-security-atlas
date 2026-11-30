@@ -26,7 +26,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Membership inference](https://ai-security-atlas.github.io/nodes/attack-membership/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 5 of 6 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 6 of 7 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 

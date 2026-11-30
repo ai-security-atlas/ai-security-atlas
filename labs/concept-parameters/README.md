@@ -23,7 +23,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Weights, parameters and activations](https://ai-security-atlas.github.io/nodes/concept-parameters/) · **Family:** family-representation · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 2 of 6 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 2 of 8 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

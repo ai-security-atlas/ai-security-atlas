@@ -25,7 +25,7 @@ covers:
 
 > **Atlas node:** [Losses, gradients and optimization](https://ai-security-atlas.github.io/nodes/concept-gradients/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 1 of 6 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 2 of 7 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 
@@ -561,4 +561,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-weight-theft/README.md) · [All labs](../README.md) · [next in path →](../attack-fgsm/README.md)
+[← prev in path](../arch-classical/README.md) · [All labs](../README.md) · [next in path →](../attack-fgsm/README.md)

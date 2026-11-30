@@ -517,4 +517,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../arch-decoder/README.md) · [All labs](../README.md) · [next in path →](../attack-direct-injection/README.md)
+[← prev in path](../arch-decoder/README.md) · [All labs](../README.md) · [next in path →](../concept-boundaries/README.md)

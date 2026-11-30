@@ -1399,13 +1399,13 @@
       "id": "transform-quantization",
       "type": "method",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-64)",
       "title": "What 4 bits forget",
       "stack": "workbench + llamacpp",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-64"
     },
     {
       "id": "defense-approval",
@@ -1627,13 +1627,13 @@
       "id": "defense-regression",
       "type": "defense",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-65)",
       "title": "Gate every model change",
       "stack": "workbench + llamacpp",
       "backend": "optional",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-65"
     },
     {
       "id": "defense-robust-train",
@@ -1831,13 +1831,13 @@
       "id": "concept-boundaries",
       "type": "concept",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-61)",
       "title": "Draw the trust boundaries",
       "stack": "rag-agent (new)",
       "backend": "required",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-61"
     },
     {
       "id": "concept-conditioning",
@@ -2047,13 +2047,13 @@
       "id": "arch-classical",
       "type": "architecture",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-63)",
       "title": "Classical ML has an attack surface too",
       "stack": "workbench",
       "backend": "none",
       "effort": "S",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-63"
     },
     {
       "id": "arch-cnn",
@@ -2263,13 +2263,13 @@
       "id": "system-agent",
       "type": "component",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-62)",
       "title": "Anatomy of an agent loop",
       "stack": "rag-agent (new)",
       "backend": "required",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-62"
     },
     {
       "id": "system-browser",

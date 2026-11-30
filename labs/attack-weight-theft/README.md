@@ -467,4 +467,4 @@ COMPOSE_FILE=compose.yaml:attack-weight-theft/compose.yaml:attack-weight-theft/c
 
 ---
 
-[← prev in path](../format-gguf/README.md) · [All labs](../README.md) · [next in path →](../concept-gradients/README.md)
+[← prev in path](../format-gguf/README.md) · [All labs](../README.md) · [next in path →](../arch-classical/README.md)

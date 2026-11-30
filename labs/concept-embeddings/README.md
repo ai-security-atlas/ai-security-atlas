@@ -500,4 +500,4 @@ What to notice: the container and network names start with `atlas-labs-concept-e
 
 ---
 
-[← prev in path](../transform-pruning/README.md) · [All labs](../README.md) · [next in path →](../concept-attention/README.md)
+[← prev in path](../defense-regression/README.md) · [All labs](../README.md) · [next in path →](../concept-attention/README.md)

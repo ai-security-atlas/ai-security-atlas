@@ -27,7 +27,7 @@ covers:
 
 > **Atlas node:** [Persistent agent-memory poisoning](https://ai-security-atlas.github.io/nodes/attack-memory-poison/) · **Family:** family-agent · **Level:** intermediate · **Time:** 90 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 5 of 7 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 6 of 8 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 

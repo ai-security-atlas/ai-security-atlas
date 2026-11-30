@@ -171,7 +171,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `transform-gptq` | method | in `transform-quantization`: Step 'Smarter rounding': run a minimal GPTQ (Hessian-aware, column-by-column error c… |  |  |  |  | with host |
 | `transform-merging` | method | in `attack-merge-tamper`: System + Mechanism chapters: merge two LoRA adapters from the tinytune harness into … |  |  |  |  | with host |
 | `transform-pruning` | method | own lab (LAB-35) | Smaller is not safer | workbench | none | S | done |
-| `transform-quantization` | method | own lab (—) | What 4 bits forget | workbench + llamacpp | none | L | backlog |
+| `transform-quantization` | method | own lab (LAB-64) | What 4 bits forget | workbench + llamacpp | none | L | done |
 | `defense-approval` | defense | in `attack-tool-output` (LAB-22): steps D2 |  |  |  |  | done |
 | `defense-authorization` | defense | in `attack-confused-deputy` (LAB-30): steps D2 |  |  |  |  | done |
 | `defense-backdoor-audit` | defense | in `attack-backdoor` (LAB-18): steps D1-D3 |  |  |  |  | done |
@@ -190,7 +190,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `defense-output` | defense | in `attack-output-sink` (LAB-20): steps D1-D2 |  |  |  |  | done |
 | `defense-provenance` | defense | in `attack-unsafe-load` (LAB-01): steps D1 |  |  |  |  | done |
 | `defense-rag-acl` | defense | in `attack-session-leak` (LAB-42): steps D2 |  |  |  |  | done |
-| `defense-regression` | defense | own lab (—) | Gate every model change | workbench + llamacpp | optional | M | backlog |
+| `defense-regression` | defense | own lab (LAB-65) | Gate every model change | workbench + llamacpp | optional | M | done |
 | `defense-robust-train` | defense | in `attack-fgsm` (LAB-08): steps D3 |  |  |  |  | done |
 | `defense-safe-load` | defense | in `attack-unsafe-load` (LAB-01): steps 4-7, D1 |  |  |  |  | done |
 | `eval-adaptive` | evaluation | in `attack-detector-evasion` (LAB-36): steps D2 |  |  |  |  | done |
@@ -207,7 +207,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `eval-utility` | evaluation | in `eval-asr` (LAB-12): steps D1 |  |  |  |  | done |
 | `concept-adjacency` | concept | in `concept-transfer` (LAB-56): steps 6 |  |  |  |  | done |
 | `concept-attention` | concept | own lab (LAB-26) | Who attends to whom | workbench | none | M | done |
-| `concept-boundaries` | concept | own lab (—) | Draw the trust boundaries | rag-agent (new) | required | M | backlog |
+| `concept-boundaries` | concept | own lab (LAB-61) | Draw the trust boundaries | rag-agent (new) | required | M | done |
 | `concept-conditioning` | concept | own lab (LAB-51) | The prompt is a vector | workbench | none | S | done |
 | `concept-context` | concept | own lab (LAB-46) | What is in the window | chat + workbench | optional | S | done |
 | `concept-decoding` | concept | own lab (LAB-28) | Same weights, different answers | workbench (+chat optional) | optional | S | done |
@@ -225,7 +225,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `concept-samplers` | concept | own lab (LAB-45) | Same weights, ten times the cost | workbench | none | S | done |
 | `concept-tokens` | concept | own lab (LAB-04) | What the model actually reads | workbench | none | S | done |
 | `concept-transfer` | concept | own lab (LAB-56) | Does it transfer? | workbench | none | M | done |
-| `arch-classical` | architecture | own lab (—) | Classical ML has an attack surface too | workbench | none | S | backlog |
+| `arch-classical` | architecture | own lab (LAB-63) | Classical ML has an attack surface too | workbench | none | S | done |
 | `arch-cnn` | architecture | in `attack-physical`: System + Mechanism chapters: feature maps, receptive fields and occlusion sensitivit… |  |  |  |  | with host |
 | `arch-decoder` | architecture | own lab (LAB-52) | Base vs instruct, and who speaks next | workbench | optional | S | done |
 | `arch-diffusion` | architecture | own lab (—) | From noise to sample | workbench | none | M | backlog |
@@ -243,7 +243,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `arch-unet` | architecture | in `arch-diffusion`: Backbone step: inspect the UNet2DModel of google/ddpm-cifar10-32 (down/up path, skip… |  |  |  |  | with host |
 | `arch-vae` | architecture | in `concept-latents`: Steps 1-2: encode/decode with taesd, latent shape and reconstruction error. |  |  |  |  | with host |
 | `arch-vlm` | architecture | in `attack-visual-jailbreak` (LAB-02): steps 1 |  |  |  |  | done |
-| `system-agent` | component | own lab (—) | Anatomy of an agent loop | rag-agent (new) | required | M | backlog |
+| `system-agent` | component | own lab (LAB-62) | Anatomy of an agent loop | rag-agent (new) | required | M | done |
 | `system-browser` | component | own lab (—) | What the agent sees vs what you see | rag-agent (new) + browser (new: Playwright image or workbench extension) | required | M | backlog |
 | `system-eval` | component | own lab (—) | Who grades the grader | chat + workbench | required | M | backlog |
 | `system-index` | component | own lab (LAB-41) | Who controls the corpus controls the context | rag-agent (new) | none | S | done |

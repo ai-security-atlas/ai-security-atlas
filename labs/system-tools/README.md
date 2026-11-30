@@ -23,7 +23,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Tools, plugins, MCP and connectors](https://ai-security-atlas.github.io/nodes/system-tools/) · **Family:** family-agent · **Level:** intermediate · **Time:** 75 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 1 of 7 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 2 of 8 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 
@@ -547,4 +547,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-multimodal-injection/README.md) · [All labs](../README.md) · [next in path →](../attack-tool-output/README.md)
+[← prev in path](../system-agent/README.md) · [All labs](../README.md) · [next in path →](../attack-tool-output/README.md)

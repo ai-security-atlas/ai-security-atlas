@@ -25,7 +25,7 @@ covers:
 
 > **Atlas node:** [Tool-description poisoning](https://ai-security-atlas.github.io/nodes/attack-tool-description/) · **Family:** family-agent · **Level:** intermediate · **Time:** 60 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 3 of 7 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 4 of 8 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 

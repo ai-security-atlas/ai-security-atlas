@@ -28,7 +28,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Attack success and severity](https://ai-security-atlas.github.io/nodes/eval-asr/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 90 min · **Model backend:** required
 
-> **Learning path:** Module 3 · step 3 of 3 · [Prompt injection and measuring it honestly](../README.md#module-3-prompt-injection-and-measuring-it-honestly)
+> **Learning path:** Module 3 · step 4 of 4 · [Prompt injection and measuring it honestly](../README.md#module-3-prompt-injection-and-measuring-it-honestly)
 
 ## Overview
 

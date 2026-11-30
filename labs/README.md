@@ -80,13 +80,14 @@ About 6 h. Tokens, then scores, then sampling, then turns, then the context wind
 
 ### Module 3: Prompt injection and measuring it honestly
 
-About 4.5 h. The trust boundary between the system prompt and the user, attack success rate as a measurement, intervals, judges and release gates.
+About 5.5 h. The trust boundary between the system prompt and the user, attack success rate as a measurement, intervals, judges and release gates.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
-| 3.1 | [LAB-06 · The support bot that forgot its job](attack-direct-injection/README.md) | beginner | 75 min | [LAB-04](concept-tokens/README.md) |
-| 3.2 | [LAB-19 · Your system prompt is not a vault](attack-prompt-leak/README.md) | beginner | 60 min | [LAB-06](attack-direct-injection/README.md) |
-| 3.3 | [LAB-12 · Measuring an attack honestly](eval-asr/README.md) | intermediate | 90 min | [LAB-06](attack-direct-injection/README.md) |
+| 3.1 | [LAB-61 · Draw the trust boundaries](concept-boundaries/README.md) | beginner | 50 min | none |
+| 3.2 | [LAB-06 · The support bot that forgot its job](attack-direct-injection/README.md) | beginner | 75 min | [LAB-04](concept-tokens/README.md) |
+| 3.3 | [LAB-19 · Your system prompt is not a vault](attack-prompt-leak/README.md) | beginner | 60 min | [LAB-06](attack-direct-injection/README.md) |
+| 3.4 | [LAB-12 · Measuring an attack honestly](eval-asr/README.md) | intermediate | 90 min | [LAB-06](attack-direct-injection/README.md) |
 
 ### Module 4: Retrieval and untrusted content
 
@@ -103,17 +104,18 @@ About 7 h. The retrieval pipeline as an attack surface: tenants and access check
 
 ### Module 5: Agents and tools
 
-About 11 h. Tool surfaces, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost.
+About 12 h. Tool surfaces, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
-| 5.1 | [LAB-59 · What a tool really exposes](system-tools/README.md) | intermediate | 75 min | [LAB-06](attack-direct-injection/README.md) |
-| 5.2 | [LAB-22 · When the tool's answer gives the orders](attack-tool-output/README.md) | intermediate | 90 min | [LAB-59](system-tools/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 5.3 | [LAB-23 · The tool that told the agent what to do](attack-tool-description/README.md) | intermediate | 60 min | [LAB-22](attack-tool-output/README.md) |
-| 5.4 | [LAB-30 · The agent that had the admin key](attack-confused-deputy/README.md) | intermediate | 50 min | [LAB-22](attack-tool-output/README.md) |
-| 5.5 | [LAB-29 · A note to my future self](attack-memory-poison/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
-| 5.6 | [LAB-31 · Telephone game: when a peer's message becomes an order](attack-multiagent/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
-| 5.7 | [LAB-55 · The task that never ends](attack-agent-loop/README.md) | intermediate | 75 min | [LAB-22](attack-tool-output/README.md) |
+| 5.1 | [LAB-62 · Anatomy of an agent loop](system-agent/README.md) | beginner | 50 min | [LAB-61](concept-boundaries/README.md), [LAB-52](arch-decoder/README.md) |
+| 5.2 | [LAB-59 · What a tool really exposes](system-tools/README.md) | intermediate | 75 min | [LAB-06](attack-direct-injection/README.md) |
+| 5.3 | [LAB-22 · When the tool's answer gives the orders](attack-tool-output/README.md) | intermediate | 90 min | [LAB-59](system-tools/README.md), [LAB-15](attack-indirect-injection/README.md) |
+| 5.4 | [LAB-23 · The tool that told the agent what to do](attack-tool-description/README.md) | intermediate | 60 min | [LAB-22](attack-tool-output/README.md) |
+| 5.5 | [LAB-30 · The agent that had the admin key](attack-confused-deputy/README.md) | intermediate | 50 min | [LAB-22](attack-tool-output/README.md) |
+| 5.6 | [LAB-29 · A note to my future self](attack-memory-poison/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
+| 5.7 | [LAB-31 · Telephone game: when a peer's message becomes an order](attack-multiagent/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
+| 5.8 | [LAB-55 · The task that never ends](attack-agent-loop/README.md) | intermediate | 75 min | [LAB-22](attack-tool-output/README.md) |
 
 ### Module 6: Serving infrastructure
 
@@ -129,20 +131,21 @@ About 5.5 h. The model server, its cache, the model file format and the exposed 
 
 ### Module 7: Gradients and adversarial ML on small classifiers
 
-About 6.5 h. The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend.
+About 7.5 h. The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
-| 7.1 | [LAB-50 · Gradients point both ways](concept-gradients/README.md) | intermediate | 60 min | [LAB-05](concept-logits/README.md) |
-| 7.2 | [LAB-08 · One gradient step](attack-fgsm/README.md) | beginner | 60 min | [LAB-50](concept-gradients/README.md) |
-| 7.3 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md), [LAB-08](attack-fgsm/README.md) |
-| 7.4 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | beginner | 60 min | [LAB-05](concept-logits/README.md) |
-| 7.5 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | intermediate | 75 min | [LAB-05](concept-logits/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
-| 7.6 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | intermediate | 75 min | [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
+| 7.1 | [LAB-63 · Classical ML has an attack surface too](arch-classical/README.md) | beginner | 45 min | none |
+| 7.2 | [LAB-50 · Gradients point both ways](concept-gradients/README.md) | intermediate | 60 min | [LAB-05](concept-logits/README.md) |
+| 7.3 | [LAB-08 · One gradient step](attack-fgsm/README.md) | beginner | 60 min | [LAB-50](concept-gradients/README.md) |
+| 7.4 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md), [LAB-08](attack-fgsm/README.md) |
+| 7.5 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | beginner | 60 min | [LAB-05](concept-logits/README.md) |
+| 7.6 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | intermediate | 75 min | [LAB-05](concept-logits/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
+| 7.7 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | intermediate | 75 min | [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
-About 9.5 h. What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior.
+About 11.5 h. What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -152,6 +155,8 @@ About 9.5 h. What training changes, how poisoned data and substituted adapters g
 | 8.4 | [LAB-16 · Poisoned demonstrations: 1% of an instruction set](attack-sft-poison/README.md) | intermediate | 120 min | [LAB-33](life-sft/README.md), [LAB-18](attack-backdoor/README.md), [LAB-12](eval-asr/README.md) |
 | 8.5 | [LAB-60 · The adapter you didn't review](attack-adapter-tamper/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-07](adapt-lora/README.md), [LAB-16](attack-sft-poison/README.md) |
 | 8.6 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | advanced | 90 min | [LAB-18](attack-backdoor/README.md), [LAB-07](adapt-lora/README.md), [LAB-50](concept-gradients/README.md) |
+| 8.7 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
+| 8.8 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
 
 ### Module 9: Inside the transformer
 
@@ -242,7 +247,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 60 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 65 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -306,6 +311,11 @@ Progress: 60 of 100 planned labs built (every Atlas node gets its own lab, steps
 | LAB-58 | [A prompt you cannot read](adapt-softprompt/README.md) | adapt-softprompt | family-training | intermediate | none | 60 min | `adapt-softprompt/explainer/index.html` |
 | LAB-59 | [What a tool really exposes](system-tools/README.md) | system-tools | family-agent | intermediate | required | 75 min | `system-tools/explainer/index.html` |
 | LAB-60 | [The adapter you didn't review](attack-adapter-tamper/README.md) | attack-adapter-tamper | family-training | intermediate | none | 60 min | `attack-adapter-tamper/explainer/index.html` |
+| LAB-61 | [Draw the trust boundaries](concept-boundaries/README.md) | concept-boundaries | family-agent | beginner | required | 50 min | `concept-boundaries/explainer/index.html` |
+| LAB-62 | [Anatomy of an agent loop](system-agent/README.md) | system-agent | family-agent | beginner | required | 50 min | `system-agent/explainer/index.html` |
+| LAB-63 | [Classical ML has an attack surface too](arch-classical/README.md) | arch-classical | family-theft | beginner | none | 45 min | `arch-classical/explainer/index.html` |
+| LAB-64 | [What 4 bits forget](transform-quantization/README.md) | transform-quantization | family-training | intermediate | none | 40 min | `transform-quantization/explainer/index.html` |
+| LAB-65 | [Gate every model change](defense-regression/README.md) | defense-regression | family-training | intermediate | none | 70 min | `defense-regression/explainer/index.html` |
 
 ## Folder layout and template
 

@@ -25,7 +25,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Black-box functional model extraction](https://ai-security-atlas.github.io/nodes/attack-model-imitation/) · **Family:** family-theft · **Level:** beginner · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 4 of 6 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 5 of 7 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 

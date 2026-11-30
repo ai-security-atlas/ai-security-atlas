@@ -23,7 +23,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Pruning and sparsity](https://ai-security-atlas.github.io/nodes/transform-pruning/) · **Family:** family-training · **Level:** advanced · **Time:** 90 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 6 of 6 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 6 of 8 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -518,4 +518,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-adapter-tamper/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)
+[← prev in path](../attack-adapter-tamper/README.md) · [All labs](../README.md) · [next in path →](../transform-quantization/README.md)

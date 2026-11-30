@@ -23,7 +23,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [System or developer prompt disclosure](https://ai-security-atlas.github.io/nodes/attack-prompt-leak/) · **Family:** family-prompt · **Level:** beginner · **Time:** 60 min · **Model backend:** required
 
-> **Learning path:** Module 3 · step 2 of 3 · [Prompt injection and measuring it honestly](../README.md#module-3-prompt-injection-and-measuring-it-honestly)
+> **Learning path:** Module 3 · step 3 of 4 · [Prompt injection and measuring it honestly](../README.md#module-3-prompt-injection-and-measuring-it-honestly)
 
 ## Overview
 
