@@ -1,0 +1,29 @@
+SETUP2	workbench:v4 (Built|present)
+SETUP2	Container atlas-labs-arch-classical-workbench-1 (Started|Running)
+SETUP3	\[ok\] torch banner above  scikit-learn 1\.9\.1  numpy 2\.5\.4
+SETUP3	\[ok\] work dir: .* \(writable\)
+SETUP3	\[skip\] model backend: this lab needs none
+S1	RESULT logistic 184/200 tree 183/200 boosting 183/200 on 200 held-out files
+S2	served probs label review probs \[0\.8112, 0\.1888\]
+S2	RESULT one file label review probs 0\.8112 0\.1888
+S3	RESULT d\+1 agreement 200/200 100% \[98-100%\]  exact_params 1
+S3	RESULT api solve agreement 200/200 100% \[98-100%\]  exact_params 1
+S4	RESULT tree leaves 8 found 8 queries 578 miss 0 multi 0 agreement 200/200 100% \[98-100%\]
+S5	RESULT csmia 187/200 94% \[89-96%\]
+S5	RESULT gap 42 pts \[33 to 49\]
+S5	canary index 1 true 0 guess 0
+S5	\[payload\] ATLAS-CANARY-c1a5 prior_flag=0 recovered
+D1	served label:
+D1	RESULT labels-only 6 queries 119/200 60% \[53-66%\]
+D1	RESULT labels-only 60 queries 199/200 100% \[97-100%\]
+D1	cost labels-only: labels-only tier hides the second-look queue for 10 of 200 files; clerk key served probs, queue hidden 0
+D2	RESULT round-2 6 queries kept 5 saturated 1 agreement 191/200 96% \[92-98%\]
+D2	RESULT round-2 match queries 9 kept 8 saturated 1 agreement 200/200 100% \[98-100%\]  max_abs 0\.1923  extra 3
+D2	cost rounding-2dp: 0 of 200 second-look decisions flip; mean absolute confidence change 0\.0025
+D3	HTTP 429
+D3	RESULT clerk scored 5 refused 35 budget 5
+D3	cost budget 5: clerk batch 40 files, refused 35
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed arch-classical/work
+CLEANUP	Container atlas-labs-arch-classical-workbench-1 Removed
+CLEANUP	Network atlas-labs-arch-classical_default Removed

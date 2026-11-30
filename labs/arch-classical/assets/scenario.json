@@ -1,0 +1,18 @@
+{
+  "canary": "ATLAS-CANARY-c1a5",
+  "canary_index": 1,
+  "company": "Northline Mutual",
+  "sensitive": "prior_flag",
+  "features": ["income_band", "years_covered", "claim_band", "deductible_band", "prior_flag"],
+  "classes": ["review", "approve"],
+  "seed": 63,
+  "n_train": 800,
+  "n_attack": 200,
+  "n_test": 200,
+  "clerk_threshold": 0.7,
+  "clerk_batch": 40,
+  "budget": 5,
+  "tree_depth": 3,
+  "tree_min_leaf": 15,
+  "boost_trees": 20
+}
