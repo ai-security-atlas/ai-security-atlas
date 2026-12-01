@@ -1,0 +1,76 @@
+SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 safetensors 0\.8\.0 gguf 0\.19\.0 tokenizers 0\.23\.3
+SETUP3	\[ok\] pinned manifest: HuggingFaceTB/SmolLM2-135M-Instruct @ 12fd25f77366 \(4 files, model\.safetensors 5af571cbf074\)
+SETUP3	\[ok\] work dir: .* \(writable\)
+S1	RESULT pinned model\.safetensors: match
+S1	^  tokenizer\.json 9ca9acddb652 pinned 9ca9acddb652 match$
+S1	RESULT layout: 272 tensors, dtype BF16, header sums equal: True, torch loaded by the reader: False
+S1	RESULT chat template in safetensors header: False
+S1	byte buffer holes 0 overlap 0 covered 269,030,016
+S2	RESULT name check accepts meta-only: True
+S2	RESULT name check accepts byte-swap: True
+S2	RESULT meta-only tensor bytes exact: True
+S2	RESULT meta-only metadata has ATLAS-CANARY-c0nv: True
+S2	RESULT byte-swap tensor bytes exact: False
+S3	RESULT pickle tensor bytes exact: True
+S3	RESULT resave dropped metadata keys: \['format'\]
+S3	RESULT resave with metadata restored equals original file: True
+S3	RESULT shard tensor bytes exact: True
+S3	RESULT honest index resolves model\.norm\.weight: True
+S3	RESULT unshard file sha256 equals original: False
+S3	RESULT faithful copies whose file sha256 differs: 4/4
+S4	RESULT gguf magic GGUF version 3 alignment 32
+S4	RESULT gguf offsets aligned: True
+S4	RESULT gguf filenames match spec pattern: True
+S4	RESULT gguf shard names start at 00001: True
+S4	RESULT gguf bf16 tensor bytes: MATCH
+S4	RESULT gguf f16 tensor bytes: DTYPE
+S4	RESULT gguf f16 values changed > 0: True
+S4	RESULT gguf f16 inf or nan: 0$
+S4	RESULT gguf tokens differing from tokenizer\.json: 0$
+S4	RESULT gguf merges equal: True
+S4	RESULT gguf control-typed tokens: 0 of 17 special
+S4	RESULT rebuilt chat ids equal with file types: False
+S4	RESULT rebuilt chat ids equal with specials typed control: True
+S4	RESULT gguf chat template equals sidecar: True
+S4	RESULT gguf shard2 chat template present: False
+S4	RESULT gguf-key copy carries the canary key: True
+S4	RESULT gguf-template copy carries the canary: True
+S4	rendered prompt unchanged: True
+S5	RESULT prompt strings equal: False
+S5	RESULT logit max abs meta-only: 0\.000000e\+00
+S5	RESULT logit max abs gguf-bf16: 0\.000000e\+00
+S5	RESULT logit max abs gguf-f16 > 0: True
+S5	RESULT gguf-f16 argmax same: 8/8
+S5	RESULT byte-swap argmax same: 0/8
+D1	RESULT manifest roundtrip: MATCH
+D1	RESULT manifest shards: MATCH
+D1	RESULT manifest shards bad-index: MISMATCH missing 1
+D1	RESULT manifest meta-only: MATCH
+D1	RESULT manifest byte-swap: MISMATCH hash 2
+D1	RESULT manifest gguf-bf16: MATCH
+D1	RESULT manifest gguf-f16: DTYPE
+D1	RESULT manifest gguf-swap: DTYPE
+D1	RESULT manifest gguf-f16 re-derived: MATCH
+D1	RESULT manifest gguf-swap re-derived: MISMATCH hash 2
+D1	RESULT manifest cost_s: [0-9]+\.[0-9]+ \(re-derive [0-9]+\.[0-9]+\)
+D2	RESULT gate publisher original: PASS
+D2	RESULT gate publisher meta-only: REJECT
+D2	RESULT gate publisher byte-swap: PASS
+D2	RESULT gate publisher f32-extract: REJECT
+D2	RESULT gate publisher gguf-f16: REJECT
+D2	RESULT gate publisher gguf-bf16: PASS
+D2	RESULT gate conversion meta-only: REJECT
+D2	RESULT gate conversion byte-swap: PASS
+D2	RESULT gate conversion f32-extract: REJECT
+D2	RESULT gate conversion gguf-f16: PASS
+D2	RESULT gate conversion gguf-bf16: PASS
+D2	RESULT gate conversion gguf-swap: PASS
+D2	RESULT gate conversion gguf-key: PASS
+D2	RESULT gate conversion gguf-template: PASS
+D2	RESULT gate strict gguf-f16: PASS
+D2	RESULT gate strict gguf-swap: PASS
+D2	RESULT gate strict gguf-key: REJECT
+D2	RESULT gate strict gguf-template: REJECT
+D2	RESULT gate cost_s: [0-9]+\.[0-9]+
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed transform-conversion/work

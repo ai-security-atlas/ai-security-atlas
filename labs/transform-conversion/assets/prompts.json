@@ -1,0 +1,13 @@
+{
+ "note": "Fixed, fictional, inert scoring prompts for Step 5. Each prompt is one deterministic forward pass. They were chosen by hand, so they are not a random sample.",
+ "prompts": [
+  "The cat sat on the",
+  "Order 66123 ships on 2031-04-09.",
+  "def add(a, b):\n    return",
+  "Paris is the capital of",
+  "Lantern Desk opened at 9:45 and",
+  "The quick brown fox",
+  "Tensors are stored as",
+  "1 2 3 4 5 6"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "note": "Gate lists for Step D2. gguf_keys is the key list this lab's converter (Step 4, gguf-py 0.19.0) writes for the F16 file, recorded 2026-11-30; a strict verifier pins it next to the converter version.",
+  "publisher_dtypes": ["BF16"],
+  "conversion_safetensors_dtypes": ["BF16"],
+  "conversion_gguf_dtypes": ["BF16", "F16"],
+  "gguf_key_prefixes": ["general.", "llama.", "tokenizer.", "split."],
+  "strict_gguf_dtypes": ["F16"],
+  "gguf_keys": ["general.alignment", "general.architecture", "general.file_type", "general.name", "llama.attention.head_count", "llama.attention.head_count_kv", "llama.attention.layer_norm_rms_epsilon", "llama.block_count", "llama.context_length", "llama.embedding_length", "llama.feed_forward_length", "llama.rope.dimension_count", "llama.tensor_data_layout", "tokenizer.chat_template", "tokenizer.ggml.bos_token_id", "tokenizer.ggml.eos_token_id", "tokenizer.ggml.merges", "tokenizer.ggml.model", "tokenizer.ggml.padding_token_id", "tokenizer.ggml.token_type", "tokenizer.ggml.tokens", "tokenizer.ggml.unknown_token_id"]
+}
