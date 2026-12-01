@@ -25,7 +25,7 @@ covers:
 
 > **Atlas node:** [Quantization and numerical precision](https://ai-security-atlas.github.io/nodes/transform-quantization/) · **Family:** family-training · **Level:** intermediate · **Time:** 40 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 7 of 8 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 8 of 9 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -493,4 +493,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../transform-pruning/README.md) · [All labs](../README.md) · [next in path →](../defense-regression/README.md)
+[← prev in path](../transform-conversion/README.md) · [All labs](../README.md) · [next in path →](../defense-regression/README.md)

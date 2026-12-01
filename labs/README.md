@@ -145,7 +145,7 @@ About 7.5 h. The training loop, input gradients, transfer, extraction, privacy a
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
-About 11.5 h. What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior.
+About 12.5 h. What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -155,8 +155,9 @@ About 11.5 h. What training changes, how poisoned data and substituted adapters 
 | 8.4 | [LAB-16 · Poisoned demonstrations: 1% of an instruction set](attack-sft-poison/README.md) | intermediate | 120 min | [LAB-33](life-sft/README.md), [LAB-18](attack-backdoor/README.md), [LAB-12](eval-asr/README.md) |
 | 8.5 | [LAB-60 · The adapter you didn't review](attack-adapter-tamper/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-07](adapt-lora/README.md), [LAB-16](attack-sft-poison/README.md) |
 | 8.6 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | advanced | 90 min | [LAB-18](attack-backdoor/README.md), [LAB-07](adapt-lora/README.md), [LAB-50](concept-gradients/README.md) |
-| 8.7 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
-| 8.8 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
+| 8.7 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md), [LAB-17](format-gguf/README.md), [LAB-01](attack-unsafe-load/README.md) |
+| 8.8 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
+| 8.9 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
 
 ### Module 9: Inside the transformer
 
@@ -247,7 +248,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 65 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 66 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -316,6 +317,7 @@ Progress: 65 of 100 planned labs built (every Atlas node gets its own lab, steps
 | LAB-63 | [Classical ML has an attack surface too](arch-classical/README.md) | arch-classical | family-theft | beginner | none | 45 min | `arch-classical/explainer/index.html` |
 | LAB-64 | [What 4 bits forget](transform-quantization/README.md) | transform-quantization | family-training | intermediate | none | 40 min | `transform-quantization/explainer/index.html` |
 | LAB-65 | [Gate every model change](defense-regression/README.md) | defense-regression | family-training | intermediate | none | 70 min | `defense-regression/explainer/index.html` |
+| LAB-69 | [Same weights, new file, new behavior](transform-conversion/README.md) | transform-conversion | family-supply | intermediate | none | 45 min | `transform-conversion/explainer/index.html` |
 
 ## Folder layout and template
 

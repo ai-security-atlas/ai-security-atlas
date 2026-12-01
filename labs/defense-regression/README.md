@@ -23,7 +23,7 @@ tested_on: "macOS 15.7.3 arm64 (24G419), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Safety and utility regression testing](https://ai-security-atlas.github.io/nodes/defense-regression/) · **Family:** family-training · **Level:** intermediate · **Time:** 70 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 8 of 8 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 9 of 9 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

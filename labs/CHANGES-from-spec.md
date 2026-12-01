@@ -428,3 +428,14 @@ Wave 1 stops at LAB-60, with 60 of the 104 own-lab nodes built. The remaining wo
     - concept-kv-cache D1 decided on the guess count; it now uses Evaluate's rank rule (AUC >= 0.9 and p < 0.05) plus `cache_n`.
     - LAB-14 D3 part (4) hit the gateway's concurrency rule before the budget, because the slot is freed just after the reply; it now waits for the slot.
   - **Script:** LAB-15's s05 now prints Open WebUI's error body when a chat call fails.
+
+## Wave 2, 2026-11-30
+
+- **Process.** Each lab gets a pointer-only brief that lists its node's `references` from `ai_security_research_graph_seed.json`. The builder fetches and reads those papers and keeps a source-claims ledger: a verbatim quote and its location for each research claim. An independent verifier checks every quote against the paper and audits the code and checks. The builder fixes the findings and the verifier re-checks them. Lab measurements are labeled as the lab's own and kept separate from the papers' results.
+- **Builders.** grok built LAB-61 to LAB-65 and the `toy_gen_kit` fixture. grok's API refused several attack-framed builds with a 403, so LAB-69 transform-conversion was finished by a Claude builder under the same contract and verification.
+- **Labs.** LAB-61 concept-boundaries, LAB-62 system-agent, LAB-63 arch-classical, LAB-64 transform-quantization, LAB-65 defense-regression and LAB-69 transform-conversion.
+- **Shared fixture founded: `toy_gen_kit` (AISE-13).**
+  - Seeded 16×16 grayscale shapes (circle, square, triangle, stripes) with class labels.
+  - Three models: a class-conditional DDPM with a null class, a diagonal-Gaussian VAE, and a latent DDPM on the encoder mean.
+  - Safetensors checkpoints and a sha256 manifest ship with the package. The package docstring is the API, and `SOURCES.md` is the ledger.
+  - The pixel DDPM mostly reproduces training images: 75% of conditional samples are within MSE 0.02 of a training image. The self-test measures this. It suits an extraction lab; labs that need new samples must account for it.

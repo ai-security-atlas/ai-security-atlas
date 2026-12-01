@@ -1351,13 +1351,13 @@
       "id": "transform-conversion",
       "type": "method",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-69)",
       "title": "Same weights, new file, new behavior",
       "stack": "workbench + new 'llamacpp' profile (pinned ghcr.io/ggml-org/llama.cpp image with convert/quantize/server)",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-69"
     },
     {
       "id": "transform-gptq",

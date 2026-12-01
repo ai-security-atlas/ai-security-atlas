@@ -367,7 +367,7 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 11.5 h"
+    time: "about 12.5 h"
     goal: "What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior."
     labs:
       - lab: adapt-lora
@@ -429,6 +429,15 @@ modules:
         recommended:
           - lab: concept-parameters
             why: "weights as named tensors, and what changing them does"
+      - lab: transform-conversion
+        level: intermediate
+        requires:
+          - lab: concept-parameters
+            why: "named tensors, dtypes and the safetensors header"
+          - lab: format-gguf
+            why: "the GGUF file and its metadata keys"
+          - lab: attack-unsafe-load
+            why: "why the pickle format is not converted by loading it"
       - lab: transform-quantization
         level: intermediate
         requires:

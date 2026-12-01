@@ -167,7 +167,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `adapt-steering` | method | in `adapt-representation`: Step 'Add the direction back in': inject alpha*v at the chosen layer, plot a dose-re… |  |  |  |  | with host |
 | `adapt-textual-inversion` | method | own lab (—) | Teaching a frozen diffusion model a new word | workbench | none | L | backlog |
 | `adapt-unlearning` | method | own lab (—) | Forgotten, or just hidden? | workbench | none | M | backlog |
-| `transform-conversion` | method | own lab (—) | Same weights, new file, new behavior | workbench + new 'llamacpp' profile (pinned ghcr.io/ggml-org/llama.cpp image with convert/quantize/server) | none | M | backlog |
+| `transform-conversion` | method | own lab (LAB-69) | Same weights, new file, new behavior | workbench + new 'llamacpp' profile (pinned ghcr.io/ggml-org/llama.cpp image with convert/quantize/server) | none | M | done |
 | `transform-gptq` | method | in `transform-quantization`: Step 'Smarter rounding': run a minimal GPTQ (Hessian-aware, column-by-column error c… |  |  |  |  | with host |
 | `transform-merging` | method | in `attack-merge-tamper`: System + Mechanism chapters: merge two LoRA adapters from the tinytune harness into … |  |  |  |  | with host |
 | `transform-pruning` | method | own lab (LAB-35) | Smaller is not safer | workbench | none | S | done |
