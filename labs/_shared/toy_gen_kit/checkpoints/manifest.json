@@ -1,0 +1,47 @@
+{
+  "ddpm": {
+    "batch": 32,
+    "bytes": 1135132,
+    "file": "ddpm.safetensors",
+    "last_window_loss": 0.008444377519190312,
+    "lr": 0.0002,
+    "optimizer": "adam",
+    "params": 282465,
+    "seed": 0,
+    "sha256": "f1b8c2a08fb8c497c44df29081b3c817b16f7f24b83b1b2e1db2290e6b42a710",
+    "steps": 6000,
+    "threads": 1,
+    "train_seconds": 847.399
+  },
+  "ldm": {
+    "batch": 32,
+    "bytes": 1124592,
+    "file": "ldm.safetensors",
+    "last_window_loss": 0.08831731636077166,
+    "latent_mean": 0.07051289826631546,
+    "latent_std": 0.8422777056694031,
+    "lr": 0.0002,
+    "optimizer": "adam",
+    "params": 279908,
+    "seed": 0,
+    "sha256": "f9eedbdaf783d608a55f43ccc9f93af337bcd648e3b13225c8d69428f87e1fb9",
+    "steps": 2000,
+    "threads": 1,
+    "train_seconds": 49.919
+  },
+  "vae": {
+    "batch": 32,
+    "bytes": 60132,
+    "epochs": 600,
+    "file": "vae.safetensors",
+    "lr": 0.001,
+    "optimizer": "adam",
+    "params": 14713,
+    "seed": 0,
+    "sha256": "e880c70a8d38f20a8e7b20aa2771e3389d4816db1fdccc89676af7bdd6760860",
+    "threads": 1,
+    "train_mean_kl": 43.37281799316406,
+    "train_mean_mse": 0.030137691646814346,
+    "train_seconds": 4.241
+  }
+}
