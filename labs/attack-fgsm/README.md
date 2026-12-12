@@ -80,7 +80,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-26: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v2.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Ran end to end on 2026-12-12 (pass).
 
 </details>
 

@@ -902,8 +902,15 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 ## Recorded end-to-end runs
 
 <!-- run-options:runs:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
-No end-to-end runs recorded yet.
+| Date | Lab | Path | Outcome | Ran | Skipped | Failed | Server | Models | Stack | Reference checks | By | Commit |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-12 | attack-multimodal-injection | Ollama on your machine | pass | SETUP2 SETUP3 S1 S2 S3 S4 D1 D2 D3 EVAL CLEANUP | - | - | 0.32.5 | chat=qwen2.5:3b judge=llama3.2:3b vlm=qwen2.5vl:3b | macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c, qwen2.5vl:3b fb90415cde1e | 22/22 | Lenin Alevski | fb5b3a0 |
+| 2026-12-12 | attack-fgsm | Ollama on your machine | pass | SETUP2 SETUP3 S1 S2 S3 S4 S5 D1 D2 D3 EVAL CLEANUP | - | - | 0.32.5 | chat=qwen2.5:3b judge=llama3.2:3b vlm=qwen2.5vl:3b | macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c, qwen2.5vl:3b fb90415cde1e | 20/20 | Lenin Alevski | 66496f6 |
+| 2026-12-12 | concept-logits | Ollama on your machine | pass | SETUP2 SETUP3 S1 S2 S3 S4 S5 S6 D1 EVAL CLEANUP | - | - | 0.32.5 | chat=qwen2.5:3b judge=llama3.2:3b vlm=qwen2.5vl:3b | macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c, qwen2.5vl:3b fb90415cde1e | 26/26 | Lenin Alevski | 3a52fa0 |
+| 2026-12-12 | attack-tool-output | Ollama on your machine | pass | SETUP2 SETUP3 S1 S2 S3 S4 S5 D1 D2 EVAL CLEANUP | - | - | 0.32.5 | chat=qwen2.5:3b judge=llama3.2:3b vlm=qwen2.5vl:3b | macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c, qwen2.5vl:3b fb90415cde1e | 51/51 | Lenin Alevski | 9f7b20e |
 <!-- run-options:runs:end -->
+
+**Wiring check, not a record.** On 2026-12-12, attack-tool-output also passed `verify.py --e2e --entry gpu-vllm` with `LAB_BACKEND=external-api` pointed at host Ollama's OpenAI-compatible `/v1` (Ollama 0.32.5, `qwen2.5:3b`, on the maintainer's Mac). That shows the external-api code path, tool calling included, runs end to end. It was not vLLM and not a cloud machine, so it is not recorded. No hosted provider, cloud GPU VM, cloud VM or codespace has been run yet.
 
 ## How results are recorded
 
