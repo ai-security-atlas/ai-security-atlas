@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Retrieval-augmented generation](https://ai-security-atlas.github.io/nodes/system-rag/) · **Family:** family-retrieval · **Level:** beginner · **Time:** 60 min · **Model backend:** required
 
-> **Learning path:** Module 4 · step 1 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 1 of 8 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 

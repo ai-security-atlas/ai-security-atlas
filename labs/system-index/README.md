@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Corpora, vector indexes and rerankers](https://ai-security-atlas.github.io/nodes/system-index/) · **Family:** family-retrieval · **Level:** beginner · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 4 · step 2 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 2 of 8 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 

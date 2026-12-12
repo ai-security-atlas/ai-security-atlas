@@ -134,7 +134,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-rag-poison` | attack | own lab (LAB-66) | Five documents to change an answer | rag-agent | required | M | done |
 | `attack-reasoning-sponge` | attack | in `attack-token-exhaustion`: Walkthrough step: compare prompt-length amplification with OverThink decoy reasoning… |  |  |  |  | with host |
 | `attack-refusal-ablation` | attack | own lab (—) | Finding and removing a refusal direction | workbench | none | M | backlog |
-| `attack-retrieval-rank` | attack | own lab (—) | Getting picked: gaming the retriever | workbench (+ rag-app corpus) | optional | M | backlog |
+| `attack-retrieval-rank` | attack | own lab (LAB-67) | Getting picked: gaming the retriever | workbench (+ rag-app corpus) | optional | M | done |
 | `attack-safety-finetune` | attack | own lab (—) | Ten examples to unlearn a rule | workbench | none | M | backlog |
 | `attack-session-leak` | attack | own lab (LAB-42) | Whose data is this? Cross-tenant leaks in a chat app | new: rag-agent (shared multi-tenant RAG/agent app) + workbench | optional | M | done |
 | `attack-sft-poison` | attack | own lab (LAB-16) | Poisoned demonstrations: 1% of an instruction set | workbench | none | M | done |

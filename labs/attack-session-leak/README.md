@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Cross-session or cross-tenant disclosure](https://ai-security-atlas.github.io/nodes/attack-session-leak/) · **Family:** family-privacy · **Level:** beginner · **Time:** 45 min · **Model backend:** optional
 
-> **Learning path:** Module 4 · step 3 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 3 of 8 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 

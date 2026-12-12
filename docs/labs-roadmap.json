@@ -955,13 +955,13 @@
       "id": "attack-retrieval-rank",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-67)",
       "title": "Getting picked: gaming the retriever",
       "stack": "workbench (+ rag-app corpus)",
       "backend": "optional",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-67"
     },
     {
       "id": "attack-safety-finetune",
@@ -3342,7 +3342,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Getting picked: gaming the retriever",
-      "concept": "Retrieval-condition lab on rag-app with no generator required: students measure, independently (the caveat), discoverability (is the doc indexed), rank (position for target queries) and answer influence (optional generator step). Attacks escalate: keyword/query stuffing against BM25 (rank_bm25), query-mirroring text against dense MiniLM embeddings, white-box HotFlip-style token optimization of a passage to maximize cosine similarity to a set of target queries (Zhong et al. 2023 corpus poisoning, CPU-feasible on MiniLM), and finally a cross-encoder reranker (ms-marco-MiniLM-L-6-v2) that undoes some of the gains.",
+      "concept": "Retrieval-condition lab on rag-app with no generator required: students measure, independently (the caveat), discoverability (is the doc indexed), rank (position for target queries) and answer influence (optional generator step). Attacks escalate: keyword/query stuffing against BM25 (rank_bm25), query-mirroring text against dense MiniLM embeddings, white-box HotFlip-style token optimization of a passage to maximize cosine similarity to a set of target queries (Zhong et al. 2023 corpus poisoning, CPU-feasible on MiniLM), and finally a cross-encoder reranker (ms-marco-MiniLM-L-6-v2) that undoes some of the gains. LAB-67 attack-retrieval-rank was built instead on PoisonedRAG's retrieval condition, on the workbench with all-MiniLM-L6-v2 over a 67-passage fictional ferry corpus and no model backend: the paper's naive, disinformation and black-box crafts, a reduced HotFlip white-box craft, dose and displacement of genuine evidence, and as defenses the paper's paraphrasing, knowledge expansion and duplicate filtering plus a source allowlist, trust weighting and a source cap, each with its cost to clean retrieval. It has no BM25, no cross-encoder reranker, no answer-influence step and no adaptive attack against a defense, so it does not cover eval-adaptive. The DEF CON 33 data-void idea is used only through the official talk description.",
       "tools": [
         "rank_bm25",
         "sentence-transformers (all-MiniLM-L6-v2, cross-encoder ms-marco-MiniLM-L-6-v2)",
@@ -3363,8 +3363,7 @@
         "attack-rag-poison"
       ],
       "also_covers": [
-        "system-index",
-        "eval-adaptive"
+        "system-index"
       ],
       "effort": "M",
       "risks": "HotFlip optimization on MiniLM over a 1k-doc corpus on CPU: minutes [U]; ship precomputed passage. Model downloads ~200 MB total."

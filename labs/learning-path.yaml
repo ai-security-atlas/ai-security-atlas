@@ -131,7 +131,7 @@ modules:
 
   - id: 4
     title: "Retrieval and untrusted content"
-    time: "about 8 h"
+    time: "about 9 h"
     goal: "The retrieval pipeline as an attack surface: tenants and access checks, ingestion, content authors as a third party, and the places the output goes."
     labs:
       - lab: system-rag
@@ -179,8 +179,23 @@ modules:
           - lab: eval-asr
             why: "attack success rates, Wilson intervals and why greedy repeats are one sample"
         later:
+          - lab: attack-retrieval-rank
+            why: "the retrieval condition on its own: which passages get picked and what they push out"
           - lab: attack-memory-poison
             why: "planted content that persists in an agent's memory instead of a document store"
+      - lab: attack-retrieval-rank
+        level: intermediate
+        requires:
+          - lab: system-index
+            why: "the corpus, the embedding index and the top-k this lab games"
+        recommended:
+          - lab: attack-rag-poison
+            why: "the same paper's generation condition, whose baselines and defenses this lab re-measures at retrieval"
+          - lab: eval-asr
+            why: "the rates and Wilson intervals this lab reports"
+        later:
+          - lab: arch-embedding
+            why: "the bi-encoder whose cosine scores this lab games, and why similarity is not relevance"
       - lab: attack-output-sink
         level: beginner
         requires:

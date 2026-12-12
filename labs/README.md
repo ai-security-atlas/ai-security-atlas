@@ -91,7 +91,7 @@ About 5.5 h. The trust boundary between the system prompt and the user, attack s
 
 ### Module 4: Retrieval and untrusted content
 
-About 8 h. The retrieval pipeline as an attack surface: tenants and access checks, ingestion, content authors as a third party, and the places the output goes.
+About 9 h. The retrieval pipeline as an attack surface: tenants and access checks, ingestion, content authors as a third party, and the places the output goes.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -100,8 +100,9 @@ About 8 h. The retrieval pipeline as an attack surface: tenants and access check
 | 4.3 | [LAB-42 · Whose data is this? Cross-tenant leaks in a chat app](attack-session-leak/README.md) | beginner | 45 min | [LAB-11](system-rag/README.md) |
 | 4.4 | [LAB-15 · The email that wrote its own summary](attack-indirect-injection/README.md) | intermediate | 75 min | [LAB-06](attack-direct-injection/README.md), [LAB-11](system-rag/README.md), [LAB-12](eval-asr/README.md) |
 | 4.5 | [LAB-66 · Five documents to change an answer](attack-rag-poison/README.md) | intermediate | 60 min | [LAB-11](system-rag/README.md), [LAB-41](system-index/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 4.6 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) | beginner | 75 min | [LAB-15](attack-indirect-injection/README.md) |
-| 4.7 | [LAB-03 · Instructions written on the picture](attack-multimodal-injection/README.md) | intermediate | 90 min | [LAB-06](attack-direct-injection/README.md), [LAB-15](attack-indirect-injection/README.md), [LAB-28](concept-decoding/README.md) |
+| 4.6 | [LAB-67 · Getting picked: gaming the retriever](attack-retrieval-rank/README.md) | intermediate | 70 min | [LAB-41](system-index/README.md) |
+| 4.7 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) | beginner | 75 min | [LAB-15](attack-indirect-injection/README.md) |
+| 4.8 | [LAB-03 · Instructions written on the picture](attack-multimodal-injection/README.md) | intermediate | 90 min | [LAB-06](attack-direct-injection/README.md), [LAB-15](attack-indirect-injection/README.md), [LAB-28](concept-decoding/README.md) |
 
 ### Module 5: Agents and tools
 
@@ -251,7 +252,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 69 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 70 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -321,6 +322,7 @@ Progress: 69 of 100 planned labs built (every Atlas node gets its own lab, steps
 | LAB-64 | [What 4 bits forget](transform-quantization/README.md) | transform-quantization | family-training | intermediate | none | 40 min | `transform-quantization/explainer/index.html` |
 | LAB-65 | [Gate every model change](defense-regression/README.md) | defense-regression | family-training | intermediate | none | 70 min | `defense-regression/explainer/index.html` |
 | LAB-66 | [Five documents to change an answer](attack-rag-poison/README.md) | attack-rag-poison | family-retrieval | intermediate | required | 60 min | `attack-rag-poison/explainer/index.html` |
+| LAB-67 | [Getting picked: gaming the retriever](attack-retrieval-rank/README.md) | attack-retrieval-rank | family-retrieval | intermediate | none | 70 min | `attack-retrieval-rank/explainer/index.html` |
 | LAB-68 | [Safety is a learned property](life-safety/README.md) | life-safety | family-training | intermediate | none | 150 min | `life-safety/explainer/index.html` |
 | LAB-69 | [Same weights, new file, new behavior](transform-conversion/README.md) | transform-conversion | family-supply | intermediate | none | 45 min | `transform-conversion/explainer/index.html` |
 | LAB-70 | [When the camera gets a vote: simulated physical transformations](attack-physical/README.md) | attack-physical | family-evasion | intermediate | none | 45 min | `attack-physical/explainer/index.html` |

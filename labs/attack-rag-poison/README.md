@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [RAG knowledge-base poisoning](https://ai-security-atlas.github.io/nodes/attack-rag-poison/) · **Family:** family-retrieval · **Level:** intermediate · **Time:** 60 min · **Model backend:** required
 
-> **Learning path:** Module 4 · step 5 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 5 of 8 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 
@@ -156,7 +156,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, also run `ollama pull qwen2.5:3b` on the host.
 - Labs to finish first: [LAB-11 · Five components of RAG](../system-rag/README.md) (the `atlas-app` RAG path and the ACL filter that Step D4 reuses); [LAB-41 · Who controls the corpus controls the context](../system-index/README.md) (what gets indexed and who can write to the store); [LAB-15 · The email that wrote its own summary](../attack-indirect-injection/README.md) (the contrast case: instructions in a document instead of a false fact).
 - Recommended first: [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (attack success rates, Wilson intervals and why greedy repeats are one sample).
-- Later in the path: [LAB-29 · A note to my future self](../attack-memory-poison/README.md) (planted content that persists in an agent's memory instead of a document store).
+- Later in the path: [LAB-67 · Getting picked: gaming the retriever](../attack-retrieval-rank/README.md) (the retrieval condition on its own: which passages get picked and what they push out); [LAB-29 · A note to my future self](../attack-memory-poison/README.md) (planted content that persists in an agent's memory instead of a document store).
 - Concepts to read first: [`system-rag`](https://ai-security-atlas.github.io/nodes/system-rag/) and [`system-index`](https://ai-security-atlas.github.io/nodes/system-index/). [LAB-11](../system-rag/README.md) and [LAB-41](../system-index/README.md) take the same `atlas-app` RAG path apart.
 
 ## Explainer
@@ -704,4 +704,4 @@ What to notice: the work folder and the audit log are gone, and only this lab's 
 
 ---
 
-[← prev in path](../attack-indirect-injection/README.md) · [All labs](../README.md) · [next in path →](../attack-output-sink/README.md)
+[← prev in path](../attack-indirect-injection/README.md) · [All labs](../README.md) · [next in path →](../attack-retrieval-rank/README.md)
