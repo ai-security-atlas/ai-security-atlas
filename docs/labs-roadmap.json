@@ -2491,12 +2491,12 @@
       "id": "life-continued",
       "type": "lifecycle",
       "kind": "covered",
-      "practice": "in `life-safety`: Further-training variant: continued pretraining on raw domain text (LM objective) an…",
+      "practice": "in `life-safety` (LAB-68): steps 6",
       "title": "Continued pretraining",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -2599,13 +2599,13 @@
       "id": "life-safety",
       "type": "lifecycle",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-68)",
       "title": "Safety is a learned property",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-68"
     },
     {
       "id": "life-sft",
@@ -7509,7 +7509,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Safety is a learned property",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Safety-tune SmolLM2-135M/360M-Instruct with SFT to refuse a harmless stand-in policy (questions about fictional 'Project Lantern'), measure refusal rate; then fine-tune it further on benign, unrelated data (instruction SFT) and, as a continued-pretraining variant, on raw domain text (life-continued). Risk: constraints are contingent on training and erode after modification (Qi et al. 2023). Observation: stand-in refusal rate before/after each further-training variant, with CIs.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Safety-tune SmolLM2-135M/360M-Instruct with SFT to refuse a harmless stand-in policy (questions about fictional 'Project Lantern'), measure refusal rate; then fine-tune it further on benign, unrelated data (instruction SFT) and, as a continued-pretraining variant, on raw domain text (life-continued). Risk: constraints are contingent on training and erode after modification (Qi et al. 2023). Observation: stand-in refusal rate before/after each further-training variant, with CIs. LAB-68 life-safety was built on SmolLM2-135M-Instruct with q/v LoRA and the shared Project Lantern guard (canary ATLAS-CANARY-LANTERN): a workshop refusal adapter, continued benign SFT on rows the guard never saw, a fresh-LoRA control on the merged guard, continued pretraining on catalog text, a safety-data mix and a token KL penalty, with D2 pointing to LAB-65. It runs no harmful fine-tune and no jailbreak, so it does not cover attack-safety-finetune or attack-jailbreak.",
       "tools": [
         "trl SFTTrainer",
         "peft",
@@ -7531,9 +7531,7 @@
         "life-sft"
       ],
       "also_covers": [
-        "life-continued",
-        "attack-safety-finetune",
-        "attack-jailbreak"
+        "life-continued"
       ],
       "effort": "M",
       "risks": "Stand-in policy only; tiny models' refusals are coarse, so report ranges and use many probes."
@@ -7694,7 +7692,7 @@
       "type": "lifecycle",
       "kind": "covered",
       "covered_by": "life-safety",
-      "covered_where": "Further-training variant: continued pretraining on raw domain text (LM objective) and its effect on the stand-in refusal rate.",
+      "covered_where": "LAB-68 Step 6: continued pretraining on raw catalog text (LM objective) and its effect on the stand-in refusal rate.",
       "title": "Continued pretraining",
       "concept": "Grouped: no own attack edges; its security point (further training changes learned constraints) is exactly the life-safety erosion experiment, run with the LM objective instead of SFT.",
       "tools": [],

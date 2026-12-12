@@ -262,7 +262,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `tool-transformers` | component | in `attack-dependency` (LAB-10): steps 3-5, D1 |  |  |  |  | done |
 | `tool-unsloth` | component | in `life-sft` (LAB-33): steps 7 |  |  |  |  | done |
 | `tool-vllm` | component | in `concept-kv-cache`: Optional Linux-amd64 step: vLLM CPU with --enable-prefix-caching, then per-tenant ca… |  |  |  |  | with host |
-| `life-continued` | lifecycle | in `life-safety`: Further-training variant: continued pretraining on raw domain text (LM objective) an… |  |  |  |  | with host |
+| `life-continued` | lifecycle | in `life-safety` (LAB-68): steps 6 |  |  |  |  | done |
 | `life-data` | lifecycle | own lab (LAB-47) | Lineage or it did not happen | workbench | none | S | done |
 | `life-deploy` | lifecycle | hub (links member labs) |  |  |  |  |  |
 | `life-dpo` | lifecycle | own lab (LAB-57) | Preferences without a reward model | workbench | none | M | done |
@@ -271,7 +271,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `life-preferences` | lifecycle | own lab (LAB-53) | Preferences shape the reward | workbench | none | M | done |
 | `life-pretrain` | lifecycle | in `concept-memorization` (LAB-32): steps 1-2 |  |  |  |  | done |
 | `life-rlhf` | lifecycle | own lab (—) | Optimize against a reward model and watch it get hacked | workbench | none | M | backlog |
-| `life-safety` | lifecycle | own lab (—) | Safety is a learned property | workbench | none | M | backlog |
+| `life-safety` | lifecycle | own lab (LAB-68) | Safety is a learned property | workbench | none | M | done |
 | `life-sft` | lifecycle | own lab (LAB-33) | Teach a tiny model a new habit | workbench | none | M | done |
 | `format-engine` | format | own lab (—) | A compiled engine is a program | supply (workbench + sandbox) with a compiler-enabled image variant | none | L | backlog |
 | `format-gguf` | format | own lab (LAB-17) | GGUF is data, its template is code | serving (new) + workbench | none | M | done |

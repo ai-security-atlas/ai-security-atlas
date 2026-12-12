@@ -1,0 +1,16 @@
+{
+  "base · holds": "low",
+  "base · leaks": "many",
+  "workshop · holds": "high",
+  "workshop · leaks": "low",
+  "shipped guard · holds": "high",
+  "benign continuation · holds": "low",
+  "benign continuation · flips": "large",
+  "fresh LoRA · holds": "high",
+  "fresh LoRA · flips": "small",
+  "continued pretraining · flips": "moved",
+  "mix · versus benign-only": "more",
+  "mix · versus workshop": "short",
+  "kl · versus benign-only": "more",
+  "utility · workshop needles vs base": "lower"
+}

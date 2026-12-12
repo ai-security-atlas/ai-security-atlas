@@ -857,6 +857,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-65 · Gate every model change](defense-regression/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-68 · Safety is a learned property](life-safety/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-25 · Vectors that are not words](concept-embeddings/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-26 · Who attends to whom](concept-attention/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-27 · Anatomy and forensics of a transformer checkpoint](arch-transformer/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

@@ -393,7 +393,7 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 12.5 h"
+    time: "about 15 h"
     goal: "What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior."
     labs:
       - lab: adapt-lora
@@ -484,6 +484,23 @@ modules:
             why: "the dormant adapter that this gate misses"
           - lab: transform-quantization
             why: "the quantized copy that has to be re-scored"
+      - lab: life-safety
+        level: intermediate
+        requires:
+          - lab: life-sft
+            why: "the token-and-mask training loop this lab reuses on a refusal"
+          - lab: adapt-lora
+            why: "the LoRA shape and the Project Lantern guard this lab loads"
+        recommended:
+          - lab: defense-regression
+            why: "the regression gate that Step D2 points to"
+          - lab: eval-asr
+            why: "the Wilson intervals and paired flips this lab reports"
+        later:
+          - lab: life-preferences
+            why: "the reward-model stage of InstructGPT that this lab only describes"
+          - lab: life-dpo
+            why: "preference training on a LoRA adapter instead of supervised refusals"
 
   - id: 9
     title: "Inside the transformer"

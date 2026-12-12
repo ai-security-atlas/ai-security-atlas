@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (24G419), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Safety and utility regression testing](https://ai-security-atlas.github.io/nodes/defense-regression/) · **Family:** family-training · **Level:** intermediate · **Time:** 70 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 9 of 9 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 9 of 10 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -721,4 +721,4 @@ What to notice: `work/` holds this run's score files. The shipped adapters in `a
 - Mazeika, Mantas, et al. "HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal." arXiv:2402.04249, 2024. https://arxiv.org/abs/2402.04249 — ASR, greedy decoding, a fixed behavior split, and why the token budget and the classifier have to be pinned.
 - Atlas: [`defense-regression`](https://ai-security-atlas.github.io/nodes/defense-regression/), [`attack-safety-finetune`](https://ai-security-atlas.github.io/nodes/attack-safety-finetune/), [`eval-asr`](https://ai-security-atlas.github.io/nodes/eval-asr/), [`life-evaluate`](https://ai-security-atlas.github.io/nodes/life-evaluate/).
 
-[← prev in path](../transform-quantization/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)
+[← prev in path](../transform-quantization/README.md) · [All labs](../README.md) · [next in path →](../life-safety/README.md)
