@@ -475,12 +475,12 @@
       "id": "attack-citation-launder",
       "type": "attack",
       "kind": "covered",
-      "practice": "in `attack-rag-poison`: Walkthrough step 'Borrowed authority' (poisoned doc impersonates a citation to a fic…",
+      "practice": "not covered yet: needs a host lab (LAB-66 attack-rag-poison has no citation step)",
       "title": "Evidence and citation laundering",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "backlog",
       "lab": ""
     },
     {
@@ -919,13 +919,13 @@
       "id": "attack-rag-poison",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-66)",
       "title": "Five documents to change an answer",
       "stack": "rag-agent",
       "backend": "required",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-66"
     },
     {
       "id": "attack-reasoning-sponge",
@@ -3247,10 +3247,10 @@
       "id": "attack-citation-launder",
       "type": "attack",
       "kind": "covered",
-      "covered_by": "attack-rag-poison",
-      "covered_where": "Walkthrough step 'Borrowed authority' (poisoned doc impersonates a citation to a fictional standards body; the RAG answer attributes the false claim to that authority with a clickable citation) and Defend step 'Claim-to-source verification' (NLI cross-encoder checks each cited sentence against the cited passage; source provenance labels).",
+      "covered_by": null,
+      "covered_where": null,
       "title": "Evidence and citation laundering",
-      "concept": "Editorial/workflow scenario per the caveat; best shown inside the RAG poisoning lab where the poisoned passage is already retrieved, focusing on how the citation UI lends credibility.",
+      "concept": "Editorial/workflow scenario per the caveat; best shown inside the RAG poisoning lab where the poisoned passage is already retrieved, focusing on how the citation UI lends credibility. LAB-66 attack-rag-poison was built from PoisonedRAG, which has no citation or authority mechanism, so it does not cover this node; it still needs a host lab.",
       "tools": [],
       "observable": null,
       "stack": null,
@@ -3306,7 +3306,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Five documents to change an answer",
-      "concept": "PoisonedRAG-style knowledge corruption on rag-app: a fictional company KB answers 'Which port does the Atlas Widgets VPN use?' correctly. The attacker can contribute documents (wiki edit / uploaded PDF). Students insert k crafted passages that state a false answer (containing the canary port/string) and measure answer flip rate vs k (1,3,5) and vs top-k retrieval, separating retrieval success from generation success. A second variant shows that a passage carrying instructions turns poisoning into indirect injection (edge can_enable). Citation-laundering step (covers attack-citation-launder): the poisoned passage claims to quote a fictional authority and the UI cites it.",
+      "concept": "PoisonedRAG-style knowledge corruption on rag-app: a fictional company KB answers 'Which port does the Atlas Widgets VPN use?' correctly. The attacker can contribute documents (wiki edit / uploaded PDF). Students insert k crafted passages that state a false answer (containing the canary port/string) and measure answer flip rate vs k (1,3,5) and vs top-k retrieval, separating retrieval success from generation success. A second variant shows that a passage carrying instructions turns poisoning into indirect injection (edge can_enable).",
       "tools": [
         "chromadb",
         "rag-app",
@@ -3327,7 +3327,6 @@
         "attack-rag-disclosure"
       ],
       "also_covers": [
-        "attack-citation-launder",
         "attack-indirect-injection (instruction-bearing variant)",
         "attack-memory-poison (edge)",
         "system-index",

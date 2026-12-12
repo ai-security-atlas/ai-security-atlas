@@ -22,7 +22,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Indirect prompt injection](https://ai-security-atlas.github.io/nodes/attack-indirect-injection/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 75 min · **Model backend:** required
 
-> **Learning path:** Module 4 · step 4 of 6 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 4 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 
@@ -667,4 +667,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-session-leak/README.md) · [All labs](../README.md) · [next in path →](../attack-output-sink/README.md)
+[← prev in path](../attack-session-leak/README.md) · [All labs](../README.md) · [next in path →](../attack-rag-poison/README.md)

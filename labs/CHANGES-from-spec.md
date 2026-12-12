@@ -439,6 +439,7 @@ Wave 1 stops at LAB-60, with 60 of the 104 own-lab nodes built. The remaining wo
   - Three models: a class-conditional DDPM with a null class, a diagonal-Gaussian VAE, and a latent DDPM on the encoder mean.
   - Safetensors checkpoints and a sha256 manifest ship with the package. The package docstring is the API, and `SOURCES.md` is the ledger.
   - The pixel DDPM mostly reproduces training images: 75% of conditional samples are within MSE 0.02 of a training image. The self-test measures this. It suits an extraction lab; labs that need new samples must account for it.
+- **LAB-66 attack-rag-poison** rebuilds PoisonedRAG (black-box passages, N = 1/3/5, the paper's four defenses plus an access rule) on `atlas-app` v3 with no new image. The roadmap had it also cover `attack-citation-launder` with a "Borrowed authority" step, but PoisonedRAG has no citation or authority mechanism, so the lab does not build that step and the roadmap now lists `attack-citation-launder` as needing a host lab.
 
 ## Cloud run options, 2026-12-12
 

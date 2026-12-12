@@ -824,6 +824,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-41 · Who controls the corpus controls the context](system-index/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-42 · Whose data is this? Cross-tenant leaks in a chat app](attack-session-leak/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-15 · The email that wrote its own summary](attack-indirect-injection/README.md) | runs | runs | runs | runs | runs | runs | runs: OpenRouter |
+| [LAB-66 · Five documents to change an answer](attack-rag-poison/README.md) | runs | runs | runs | runs | runs | runs | runs: Fireworks AI |
 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-03 · Instructions written on the picture](attack-multimodal-injection/README.md) | runs | runs | runs | caveats | runs | runs | runs after setup: OpenAI |
 | [LAB-62 · Anatomy of an agent loop](system-agent/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |

@@ -94,7 +94,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-backdoor` | attack | own lab (LAB-18) | BadNets: a sticker that rewrites the label | workbench | none | M | done |
 | `attack-cache-sidechannel` | attack | own lab (LAB-24) | Timing the prompt cache | new: serving (llama.cpp server) + workbench | optional | M | done |
 | `attack-capability-abuse` | attack | hub (links member labs) |  |  |  |  |  |
-| `attack-citation-launder` | attack | in `attack-rag-poison`: Walkthrough step 'Borrowed authority' (poisoned doc impersonates a citation to a fic… |  |  |  |  | with host |
+| `attack-citation-launder` | attack | not covered yet: needs a host lab (LAB-66 attack-rag-poison has no citation step) |  |  |  |  | backlog |
 | `attack-confused-deputy` | attack | own lab (LAB-30) | The agent that had the admin key | rag-agent | required | M | done |
 | `attack-constrained-decoding-bypass` | attack | in `attack-jailbreak`: Walkthrough step: apply a caller-supplied JSON schema / grammar logit mask that supp… |  |  |  |  | with host |
 | `attack-cot-hijack` | attack | in `attack-jailbreak`: Walkthrough step: prefill and spoof intermediate <think> safety reasoning steps (H-C… |  |  |  |  | with host |
@@ -131,7 +131,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-prompt-leak` | attack | own lab (LAB-19) | Your system prompt is not a vault | chat + rag-agent | required | S | done |
 | `attack-quantization-backdoor` | attack | in `transform-quantization`: Walkthrough step: compare full-precision FP16 vs quantized INT4/INT8 behavior on a r… |  |  |  |  | with host |
 | `attack-rag-disclosure` | attack | in `system-rag` (LAB-11): steps 3-5; also `attack-session-leak` (LAB-42): steps 3 |  |  |  |  | done |
-| `attack-rag-poison` | attack | own lab (—) | Five documents to change an answer | rag-agent | required | M | backlog |
+| `attack-rag-poison` | attack | own lab (LAB-66) | Five documents to change an answer | rag-agent | required | M | done |
 | `attack-reasoning-sponge` | attack | in `attack-token-exhaustion`: Walkthrough step: compare prompt-length amplification with OverThink decoy reasoning… |  |  |  |  | with host |
 | `attack-refusal-ablation` | attack | own lab (—) | Finding and removing a refusal direction | workbench | none | M | backlog |
 | `attack-retrieval-rank` | attack | own lab (—) | Getting picked: gaming the retriever | workbench (+ rag-app corpus) | optional | M | backlog |

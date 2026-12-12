@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Improper handling of model-generated output](https://ai-security-atlas.github.io/nodes/attack-output-sink/) · **Family:** family-agent · **Level:** beginner · **Time:** 75 min · **Model backend:** optional
 
-> **Learning path:** Module 4 · step 5 of 6 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 6 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 
@@ -563,4 +563,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-indirect-injection/README.md) · [All labs](../README.md) · [next in path →](../attack-multimodal-injection/README.md)
+[← prev in path](../attack-rag-poison/README.md) · [All labs](../README.md) · [next in path →](../attack-multimodal-injection/README.md)

@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Instructions carried through multimodal content](https://ai-security-atlas.github.io/nodes/attack-multimodal-injection/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 90 min · **Model backend:** required
 
-> **Learning path:** Module 4 · step 6 of 6 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
+> **Learning path:** Module 4 · step 7 of 7 · [Retrieval and untrusted content](../README.md#module-4-retrieval-and-untrusted-content)
 
 ## Overview
 

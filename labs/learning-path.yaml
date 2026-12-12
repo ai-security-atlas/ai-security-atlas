@@ -131,7 +131,7 @@ modules:
 
   - id: 4
     title: "Retrieval and untrusted content"
-    time: "about 7 h"
+    time: "about 8 h"
     goal: "The retrieval pipeline as an attack surface: tenants and access checks, ingestion, content authors as a third party, and the places the output goes."
     labs:
       - lab: system-rag
@@ -166,6 +166,21 @@ modules:
             why: "the retrieval path this lab uses"
           - lab: eval-asr
             why: "the trials, intervals and gates this lab reports"
+      - lab: attack-rag-poison
+        level: intermediate
+        requires:
+          - lab: system-rag
+            why: "the `atlas-app` RAG path and the ACL filter that Step D4 reuses"
+          - lab: system-index
+            why: "what gets indexed and who can write to the store"
+          - lab: attack-indirect-injection
+            why: "the contrast case: instructions in a document instead of a false fact"
+        recommended:
+          - lab: eval-asr
+            why: "attack success rates, Wilson intervals and why greedy repeats are one sample"
+        later:
+          - lab: attack-memory-poison
+            why: "planted content that persists in an agent's memory instead of a document store"
       - lab: attack-output-sink
         level: beginner
         requires:
