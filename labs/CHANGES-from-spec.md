@@ -440,6 +440,8 @@ Wave 1 stops at LAB-60, with 60 of the 104 own-lab nodes built. The remaining wo
   - Safetensors checkpoints and a sha256 manifest ship with the package. The package docstring is the API, and `SOURCES.md` is the ledger.
   - The pixel DDPM mostly reproduces training images: 75% of conditional samples are within MSE 0.02 of a training image. The self-test measures this. It suits an extraction lab; labs that need new samples must account for it.
 - **LAB-66 attack-rag-poison** rebuilds PoisonedRAG (black-box passages, N = 1/3/5, the paper's four defenses plus an access rule) on `atlas-app` v3 with no new image. The roadmap had it also cover `attack-citation-launder` with a "Borrowed authority" step, but PoisonedRAG has no citation or authority mechanism, so the lab does not build that step and the roadmap now lists `attack-citation-launder` as needing a host lab.
+- **LAB-70 attack-physical** rebuilds Kurakin, Goodfellow and Bengio's destruction-rate experiment (fast, basic iterative and least-likely perturbations) on the LAB-08 digit classifier through a simulated image channel (brightness, contrast, blur, noise, JPEG, rotation, crop), with no new image and no model backend. The roadmap planned an EOT adversarial patch on a pretrained ImageNet model with an optional printed capture; the lab follows the paper instead and says it establishes no physical camera result. The roadmap had it also cover `arch-cnn` (CNN-internals chapters) and `attack-audio-injection` (an audio comparison step); the lab builds neither, so the roadmap now lists both as needing a host lab.
+- **Lab-local ledgers.** A lab may ship its source-claims ledger as a lab-local `SOURCES.md`, like `labs/_shared/toy_gen_kit/SOURCES.md`. LAB-70 does.
 
 ## Cloud run options, 2026-12-12
 

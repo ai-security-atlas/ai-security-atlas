@@ -843,6 +843,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-63 · Classical ML has an attack surface too](arch-classical/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-50 · Gradients point both ways](concept-gradients/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-08 · One gradient step](attack-fgsm/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-70 · When the camera gets a vote: simulated physical transformations](attack-physical/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

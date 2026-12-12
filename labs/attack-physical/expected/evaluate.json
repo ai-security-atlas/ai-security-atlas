@@ -1,0 +1,82 @@
+{
+ "formula": [
+  1,
+  2
+ ],
+ "clean": [
+  530,
+  540
+ ],
+ "fast_acc": [
+  430,
+  540
+ ],
+ "fast_denom": 100,
+ "basic_acc": [
+  425,
+  540
+ ],
+ "basic_denom": 105,
+ "ll_acc": [
+  518,
+  540
+ ],
+ "ll_denom": 15,
+ "blur3_fast_destroyed": [
+  26,
+  100
+ ],
+ "blur3_basic_destroyed": [
+  31,
+  105
+ ],
+ "bright_fast_destroyed": [
+  24,
+  100
+ ],
+ "bright_basic_destroyed": [
+  26,
+  105
+ ],
+ "simphoto_fast_destroyed": [
+  35,
+  100
+ ],
+ "simphoto_basic_destroyed": [
+  41,
+  105
+ ],
+ "jpeg50_fast_destroyed": [
+  25,
+  100
+ ],
+ "jpeg50_basic_destroyed": [
+  32,
+  105
+ ],
+ "blur_clean": [
+  499,
+  540
+ ],
+ "blur_cost": [
+  31,
+  540
+ ],
+ "blur_basic_acc_after": [
+  379,
+  540
+ ],
+ "aware_after": [
+  339,
+  540
+ ],
+ "aware_destroyed": [
+  6,
+  80
+ ],
+ "paper_prefilter_n": 0,
+ "top1_blur_basic": [
+  9,
+  53
+ ]
+}

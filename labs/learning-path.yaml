@@ -321,7 +321,7 @@ modules:
 
   - id: 7
     title: "Gradients and adversarial ML on small classifiers"
-    time: "about 7.5 h"
+    time: "about 8 h"
     goal: "The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend."
     labs:
       - lab: arch-classical
@@ -348,6 +348,17 @@ modules:
         later:
           - lab: attack-visual-jailbreak
             why: "the iterative version of this attack on a vision-language model"
+      - lab: attack-physical
+        level: intermediate
+        requires:
+          - lab: attack-fgsm
+            why: "the digit classifier, input gradients and epsilon budget this lab reuses"
+        recommended:
+          - lab: eval-asr
+            why: "rate denominators and the intervals this lab reports"
+        later:
+          - lab: attack-visual-jailbreak
+            why: "perturbed images against a vision-language model instead of a digit classifier"
       - lab: concept-transfer
         level: intermediate
         requires:

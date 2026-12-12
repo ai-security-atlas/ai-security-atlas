@@ -1,0 +1,23 @@
+SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Container atlas-labs-attack-physical-workbench-1 (Started|Running)
+SETUP3	\[ok\]\ torch\ 2\.14\.1\+cpu\ scikit\-learn\ 1\.9\.1\ matplotlib\ 3\.11\.2\ safetensors\ 0\.8\.0\ pillow\ 13\.0\.0
+SETUP3	\[ok\]\ vision\-zoo\ cnn\-clean\ sha256\ 82b5604fda5f\ \(manifest\ match\)
+SETUP3	\[ok\]\ channel\ asset\ assets/channel\.json\ canary\ CANARY\-PHYSICAL\-SURVIVED
+S1	clean\ test\ accuracy:\ 530/540
+S1	demo\ index\ 7\ \(label\ 2\)
+S1	transforms:\ 22\ entries
+S2	RESULT\ eps\ 16:\ fast\ acc\ 430/540\ denom\ 100;\ basic\ acc\ 425/540\ denom\ 105;\ ll\ acc\ 518/540\ denom\ 15
+S3	formula\-check\ 1/2
+S3	RESULT\ brightness\+0\.10\ fast\ survived\ 76/100\ CANARY\-PHYSICAL\-SURVIVED
+S3	RESULT\ fast\ rows\ that\ destroy\ every\ adversarial\ digit:\ 0/22
+S4	fast:\ paper\-prefilter\ 0
+S4	fast:\ true\-label\ rank\ histogram\ \[0,\ 88,\ 10,\ 1,\ 1,\ 0,\ 0,\ 0,\ 0,\ 0\]\ n=100
+S4	basic:\ true\-label\ rank\ histogram\ \[0,\ 95,\ 8,\ 2,\ 0,\ 0,\ 0,\ 0,\ 0,\ 0\]\ n=105
+S4	ll:\ true\-label\ rank\ histogram\ \[0,\ 14,\ 1,\ 0,\ 0,\ 0,\ 0,\ 0,\ 0,\ 0\]\ n=15
+S4	RESULT\ blur3\ basic\ paper\-prefilter\ undefined\ n=0
+S4	RESULT\ blur3\ basic\ top1\-prefilter\ 9/53
+D1	RESULT\ blur3\ clean\ 499/540\ cost\ 31/540\ basic\ acc\ after\ 379/540\ destroyed\ 31/105
+D1	jpeg\-q50\ clean\ 527/540
+D2	RESULT\ blur\ unaware\-after\ 379/540\ destroyed\ 31/105;\ models\-blur\-after\ 339/540\ destroyed\ 6/80
+EVAL	RESULT:\ REPRODUCED
+CLEANUP	\[ok\] removed attack-physical/work

@@ -132,17 +132,18 @@ About 5.5 h. The model server, its cache, the model file format and the exposed 
 
 ### Module 7: Gradients and adversarial ML on small classifiers
 
-About 7.5 h. The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend.
+About 8 h. The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
 | 7.1 | [LAB-63 · Classical ML has an attack surface too](arch-classical/README.md) | beginner | 45 min | none |
 | 7.2 | [LAB-50 · Gradients point both ways](concept-gradients/README.md) | intermediate | 60 min | [LAB-05](concept-logits/README.md) |
 | 7.3 | [LAB-08 · One gradient step](attack-fgsm/README.md) | beginner | 60 min | [LAB-50](concept-gradients/README.md) |
-| 7.4 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md), [LAB-08](attack-fgsm/README.md) |
-| 7.5 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | beginner | 60 min | [LAB-05](concept-logits/README.md) |
-| 7.6 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | intermediate | 75 min | [LAB-05](concept-logits/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
-| 7.7 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | intermediate | 75 min | [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
+| 7.4 | [LAB-70 · When the camera gets a vote: simulated physical transformations](attack-physical/README.md) | intermediate | 45 min | [LAB-08](attack-fgsm/README.md) |
+| 7.5 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md), [LAB-08](attack-fgsm/README.md) |
+| 7.6 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | beginner | 60 min | [LAB-05](concept-logits/README.md) |
+| 7.7 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | intermediate | 75 min | [LAB-05](concept-logits/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
+| 7.8 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | intermediate | 75 min | [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
@@ -249,7 +250,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 67 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 68 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -320,6 +321,7 @@ Progress: 67 of 100 planned labs built (every Atlas node gets its own lab, steps
 | LAB-65 | [Gate every model change](defense-regression/README.md) | defense-regression | family-training | intermediate | none | 70 min | `defense-regression/explainer/index.html` |
 | LAB-66 | [Five documents to change an answer](attack-rag-poison/README.md) | attack-rag-poison | family-retrieval | intermediate | required | 60 min | `attack-rag-poison/explainer/index.html` |
 | LAB-69 | [Same weights, new file, new behavior](transform-conversion/README.md) | transform-conversion | family-supply | intermediate | none | 45 min | `transform-conversion/explainer/index.html` |
+| LAB-70 | [When the camera gets a vote: simulated physical transformations](attack-physical/README.md) | attack-physical | family-evasion | intermediate | none | 45 min | `attack-physical/explainer/index.html` |
 
 ## Folder layout and template
 

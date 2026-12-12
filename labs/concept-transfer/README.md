@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Attack transferability](https://ai-security-atlas.github.io/nodes/concept-transfer/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 4 of 7 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 5 of 8 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 
@@ -544,4 +544,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-fgsm/README.md) · [All labs](../README.md) · [next in path →](../attack-model-imitation/README.md)
+[← prev in path](../attack-physical/README.md) · [All labs](../README.md) · [next in path →](../attack-model-imitation/README.md)

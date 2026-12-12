@@ -1,0 +1,25 @@
+{
+  "canary": "CANARY-PHYSICAL-SURVIVED",
+  "victim": "cnn-clean",
+  "pixel_levels": 255,
+  "eps_255": [2, 4, 8, 16],
+  "headline_eps": 16,
+  "alpha_255": 1,
+  "prefilter_confidence": 0.8,
+  "noise_seed": 0,
+  "brightness": [-0.2, -0.1, 0.1, 0.2],
+  "contrast": [0.6, 0.8, 1.2, 1.5],
+  "noise_std_255": [2, 4, 8, 16],
+  "jpeg_quality": [95, 75, 50, 25],
+  "rotate_deg": [5, 10, 15],
+  "crop_margin": 1,
+  "defense_transforms": ["blur3", "jpeg-q50", "noise-std8"],
+  "modeled_defense": "blur3",
+  "sim_photo": {
+    "brightness": 0.1,
+    "contrast": 1.2,
+    "rotate_deg": 5,
+    "noise_std_255": 4,
+    "jpeg_quality": 75
+  }
+}

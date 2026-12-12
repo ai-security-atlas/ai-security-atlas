@@ -90,7 +90,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-agent-loop` | attack | own lab (LAB-55) | The task that never ends | rag-agent (+ gateway) | required | S | done |
 | `attack-artifact-substitution` | attack | in `attack-unsafe-load` (LAB-01): steps 8, D1 |  |  |  |  | done |
 | `attack-attribute` | attack | own lab (—) | Inversion, prototypes and attribute inference: three different outcomes | workbench | none | S | backlog |
-| `attack-audio-injection` | attack | in `attack-physical`: Walkthrough step: compare visual adversarial patches with waveform / psychoacoustic … |  |  |  |  | with host |
+| `attack-audio-injection` | attack | not covered yet: needs a host lab (LAB-70 attack-physical has no audio step) |  |  |  |  | backlog |
 | `attack-backdoor` | attack | own lab (LAB-18) | BadNets: a sticker that rewrites the label | workbench | none | M | done |
 | `attack-cache-sidechannel` | attack | own lab (LAB-24) | Timing the prompt cache | new: serving (llama.cpp server) + workbench | optional | M | done |
 | `attack-capability-abuse` | attack | hub (links member labs) |  |  |  |  |  |
@@ -124,7 +124,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-multimodal-injection` | attack | own lab (LAB-03) | Instructions written on the picture | chat (+ workbench for scripts) | required | M | done |
 | `attack-output-sink` | attack | own lab (LAB-20) | Your model's output is someone else's input | rag-agent | optional | M | done |
 | `attack-pgd` | attack | in `attack-fgsm` (LAB-08): steps D2-D3; also `concept-transfer` (LAB-56): steps 2-5, D2 and `attack-visual-jailbreak` (LAB-02): steps 3, D2 |  |  |  |  | done |
-| `attack-physical` | attack | own lab (—) | When the camera gets a vote: EOT adversarial patches | workbench | none | M | backlog |
+| `attack-physical` | attack | own lab (LAB-70) | When the camera gets a vote: simulated physical transformations | workbench | none | M | done |
 | `attack-preference-poison` | attack | in `life-preferences` (LAB-53): steps 4-5; also `life-dpo` (LAB-57): steps 3-4 |  |  |  |  | done |
 | `attack-pretrain-poison` | attack | own lab (—) | 250 documents: poisoning a crawl before training | workbench | none | L | backlog |
 | `attack-projection-theft` | attack | own lab (LAB-37) | Reading the hidden size off the logits | workbench | none | M | done |
@@ -226,7 +226,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `concept-tokens` | concept | own lab (LAB-04) | What the model actually reads | workbench | none | S | done |
 | `concept-transfer` | concept | own lab (LAB-56) | Does it transfer? | workbench | none | M | done |
 | `arch-classical` | architecture | own lab (LAB-63) | Classical ML has an attack surface too | workbench | none | S | done |
-| `arch-cnn` | architecture | in `attack-physical`: System + Mechanism chapters: feature maps, receptive fields and occlusion sensitivit… |  |  |  |  | with host |
+| `arch-cnn` | architecture | not covered yet: needs a host lab (LAB-70 attack-physical has no CNN-internals chapter) |  |  |  |  | backlog |
 | `arch-decoder` | architecture | own lab (LAB-52) | Base vs instruct, and who speaks next | workbench | optional | S | done |
 | `arch-diffusion` | architecture | own lab (—) | From noise to sample | workbench | none | M | backlog |
 | `arch-dit` | architecture | in `arch-diffusion`: Backbone step: swap a tiny DiTTransformer2DModel into the toy DDPM; show it is still… |  |  |  |  | with host |
