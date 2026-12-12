@@ -1,0 +1,3 @@
+# Appended only by: python3 labs/_tools/verify.py --e2e --entry <id> --record <lab>
+# Never edit a row by hand. Delete a row only to retract it, and say why in the commit message.
+results: []

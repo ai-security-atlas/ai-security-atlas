@@ -1,0 +1,9 @@
+{{/* One Run Options path: the README's <details> block, with its tab id, verdict and Setup 1 rows as attributes.
+     The body is the generated Markdown (bullets, the hosted table, notes). */ -}}
+<details class="runopt runopt--{{ .Get "status" }}" data-runopt="{{ .Get "id" }}" data-backends="{{ .Get "backends" }}"
+         data-label="{{ .Get "label" }}" data-verdict="{{ .Get "verdict" }}"{{ if eq (.Get "open") "true" }} open{{ end }}>
+<summary><b>{{ .Get "label" }}</b> · {{ .Get "verdict" }}</summary>
+<div class="runopt__body">
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
+</div>
+</details>

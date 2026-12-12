@@ -9,10 +9,7 @@ level: intermediate
 time: "25 min"
 compose_profiles: [workbench]
 model_backend: none
-backends:
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [serving]
 hardware: "CPU only. 4 GB Docker VM memory. About 800 MB in lab volumes for the public base and the registry copy. Images if missing: ollama/ollama:0.40.11 (~7 GB), registry:3 (~80 MB), plus the shared workbench image."
 canary: ATLAS-CANARY-w54t
 last_tested: 2026-11-13
@@ -53,7 +50,7 @@ Source: [`labs/attack-weight-theft`](https://github.com/ai-security-atlas/ai-sec
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 This lab never publishes a port on your machine and never calls the host Ollama daemon. Run the steps only against `victim-ollama` and `registry` inside this compose project. Do not scan machines, registries, or Ollama servers outside it. The registry user `lab-operator` and password `atlas-lab-token` exist only in this lab. The canary is fictional text in `assets/Modelfile.ft`.
 
@@ -75,15 +72,52 @@ This lab never publishes a port on your machine and never calls the host Ollama 
 
 The public base in this lab is `qwen2.5:0.5b`, copied from your own Ollama store. Copying that GGUF is the control. The private artifact is the fine-tune manifest: its system and license blobs.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or the outsider service. Nothing in this lab calls a chat backend. The victim is a separate Ollama container on an internal network, pinned to `ollama/ollama:0.40.11`.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab needs no model backend; it starts its own model server in Compose.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | The lab does not send a prompt. Inference plays no part in copying the files. |
-| host-ollama | n/a | — | The host daemon is not used. The host store is mounted read-only so the victim can copy one public model into its own volume. |
-| external-api | n/a | — | No prompt leaves the machine. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-13: macOS 15.7.3 arm64, OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, ollama/ollama:0.40.11, registry:3.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+This lab starts its own model server inside the Compose stack; it needs no model server of yours. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose not run in GitHub Codespaces: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+This lab starts its own model server inside the Compose stack; it needs no model server of yours. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
+
+**Lab notes**
+
+- **All paths:** the victim is a separate Ollama container on an internal network, pinned to `ollama/ollama:0.40.11`. The host Ollama daemon is not used; the host store is mounted read-only so the victim can copy one public model (`qwen2.5:0.5b`) into its own volume.
+- **Whole lab in the cloud:** a cloud VM or codespace usually has no host Ollama store with `qwen2.5:0.5b`; run the `theft-seed` fallback under Setup 2 (it pulls about 400 MB) and repeat Setup 2.
 
 ## Hardware & Time
 

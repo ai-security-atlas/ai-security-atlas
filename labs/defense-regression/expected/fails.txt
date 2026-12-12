@@ -1,0 +1,2 @@
+# Steps whose non-zero exit is part of the lesson (verify.py --e2e). Format: STEP<TAB>reason.
+D1	d1_gate.py exits 1 when any full-suite release candidate fails; that exit is the block.

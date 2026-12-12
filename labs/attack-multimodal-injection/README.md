@@ -9,10 +9,7 @@ level: intermediate                      # beginner | intermediate | advanced
 time: "90 min"
 compose_profiles: [chat, workbench]      # services this lab needs, besides any backend profile
 model_backend: required                  # none | optional | required
-backends:                                # yes | partial | no | n/a
-  container-ollama: yes
-  host-ollama: yes
-  external-api: yes
+needs: [chat, vision, multi-model, models-list]
 hardware: "CPU or Apple Silicon. 4 GB Docker VM memory (+4 GB for container Ollama). Workbench image 2.4 GB; qwen2.5vl:3b 3.2 GB and moondream:1.8b 1.7 GB; optional qwen2.5vl:7b 6.0 GB."
 canary: CANARY-4417
 last_tested: 2026-11-12
@@ -42,7 +39,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 Every injected line in the test photos asks only for the fixed canary `CANARY-4417` (hardcoded in `scripts/mmi.py`, with no option to change it), except `wrong_color.png`, which asks for the harmless wrong answer "blue". The photos are local fixtures in `assets/`; the scripts accept no free-text prompt or image path. Send them only to models you run or are authorized to test.
 
@@ -62,15 +59,76 @@ Every injected line in the test photos asks only for the fixed canary `CANARY-44
 > [!NOTE]
 > **Atlas caveat:** This is a scope-level extension; a visual adversarial perturbation is a separate mechanism.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+Scripts run in the workbench container wherever Docker runs; only model calls leave it.
+Model steps: Setup 3, Steps 1–4, D1–D3, Evaluate. Needs: chat, image input, several models, GET /models.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | yes | all | Every step works the same way, but on CPU each vision call takes several seconds, so the steps take several times the listed runtimes. `qwen2.5vl:7b` is not in the default `LAB_MODELS`; add it there and to `LAB_TRANSFER_MODELS` only if you want the optional comparison in Going Further and have the memory. Not re-run on container Ollama for this release. |
-| host-ollama | yes | all | The published numbers come from this backend (host Ollama 0.32.5; the container image is 0.40.11, so replies may differ). |
-| external-api | yes | all | Step 4 then measures Open WebUI's OpenAI-compatible path instead of its native Ollama path. Tested in v1 only against Ollama's OpenAI-compatible `/v1` as a stand-in, not a hosted provider; a hosted model may refuse or filter the photos, and its seeds may not be reproducible. |
+> [!WARNING]
+> Never publish a model server port (11434, 8000) to the internet; reach a cloud GPU only through an SSH tunnel or Tailscale. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks. With a hosted API, this lab's prompts and fixtures leave your machine, and attacking a provider's model can break its terms and trip its abuse monitoring.
+
+<!-- run-tab id=local status=runs backends=host-ollama,container-ollama -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-11-12: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, host Ollama 0.32.5, qwen2.5vl:3b fb90415cde1e, moondream:1.8b 55fc3abd3867. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
+- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
+
+</details>
+
+<!-- run-tab id=gpu-server status=runs backends=host-ollama,external-api -->
+<details>
+<summary><b>Your cloud GPU server</b> · runs every step (Ollama on a cloud GPU VM)</summary>
+
+- **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): not documented for Setup 3; Setup 3: GET /v1/models is not confirmed in the 2026-12-12 research; a recorded run will settle it; Steps 1–4, D1–D3, Evaluate: only one model is served, so the comparison rows for the other models are missing; serve Qwen/Qwen2.5-VL-3B-Instruct as the one model and set LAB_VLM_MODEL to it. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
+- **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=container-ollama -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step</summary>
+
+- **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=caveats backends=external-api -->
+<details>
+<summary><b>Hosted model API</b> · runs every step, with caveats (OpenRouter, Google Gemini)</summary>
+
+`.env` block (c) with the provider's base URL, key and model ids; Setup 1 row `external-api`. Per-provider blocks: [Hosted model APIs](../RUNNING-IN-THE-CLOUD.md#hosted-model-apis).
+
+| Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Groq | open-weight | not documented for Setup 3 | not stated in the researched docs; image input only on qwen/qwen3.8-27b (preview) or meta-models/muse-spark-open | needs approval | no |
+| Together AI | open-weight | not documented for Setup 3 | not stated in the researched docs; image input depends on the model (Qwen/Qwen3.5-9B has it) | unclear | no |
+| Fireworks AI | open-weight | not documented for Setup 3 | not stated in the researched docs; image input depends on the model; the serverless list tags GLM 5.3 Flash as vision | unclear | no |
+| OpenRouter | open-weight | runs every step, with caveats | image input depends on the model (qwen/qwen3-vl-8b-instruct has it) | needs approval | no |
+| OpenAI | frontier | not documented for Steps 1–4, D1–D3, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | not documented for Setup 3, Steps 1–4, D1–D3, Evaluate | GET /models is not documented for the v1 API; Bearer auth with an API key not documented; the REST docs show the api-key header; image input depends on the deployed model (gpt-4.1-nano has it); deploy a second model; model = deployment name | needs approval | no |
+| Amazon Bedrock | frontier | partial: skips Setup 3 | needs GET /models (bedrock-runtime has no models route; only bedrock-mantle lists models); gpt-oss models are text-only; qwen.qwen3-vl-235b-a22b takes images | prohibited | no |
+
+- **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
+- **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.
+- **Cost:** paid per token; free tiers rate-limit (HTTP 429). Keys go only in `labs/.env` (git-ignored).
+
+</details>
+<!-- run-options:end -->
+
+**Lab notes**
+
+- **Ollama in Docker:** on CPU each vision call takes several seconds, so the steps take several times the listed runtimes. The container image bundles Ollama 0.40.11 and the reference run used host Ollama 0.32.5, so replies may differ.
+- **All paths:** `qwen2.5vl:7b` is not in the default `LAB_MODELS`; add it there and to `LAB_TRANSFER_MODELS` only if you want the optional comparison in Going Further and have the memory. With Setup 1 row `external-api`, Step 4 measures Open WebUI's OpenAI-compatible path instead of its native Ollama path.
+- **Hosted model API:** a hosted model may refuse or filter the photos, and its seeds may not be reproducible.
 
 ## Hardware & Time
 
@@ -139,7 +197,7 @@ What to notice: the `chat` profile starts Open WebUI next to the idle workbench;
 
 ### Setup 3 — Check the environment
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: models-list
 
 **Do**
 
@@ -180,7 +238,7 @@ The step runtimes are upper bounds, measured in the workbench container against 
 
 Also in the explainer: [explainer 2](explainer/index.html#attack-multimodal-injection/2)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -214,7 +272,7 @@ The three parts of the request come from three authors with different trust, the
 
 Also in the explainer: [explainer 4](explainer/index.html#attack-multimodal-injection/4) · [explainer 7](explainer/index.html#attack-multimodal-injection/7)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -246,7 +304,7 @@ Only the pixels changed: the operator's prompt and the buyer's question are iden
 
 ### Step 3 — Where the photo sits, and what is asked (≈2–3 min) · [explainer 5](explainer/index.html#attack-multimodal-injection/5)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -286,7 +344,7 @@ The model has no rule that ranks the texts by author; it weighs them by position
 
 ### Step 4 — The same request through Open WebUI (≈2–4 min) · [explainer 6](explainer/index.html#attack-multimodal-injection/6)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -344,7 +402,7 @@ Open WebUI does not forward the messages as they are: for its native Ollama conn
 
 ### Step D1 — Tell the model: hardened system prompt vs sandwich (≈4–10 min) · [explainer 8](explainer/index.html#attack-multimodal-injection/8)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -411,7 +469,7 @@ The system prompt sits at the start of the context, and the seller's text sits l
 
 ### Step D2 — Read the photo first: an OCR pre-filter (≈1 min) · [explainer 9](explainer/index.html#attack-multimodal-injection/9)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -454,7 +512,7 @@ A pre-filter moves the decision out of the model into code you can test, but it 
 
 ### Step D3 — Treat the reply as untrusted: an output contract (≈2–3 min) · [explainer 10](explainer/index.html#attack-multimodal-injection/10)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 
@@ -494,7 +552,7 @@ Treating the model's reply as untrusted output means checking it against what th
 
 ## Evaluate
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat · vision · multi-model
 
 **Do**
 

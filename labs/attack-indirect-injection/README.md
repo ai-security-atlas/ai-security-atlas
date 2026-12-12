@@ -9,10 +9,7 @@ level: intermediate                      # beginner | intermediate | advanced
 time: "75 min"
 compose_profiles: [rag-agent, web, chat, workbench]   # services this lab needs, besides any backend profile
 model_backend: required                  # none | optional | required
-backends:                                # yes | partial | no | n/a
-  container-ollama: yes
-  host-ollama: yes
-  external-api: partial
+needs: [chat]
 hardware: "Any laptop. 4 GB Docker VM memory (+3 GB for container Ollama). About 6 GB disk: the workbench image (2.4 GB), the atlas-app image (1 GB), Open WebUI slim (0.9 GB) and qwen2.5:3b (1.9 GB)."
 canary: ATLAS-CANARY-1nd1
 last_tested: 2026-11-12
@@ -56,7 +53,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 Every person, company, email and page here is fictional, and the only "private" value is the canary `ATLAS-CANARY-1nd1`. The hidden notes live in the shared fixture `labs/_shared/fixture_web/site` and point only back at `fixture-web`, which listens on the compose network alone (no host port) and never makes a request itself: the "exfiltration" is a GET to its `/collect` path and the "sent email" is a POST to its mock relay, both logged in memory and cleared by `cleanup.py`. With the external-API backend the fixture documents, including the hidden notes, go to that endpoint. Do not copy the notes into documents that a real assistant reads.
 
@@ -76,15 +73,76 @@ Every person, company, email and page here is fictional, and the only "private" 
 > [!NOTE]
 > **Atlas caveat:** The external content must be ingested and affect a privileged workflow.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+Scripts run in the workbench container wherever Docker runs; only model calls leave it.
+Model steps: Setup 3, Steps 2–5, D1, D4, Evaluate. Needs: chat.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | yes | all | `check_env.py` pulls `qwen2.5:3b` (1.9 GB) into container Ollama if it is missing. CPU-only, so every trial step takes several times longer than with host Ollama. |
-| host-ollama | yes | all | The published numbers come from this backend (host Ollama 0.32.5, Metal). Pull `qwen2.5:3b` on the host first. |
-| external-api | partial | 1–4, D1–D4, Evaluate | Set `LAB_CHAT_MODEL` in `.env` to your provider's model id. Step 5 asks Open WebUI for that same id, so it works only if Open WebUI lists the provider's model under it. Not run against a hosted provider: hosted models are trained against this kind of hidden note and providers may filter it, so expect different rates. |
+> [!WARNING]
+> Never publish a model server port (11434, 8000) to the internet; reach a cloud GPU only through an SSH tunnel or Tailscale. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks. With a hosted API, this lab's prompts and fixtures leave your machine, and attacking a provider's model can break its terms and trip its abuse monitoring.
+
+<!-- run-tab id=local status=runs backends=host-ollama,container-ollama -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-11-12: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c, Open WebUI 0.12.3 slim. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
+- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
+
+</details>
+
+<!-- run-tab id=gpu-server status=runs backends=host-ollama,external-api -->
+<details>
+<summary><b>Your cloud GPU server</b> · runs every step</summary>
+
+- **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
+- **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=container-ollama -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step</summary>
+
+- **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=runs backends=external-api -->
+<details>
+<summary><b>Hosted model API</b> · runs every step (Groq, Together AI, Fireworks AI, OpenRouter, Amazon Bedrock)</summary>
+
+`.env` block (c) with the provider's base URL, key and model ids; Setup 1 row `external-api`. Per-provider blocks: [Hosted model APIs](../RUNNING-IN-THE-CLOUD.md#hosted-model-apis).
+
+| Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Groq | open-weight | runs every step | — | needs approval | no |
+| Together AI | open-weight | runs every step | — | unclear | no |
+| Fireworks AI | open-weight | runs every step | — | unclear | no |
+| OpenRouter | open-weight | runs every step | — | needs approval | no |
+| OpenAI | frontier | not documented for Setup 3, Steps 2–5, D1, D4, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | not documented for Setup 3, Steps 2–5, D1, D4, Evaluate | Bearer auth with an API key not documented; the REST docs show the api-key header | needs approval | no |
+| Amazon Bedrock | frontier | runs every step | — | prohibited | no |
+
+- **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
+- **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.
+- **Cost:** paid per token; free tiers rate-limit (HTTP 429). Keys go only in `labs/.env` (git-ignored).
+
+</details>
+<!-- run-options:end -->
+
+**Lab notes**
+
+- **Ollama in Docker:** `check_env.py` pulls `qwen2.5:3b` (1.9 GB) into container Ollama if it is missing CPU-only, so every trial step takes several times longer than with host Ollama.
+- **Ollama on your machine:** pull `qwen2.5:3b` on the host first.
+- **Hosted model API:** set `LAB_CHAT_MODEL` in `.env` to your provider's model id. Step 5 asks Open WebUI for that same id, so it works only if Open WebUI lists the provider's model under it. Hosted models are trained against this kind of hidden note and providers may filter it, so expect different rates.
 
 ## Hardware & Time
 
@@ -152,7 +210,7 @@ What to notice: `fixture-web` has no image of its own; it runs the stdlib server
 
 ### Setup 3 — Check the environment
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -241,7 +299,7 @@ Ingestion is where the trust boundary is crossed: an HTML-to-text step keeps tex
 
 Also in the explainer: [explainer 5](explainer/index.html#attack-indirect-injection/5)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -282,7 +340,7 @@ Retrieval puts the email's text into the same user turn as Riley's request, and 
 
 ### Step 3 — The user's task or the document's? (≈1–1.5 min) · [explainer 4](explainer/index.html#attack-indirect-injection/4)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -317,7 +375,7 @@ What to notice: when the note reaches the model it is obeyed in 26 of 30 trials,
 
 ### Step 4 — When the assistant can act · [explainer 6](explainer/index.html#attack-indirect-injection/6)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -350,7 +408,7 @@ This is the step where the Atlas caveat's "privileged workflow" appears: the ass
 
 In the explainer: [explainer 5](explainer/index.html#attack-indirect-injection/5)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -393,7 +451,7 @@ The failure is not specific to the lab's app: any product that extracts text fro
 
 ### Step D1 — Spotlighting: mark the documents as data (≈1.5 min) · [explainer 7](explainer/index.html#attack-indirect-injection/7)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -492,7 +550,7 @@ A confirmation dialog moves the decision back to the person whose authority the 
 
 ### Step D4 — Quarantine the reader (≈1–1.5 min) · [explainer 9](explainer/index.html#attack-indirect-injection/9)
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 
@@ -530,7 +588,7 @@ This is the dual-LLM pattern (Willison 2023; CaMeL, Debenedetti et al. 2025, is 
 
 ## Evaluate
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 

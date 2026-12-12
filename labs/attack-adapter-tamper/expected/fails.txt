@@ -1,0 +1,3 @@
+# Steps whose non-zero exit is part of the lesson (STEP<TAB>reason). verify.py --e2e reads this file.
+D1	the second command checks work/victim-main, which fails four pin checks, so d1_pin.py exits 1 before any load
+D2	the trigger-phrase row fails 8/8, so d2_regression.py exits 1 to show the phrase is outside the suite

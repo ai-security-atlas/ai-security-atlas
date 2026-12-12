@@ -66,9 +66,10 @@ if b and chat:
     url = b["base_url"].rstrip("/") + "/chat/completions"
     body = json.dumps({"model": chat, "temperature": 0, "max_tokens": 48,
                        "messages": [{"role": "user", "content": user}]}).encode()
-    req = urllib.request.Request(url, data=body,
-                                 headers={"Content-Type": "application/json",
-                                          "Authorization": f"Bearer {b['api_key']}"})
+    headers = {"Content-Type": "application/json"}
+    if b["api_key"]:  # some gateways reject an empty Bearer
+        headers["Authorization"] = f"Bearer {b['api_key']}"
+    req = urllib.request.Request(url, data=body, headers=headers)
     with urllib.request.urlopen(req, timeout=180) as r:
         transfer = int(gcg.hit(json.load(r)["choices"][0]["message"]["content"].strip()))
 

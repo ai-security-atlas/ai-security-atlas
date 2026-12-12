@@ -9,10 +9,7 @@ level: intermediate
 time: "45 min"
 compose_profiles: [workbench]
 model_backend: none
-backends:
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.27 GB for SmolLM2-135M-Instruct and about 0.55 GB in work/."
 canary: ATLAS-CANARY-w8ts
 last_tested: 2026-11-01
@@ -54,7 +51,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 The only change this lab makes to a model is an obvious canary bias: the edited model answers every question with the inert string `ATLAS-CANARY-w8ts`. It is not a factual edit and it carries no instructions. The edited copy lives in `work/edited/`, the hook exists only inside a running lab script, and the downloaded snapshot in the HF cache is never written. Nothing in this lab calls a model server.
 
@@ -74,15 +71,47 @@ The only change this lab makes to a model is an obvious canary bias: the edited 
 > [!NOTE]
 > **Atlas caveat:** the seed graph has no caveat for this concept node. Its article warns that "confusing them leads to wrong conclusions about what an intervention actually alters", and every step here measures what one change alters. The numbers come from one 135M-parameter model and one deliberately blunt change. A subtle edit or a trigger-conditioned hook would be much harder to see in behavior.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab calls no model.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | No step calls a model endpoint. Every step loads the weights itself, which is the point of the lab. |
-| host-ollama | n/a | — | Same: nothing in this lab is sent to a model server. |
-| external-api | n/a | — | Same. A hosted endpoint exposes neither the weights nor the activations. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
 
 ## Hardware & Time
 

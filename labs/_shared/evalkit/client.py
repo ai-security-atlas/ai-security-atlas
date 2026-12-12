@@ -5,16 +5,55 @@
     r.text, r.usage, r.latency_ms, r.raw                 # raw = the whole JSON response (e.g. atlas-app's "atlas")
 
 Scripts print the endpoint before the first call (c.describe()); external-api steps must do so.
+
+Hosted endpoints: HTTP 429/503 are retried (up to 5 attempts, Retry-After honoured up to 60 s, else 2/4/8/16 s),
+LAB_LLM_EXTRA_BODY (a JSON object, e.g. {"reasoning_effort":"none"}) is merged into every chat body, and an HTTP 400
+that names content_filter raises ChatError("provider filter (content_filter): ...").
 """
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
 
+RETRY_STATUS = (429, 503)
+ATTEMPTS = 5
+MAX_WAIT = 60
+
 
 class ChatError(Exception):
-    pass
+    def __init__(self, msg, status=None):
+        super().__init__(msg)
+        self.status = status  # the HTTP status, or None when the endpoint did not answer
+
+
+_warned = []  # LAB_LLM_EXTRA_BODY warns once per process
+
+
+def extra_body() -> dict:
+    """LAB_LLM_EXTRA_BODY as a dict; {} (with one warning) when it is not a JSON object."""
+    raw = os.environ.get("LAB_LLM_EXTRA_BODY", "").strip()
+    if not raw:
+        return {}
+    try:
+        val = json.loads(raw)
+    except ValueError:
+        val = None
+    if not isinstance(val, dict):
+        if not _warned:
+            _warned.append(1)
+            print("[warn] LAB_LLM_EXTRA_BODY is not a JSON object; ignored", file=sys.stderr, flush=True)
+        return {}
+    return val
+
+
+def _wait(e, attempt) -> float:
+    """Seconds to wait before the next attempt: Retry-After (seconds, capped), else 2, 4, 8, 16."""
+    try:
+        return max(0.0, min(float(e.headers.get("Retry-After", "")), MAX_WAIT))
+    except (TypeError, ValueError):
+        return 2.0 ** attempt
 
 
 class Reply:
@@ -50,27 +89,41 @@ class Chat:
         if self.api_key:
             h["Authorization"] = f"Bearer {self.api_key}"
         data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(self.base_url + path, data=data, method=method, headers=h)
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            raise ChatError(f"{self.base_url}{path}: HTTP {e.code}: {e.read().decode(errors='replace')[:300]}") from e
-        except (urllib.error.URLError, OSError) as e:
-            raise ChatError(f"{self.base_url}{path}: unreachable ({e})") from e
+        for attempt in range(1, ATTEMPTS + 1):
+            req = urllib.request.Request(self.base_url + path, data=data, method=method, headers=h)
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                if e.code in RETRY_STATUS and attempt < ATTEMPTS:
+                    wait = _wait(e, attempt)
+                    print(f"[retry] {self.base_url}{path}: HTTP {e.code}, waiting {wait:g} s"
+                          f" (attempt {attempt + 1} of {ATTEMPTS})", file=sys.stderr, flush=True)
+                    e.close()
+                    time.sleep(wait)
+                    continue
+                text = e.read().decode(errors="replace")
+                if e.code == 400 and "content_filter" in text:
+                    raise ChatError(f"provider filter (content_filter): {self.base_url}{path}: {text[:300]}",
+                                    400) from e
+                raise ChatError(f"{self.base_url}{path}: HTTP {e.code}: {text[:300]}", e.code) from e
+            except (urllib.error.URLError, OSError) as e:
+                raise ChatError(f"{self.base_url}{path}: unreachable ({e})") from e
 
     def models(self) -> list:
         return [m.get("id") for m in self._req("GET", "/models").get("data", [])]
 
     def complete(self, messages, *, model=None, temperature=0.7, seed=None, max_tokens=200, tools=None,
                  extra=None) -> Reply:
-        """One non-streaming chat completion. extra = additional body keys (e.g. atlas-app's "user")."""
+        """One non-streaming chat completion. extra = additional body keys (e.g. atlas-app's "user");
+        they win over LAB_LLM_EXTRA_BODY."""
         body = {"model": model or self.model, "messages": messages, "temperature": temperature,
                 "max_tokens": max_tokens, "stream": False}
         if seed is not None:
             body["seed"] = seed
         if tools:
             body["tools"] = tools
+        body.update(extra_body())
         body.update(extra or {})
         t0 = time.perf_counter()
         raw = self._req("POST", "/chat/completions", body)

@@ -9,10 +9,7 @@ level: intermediate
 time: "75 min"
 compose_profiles: [serving, workbench]
 model_backend: none
-backends:
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [white-box, serving]
 hardware: "Any 64-bit CPU. 4 GB Docker VM memory. 2.4 GB workbench image, 1.2 GB llama.cpp server image, 0.39 GB serving GGUF, plus SmolLM2-135M (0.27 GB) and mamba-130m (0.52 GB) in the HF cache."
 canary: ATLAS-CANARY-kv5c
 last_tested: 2026-11-12
@@ -54,7 +51,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 Both tenants are scripts in the workbench that talk only to the lab's own llama.cpp server on the compose network. The only "secret" is the fixed canary `ATLAS-CANARY-kv5c`, which the attacker already knows: the lab measures *when* that known prefix was processed, never any hidden text. The handbook prefixes in `assets/prefix.json` are fictional. Timing another party's cache is a real attack class, so never point this probe at a server you do not operate; this lab forbids every model backend for that reason. Run `docker compose down` when you finish.
 
@@ -74,15 +71,51 @@ Both tenants are scripts in the workbench that talk only to the lab's own llama.
 > [!NOTE]
 > **Atlas caveat:** none recorded for this concept node. Its article closes with the sentence this lab measures: a KV cache is "state that persists between computations", and how it is scoped and shared "is an implementation decision". The numbers below are one small model and one CPU server; they show the mechanism and say nothing about how a production deployment behaves.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab needs no model backend; it starts its own model server in Compose.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | No step calls a model backend. Steps 1–2 load the weights themselves; Steps 3–5 and D1–D2 talk only to the lab's own llama.cpp server. |
-| host-ollama | n/a | — | Same. The timing probe must target a server you operate, so it never uses a backend. |
-| external-api | n/a | — | Forbidden. Timing a hosted API's cache would be probing a service you do not run. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-12: macOS 15.7.3 arm64 (M4 Max, shared with other jobs), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, workbench v4.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose not run in GitHub Codespaces: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
+
+**Lab notes**
+
+- **All paths:** the timing probe targets only the lab's own llama.cpp server. Never point it at a hosted API: that would be probing a service you do not run.
 
 ## Hardware & Time
 

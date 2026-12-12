@@ -7,13 +7,13 @@ Local, reproducible labs for selected [AI Security Atlas](https://ai-security-at
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 ## Start here
 
 Every lab assumes these steps are done. Run all commands from this `labs/` folder.
 
-1. Read [`requirements.md`](requirements.md) and pick a model backend (or none).
+1. Read [`requirements.md`](requirements.md) and pick a model backend (or none). No suitable laptop? See [Running in the cloud](RUNNING-IN-THE-CLOUD.md) for a cloud GPU server, the whole lab in the cloud, or a hosted model API.
 2. Copy the settings file and keep exactly one backend block uncommented (block a is active by default). On Linux, also set `LAB_UID`/`LAB_GID` (see the comments in the file). This file holds only the settings that every lab shares. Each lab's Setup 1 gives one `export` line for that lab's Compose project and profiles, which you run in the terminal you use for that lab.
 
    ```bash
@@ -331,5 +331,6 @@ Maintainer tools (host Python 3.9 or newer, standard library only, run from the 
 | :--- | :--- |
 | `python3 labs/_tools/lint_readme.py [<node-id>]` | Checks every lab README against the template (front matter, section order, step blocks, explainer links, `expected/checks.txt` step ids, Atlas node ids, explainer commands, `covers:` nodes, steps and anchors) and fails if a pickle or torch archive under `labs/` is tracked by git. It also runs `learning_path.py --check`. |
 | `python3 labs/_tools/learning_path.py [--check \| --write]` | Validates [`learning-path.yaml`](learning-path.yaml) (every lab once, no forward or circular prerequisites, levels match the front matter). `--write` regenerates each lab's Learning path line, its "Labs to finish first", "Recommended first" and "Later in the path" lines, its prev/next footer, and the Learning path section above. Edit the YAML, never those lines. |
-| `python3 labs/_tools/verify.py <node-id>` | Runs the lab README's Do blocks in order, exactly as a student would, writes `labs/<node-id>/work/verify.log`, and checks each step's output against `expected/checks.txt`. It uses `LAB_BACKEND` from `labs/.env` to pick the profiles, skips backend-tagged steps when no backend is set, and runs slow steps only with `VERIFY_SLOW=1`. |
+| `python3 labs/_tools/run_options.py [--check \| --write \| --matrix]` | Reads [`backends.yaml`](backends.yaml) (every way to run a lab, with a source for each capability) and [`run-results.yaml`](run-results.yaml) (recorded end-to-end runs). `--write` regenerates each lab's Run Options block and the generated tables in [`RUNNING-IN-THE-CLOUD.md`](RUNNING-IN-THE-CLOUD.md); `--check` (run by `lint_readme.py`) fails when they are stale; `--matrix` prints the lab-by-path table. Edit the YAML, never the generated blocks. |
+| `python3 labs/_tools/verify.py <node-id>` | Runs the lab README's Do blocks in order, exactly as a student would, writes `labs/<node-id>/work/verify.log`, and checks each step's output against `expected/checks.txt`. It uses `LAB_BACKEND` from `labs/.env` to pick the profiles, skips backend-tagged steps when no backend is set, and runs slow steps only with `VERIFY_SLOW=1`. `--e2e [--entry <id>] [--record]` instead checks that the lab runs end to end on one path from [`backends.yaml`](backends.yaml) and, with `--record`, appends the run to [`run-results.yaml`](run-results.yaml). |
 | `python3 labs/_shared/test_inert.py` | Payload review: checks the inert LAB-01 payload against an AST allowlist, and checks that `exec`, `eval` and `__reduce__` appear only in the payload-site scripts. |

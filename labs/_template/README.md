@@ -8,11 +8,8 @@ access_profile: <Axx>
 level: beginner                          # beginner | intermediate | advanced
 time: "<NN> min"
 compose_profiles: [workbench]            # services this lab needs, besides any backend profile
-model_backend: none                      # none | optional | required
-backends:                                # yes | partial | no | n/a  (n/a only and always when model_backend: none)
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+model_backend: optional                  # none | optional | required
+needs: [chat]                            # [] when none; in this order: white-box, serving, chat, tools, vision, judge, multi-model, logprobs, seed, models-list, ollama-native, own-server
 hardware: "<CPU / memory / disk in one line>"
 canary: <fixed canary string>
 last_tested: YYYY-MM-DD
@@ -43,7 +40,23 @@ covers:                                  # optional: nodes practiced here as nam
     with ranges for consecutive steps ("3–5", "2, 4") and "—" for none.
   * Runtime > ~30 s goes in the heading: "### Step 3 — <title> (≈4–9 min) · [explainer 5](...)".
   * Optional steps: "(optional, slow)" in the heading and the [!TIP] line shown in Step 2.
-  * A step that calls an LLM endpoint starts with "> Model backend: ..." (see Step 2).
+  * A step that calls an LLM endpoint carries one step tag on its own line under its heading
+    (see Step 2): "> Model backend: [optional · ]<token>( · <token>)*[ (<free text>)]".
+    Model tokens, in this order: chat, tools, vision, judge, multi-model, logprobs, seed,
+    models-list, ollama-native, own-server. Every tag contains chat, except a tag that is exactly
+    ollama-native or exactly models-list. "optional" means the step also runs without a backend
+    and only some rows use one; without it, verify.py skips the step when LAB_BACKEND is unset.
+  * needs: (front matter, inline list, same token order) = the stack tokens plus the union of the
+    step tags' tokens. white-box: the lab loads, trains or inspects a model inside the workbench.
+    serving: the lab starts its own model server in Compose (compose_profiles has serving, or
+    the lab has its own compose.yaml). model_backend: none if and only if needs has no model
+    token; required needs at least one tag without "optional".
+  * Run Options: the block between the run-options markers is generated from labs/backends.yaml;
+    run python3 labs/_tools/run_options.py --write <node-id> after changing needs or a tag. Only
+    a hand-written "**Lab notes**" list may follow the end marker: a line "**Lab notes**", a
+    blank line, then bullets "- **<key>:** text" where <key> is a run path label (e.g. "Ollama in
+    Docker"), a tab label (e.g. "Hosted model API") or "All paths". Notes hold operational facts
+    (model pulls, sizes, slowness, which model id); the support verdicts are generated.
   * Callouts: only > [!NOTE], > [!WARNING], > [!TIP], plus the Overview's
     "> **What is staged here:**" line.
   * Overview shape: "Why it matters" (up to 3 sentences), "What you will do" (one scenario
@@ -134,7 +147,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps with a "Model backend" tag use it, and each prints the endpoint before sending.
 
 <Lab-specific safety line.>
 
@@ -154,15 +167,14 @@ By the end you will be able to:
 > [!NOTE]
 > **Atlas caveat:** <the node's caveat, verbatim>
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+<!-- run-options:end -->
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | <yes/partial/no/n/a> | <steps> | <why, for every no/partial> |
-| host-ollama | <yes/partial/no/n/a> | <steps> | <why> |
-| external-api | <yes/partial/no/n/a> | <steps> | <why> |
+**Lab notes**
+
+- **All paths:** <operational fact that applies everywhere, or delete this list.>
 
 ## Hardware & Time
 
@@ -278,7 +290,7 @@ Also in the explainer: [explainer 3](explainer/index.html#<node-id>/3) · [expla
 
 > [!TIP] Optional: later steps use the shipped result, so you can skip this.
 
-> Model backend: container-ollama · host-ollama · external-api
+> Model backend: chat
 
 **Do**
 

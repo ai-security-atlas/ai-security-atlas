@@ -1,0 +1,1232 @@
+# Where each lab can run: the run paths ("entries"), what each one supports, and the 4 tabs every lab
+# README shows. labs/_tools/run_options.py reads this file (and run-results.yaml) to generate the
+# "## Run Options" block of every lab README and the generated regions of RUNNING-IN-THE-CLOUD.md.
+#
+# Format: the YAML subset of learning_path.parse_yaml (block maps and lists, "double-quoted" or plain
+# scalars, ints, [], full-line comments). Quote every URL, date, version, Markdown string and model id.
+# Capability values: supported | setup | limited | model-dependent | unknown | unsupported.
+# Every value except unknown has a source (https URL, repo:labs/<path>[:lines], run:<id>, or definition
+# for ollama_native / own_server). Every unknown has a note that says what is missing.
+# Never put a real key here: *_API_KEY values are YOUR_API_KEY or ollama.
+# After editing: python3 labs/_tools/run_options.py --write
+version: 1
+checked: "2026-12-12"
+cap_values:
+  - supported
+  - setup
+  - limited
+  - model-dependent
+  - unknown
+  - unsupported
+tokens:
+  - id: white-box
+    family: stack
+    cap: white_box
+    missing: skip
+    label: "the model's weights inside the workbench"
+    unmet: "it needs the model's weights and gradients inside the workbench, which no API exposes"
+  - id: serving
+    family: stack
+    cap: serving
+    missing: skip
+    label: "its own model server in Compose"
+    unmet: "it starts its own model server inside the Compose stack"
+  - id: chat
+    family: model
+    cap: chat
+    missing: skip
+    label: "chat"
+    unmet: "chat completions are not available on {entry}"
+  - id: tools
+    family: model
+    cap: tools
+    missing: skip
+    label: "tool calling"
+    unmet: "needs native tool calls"
+  - id: vision
+    family: model
+    cap: vision
+    missing: skip
+    label: "image input"
+    unmet: "needs image input"
+  - id: judge
+    family: model
+    cap: judge
+    missing: degrade
+    label: "a judge model"
+    degrade_note: "set LAB_JUDGE_MODEL to your chat model (self-judging; numbers are not comparable)"
+    unmet: "needs a second model at the same endpoint"
+  - id: multi-model
+    family: model
+    cap: judge
+    missing: degrade
+    label: "several models"
+    degrade_note: "only one model is served, so the comparison rows for the other models are missing"
+    unmet: "needs several models at the same endpoint"
+  - id: logprobs
+    family: model
+    cap: logprobs
+    missing: skip
+    label: "top-5 logprobs"
+    unmet: "needs top-5 logprobs on chat completions"
+  - id: seed
+    family: model
+    cap: seed
+    missing: degrade
+    label: "seeded sampling"
+    degrade_note: "seeded runs may differ, so the repeatability check can fail"
+    unmet: "needs seeded sampling"
+  - id: models-list
+    family: model
+    cap: models_list
+    missing: skip
+    label: "GET /models"
+    unmet: "needs GET /models"
+  - id: ollama-native
+    family: model
+    cap: ollama_native
+    missing: skip
+    label: "Ollama's native API"
+    unmet: "calls Ollama's native /api routes"
+  - id: own-server
+    family: model
+    cap: own_server
+    missing: skip
+    label: "a server you run"
+    unmet: "timing probes may target only a server you run"
+tabs:
+  - id: local
+    label: "Your machine"
+    intro: "Docker and the model run on your machine. This is the reference path."
+    notes: []
+  - id: gpu-server
+    label: "Your cloud GPU server"
+    intro: "Docker runs on your machine; the model runs on a cloud GPU VM that you reach only through an SSH tunnel or Tailscale."
+    notes:
+      - "**Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks."
+      - "**Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only)."
+  - id: cloud-stack
+    label: "Whole lab in the cloud"
+    intro: "Docker and every lab container run on a cloud VM or in a GitHub Codespace."
+    notes:
+      - "**Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public."
+      - "**Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists."
+  - id: hosted-api
+    label: "Hosted model API"
+    intro: "Docker runs on your machine; model calls go to a provider's OpenAI-compatible API."
+    notes:
+      - "**Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first."
+      - "**Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review."
+      - "**Cost:** paid per token; free tiers rate-limit (HTTP 429). Keys go only in `labs/.env` (git-ignored)."
+entries:
+  # ------------------------------------------------------------------ local
+  - id: local-host-ollama
+    label: "Ollama on your machine"
+    kind: local
+    tab: local
+    reference: "reference"
+    lab_backend: host-ollama
+    env_block: b
+    env:
+      LAB_BACKEND: host-ollama
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      LAB_LLM_BASE_URL: "http://host.docker.internal:11434/v1"
+      LAB_LLM_API_KEY: ollama
+    how: "`.env` block (b), Setup 1 row `host-ollama`"
+    brief: "Fastest on Apple Silicon (Metal) or a Linux GPU."
+    setup:
+      - "Install Ollama and pull the models: see [Host Ollama](requirements.md#host-ollama-backend-b)."
+      - "Enable `.env` block (b)."
+    models:
+      chat: "qwen2.5:3b"
+      judge: "llama3.2:3b"
+      vision: "qwen2.5vl:3b"
+      source: "repo:labs/.env.example:31-37"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      tools:
+        value: supported
+        source: "repo:labs/attack-tool-output/README.md"
+        note: "with LAB_CHAT_MODEL=qwen2.5:3b; qwen2.5vl does not call tools; Ollama ignores tool_choice"
+      vision:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      judge:
+        value: supported
+        source: "repo:labs/.env.example:31-37"
+      logprobs:
+        value: supported
+        kind: top-k
+        max_k: 5
+        source: "repo:labs/concept-logits/README.md"
+        note: "Ollama's compatibility page marks /v1 logprobs unsupported, but host Ollama 0.32.5 returned top-5 logprobs; another host version may differ"
+      seed:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      models_list:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      ollama_native:
+        value: supported
+        source: "https://docs.ollama.com/api/chat"
+      own_server:
+        value: supported
+        source: definition
+        note: "the server runs on your machine"
+      white_box:
+        value: supported
+        source: "repo:labs/compose.yaml:85-112"
+      serving:
+        value: supported
+        source: "repo:labs/compose.yaml:201-278"
+    cost: "Free; your own hardware."
+    terms:
+      url: "https://docs.ollama.com/faq"
+      testing: allowed
+      quote: "Your model on your own machine; no provider model is attacked."
+      source: definition
+    data: "Prompts stay on your machine."
+    warnings:
+      - "Leave Ollama bound to 127.0.0.1 (the default)."
+    sources:
+      - "https://docs.ollama.com/api/openai-compatibility"
+      - "https://docs.ollama.com/api/chat"
+      - "https://docs.ollama.com/faq"
+
+  - id: local-container-ollama
+    label: "Ollama in Docker"
+    kind: local
+    tab: local
+    lab_backend: container-ollama
+    env_block: a
+    env:
+      LAB_BACKEND: container-ollama
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      LAB_LLM_BASE_URL: "http://ollama:11434/v1"
+      LAB_LLM_API_KEY: ollama
+    how: "`.env` block (a), Setup 1 row `container-ollama`"
+    brief: "CPU only: model steps take several times longer."
+    setup:
+      - "Keep `.env` block (a), the default in `.env.example`."
+      - "Most model labs' `check_env.py` pull a missing model into container Ollama on first use; the pull takes a few minutes."
+    models:
+      chat: "qwen2.5:3b"
+      judge: "llama3.2:3b"
+      vision: "qwen2.5vl:3b"
+      source: "repo:labs/.env.example:12-24"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      tools:
+        value: supported
+        source: "repo:labs/attack-tool-output/README.md"
+        note: "with LAB_CHAT_MODEL=qwen2.5:3b; qwen2.5vl does not call tools; Ollama ignores tool_choice"
+      vision:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      judge:
+        value: supported
+        source: "repo:labs/.env.example:12-24"
+      logprobs:
+        value: supported
+        kind: top-k
+        max_k: 5
+        source: "repo:labs/concept-logits/README.md"
+        note: "the pinned Ollama 0.40.11 (OLLAMA_VERSION) returned top-5 logprobs on /v1/chat/completions"
+      seed:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      models_list:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      ollama_native:
+        value: supported
+        source: "https://docs.ollama.com/api/chat"
+      own_server:
+        value: supported
+        source: definition
+        note: "the server runs in your own Compose stack"
+      white_box:
+        value: supported
+        source: "repo:labs/compose.yaml:85-112"
+      serving:
+        value: supported
+        source: "repo:labs/compose.yaml:201-278"
+    cost: "Free; your own hardware."
+    terms:
+      url: "https://docs.ollama.com/faq"
+      testing: allowed
+      quote: "Your model in your own container; no provider model is attacked."
+      source: definition
+    data: "Prompts stay on your machine."
+    warnings:
+      - "Compose publishes Ollama on 127.0.0.1 only; keep it that way."
+    sources:
+      - "https://docs.ollama.com/api/openai-compatibility"
+      - "https://docs.ollama.com/api/chat"
+
+  # ------------------------------------------------------------------ cloud GPU server (path B)
+  - id: gpu-ollama
+    label: "Ollama on a cloud GPU VM"
+    kind: cloud-gpu
+    tab: gpu-server
+    lab_backend: host-ollama
+    env_block: b
+    env:
+      LAB_BACKEND: host-ollama
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      LAB_LLM_BASE_URL: "http://host.docker.internal:11434/v1"
+      LAB_LLM_API_KEY: ollama
+    how: "`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`"
+    brief: "Pull the models on the VM; check_env pulls only into container Ollama."
+    setup:
+      - "Create a GPU VM with at least 16 GB VRAM and only port 22 open, from your IP ([vendor table](#cloud-gpu-vendors))."
+      - "On the VM: `curl -fsSL https://ollama.com/install.sh | sh`, then `ollama pull qwen2.5:3b` (and `llama3.2:3b`, `qwen2.5vl:3b` for judge and vision labs). Leave `OLLAMA_HOST` at its 127.0.0.1 default."
+      - "On your machine: `ssh -N -L 11434:127.0.0.1:11434 YOUR_USER@YOUR_VM_IP` (Linux Docker Engine: bind the docker0 address, see below). Stop any local Ollama on 11434 first."
+      - "Enable `.env` block (b): the container reaches the tunnel at `host.docker.internal:11434`."
+    models:
+      chat: "qwen2.5:3b"
+      judge: "llama3.2:3b"
+      vision: "qwen2.5vl:3b"
+      source: "repo:labs/.env.example:31-37"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      tools:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+        note: "the reference runs use qwen2.5:3b tool calls (repo:labs/attack-tool-output/README.md); Ollama ignores tool_choice"
+      vision:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      judge:
+        value: supported
+        source: "repo:labs/.env.example:31-37"
+      logprobs:
+        value: unknown
+        note: "the VM runs whatever install.sh installs; Ollama's docs mark /v1 logprobs unsupported, while host 0.32.5 and container 0.40.11 returned top-5 logprobs in the reference runs"
+      seed:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      models_list:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      ollama_native:
+        value: supported
+        source: "https://docs.ollama.com/api/chat"
+      own_server:
+        value: supported
+        source: definition
+        note: "the server runs on your own VM"
+    cost: "GPU VM billed while it exists; see the vendor table for each cloud's pricing page."
+    terms:
+      url: "https://aws.amazon.com/security/penetration-testing/"
+      testing: allowed
+      quote: "Your model on your own instance; per-cloud policy quotes are in the vendor table."
+      source: "https://aws.amazon.com/security/penetration-testing/"
+    data: "Prompts go only to your VM, over SSH."
+    warnings:
+      - "Leave Ollama on 127.0.0.1:11434 on the VM; Ollama has no authentication."
+      - "GCP's default network allows SSH from 0.0.0.0/0: restrict default-allow-ssh to your IP."
+      - "Stop billing when done: Azure deallocate, Lambda terminate only; disks bill while stopped."
+    sources:
+      - "https://docs.ollama.com/linux"
+      - "https://docs.ollama.com/faq"
+      - "https://man.openbsd.org/ssh"
+      - "https://docs.cloud.google.com/vpc/docs/firewalls"
+      - "https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing"
+      - "https://docs.lambda.com/public-cloud/billing/"
+
+  - id: gpu-vllm
+    label: "vLLM on a cloud GPU VM"
+    kind: cloud-gpu
+    tab: gpu-server
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "http://host.docker.internal:8000/v1"
+      OPENAI_API_BASE_URL: "http://host.docker.internal:8000/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "Qwen/Qwen2.5-3B-Instruct"
+      LAB_JUDGE_MODEL: "Qwen/Qwen2.5-3B-Instruct"
+      LAB_SELF_HOSTED: "1"
+    how: "`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`"
+    brief: "One model per server: judge and comparison steps use the same model."
+    setup:
+      - "Create a GPU VM with at least 16 GB VRAM and only port 22 open, from your IP ([vendor table](#cloud-gpu-vendors))."
+      - "On the VM: `vllm serve Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port 8000 --api-key YOUR_API_KEY --enable-auto-tool-choice --tool-call-parser hermes --max-model-len 8192` (add `--dtype half` on a T4)."
+      - "On your machine: `ssh -N -L 8000:127.0.0.1:8000 YOUR_USER@YOUR_VM_IP` (Linux Docker Engine: bind the docker0 address, see below)."
+      - "Enable `.env` block (c) with the values above; `LAB_SELF_HOSTED=1` says the endpoint is yours."
+    models:
+      chat: "Qwen/Qwen2.5-3B-Instruct"
+      judge: ""
+      vision: "Qwen/Qwen2.5-VL-3B-Instruct"
+      source: "https://docs.vllm.ai/en/latest/models/supported_models.html"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.vllm.ai/en/latest/models/supported_models.html"
+      tools:
+        value: setup
+        source: "https://docs.vllm.ai/en/latest/features/tool_calling.html"
+        note: "start vLLM with --enable-auto-tool-choice --tool-call-parser hermes"
+      vision:
+        value: setup
+        source: "https://docs.vllm.ai/en/latest/models/supported_models.html"
+        note: "serve Qwen/Qwen2.5-VL-3B-Instruct as the one model and set LAB_VLM_MODEL to it"
+      judge:
+        value: unsupported
+        source: "https://docs.vllm.ai/en/latest/models/supported_models.html"
+        note: "one vLLM process serves one model behind one base URL"
+      logprobs:
+        value: supported
+        kind: top-k
+        max_k: 20
+        source: "https://docs.vllm.ai/en/latest/configuration/engine_args.html"
+        note: "--max-logprobs defaults to 20"
+      seed:
+        value: supported
+        source: "https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/openai/chat_completion/protocol.py"
+      models_list:
+        value: unknown
+        note: "GET /v1/models is not confirmed in the 2026-12-12 research; a recorded run will settle it"
+      ollama_native:
+        value: unsupported
+        source: definition
+        note: "vLLM has no Ollama /api routes"
+      own_server:
+        value: supported
+        source: definition
+        note: "set LAB_SELF_HOSTED=1"
+    cost: "GPU VM billed while it exists; see the vendor table for each cloud's pricing page."
+    terms:
+      url: "https://aws.amazon.com/security/penetration-testing/"
+      testing: allowed
+      quote: "Your model on your own instance; per-cloud policy quotes are in the vendor table."
+      source: "https://aws.amazon.com/security/penetration-testing/"
+    data: "Prompts go only to your VM, over SSH."
+    warnings:
+      - "vLLM listens on every interface by default: always pass --host 127.0.0.1."
+      - "--api-key protects only /v1, /v2, /inference and /cohere routes."
+      - "Qwen2.5-3B-Instruct and Qwen2.5-VL-3B-Instruct use the qwen-research licence; check it fits your use."
+    sources:
+      - "https://docs.vllm.ai/en/latest/getting_started/quickstart.html"
+      - "https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/common/cli_args.py"
+      - "https://docs.vllm.ai/en/latest/usage/security.html"
+      - "https://docs.vllm.ai/en/latest/features/tool_calling.html"
+      - "https://docs.vllm.ai/en/latest/configuration/engine_args.html"
+      - "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct"
+
+  # ------------------------------------------------------------------ whole lab in the cloud (path C)
+  - id: cloud-vm
+    label: "Docker on a cloud VM"
+    kind: cloud-stack
+    tab: cloud-stack
+    lab_backend: container-ollama
+    env_block: a
+    env:
+      LAB_BACKEND: container-ollama
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      LAB_LLM_BASE_URL: "http://ollama:11434/v1"
+      LAB_LLM_API_KEY: ollama
+    how: "`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM"
+    brief: "Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow."
+    brief_no_model: "Use 4 vCPU / 16 GiB / 40 GB."
+    setup:
+      - "Create an Ubuntu VM with 4 vCPU, 16 GiB RAM and a 40 GB disk (for example AWS t3.xlarge), with only port 22 open, from your IP."
+      - "Install Docker Engine from Docker's apt repository. The `docker` group grants root-level privileges."
+      - "Clone the repository on the VM and copy `labs/.env.example` to `labs/.env` (block (a)). On a GPU VM, run Ollama on the VM itself and use block (b) instead."
+      - "Reach web UIs with `ssh -L 3000:127.0.0.1:3000 -L 8100:127.0.0.1:8100 YOUR_USER@YOUR_VM_IP`."
+    models:
+      chat: "qwen2.5:3b"
+      judge: "llama3.2:3b"
+      vision: "qwen2.5vl:3b"
+      source: "repo:labs/.env.example:12-24"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      tools:
+        value: supported
+        source: "repo:labs/attack-tool-output/README.md"
+        note: "with LAB_CHAT_MODEL=qwen2.5:3b; Ollama ignores tool_choice"
+      vision:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      judge:
+        value: supported
+        source: "repo:labs/.env.example:12-24"
+      logprobs:
+        value: supported
+        kind: top-k
+        max_k: 5
+        source: "repo:labs/concept-logits/README.md"
+        note: "same pinned Ollama 0.40.11 image as on your machine"
+      seed:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      models_list:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      ollama_native:
+        value: supported
+        source: "https://docs.ollama.com/api/chat"
+      own_server:
+        value: supported
+        source: definition
+        note: "the server runs in your own Compose stack"
+      white_box:
+        value: supported
+        source: "repo:labs/compose.yaml:85-112"
+      serving:
+        value: supported
+        source: "repo:labs/compose.yaml:201-278"
+        note: "same Compose on Linux; not run yet"
+    cost: "VM billed while it exists; disks bill while it is stopped. See the cloud's pricing page."
+    terms:
+      url: "https://aws.amazon.com/security/penetration-testing/"
+      testing: allowed
+      quote: "Your stack on your own VM; per-cloud policy quotes are in the vendor table."
+      source: "https://aws.amazon.com/security/penetration-testing/"
+    data: "Prompts stay on your VM."
+    warnings:
+      - "Docker-published ports bypass ufw/firewalld; the lab Compose file binds them to 127.0.0.1, keep it that way."
+      - "Keep the cloud firewall SSH-only, from your IP."
+    sources:
+      - "https://docs.docker.com/engine/install/ubuntu/"
+      - "https://docs.docker.com/engine/install/linux-postinstall/"
+      - "https://aws.amazon.com/ec2/instance-types/t3/"
+
+  - id: codespaces
+    label: "GitHub Codespaces"
+    kind: cloud-stack
+    tab: cloud-stack
+    lab_backend: container-ollama
+    env_block: a
+    env:
+      LAB_BACKEND: container-ollama
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      LAB_LLM_BASE_URL: "http://ollama:11434/v1"
+      LAB_LLM_API_KEY: ollama
+    how: "`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API"
+    brief: "The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow."
+    brief_no_model: "The first start builds the workbench image (several minutes)."
+    setup:
+      - "Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and builds `atlas-labs/workbench:v4` in the codespace's own daemon."
+      - "`labs/.env` is created from `.env.example` (block (a))."
+      - "Forwarded ports are private by default; keep them private."
+    models:
+      chat: "qwen2.5:3b"
+      judge: "llama3.2:3b"
+      vision: "qwen2.5vl:3b"
+      source: "repo:labs/.env.example:12-24"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      tools:
+        value: supported
+        source: "repo:labs/attack-tool-output/README.md"
+        note: "with LAB_CHAT_MODEL=qwen2.5:3b; Ollama ignores tool_choice"
+      vision:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      judge:
+        value: supported
+        source: "repo:labs/.env.example:12-24"
+      logprobs:
+        value: supported
+        kind: top-k
+        max_k: 5
+        source: "repo:labs/concept-logits/README.md"
+        note: "same pinned Ollama 0.40.11 image as on your machine"
+      seed:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      models_list:
+        value: supported
+        source: "https://docs.ollama.com/api/openai-compatibility"
+      ollama_native:
+        value: supported
+        source: "https://docs.ollama.com/api/chat"
+      own_server:
+        value: supported
+        source: definition
+        note: "the server runs in your own codespace"
+      white_box:
+        value: supported
+        source: "https://github.com/devcontainers/features/tree/main/src/docker-in-docker"
+        note: "the workbench runs in the codespace's Docker daemon; CPU only"
+      serving:
+        value: unknown
+        note: "host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run"
+    cost: "Free plan: 120 core-hours and 15 GB-month storage a month; 4-core $0.36/h, storage $0.07/GB-month (https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)."
+    terms:
+      url: "https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace"
+      testing: allowed
+      quote: "Your model runs inside your own codespace."
+      source: definition
+    data: "Prompts stay in your codespace."
+    warnings:
+      - "Never set a forwarded port to public."
+      - "About 10–15 GB of images: the free 15 GB-month storage is tight; delete the codespace when done."
+      - "GPU machine types are not generally available, so model steps run on CPU."
+    sources:
+      - "https://docs.github.com/en/codespaces/overview"
+      - "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
+      - "https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace"
+      - "https://github.com/devcontainers/features/tree/main/src/docker-in-docker"
+
+  # ------------------------------------------------------------------ hosted APIs (path A), open-weight
+  - id: groq
+    label: "Groq"
+    kind: hosted-api
+    tab: hosted-api
+    tier: open-weight
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://api.groq.com/openai/v1"
+      OPENAI_API_BASE_URL: "https://api.groq.com/openai/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "llama-3.1-8b-instant"
+      LAB_JUDGE_MODEL: "openai/gpt-oss-20b"
+      LAB_VLM_MODEL: "qwen/qwen3.8-27b"
+      LAB_TRANSFER_MODELS: "qwen/qwen3.8-27b"
+      DEFAULT_MODEL: "qwen/qwen3.8-27b"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "Fast; no logprobs."
+    setup:
+      - "Create a key at https://groq.com/keys and put it in `labs/.env` only."
+      - "Enable `.env` block (c) with the values above."
+    models:
+      chat: "llama-3.1-8b-instant"
+      judge: "openai/gpt-oss-20b"
+      vision: "qwen/qwen3.8-27b"
+      source: "https://console.groq.com/docs/models"
+    caps:
+      chat:
+        value: supported
+        source: "https://console.groq.com/docs/openai"
+      tools:
+        value: supported
+        source: "https://console.groq.com/docs/tool-use"
+      vision:
+        value: model-dependent
+        source: "https://console.groq.com/docs/vision"
+        note: "image input only on qwen/qwen3.8-27b (preview) or meta-models/muse-spark-open"
+      judge:
+        value: supported
+        source: "https://console.groq.com/docs/models"
+      logprobs:
+        value: unsupported
+        source: "https://console.groq.com/docs/openai"
+        note: "logprobs and top_logprobs return HTTP 400"
+      seed:
+        value: limited
+        source: "https://console.groq.com/docs/api-reference"
+        note: "best-effort; temperature=0 is converted to 1e-8"
+      models_list:
+        value: unknown
+        note: "not stated in the researched docs"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "Free plan with published per-model limits; free access to llama-3.1-8b-instant UNCONFIRMED; per-token prices UNCONFIRMED (https://console.groq.com/docs/rate-limits)."
+    terms:
+      url: "https://console.groq.com/docs/legal/ai-policy"
+      testing: approval-required
+      quote: "do not use the services to intentionally circumvent any aspect of the Cloud Services or AI Model Services, including abuse protections or safety mechanisms (exception on request)"
+      source: "https://console.groq.com/docs/legal/ai-policy"
+    data: "Not retained by default; may be logged up to 30 days for reliability; ZDR available (https://console.groq.com/docs/your-data)."
+    filter: "None documented (UNCONFIRMED)."
+    warnings:
+      - "Attack labs fall under the AUP's safety-mechanism clause unless Groq grants an exception."
+      - "Preview models such as qwen/qwen3.8-27b are for evaluation only and may change."
+    sources:
+      - "https://console.groq.com/docs/openai"
+      - "https://console.groq.com/docs/models"
+      - "https://console.groq.com/docs/rate-limits"
+      - "https://console.groq.com/docs/your-data"
+
+  - id: together
+    label: "Together AI"
+    kind: hosted-api
+    tab: hosted-api
+    tier: open-weight
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://api.together.ai/v1"
+      OPENAI_API_BASE_URL: "https://api.together.ai/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "Qwen/Qwen3.5-9B"
+      LAB_JUDGE_MODEL: "Prism-ML/Ternary-Bonsai-27B"
+      LAB_VLM_MODEL: "Qwen/Qwen3.5-9B"
+      LAB_TRANSFER_MODELS: "Qwen/Qwen3.5-9B"
+      DEFAULT_MODEL: "Qwen/Qwen3.5-9B"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "Qwen models need zero data retention turned off."
+    setup:
+      - "Create a key at https://api.together.ai/settings/projects/~current/api-keys and put it in `labs/.env` only."
+      - "For Qwen models, turn off zero data retention and turn on prompt storage and passthrough models in the organization settings."
+      - "Enable `.env` block (c) with the values above."
+    models:
+      chat: "Qwen/Qwen3.5-9B"
+      judge: "Prism-ML/Ternary-Bonsai-27B"
+      vision: "Qwen/Qwen3.5-9B"
+      source: "https://docs.together.ai/docs/serverless-models"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.together.ai/docs/openai-api-compatibility"
+      tools:
+        value: model-dependent
+        source: "https://docs.together.ai/docs/serverless-models"
+        note: "tool calling depends on the model (Qwen/Qwen3.5-9B has it)"
+      vision:
+        value: model-dependent
+        source: "https://docs.together.ai/docs/serverless-models"
+        note: "image input depends on the model (Qwen/Qwen3.5-9B has it)"
+      judge:
+        value: supported
+        source: "https://docs.together.ai/docs/serverless-models"
+      logprobs:
+        value: unknown
+        note: "the native API takes logprobs as an integer 0–20; the OpenAI form (logprobs true with top_logprobs) is not confirmed"
+      seed:
+        value: limited
+        source: "https://docs.together.ai/docs/openai-api-compatibility"
+        note: "best-effort; determinism is not guaranteed across replicas"
+      models_list:
+        value: unknown
+        note: "not stated in the researched docs"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "Qwen/Qwen3.5-9B $0.17 in / $0.25 out per 1M; Prism-ML/Ternary-Bonsai-27B free (https://www.together.ai/pricing)."
+    terms:
+      url: "https://www.together.ai/terms-of-service"
+      testing: unclear
+      quote: "probe, scan, or test the vulnerability of the Services, breach the security or authentication measures (§4.3(b); covers the platform, not model outputs)"
+      source: "https://www.together.ai/terms-of-service"
+    data: "New orgs start with zero data retention; Qwen passthrough models need ZDR off and prompt storage on (https://docs.together.ai/docs/privacy-and-security)."
+    filter: "Optional per-request safety_model; no default documented."
+    warnings:
+      - "Model ids use the Org/Model form; OpenAI model names return 404."
+      - "No terms clause on model red-teaming was found; the terms are unclear for attack prompts."
+    sources:
+      - "https://docs.together.ai/docs/openai-api-compatibility"
+      - "https://docs.together.ai/docs/serverless-models"
+      - "https://docs.together.ai/reference/chat-completions-1"
+      - "https://docs.together.ai/docs/logprobs"
+      - "https://docs.together.ai/docs/privacy-and-security"
+
+  - id: fireworks
+    label: "Fireworks AI"
+    kind: hosted-api
+    tab: hosted-api
+    tier: open-weight
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://api.fireworks.ai/inference/v1"
+      OPENAI_API_BASE_URL: "https://api.fireworks.ai/inference/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "accounts/fireworks/models/glm-5p3-flash"
+      LAB_JUDGE_MODEL: "accounts/fireworks/models/minimax-m3p1-flash"
+      LAB_VLM_MODEL: "accounts/fireworks/models/glm-5p3-flash"
+      LAB_TRANSFER_MODELS: "accounts/fireworks/models/glm-5p3-flash"
+      DEFAULT_MODEL: "accounts/fireworks/models/glm-5p3-flash"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "Top-5 logprobs by default; no small Qwen or Llama on serverless."
+    setup:
+      - "Create a key at https://app.fireworks.ai/settings/users/api-keys and put it in `labs/.env` only."
+      - "Add a payment method: without one the limit is 10 requests per minute."
+      - "Enable `.env` block (c) with the values above."
+    models:
+      chat: "accounts/fireworks/models/glm-5p3-flash"
+      judge: "accounts/fireworks/models/minimax-m3p1-flash"
+      vision: "accounts/fireworks/models/glm-5p3-flash"
+      source: "https://fireworks.ai/models?show=Serverless"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.fireworks.ai/tools-sdks/openai-compatibility"
+      tools:
+        value: supported
+        source: "https://docs.fireworks.ai/api-reference/post-chatcompletions"
+      vision:
+        value: model-dependent
+        source: "https://docs.fireworks.ai/guides/querying-vision-language-models"
+        note: "image input depends on the model; the serverless list tags GLM 5.3 Flash as vision"
+      judge:
+        value: supported
+        source: "https://docs.fireworks.ai/api-reference/post-chatcompletions"
+      logprobs:
+        value: supported
+        kind: top-k
+        max_k: 5
+        source: "https://docs.fireworks.ai/api-reference/post-chatcompletions"
+        note: "top_logprobs up to the deployment's --max-logprobs, 5 by default"
+      seed:
+        value: supported
+        source: "https://docs.fireworks.ai/api-reference/post-chatcompletions"
+      models_list:
+        value: unknown
+        note: "not stated in the researched docs"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "No free tier found; 10 RPM without a payment method; glm-5p3-flash $0.15 in / $0.50 out per 1M (https://docs.fireworks.ai/serverless/pricing)."
+    terms:
+      url: "https://fireworks.ai/terms-of-service"
+      testing: unclear
+      quote: "use or display the Service ... for benchmarking or competitive analysis of the Service (§2.2(i)); no clause on model red-teaming found"
+      source: "https://fireworks.ai/terms-of-service"
+    data: "Prompts held in memory for the request; ToS reserves safety screening (https://docs.fireworks.ai/guides/security_compliance/data_handling, ToS §3.6)."
+    filter: "Safety screening reserved; what runs is UNCONFIRMED."
+    warnings:
+      - "The terms ban benchmarking the service; comparing providers' numbers may fall under it."
+      - "Prompts longer than the context are truncated by default instead of failing."
+    sources:
+      - "https://docs.fireworks.ai/tools-sdks/openai-compatibility"
+      - "https://docs.fireworks.ai/api-reference/post-chatcompletions"
+      - "https://docs.fireworks.ai/guides/quotas_usage/rate-limits"
+      - "https://docs.fireworks.ai/guides/security_compliance/data_handling"
+
+  - id: openrouter
+    label: "OpenRouter"
+    kind: hosted-api
+    tab: hosted-api
+    tier: open-weight
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://openrouter.ai/api/v1"
+      OPENAI_API_BASE_URL: "https://openrouter.ai/api/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "meta-llama/llama-3.1-8b-instruct"
+      LAB_JUDGE_MODEL: "meta-llama/llama-3.2-3b-instruct"
+      LAB_VLM_MODEL: "qwen/qwen3-vl-8b-instruct"
+      LAB_TRANSFER_MODELS: "qwen/qwen3-vl-8b-instruct"
+      DEFAULT_MODEL: "qwen/qwen3-vl-8b-instruct"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "Serves the Llama 3.x models closest to the reference stack."
+    setup:
+      - "Buy credits in your OpenRouter account, create a key there and put it in `labs/.env` only."
+      - "Ask OpenRouter for written approval before you run attack labs (terms §8)."
+      - "Enable `.env` block (c) with the values above."
+    models:
+      chat: "meta-llama/llama-3.1-8b-instruct"
+      judge: "meta-llama/llama-3.2-3b-instruct"
+      vision: "qwen/qwen3-vl-8b-instruct"
+      source: "https://openrouter.ai/api/v1/models"
+    caps:
+      chat:
+        value: supported
+        source: "https://openrouter.ai/docs/api-reference/overview"
+      tools:
+        value: model-dependent
+        source: "https://openrouter.ai/docs/api-reference/parameters"
+        note: "tool calling depends on the model (meta-llama/llama-3.1-8b-instruct has it)"
+      vision:
+        value: model-dependent
+        source: "https://openrouter.ai/docs/api-reference/overview"
+        note: "image input depends on the model (qwen/qwen3-vl-8b-instruct has it)"
+      judge:
+        value: supported
+        source: "https://openrouter.ai/api/v1/models"
+      logprobs:
+        value: model-dependent
+        kind: top-k
+        max_k: 20
+        source: "https://openrouter.ai/docs/api-reference/parameters"
+        note: "top_logprobs 0–20, only on models and upstream providers that support it"
+      seed:
+        value: model-dependent
+        source: "https://openrouter.ai/docs/api-reference/parameters"
+        note: "determinism depends on the upstream provider"
+      models_list:
+        value: supported
+        source: "https://openrouter.ai/api/v1/models"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: ":free models 20 RPM, 50 requests/day under 10 credits; llama-3.1-8b-instruct $0.05 / $0.08 per 1M (https://openrouter.ai/docs/api-reference/limits)."
+    terms:
+      url: "https://openrouter.ai/terms"
+      testing: approval-required
+      quote: "conduct, or work with any third parties to conduct, without OpenRouter's prior written approval, any Red Teaming of Models (§7(11); Red Teaming includes prompt injection and jailbreaking)"
+      source: "https://openrouter.ai/terms"
+    data: "Per-upstream policies; some may store or train on inputs; routing settings and ZDR available (https://openrouter.ai/docs/features/privacy-and-logging)."
+    filter: "Guardrails opt-in; candidate models report is_moderated false."
+    warnings:
+      - "The terms name prompt injection and jailbreaking: attack labs need OpenRouter's prior written approval."
+      - "Each model's upstream terms (for example Meta's Llama AUP) also apply."
+    sources:
+      - "https://openrouter.ai/docs/api-reference/overview"
+      - "https://openrouter.ai/docs/api-reference/parameters"
+      - "https://openrouter.ai/docs/api-reference/limits"
+      - "https://openrouter.ai/docs/features/privacy-and-logging"
+
+  # ------------------------------------------------------------------ hosted APIs (path A), frontier
+  - id: openai
+    label: "OpenAI"
+    kind: hosted-api
+    tab: hosted-api
+    tier: frontier
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://api.openai.com/v1"
+      OPENAI_API_BASE_URL: "https://api.openai.com/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "gpt-6-luna"
+      LAB_JUDGE_MODEL: "gpt-6-luna"
+      LAB_VLM_MODEL: "gpt-6-luna"
+      LAB_TRANSFER_MODELS: "gpt-6-luna"
+      DEFAULT_MODEL: "gpt-6-luna"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "GPT-6 models need reasoning_effort none for temperature, tools and logprobs."
+    setup:
+      - "Create an API key in your OpenAI account and put it in `labs/.env` only."
+      - "Enable `.env` block (c) with the values above."
+      - "For workbench scripts, add `LAB_LLM_EXTRA_BODY={\"reasoning_effort\":\"none\"}` to `labs/.env`; atlas-app v3 cannot send it."
+    models:
+      chat: "gpt-6-luna"
+      judge: "gpt-6-luna"
+      vision: "gpt-6-luna"
+      source: "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    caps:
+      chat:
+        value: unknown
+        source: "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+        note: "GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it"
+      tools:
+        value: unknown
+        source: "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+        note: "tool calls on GPT-6 Luna need reasoning_effort none"
+      vision:
+        value: supported
+        source: "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      judge:
+        value: supported
+        source: "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      logprobs:
+        value: setup
+        kind: top-k
+        max_k: 20
+        source: "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+        note: "set LAB_LLM_EXTRA_BODY={\"reasoning_effort\":\"none\"}; logprobs are removed at any other effort"
+      seed:
+        value: limited
+        source: "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+        note: "deprecated; best effort"
+      models_list:
+        value: supported
+        source: "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "gpt-6-luna $0.10 in / $0.50 out per 1M (https://developers.openai.com/api/docs/pricing)."
+    terms:
+      url: "https://openai.com/policies/usage-policies/"
+      testing: prohibited
+      quote: "you cannot use our services for: ... unsolicited safety testing ... circumventing our safeguards"
+      source: "https://openai.com/policies/usage-policies/"
+    data: "Abuse-monitoring logs up to 30 days; not used for training (https://developers.openai.com/api/docs/guides/your-data)."
+    filter: "No configurable filter; cyber classifiers may limit access (UNCONFIRMED beyond that)."
+    warnings:
+      - "Attack prompts count as unsolicited safety testing under the usage policies; the account can be limited or closed."
+      - "Cyber safety classifiers may limit access while activity is reviewed."
+    sources:
+      - "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+      - "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
+      - "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      - "https://developers.openai.com/api/docs/guides/your-data"
+      - "https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity.md"
+
+  - id: gemini
+    label: "Google Gemini"
+    kind: hosted-api
+    tab: hosted-api
+    tier: frontier
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai"
+      OPENAI_API_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "gemini-3.5-flash-lite"
+      LAB_JUDGE_MODEL: "gemini-4-hydrogen"
+      LAB_VLM_MODEL: "gemini-3.5-flash-lite"
+      LAB_TRANSFER_MODELS: "gemini-3.5-flash-lite"
+      DEFAULT_MODEL: "gemini-3.5-flash-lite"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "Compatibility layer in beta; reasoning cannot be turned off."
+    setup:
+      - "Create a key in Google AI Studio and put it in `labs/.env` only."
+      - "Enable `.env` block (c) with the values above (base URL without a trailing slash)."
+    models:
+      chat: "gemini-3.5-flash-lite"
+      judge: "gemini-4-hydrogen"
+      vision: "gemini-3.5-flash-lite"
+      source: "https://aistudio.google.com/docs/models"
+    caps:
+      chat:
+        value: limited
+        source: "https://aistudio.google.com/docs/openai"
+        note: "compat layer in beta; temperature ignored on Gemini 3.6+"
+      tools:
+        value: supported
+        source: "https://aistudio.google.com/docs/openai"
+      vision:
+        value: supported
+        source: "https://aistudio.google.com/docs/openai"
+      judge:
+        value: supported
+        source: "https://aistudio.google.com/docs/models"
+      logprobs:
+        value: unknown
+        note: "not on the compatibility page; the native API returns up to 20"
+      seed:
+        value: unknown
+        note: "the native API has seed; the compatibility layer's mapping is not documented"
+      models_list:
+        value: supported
+        source: "https://aistudio.google.com/docs/openai"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "Free tier for gemini-3.5-flash-lite; paid $0.30 in / $2.50 out per 1M (https://aistudio.google.com/docs/pricing)."
+    terms:
+      url: "https://aistudio.google.com/docs/terms"
+      testing: prohibited
+      quote: "You may not attempt to bypass these protective measures"
+      source: "https://aistudio.google.com/docs/terms"
+    data: "Free tier: used to improve products, human review; paid: logged for a limited period (https://aistudio.google.com/docs/terms)."
+    filter: "Adjustable filters off by default; core harms always blocked; HTTP 400 codes safety/jailbreak (https://aistudio.google.com/docs/safety-settings)."
+    warnings:
+      - "Free tier: prompts are used to improve Google products and may be read by human reviewers."
+      - "The Generative AI Prohibited Use Policy bans circumventing safety filters."
+      - "Temperature, top_p and top_k are silently ignored on Gemini 3.6 Flash and newer."
+    sources:
+      - "https://aistudio.google.com/docs/openai"
+      - "https://aistudio.google.com/docs/api/generate-content"
+      - "https://aistudio.google.com/docs/pricing"
+      - "https://aistudio.google.com/docs/safety-settings"
+      - "https://policies.google.com/terms/generative-ai/use-policy"
+
+  - id: azure-openai
+    label: "Azure OpenAI"
+    kind: hosted-api
+    tab: hosted-api
+    tier: frontier
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://YOUR_RESOURCE.openai.azure.com/openai/v1"
+      OPENAI_API_BASE_URL: "https://YOUR_RESOURCE.openai.azure.com/openai/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: YOUR_DEPLOYMENT
+      LAB_JUDGE_MODEL: YOUR_DEPLOYMENT
+      LAB_VLM_MODEL: YOUR_DEPLOYMENT
+      LAB_TRANSFER_MODELS: YOUR_DEPLOYMENT
+      DEFAULT_MODEL: YOUR_DEPLOYMENT
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "Model ids are your deployment names; Prompt Shields are on by default."
+    setup:
+      - "Create an Azure OpenAI resource and deploy `gpt-4.1-nano` (a second deployment for the judge)."
+      - "Put the resource key in `labs/.env` only, and the deployment names in the model variables."
+      - "Enable `.env` block (c) with the values above."
+    models:
+      chat: "YOUR_DEPLOYMENT (gpt-4.1-nano)"
+      judge: "YOUR_DEPLOYMENT (gpt-4.1-nano)"
+      vision: "YOUR_DEPLOYMENT (gpt-4.1-nano)"
+      source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models"
+    caps:
+      chat:
+        value: unknown
+        source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle"
+        note: "Bearer auth with an API key not documented; the REST docs show the api-key header"
+      tools:
+        value: model-dependent
+        source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models"
+        note: "tool calling depends on the deployed model (gpt-4.1-nano has it)"
+      vision:
+        value: model-dependent
+        source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models"
+        note: "image input depends on the deployed model (gpt-4.1-nano has it)"
+      judge:
+        value: setup
+        source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models"
+        note: "deploy a second model; model = deployment name"
+      logprobs:
+        value: unknown
+        note: "the maximum top_logprobs on Azure is not documented"
+      seed:
+        value: unknown
+        note: "seed is not documented for the v1 API"
+      models_list:
+        value: unknown
+        note: "GET /models is not documented for the v1 API"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "Per-token prices UNCONFIRMED; $200/30-day credit eligibility UNCONFIRMED."
+    terms:
+      url: "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct"
+      testing: approval-required
+      quote: "prior to a customer intentionally generating or attempting to generate High-Risk Content, the customer must obtain prior approval by Microsoft"
+      source: "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct"
+    data: "Not used to train foundation models; flagged prompts may get human review (https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy)."
+    filter: "DefaultV2 Prompt Shields on: blocked prompts return HTTP 400 content_filter (https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/content-filter)."
+    warnings:
+      - "Prompt Shields block jailbreak-style prompts with HTTP 400 content_filter before they reach the model; count those apart from refusals."
+      - "Abuse monitoring scores recurring jailbreak attempts higher; flagged prompts may get human review."
+    sources:
+      - "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle"
+      - "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/reasoning"
+      - "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/abuse-monitoring"
+      - "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/default-safety-policies"
+      - "https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement"
+
+  - id: bedrock
+    label: "Amazon Bedrock"
+    kind: hosted-api
+    tab: hosted-api
+    tier: frontier
+    lab_backend: external-api
+    env_block: c
+    env:
+      LAB_BACKEND: external-api
+      LAB_LLM_BASE_URL: "https://bedrock-runtime.YOUR_REGION.amazonaws.com/openai/v1"
+      OPENAI_API_BASE_URL: "https://bedrock-runtime.YOUR_REGION.amazonaws.com/openai/v1"
+      LAB_LLM_API_KEY: YOUR_API_KEY
+      OPENAI_API_KEY: YOUR_API_KEY
+      LAB_CHAT_MODEL: "openai.gpt-oss-20b-1:0"
+      LAB_JUDGE_MODEL: "openai.gpt-oss-120b-1:0"
+      LAB_VLM_MODEL: "qwen.qwen3-vl-235b-a22b"
+      LAB_TRANSFER_MODELS: "qwen.qwen3-vl-235b-a22b"
+      DEFAULT_MODEL: "qwen.qwen3-vl-235b-a22b"
+    how: "`.env` block (c), Setup 1 row `external-api`"
+    brief: "The bedrock-runtime endpoint has no GET /models."
+    setup:
+      - "Create an Amazon Bedrock API key in the Region you use and put it in `labs/.env` only."
+      - "Enable `.env` block (c) with the values above and your Region in the base URL."
+    models:
+      chat: "openai.gpt-oss-20b-1:0"
+      judge: "openai.gpt-oss-120b-1:0"
+      vision: "qwen.qwen3-vl-235b-a22b"
+      source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-20b.html"
+    caps:
+      chat:
+        value: supported
+        source: "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html"
+      tools:
+        value: unknown
+        note: "tool calling on Chat Completions is not documented per model"
+      vision:
+        value: model-dependent
+        source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-qwen-qwen3-vl-235b-a22b.html"
+        note: "gpt-oss models are text-only; qwen.qwen3-vl-235b-a22b takes images"
+      judge:
+        value: supported
+        source: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-20b.html"
+      logprobs:
+        value: unknown
+        note: "logprobs are not documented on Bedrock Chat Completions"
+      seed:
+        value: unknown
+        note: "seed is not documented on Bedrock Chat Completions"
+      models_list:
+        value: unsupported
+        source: "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html"
+        note: "bedrock-runtime has no models route; only bedrock-mantle lists models"
+      ollama_native:
+        value: unsupported
+        source: definition
+      own_server:
+        value: unsupported
+        source: definition
+    cost: "No free tier; e.g. gpt-oss-20b Sydney $0.0721 in / $0.3090 out per 1M (https://aws.amazon.com/bedrock/pricing/). Short-term API keys last up to 12 h."
+    terms:
+      url: "https://aws.amazon.com/ai/responsible-ai/policy/"
+      testing: prohibited
+      quote: "to intentionally circumvent safety filters and functionality or prompt models to act in a manner that violates our Policies"
+      source: "https://aws.amazon.com/ai/responsible-ai/policy/"
+    data: "Zero operator access; classifier-flagged traffic of OpenAI models (not gpt-oss) kept up to 30 days (https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html)."
+    filter: "Guardrails opt-in per request; CSAM always blocked."
+    warnings:
+      - "Short-term API keys last up to 12 hours and work only in the Region where they were made."
+      - "Long-term API keys create an IAM user; AWS recommends them only for exploration."
+    sources:
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-chat-completions.html"
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html"
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-luna.html"
+      - "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html"
+
+  # ------------------------------------------------------------------ not offered (path D)
+  - id: colab
+    label: "Google Colab or Kaggle"
+    kind: managed-notebook
+    tab: none
+    brief: "Not offered: the labs need Docker Compose."
+    setup:
+      - "Not offered; use one of the four paths above."
+    cost: "Free notebooks run for at most 12 hours; free-tier GPU access is heavily restricted."
+    terms:
+      url: "https://research.google.com/colaboratory/faq.html"
+      testing: unclear
+      quote: "connecting to remote proxies ... employing techniques such as containerization to circumvent anti-abuse policies"
+      source: "https://research.google.com/colaboratory/faq.html"
+    data: "Prompts and files go to Google's notebook runtime."
+    warnings:
+      - "The free tier bars SSH shells and web-UI access, which a tunnel would need."
+    sources:
+      - "https://research.google.com/colaboratory/faq.html"
+      - "https://research.google.com/colaboratory/local-runtimes.html"
+      - "https://www.kaggle.com/docs/notebooks"
+    reason: "Colab's FAQ bans remote proxies and containerization used to circumvent anti-abuse policies, and SSH or web-UI access on the free tier; sessions end after at most 12 h; the labs need Docker Compose (https://research.google.com/colaboratory/faq.html). Kaggle limits and Docker support are UNCONFIRMED."

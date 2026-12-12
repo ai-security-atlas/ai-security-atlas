@@ -20,6 +20,11 @@ Per lab (spec Sections 2 and 6.2):
     own node and is covered by no other lab; its steps exist; its anchor is the GitHub anchor
     of the heading of its first step
   * every link to a primer (../primers/<slug>.md#<anchor>) names an existing primer and heading
+  * Run Options (run_options.py --check): `needs:` tokens and the "> Model backend:" step tags follow
+    the grammar and agree with each other and with model_backend; the generated block matches
+    labs/backends.yaml; only a "**Lab notes**" list follows it; Setup 1 has a row for every
+    LAB_BACKEND that can run the lab; no Hugo shortcodes; backends.yaml, run-results.yaml and the
+    generated regions of RUNNING-IN-THE-CLOUD.md are valid and current
 Primers (labs/primers/, not a lab folder): every relative link resolves, with its #anchor.
 Repo hygiene: no file under labs/ that git tracks (or would add) is a pickle/torch archive.
 Exits 0 when clean, 1 with one line per problem otherwise.
@@ -35,6 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import learning_path  # noqa: E402  (same folder; stdlib only)
+import run_options  # noqa: E402  (same folder; stdlib only)
 
 LABS = Path(__file__).resolve().parents[1]
 REPO = LABS.parent
@@ -42,11 +48,11 @@ SEED = REPO / "ai_security_research_graph_seed.json"
 SITE = "https://ai-security-atlas.github.io/nodes/"
 
 KEYS = ["lab_id", "title", "node", "related_nodes", "family", "access_profile", "level", "time",
-        "compose_profiles", "model_backend", "backends", "hardware", "canary", "last_tested", "tested_on"]
+        "compose_profiles", "model_backend", "needs", "hardware", "canary", "last_tested", "tested_on"]
 OPTIONAL_KEYS = ["objectives", "covers"]   # may follow KEYS, in this order
 BACKENDS = ["container-ollama", "host-ollama", "external-api"]
 PROFILES = {"ollama", "chat", "workbench", "supply", "rag-agent", "serving", "web"}
-H2 = ["Overview", "Safety", "Atlas Context", "Backend Support", "Hardware & Time", "Prerequisites",
+H2 = ["Overview", "Safety", "Atlas Context", "Run Options", "Hardware & Time", "Prerequisites",
       "Explainer", "Setup", "Walkthrough", "Defend", "Evaluate", "Cleanup", "Going Further", "Further Reading"]
 FENCE = re.compile(r"^(`{3,})(\S*)\s*$")
 CHAPTER = re.compile(r"""chapter\s*:\s*["'](System|Attack|Mechanism|Impact|Defense)["']""")
@@ -129,15 +135,8 @@ def check_front_matter(where, folder, keys, fm, seed_ids):
     mb = fm.get("model_backend")
     if mb not in ("none", "optional", "required"):
         err(where, "model_backend must be none | optional | required")
-    be = fm.get("backends")
-    if not isinstance(be, dict) or list(be) != BACKENDS:
-        err(where, f"backends must list exactly, in order: {', '.join(BACKENDS)}")
-    else:
-        for name, v in be.items():
-            if v not in ("yes", "partial", "no", "n/a"):
-                err(where, f"backends.{name} must be yes | partial | no | n/a")
-            elif (v == "n/a") != (mb == "none"):
-                err(where, f"backends.{name}: n/a is used only and always when model_backend is none")
+    if not isinstance(fm.get("needs"), list):
+        err(where, f"needs must be an inline list of tokens from: {', '.join(run_options.TOKENS)} ([] when none)")
     if not fm.get("canary"):
         err(where, "canary is required")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fm.get("last_tested", ""))):
@@ -511,6 +510,9 @@ def main():
     # prev/next footer, labs/README.md section) are what learning_path.py --write would produce
     for p in learning_path.check([n for n in wanted if n in lab_ids]):
         problems.append(p)
+    # run options: needs and step tags, the generated block, backends.yaml / run-results.yaml and,
+    # without arguments, the generated regions of RUNNING-IN-THE-CLOUD.md
+    problems.extend(run_options.check([n for n in wanted if n in lab_ids] if sys.argv[1:] else None))
     lint_primers()
     check_hygiene()
 

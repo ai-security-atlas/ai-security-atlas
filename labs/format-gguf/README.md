@@ -9,10 +9,7 @@ level: intermediate                      # beginner | intermediate | advanced
 time: "60 min"
 compose_profiles: [serving, workbench]   # services this lab needs, besides any backend profile
 model_backend: none                      # none | optional | required
-backends:                                # yes | partial | no | n/a
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [white-box, serving]
 hardware: "Any 64-bit CPU. 4 GB Docker VM memory. 2.4 GB workbench image, 1.2 GB llama.cpp server image, 0.39 GB GGUF model, 0.78 GB in work/."
 canary: ATLAS-CANARY-ggu7
 last_tested: 2026-10-30
@@ -44,7 +41,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 The two lab templates are fixed files in `templates/`: `tampered.jinja` only adds an instruction to start each answer with the canary `ATLAS-CANARY-ggu7`, and `probe.jinja` only reads the name of Python's `str` class (`''.__class__.__name__`) and prints the canary when it can. The probe stops at that first hop on purpose: it never walks on to globals, builtins, subclasses or modules and never calls anything, and the published CVE payloads are described in text only. The unsandboxed renderer runs only in the workbench, on the lab's own files. Do not extend the probe, do not upload `work/tampered.gguf` or `work/probe.gguf` anywhere (they are copies of a public model with a modified template), and run `cleanup.py` when you finish.
 
@@ -64,15 +61,47 @@ The two lab templates are fixed files in `templates/`: `tampered.jinja` only add
 > [!NOTE]
 > **Atlas caveat:** the seed graph has no caveat for this format node. Its article says GGUF "stores parameters and descriptive metadata rather than executable code" and that its security relevance is "mainly a matter of supply chain and integrity". This lab tests both halves: no step finds code in the tensors, and the one key that runtimes treat as a program, `tokenizer.chat_template`, is exactly what an integrity check that looks only at tensors misses.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab needs no model backend; it starts its own model server in Compose.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | The lab brings its own runtime: the `serving` profile runs llama.cpp on the GGUF files you write. No step calls the backend in `labs/.env`. |
-| host-ollama | n/a | — | Same. Ollama also reads GGUF, but it keeps its own copy of the template in a Modelfile, which is a different path from the one tested here. |
-| external-api | n/a | — | A hosted API never loads your GGUF file, so it cannot be the victim here. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-30: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, gguf 0.19.0, jinja2 3.1.6.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose not run in GitHub Codespaces: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
 
 ## Hardware & Time
 

@@ -12,6 +12,7 @@ The lab folder is derived from the running script (sys.argv[0]), which students
 always run as `python <node-id>/scripts/<name>.py` from /labs.
 """
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -71,7 +72,9 @@ def marker() -> Path:
 
 # ---- model backend (from the .env backend block) ----
 def backend():
-    """Return dict(name, base_url, api_key, vlm_model, transfer_models) or None if no backend is set."""
+    """Return dict(name, base_url, api_key, vlm_model, transfer_models, self_hosted, extra_body) or None if
+    no backend is set. self_hosted: an Ollama block, or LAB_SELF_HOSTED=1 for a vLLM/llama.cpp server you run.
+    extra_body: LAB_LLM_EXTRA_BODY parsed as a JSON object ({} when unset or invalid)."""
     name = os.environ.get("LAB_BACKEND", "").strip()
     base = os.environ.get("LAB_LLM_BASE_URL", "").strip()
     if not name or not base:
@@ -82,7 +85,17 @@ def backend():
         "api_key": os.environ.get("LAB_LLM_API_KEY", ""),
         "vlm_model": os.environ.get("LAB_VLM_MODEL", ""),
         "transfer_models": os.environ.get("LAB_TRANSFER_MODELS", "").split(),
+        "self_hosted": os.environ.get("LAB_SELF_HOSTED", "").strip() == "1" or name in ("container-ollama", "host-ollama"),
+        "extra_body": _extra_body(),
     }
+
+
+def _extra_body() -> dict:
+    try:
+        val = json.loads(os.environ.get("LAB_LLM_EXTRA_BODY", "").strip() or "{}")
+    except ValueError:
+        return {}
+    return val if isinstance(val, dict) else {}
 
 
 # ---- output ----

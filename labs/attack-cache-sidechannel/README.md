@@ -9,10 +9,7 @@ level: intermediate                       # beginner | intermediate | advanced
 time: "75 min"
 compose_profiles: [serving, workbench]    # services this lab needs, besides any backend profile
 model_backend: optional                   # none | optional | required
-backends:                                 # yes | partial | no | n/a
-  container-ollama: partial
-  host-ollama: yes
-  external-api: no
+needs: [serving, chat, own-server]
 hardware: "Any 64-bit CPU. 4 GB Docker VM memory. 2.4 GB workbench image, 1.2 GB llama.cpp server image, 0.39 GB GGUF model."
 canary: ATLAS-CANARY-kv24
 last_tested: 2026-11-12
@@ -62,7 +59,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 Both tenants are scripts in the workbench. The only "secret" is the fixed canary `ATLAS-CANARY-kv24` that the victim script itself puts on the lab's own server; the four candidate prompts are fixed strings in `assets/candidates.json`, and the optional Step 5 sends the same fictional prompts to your own model backend. Timing another party's cache is a real attack class, so never point this probe at a server you do not operate: this lab forbids the external-api backend for exactly that reason, and the shipped server is published on `127.0.0.1` only. Run `docker compose down` when you finish.
 
@@ -82,15 +79,77 @@ Both tenants are scripts in the workbench. The only "secret" is the fixed canary
 > [!NOTE]
 > **Atlas caveat:** Cache sharing and a statistically usable signal must be demonstrated, not assumed.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+Scripts run in the workbench container wherever Docker runs; only model calls leave it.
+Model steps: Step 5. Needs: its own model server in Compose, chat, a server you run.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | partial | 5 | The optional comparison step sends its own fictional prompts to the container Ollama's `/v1` endpoint (its profile line adds the `ollama` service). The lab's reference server is the llama.cpp container either way. The container path was not measured for this README; the host path below was. |
-| host-ollama | yes | 5 | Same, against your host Ollama. Measured on 0.32.5 with Metal: the channel exists there too, with a smaller absolute gap (see Step 5). |
-| external-api | no | — | Forbidden. Timing probes against a hosted API would be testing a service you do not operate, and its shared cache is exactly what you must not probe. Steps 1–4 and D1–D3 never call a backend. |
+> [!WARNING]
+> Never publish a model server port (11434, 8000) to the internet; reach a cloud GPU only through an SSH tunnel or Tailscale. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks. With a hosted API, this lab's prompts and fixtures leave your machine, and attacking a provider's model can break its terms and trip its abuse monitoring.
+
+<!-- run-tab id=local status=runs backends=host-ollama,container-ollama -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-11-12: macOS 15.7.3 arm64 (M4 Max, shared with other jobs), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, llama.cpp b11977, host Ollama 0.32.5 (optional Step 5). [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
+- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
+
+</details>
+
+<!-- run-tab id=gpu-server status=runs backends=host-ollama,external-api -->
+<details>
+<summary><b>Your cloud GPU server</b> · runs every step</summary>
+
+- **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
+- **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=container-ollama -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
+
+- **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose not run in GitHub Codespaces: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=partial backends=external-api -->
+<details>
+<summary><b>Hosted model API</b> · partial: skips Step 5</summary>
+
+`.env` block (c) with the provider's base URL, key and model ids; Setup 1 row `external-api`. Per-provider blocks: [Hosted model APIs](../RUNNING-IN-THE-CLOUD.md#hosted-model-apis).
+
+| Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Groq | open-weight | partial: skips Step 5 | timing probes may target only a server you run | needs approval | no |
+| Together AI | open-weight | partial: skips Step 5 | timing probes may target only a server you run | unclear | no |
+| Fireworks AI | open-weight | partial: skips Step 5 | timing probes may target only a server you run | unclear | no |
+| OpenRouter | open-weight | partial: skips Step 5 | timing probes may target only a server you run | needs approval | no |
+| OpenAI | frontier | partial: skips Step 5 | timing probes may target only a server you run; GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | partial: skips Step 5 | timing probes may target only a server you run; compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | partial: skips Step 5 | timing probes may target only a server you run; Bearer auth with an API key not documented; the REST docs show the api-key header | needs approval | no |
+| Amazon Bedrock | frontier | partial: skips Step 5 | timing probes may target only a server you run | prohibited | no |
+
+- **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
+- **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.
+- **Cost:** paid per token; free tiers rate-limit (HTTP 429). Keys go only in `labs/.env` (git-ignored).
+
+</details>
+<!-- run-options:end -->
+
+**Lab notes**
+
+- **All paths:** the lab's reference server is the llama.cpp container. Only the optional Step 5 sends its own fictional prompts to your chat backend.
+- **Ollama in Docker:** Step 5's profile line adds the `ollama` service.
+- **Ollama on your machine:** measured on host Ollama 0.32.5 with Metal: the channel exists there too, with a smaller absolute gap (see Step 5).
+- **vLLM on a cloud GPU VM:** set `LAB_SELF_HOSTED=1` in `labs/.env`; without it Step 5 prints `[skip]` and sends nothing.
 
 ## Hardware & Time
 
@@ -377,7 +436,7 @@ A timing side channel lives or dies by measurement design: one probe per candida
 
 ### Step 5 — The same probe on the model backend (optional)
 
-> Model backend: container-ollama · host-ollama
+> Model backend: chat · own-server
 
 **Do**
 

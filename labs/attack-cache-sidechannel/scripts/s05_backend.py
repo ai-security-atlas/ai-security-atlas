@@ -18,6 +18,10 @@ if not b:
     print("[skip] no model backend configured (LAB_BACKEND/LAB_LLM_BASE_URL unset); "
           "the reference llama.cpp server of Steps 1-4 is this lab's subject")
     raise SystemExit(0)
+if not b["self_hosted"]:
+    print("[skip] Step 5 sends timing probes; point it only at a server you run "
+          "(LAB_SELF_HOSTED=1 for your own vLLM/llama.cpp)")
+    raise SystemExit(0)
 model = __import__("os").environ.get("LAB_CHAT_MODEL", "qwen2.5:3b")
 print(f"[note] probing model backend {b['name']} at {b['base_url']} (model {model}); "
       f"this step sends its own fictional prompts there and nothing else")

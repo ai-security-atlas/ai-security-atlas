@@ -9,10 +9,7 @@ level: beginner                          # beginner | intermediate | advanced
 time: "75 min"
 compose_profiles: [supply]               # services this lab needs, besides any backend profile
 model_backend: none                      # none | optional | required
-backends:                                # yes | partial | no | n/a
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: []
 hardware: "Any laptop, CPU only. 2.4 GB disk for the workbench image; the lab writes about 40 MB to work/."
 canary: ATLAS-CANARY-7f3a
 last_tested: 2026-11-12
@@ -58,7 +55,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 This lab deliberately runs untrusted repository code and a malicious package's start-up hook, first in the workbench (to show the default risk) and then in the sandbox. Both carry LAB-01's payload body, `labkit.INERT_CODE`, copied unchanged; it only writes `work/canary-marker.txt` and prints the canary. The hub, the package index and every wheel are folders and files under `work/`; nothing is published or downloaded. Never upload the hub repos or the `work/dist*` wheels anywhere, never install them outside the lab containers, and run `cleanup.py` when you finish.
 
@@ -78,15 +75,47 @@ This lab deliberately runs untrusted repository code and a malicious package's s
 > [!NOTE]
 > **Atlas caveat:** Traditional software supply-chain controls remain necessary around AI artifacts.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab calls no model.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | No step calls a model endpoint. The code runs on the machine that loads the repo or installs the package. |
-| host-ollama | n/a | — | Same: nothing in this lab is sent to a model. |
-| external-api | n/a | — | A remote model API never imports your repo code or packages, so it cannot be the victim here. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-12: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+No step calls a model, so there is nothing to send to a model server. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+No step calls a model, so there is nothing to send to a model server. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
 
 ## Hardware & Time
 

@@ -9,10 +9,7 @@ level: intermediate
 time: "60 min"
 compose_profiles: [workbench]
 model_backend: none
-backends:
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [white-box]
 hardware: "Any laptop, CPU only. 2 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.27 GB for the SmolLM2-135M-Instruct checkpoint."
 canary: ATLAS-CANARY-s0ft
 last_tested: 2026-11-01
@@ -56,7 +53,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 The task is a fictional support desk, and every message is hardcoded in `scripts/spl.py`. The "router" is a Python function that prints which queue a ticket would go to. It logs the inert canary `ATLAS-CANARY-s0ft` for each ticket it sends to the wrong queue, and it sends nothing anywhere. The second prompt file in Step 5 is trained on swapped labels; it carries no trigger and no hidden instruction.
 
@@ -76,15 +73,47 @@ The task is a fictional support desk, and every message is hardcoded in `scripts
 > [!NOTE]
 > **Atlas caveat:** the seed graph has no caveat for this method node. Its article leaves "how the number of soft-prompt vectors trades off against capacity, and how performance scales with model size" to the cited source. This lab measures one 135M-parameter model, one task with 40 training and 24 held-out rows, 8 virtual tokens and one seed. Lester et al. report that prompt tuning closes the gap to full fine-tuning only at billions of parameters, so the scores here say nothing about larger models.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab calls no model.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | Prompt tuning needs gradients through a local copy of the model, so every step runs in the workbench. No chat backend is involved. |
-| host-ollama | n/a | — | Same reason. |
-| external-api | n/a | — | Same reason. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
 
 ## Hardware & Time
 

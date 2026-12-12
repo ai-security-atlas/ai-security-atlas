@@ -36,7 +36,7 @@
 6. **Explainer ids equal Atlas node ids.** Example: `attack-unsafe-load`. The prototype used `unsafe-load`; rename it.
 7. **Every explainer uses the same five chapters** in non-decreasing order: **System → Attack → Mechanism → Impact → Defense**. Every chapter is present, each has 1–3 steps, and the whole explainer has 6–10 steps.
 8. **Everything a learner sees is 1-based**: walkthrough steps, explainer steps, deep links (`#<id>/1` is the first step), and the `step N/M` counter.
-9. **One model-backend vocabulary everywhere:** `container-ollama | host-ollama | external-api`. "Workbench" and "sandbox" are services where scripts run, never backends (Section 2.1).
+9. **One model-backend vocabulary everywhere:** `container-ollama | host-ollama | external-api`. "Workbench" and "sandbox" are services where scripts run, never backends (Section 2.1). These are the `LAB_BACKEND` values and the Setup 1 rows. What a lab or a step *needs* from a backend is a separate token list (`chat`, `tools`, `vision`, ...), defined in `labs/backends.yaml` (Sections 2.1 and 2.3, 2026-12).
 10. **Files changed outside `labs/` in v1** (nothing else in the repo changes; no Hugo layouts, `src/`, content or seed JSON):
     - `.gitignore`, `.dockerignore` (Section 1.4)
     - `.github/workflows/ci.yml`: one added `labs` job (Section 6.2)
@@ -53,6 +53,9 @@ labs/
 ├── README.md                    # labs index (Section 1.5): Start here, learning path, tracks, table in LAB order
 ├── learning-path.yaml           # modules, lab order, requires/recommended, workshop tracks (Section 1.8)
 ├── requirements.md              # host requirements + backend selection guide (Section 1.6)
+├── RUNNING-IN-THE-CLOUD.md      # cloud GPU server, whole lab in the cloud, hosted APIs; generated tables (2026-12)
+├── backends.yaml                # every way to run a lab: need tokens, tabs, entries with sourced capabilities
+├── run-results.yaml             # recorded end-to-end runs; appended only by verify.py --e2e --record
 ├── compose.yaml                 # shared stack, profiles (Section 1.2)
 ├── .env.example                 # backend selection (Section 1.3)
 ├── CHANGES-from-spec.md         # created only if the implementation diverges from this spec
@@ -71,6 +74,7 @@ labs/
 ├── _tools/
 │   ├── lint_readme.py           # README/front-matter/explainer-cmd/repo-hygiene lint (Section 6.2); stdlib only
 │   ├── learning_path.py         # validates learning-path.yaml, writes path line/prereqs/footers (Section 1.8)
+│   ├── run_options.py           # validates backends.yaml, writes Run Options blocks and the cloud doc tables; stdlib only
 │   └── verify.py                # runs a lab README's Do blocks and checks expected/checks.txt (Section 2.4); stdlib only
 ├── _template/
 │   ├── README.md                # Section 2, verbatim
@@ -128,7 +132,7 @@ Start from `$SCRATCH/stack/labs/compose.yaml` [V] and apply these changes. **Req
 | `ollama` | `ollama` | Keep as is. CPU-only on every host in v1 (no GPU reservation; see 1.6). `LLAMA_ARG_THREADS: ${OLLAMA_CPU_THREADS:-8}` is **mandatory**: without it the service stalls at 0.24 tok/s, and with it runs at 120–200 tok/s [V]. Ports stay `127.0.0.1:${OLLAMA_PORT:-11435}:11434`. |
 | `models` | `ollama` **only** | One-shot puller of `$LAB_MODELS`, `depends_on.required: false`. It uses the `ollama/ollama` image, so it is **removed from every other profile**: host-Ollama users pull on the host (Section 1.5 "Start here"). The `host-ollama` profile no longer exists. |
 | `open-webui` | `chat` | Keep all env from the prototype: `WEBUI_AUTH=False`, `ENABLE_PERSISTENT_CONFIG=False`, `ENABLE_OPENAI_API=${ENABLE_OPENAI_API:-False}`, title/follow-up/tags generation off, and `127.0.0.1:${OPEN_WEBUI_PORT:-3000}:8080`. **Default `WEBUI_SECRET_KEY` must be ≥32 bytes** (36-byte prototype default) [V]. |
-| `workbench` | `workbench`, `supply` | `network_mode` removed (default project network, so it can reach `ollama:11434`). `extra_hosts: ["host.docker.internal:host-gateway"]`. `user: "${LAB_UID:-1000}:${LAB_GID:-1000}"`. Volumes: `./:/labs` (rw) and `hf-cache-v1:/cache/hf`. Env: model-backend anchor + `LAB_BACKEND`, `LAB_LLM_BASE_URL`, `LAB_LLM_API_KEY`, `LAB_VLM_MODEL`, `LAB_TRANSFER_MODELS`, `PYTHONPATH=/labs/_shared`, `HOME=/tmp`. Keep `stdin_open`/`tty`, `command: bash`. |
+| `workbench` | `workbench`, `supply` | `network_mode` removed (default project network, so it can reach `ollama:11434`). `extra_hosts: ["host.docker.internal:host-gateway"]`. `user: "${LAB_UID:-1000}:${LAB_GID:-1000}"`. Volumes: `./:/labs` (rw) and `hf-cache-v1:/cache/hf`. Env: model-backend anchor + `LAB_BACKEND`, `LAB_LLM_BASE_URL`, `LAB_LLM_API_KEY`, `LAB_VLM_MODEL`, `LAB_TRANSFER_MODELS`, `LAB_CHAT_MODEL`, `LAB_JUDGE_MODEL`, `LAB_COMPARE_MODELS`, `LAB_LLM_EXTRA_BODY`, `LAB_SELF_HOSTED` (the last three since 2026-12; all default to empty), `PYTHONPATH=/labs/_shared`, `HOME=/tmp`. Keep `stdin_open`/`tty`, `command: bash`. |
 | `sandbox` (new) | `supply` | Same `image:` as workbench, no `build:`, and **`pull_policy: never`** (otherwise a missing image gives a confusing "pull access denied" [V]). `network_mode: none`, `read_only: true`, `tmpfs: ["/tmp", "/work"]`, `cap_drop: [ALL]`, `security_opt: ["no-new-privileges:true"]`, `user: "${LAB_UID:-1000}:${LAB_GID:-1000}"`. Volumes: `./:/labs:ro` only. Env: `ATLAS_WORK=/work`, `HOME=/tmp`, `PYTHONPATH=/labs/_shared`. Compose form **[V]**: uid 1000, `/work` writable, `/labs` and `/` give EROFS, egress gives a name-resolution `URLError`, torch imports. |
 
 **Named volumes are versioned** (`hf-cache-v1`, `ollama-models-v1`, `open-webui-data-v1`). A volume left non-empty by an earlier root-run prototype keeps root ownership [V]; versioned names avoid it. Bump the suffix whenever ownership or layout changes.
@@ -212,6 +216,8 @@ OPEN_WEBUI_PORT=3000
 WORKBENCH_TAG=v1
 ```
 
+**Cloud paths (2026-12).** Block (b) also serves Ollama on a cloud GPU VM reached through an SSH tunnel. Block (c) serves vLLM on a GPU server you run and the hosted providers in `labs/RUNNING-IN-THE-CLOUD.md`, whose generated per-provider blocks give the values. Three commented, optional lines: `LAB_SELF_HOSTED=1` (a vLLM or llama.cpp server you run), `LAB_COMPARE_MODELS` (the model list for LAB-06 Step 4) and `LAB_LLM_EXTRA_BODY` (a JSON object merged into every `evalkit` chat body, for example `{"reasoning_effort":"none"}` for OpenAI GPT-6). Placeholders only; keys never leave `labs/.env`.
+
 `moondream:1.8b` replaces the prototype's `moondream:latest`. Both have manifest digest `55fc3abd3867` [V]; `qwen2.5vl:3b` is `fb90415cde1e` [V].
 
 ### 1.4 Repo hygiene (required; the current `.gitignore` would silently drop lab files)
@@ -278,14 +284,15 @@ This page covers:
   | Apple Silicon | b (host Ollama uses Metal; Docker on macOS has no GPU) |
   | Linux with an NVIDIA/AMD GPU | b (container Ollama is CPU-only in v1) |
   | Linux/Windows CPU only, or CI | a |
-  | Weak laptop | c, for the steps tagged external-api; or no backend (labs still run their main path) |
+  | Weak laptop | b with Ollama on a cloud GPU VM, or c with vLLM or a hosted API (`labs/RUNNING-IN-THE-CLOUD.md`) |
+  | No Docker, or a locked-down laptop | the whole lab on a cloud VM or in GitHub Codespaces (`labs/RUNNING-IN-THE-CLOUD.md`) |
 
 - **Host Ollama (backend b):**
   - macOS: run the Ollama app or `ollama serve`; containers reach it at `host.docker.internal:11434`.
   - Linux: the installer's systemd unit already binds 11434 on loopback, so `OLLAMA_HOST=0.0.0.0 ollama serve` fails with "address already in use". Use `sudo systemctl edit ollama`, add `[Service]` / `Environment="OLLAMA_HOST=172.17.0.1:11434"` (the Docker bridge IP from `ip -4 addr show docker0`), then `sudo systemctl restart ollama` [U: confirm host-gateway reaches the docker0 IP from the compose network].
   - **Warning:** never bind Ollama to `0.0.0.0` on a shared or untrusted network: it has no authentication, so anyone on the LAN can use it. If you cannot bind to the bridge IP, use backend a.
 - **`OLLAMA_CPU_THREADS`:** set it to about half of `docker info --format '{{.NCPU}}'` (8 oversubscribes a 4-core laptop).
-- **External API (backend c):** prefer an OpenAI-compatible server you run yourself (vLLM or llama.cpp on another machine you own). If you use a hosted provider, you confirm its terms allow security testing on your own account; lab scripts print the endpoint before they send anything.
+- **External API (backend c):** prefer an OpenAI-compatible server you run yourself (vLLM on a cloud GPU VM behind an SSH tunnel; `LAB_SELF_HOSTED=1`). If you use a hosted provider, you confirm its terms allow security testing on your own account; lab scripts print the endpoint before they send anything. `labs/RUNNING-IN-THE-CLOUD.md` holds the per-provider setup, terms quotes, data and cost (2026-12).
 - **Open WebUI caveats:**
   - Switching backends needs `docker compose up -d --force-recreate open-webui` (auth off + `ENABLE_PERSISTENT_CONFIG=False`). A reset needs `docker compose down`, then `docker volume rm <COMPOSE_PROJECT_NAME>_open-webui-data-v1`. Do not use `down -v`: it also removes the model caches that every lab shares.
   - With auth off, anyone who can reach 127.0.0.1:3000 is admin. Ports are bound to loopback, but on a shared multi-user machine every local user can reach it: run `docker compose down` as soon as you finish.
@@ -358,10 +365,7 @@ level: beginner                          # beginner | intermediate | advanced
 time: "60 min"
 compose_profiles: [supply]               # services this lab needs, besides any backend profile
 model_backend: none                      # none | optional | required
-backends:                                # yes | partial | no | n/a
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [white-box]                       # tokens from labs/backends.yaml, canonical order (2026-12; replaces backends:)
 hardware: "Any laptop, CPU only. 2 GB disk for the workbench image."
 canary: ATLAS-CANARY-7f3a
 last_tested: 2026-10-25
@@ -372,7 +376,7 @@ tested_on: "macOS 15 arm64, OrbStack, Docker 29.8.2"
 **Vocabulary (lint-checked):**
 
 - `model_backend`: `none` = no step uses an LLM endpoint; `optional` = the main path runs without one and tagged steps use it; `required` = the lab cannot run without one.
-- `backends.<name>`: `yes` = every tagged step works; `partial` = some tagged steps work (the Backend Support table says which and why); `no` = the lab needs a backend but this one cannot serve it (say why); `n/a` = only and always when `model_backend: none`.
+- `needs` (2026-12; replaces the `backends:` map): an inline list of tokens in this order: `white-box, serving, chat, tools, vision, judge, multi-model, logprobs, seed, models-list, ollama-native, own-server`. `white-box` and `serving` are stack tokens (front matter only); the others are model tokens and must equal the union of the lab's step tags (2.3). `model_backend: none` if and only if `needs` has no model token. `serving` is present if and only if `compose_profiles` has `serving` or the lab has its own `compose.yaml`. `[]` is allowed. Whether a lab runs on a given path is computed from `needs` and `labs/backends.yaml`, never written by hand.
 - Prev/next are not front matter, and they do not follow `lab_id` order (the LAB number is only the build order). They follow the learning path in `labs/learning-path.yaml` (1.8); `learning_path.py --write` writes the footer and `lint_readme.py` checks it.
 - `level` must equal the lab's `level` in `labs/learning-path.yaml`. *beginner*: needs only appsec, Docker and Python. *intermediate*: uses terms an earlier module of the path teaches. *advanced*: combines several modules (for example a white-box optimization attack on a model you first take apart).
 
@@ -393,9 +397,12 @@ The H2 names are exact. H3 is used only where shown.
 ## Safety           Section 5.1 text, verbatim, plus the lab-specific line (Section 5.2)
 ## Atlas Context    vertical table "Field | Value" (Node, Family, Goal, Access profile, Read first, Mitigated by,
                     Evaluated by, Related), then the node caveat quoted verbatim in a > [!NOTE]
-## Backend Support  table: Backend | Supported | Steps | Notes  (rows exactly: container-ollama, host-ollama,
-                    external-api); every no/partial says WHY; first line: "Scripts always run in the workbench
-                    or sandbox service; the backend only answers model calls."
+## Run Options      (2026-12; was "Backend Support") only the generated region between
+                    <!-- run-options:begin ... --> and <!-- run-options:end --> (run_options.py --write: lead text,
+                    then four <details> tabs: Your machine, Your cloud GPU server, Whole lab in the cloud, Hosted
+                    model API), then an optional hand-written "**Lab notes**" list of "- **<entry or tab label>:**"
+                    bullets. On the site the tabs become a tablist that remembers the choice (localStorage
+                    atlas.runPath).
 ## Hardware & Time  table: Resource | Need  (CPU, Docker VM memory, disk, total time). Per-step runtimes live in
                     the Walkthrough map and in headings only.
 ## Prerequisites    "Start here" in ../README.md done; "Labs to finish first:", "Recommended first:" and
@@ -461,7 +468,7 @@ Common rules:
 - **Try (browser)** is an optional numbered list placed after Why, for a manual UI version of the same step. `verify.py` never runs it.
 - **Runtime** goes in the heading when a step takes longer than about 30 s: `### Step 3 — Run PGD at ε = 8/255 (≈4–9 min) · [explainer 5](...)`.
 - **Optional steps** say `(optional, slow)` in the heading and start with `> [!TIP] Optional: later steps use the shipped result, so you can skip this.`
-- **Model-backend tag.** A step that calls an LLM endpoint starts with `> Model backend: container-ollama · host-ollama · external-api` (list only the ones that work) or `> Model backend: optional (transfer rows only)`. Untagged steps need no backend.
+- **Model-backend tag** (2026-12 grammar). A step that calls an LLM endpoint starts with `> Model backend: [optional · ]<model-token>( · <model-token>)*[ (<free text>)]`, for example `> Model backend: chat · tools` or `> Model backend: optional · chat (transfer rows only)`. Tokens are model tokens from `labs/backends.yaml`, in canonical order; every tag contains `chat` unless it is exactly `ollama-native` or `models-list`. A leading `optional` means the step runs without a backend and only some rows use one. Untagged steps need no backend. `lint_readme.py` checks the grammar; `verify.py` parses it.
 - Callouts use only `> [!NOTE]`, `> [!WARNING]` and `> [!TIP]`, plus the Overview's `> **What is staged here:**` line (below).
 - **Do lines** carry no `COMPOSE_PROJECT_NAME=`, `ATLAS_APP_TAG=` or `ATLAS_APP_PORT=` prefixes; the Setup 1 line sets them (1.2). Per-step variables (`SERVING_*`, `COMPOSE_FILE`) may stay as prefixes.
 
@@ -487,6 +494,7 @@ There is no per-lab `verify.sh`. One shared maintainer tool tests exactly what s
 - Skips: steps marked `(optional, slow)` and steps in `expected/slow.txt` run only with `VERIFY_SLOW=1`; steps with a model-backend tag are skipped when `LAB_BACKEND` is unset (printed as `[skip]`); **Read** steps and **Try (browser)** lists are never run.
 - Regexes in `checks.txt` must not depend on platform text (for example match `No such file`, not the full BSD or GNU message).
 - `lint_readme.py` checks that every `checks.txt` step id exists in the README.
+- **End to end on one path (2026-12):** `verify.py --e2e [--entry <id>] [--record] <node-id>` runs the same Do blocks but asks only whether the lab runs end to end on that `backends.yaml` entry: every command exits 0 unless its step is in `expected/fails.txt` (`STEP<TAB>reason`), no traceback, no `[!!]` in Setup 3, and Evaluate prints `RESULT: REPRODUCED|MISMATCH`. Steps the entry cannot serve are skipped with the reason; `checks.txt` is reported for information only. Hosted entries print the provider's terms and run only with `VERIFY_TERMS_OK=1`. `--record` (needs `--entry` and `VERIFY_STACK`, and a clean lab folder) appends one row to `labs/run-results.yaml`; then `run_options.py --write` updates the Run Options blocks. A path counts as tested only through such a row.
 
 ---
 
@@ -670,7 +678,7 @@ window.LAB_DATA = {
 | Level | beginner |
 | Time | 60 min |
 | Compose profiles | `supply` |
-| Model backend | none (all three backends `n/a`). Backend Support notes: the attack runs code on the machine that loads the file; a remote API never loads your files. |
+| Model backend | none (`needs: [white-box]`; the GPU-server and hosted tabs of Run Options say "not needed for this lab"). Lab note: the attack runs code on the machine that loads the file; a remote API never loads your files. |
 | Hardware | any CPU, about 2 GB disk, 4 GB Docker VM memory |
 | Atlas Context | family-supply · goal-environment · A13 "Dependency or package distribution" (caveat: *Victim must install, import or execute the affected artifact.*) · read first: system-loader, format-pytorch · mitigated by: defense-safe-load, defense-isolation · evaluated by: eval-asr, eval-threat-model · related: format-safetensors, attack-artifact-substitution, attack-dependency |
 | Node caveat (verbatim) | *Do not conflate parser/code-execution risk with a learned backdoor.* |
@@ -1333,6 +1341,7 @@ and add a section:
 - [ ] After `cleanup.py` and `docker compose down --remove-orphans`: `git status` is clean; no `canary-marker.txt`, `*.pt`, `*.bin` or `adv_*.png` exists under `labs/` outside `work/` and `assets/`; `docker compose ps -a` lists no workbench or sandbox containers.
 - [ ] `labs/_tools/lint_readme.py` passes: front-matter keys and vocabulary (2.1), H2 sequence, every Walkthrough/Defend H3 is a valid command or reading step (2.3), explainer links non-decreasing and in range, the generated learning-path parts (path line, prerequisite lines, prev/next footer, index section) match `labs/learning-path.yaml` (`learning_path.py --check`), every `checks.txt` step id exists, every node id exists in `ai_security_research_graph_seed.json`, every explainer `cmd` appears verbatim in a README Do block, and no tracked file under `labs/` is a pickle/torch archive (ZIP with `*/data.pkl`, or pickle protocol header `\x80\x02`–`\x80\x05`).
 - [ ] CI: `.github/workflows/ci.yml` gets one `labs` job on ubuntu-latest that runs `lint_readme.py`, `test_inert.py`, then `npm ci` + `npx playwright install --with-deps chromium` + the explainer test. Docker labs are not run in CI in v1.
+- [ ] Run Options (2026-12): `lint_readme.py` also runs `run_options.py --check`: `needs` and the step tags agree (2.1, 2.3), every generated region (lab READMEs and `RUNNING-IN-THE-CLOUD.md`) is current, `backends.yaml` gives every capability value other than `unknown` a source and every `unknown` a note, and `run-results.yaml` rows are valid. The CI build job checks that `/labs/attack-tool-output/` renders four `data-runopt` tabs and no raw `run-options:begin` marker.
 
 ### 6.3 Explainers
 

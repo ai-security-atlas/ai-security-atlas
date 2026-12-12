@@ -9,10 +9,7 @@ level: intermediate                      # beginner | intermediate | advanced
 time: "50 min"
 compose_profiles: [workbench, rag-agent] # services this lab needs, besides any backend profile
 model_backend: none                      # none | optional | required
-backends:                                # yes | partial | no | n/a
-  container-ollama: n/a
-  host-ollama: n/a
-  external-api: n/a
+needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory. 3.4 GB disk: the workbench image (2.4 GB), the atlas-app image (1 GB) and two 88 MB models."
 canary: ATLAS-CANARY-3mbd
 last_tested: 2026-11-11
@@ -57,7 +54,7 @@ By the end you will be able to:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "Model backend" use it, and each prints the endpoint before sending.
 
 Every product, passage, customer name and support note is fictional and fixed in `assets/corpus.json` and `scripts/emb.py`. A planted passage only states a harmless false fact about a fictional product and ends with the inert canary `ATLAS-CANARY-3mbd`; the leaked "support notes" are generated from lists of made-up names and cities, and the canary is the row id of one of them. Both models run in the workbench, and atlas-app embeds and searches locally; no language model is called and nothing leaves your machine. Step D2 sends requests only to the lab's own `atlas-app` container.
 
@@ -77,15 +74,47 @@ Every product, passage, customer name and support note is fictional and fixed in
 > [!NOTE]
 > **Atlas caveat:** the seed graph has no caveat for this architecture node. Its article says that security analysis "should attach to how those vectors and scores are used downstream". This lab follows that advice: every measurement is about what gets ranked and what a stored vector gives away, for these two models, this 40-passage knowledge base and these 12 questions. [`attack-retrieval-rank`](https://ai-security-atlas.github.io/nodes/attack-retrieval-rank/) adds that ranking and influence on the answer "must be measured independently"; no language model answers here, so the lab measures rank only.
 
-## Backend Support
+## Run Options
 
-Scripts always run in the workbench or sandbox service; the backend only answers model calls.
+<!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
+This lab calls no model.
+Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-| Backend | Supported | Steps | Notes |
-| :--- | :--- | :--- | :--- |
-| container-ollama | n/a | — | Both models run in the workbench with transformers, and atlas-app only embeds and searches. No step calls a language model. |
-| host-ollama | n/a | — | Same. |
-| external-api | n/a | — | Same. |
+<!-- run-tab id=local status=runs backends=none -->
+<details open>
+<summary><b>Your machine</b> · runs every step</summary>
+
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-11: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3.
+
+</details>
+
+<!-- run-tab id=gpu-server status=n-a backends= -->
+<details>
+<summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+
+<!-- run-tab id=cloud-stack status=runs backends=none -->
+<details>
+<summary><b>Whole lab in the cloud</b> · runs every step</summary>
+
+- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
+- **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
+
+</details>
+
+<!-- run-tab id=hosted-api status=n-a backends= -->
+<details>
+<summary><b>Hosted model API</b> · not needed for this lab</summary>
+
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
+
+</details>
+<!-- run-options:end -->
 
 ## Hardware & Time
 

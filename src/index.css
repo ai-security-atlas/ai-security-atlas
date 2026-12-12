@@ -407,6 +407,27 @@ a.landing__all { display: inline-block; margin-top: 1rem; font-family: var(--mon
   height: 2px; background: var(--theme-action); }
 .tab__n { font-family: var(--mono); font-size: 0.66rem; color: var(--theme-muted); margin-left: 0.3rem; }
 
+/* Run Options on lab pages (layouts/shortcodes/run-tab*.html). Without JS each path is a <details> block;
+   layouts/partials/run-tabs.html turns them into a tablist whose choice persists across labs. */
+.runopts { margin: 1rem 0 1.4rem; }
+.runopts__tabs { display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; border-bottom: 1px solid var(--hair); }
+.runopts__tab { position: relative; padding: 0.55rem 0.1rem; font-size: 0.85rem; font-weight: 550;
+  color: var(--theme-muted); background: none; border: 0; cursor: pointer; text-align: left; }
+.runopts__tab:hover { color: var(--theme-ink); }
+.runopts__tab[aria-selected="true"] { color: var(--theme-ink); }
+.runopts__tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; background: var(--theme-action); }
+.runopts__tab:focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 2px; }
+.runopts__verdict { display: block; font-family: var(--mono); font-size: 0.68rem; font-weight: 400;
+  color: var(--theme-muted); }
+.runopts__panel { padding-top: 0.9rem; }
+.runopt--n-a .runopts__verdict, .runopts__panel.runopt--n-a { color: var(--theme-muted); }
+.runopt { border: 1px solid var(--hair); border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; }
+.runopt > summary { cursor: pointer; font-weight: 600; }
+.runopts__panel.runopt { border: 0; border-radius: 0; padding: 0.9rem 0 0; margin: 0; }
+tr.is-runpath td { background: var(--wash-2); }
+@media print { .runopts__panel[hidden] { display: block; } .runopts__tabs { display: none; } }
+
 /* Relationship groups */
 .rel { margin-bottom: 1.7rem; }
 .rel__head { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.7rem; }

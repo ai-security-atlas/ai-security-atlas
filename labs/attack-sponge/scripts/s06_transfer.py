@@ -40,6 +40,8 @@ rows.append({"model": "smollm2-360m", "note": "local weights", "clean_out": cl2[
 
 b = labkit.backend()
 chat = os.environ.get("LAB_CHAT_MODEL", "").strip() or (b or {}).get("vlm_model", "")
+if b and chat and not os.environ.get("LAB_CHAT_MODEL", "").strip():
+    print(f"[note] LAB_CHAT_MODEL unset; using LAB_VLM_MODEL {chat}")
 if not b:
     print("[skip] transfer (no model backend): the API row needs a chat endpoint you chose")
 else:

@@ -1,0 +1,2 @@
+# Steps whose non-zero exit is part of the lesson (STEP<TAB>reason). verify.py --e2e reads this file.
+D1	the second command pins style-b, whose weight hash does not match, so d1_pin_adapter.py exits 1 before loading

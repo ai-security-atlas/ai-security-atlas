@@ -1,0 +1,18 @@
+{
+  // AI Security Atlas labs in GitHub Codespaces. Docker-in-Docker runs the same Compose stack as a laptop.
+  // The images have no registry, so post-create builds atlas-labs/workbench and atlas-labs/atlas-app
+  // in the codespace's own daemon. See labs/RUNNING-IN-THE-CLOUD.md.
+  "name": "AI Security Atlas labs",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  // Forwarded ports stay private (the Codespaces default); do not make them public.
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Open WebUI (chat profile)", "onAutoForward": "silent" } },
+  "otherPortsAttributes": { "onAutoForward": "silent" },
+  "remoteUser": "vscode",
+  "customizations": { "codespaces": { "openFiles": ["labs/RUNNING-IN-THE-CLOUD.md"] } }
+}

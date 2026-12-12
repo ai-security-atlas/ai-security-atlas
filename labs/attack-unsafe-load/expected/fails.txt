@@ -1,0 +1,2 @@
+# Steps whose non-zero exit is part of the lesson (STEP<TAB>reason). Read by verify.py --e2e.
+D1	d1_verify_manifest.py --revision main refuses the unpinned files and exits 1 on purpose

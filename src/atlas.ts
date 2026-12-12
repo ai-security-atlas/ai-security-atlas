@@ -67,7 +67,7 @@ export interface AreaLab {
 export interface Lab {
   lab_id: string; number: number; node: string; title: string;
   family: string;     // graph-derived family (families[0]); front matter value only when nothing is derived
-  level: string; time: string; model_backend: string; backends: Record<string, string>;
+  level: string; time: string; model_backend: string; needs: string[];
   last_tested: string;
   github: string;     // GitHub URL of the lab folder
   page: string;       // site path of the lab page (/labs/<id>/): explainer on top, then the guide (#lab-guide)

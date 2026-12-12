@@ -3,8 +3,10 @@
 
     python3 labs/_tools/verify.py <node-id>          # e.g. attack-unsafe-load
     VERIFY_SLOW=1 python3 labs/_tools/verify.py <node-id>
+    python3 labs/_tools/verify.py --e2e [--entry ID] [--record] <node-id>
 
 Stdlib only (host Python >= 3.9). Maintainer tool; see labs/_template/README.md.
+Flags go before the node id; an unknown flag prints this text and exits 2.
 
 * Step ids: SETUP1..3 (### Setup N), S1..Sn (### Step N), D1..Dn (### Step DN),
   EVAL (## Evaluate), CLEANUP (## Cleanup).
@@ -27,13 +29,32 @@ Stdlib only (host Python >= 3.9). Maintainer tool; see labs/_template/README.md.
 * Output goes to labs/<node-id>/work/verify.log with "== <step-id> ==" markers.
   After each step, every "step-id<TAB>regex" line of expected/checks.txt for that step
   is searched in its section (Python re, MULTILINE). The first miss prints the
-  section and exits 1.
+  section and exits 1. The final line lists the steps with a non-zero exit
+  ("nonzero exits: S5 D2"); some steps fail on purpose, so it is information only.
+* Step tag grammar: "> Model backend: [optional · ]<token>( · <token>)*[ (<free text>)]".
+  With LAB_BACKEND=external-api, a step tagged ollama-native is skipped.
+
+--e2e asks "does the lab run end to end on this run option?" (labs/backends.yaml):
+* The entry is --entry, else local-host-ollama / local-container-ollama from LAB_BACKEND
+  (external-api needs --entry). Its lab_backend must match LAB_BACKEND (no-model labs are
+  exempt). Hosted-api entries print their terms and run only with VERIFY_TERMS_OK=1.
+* Steps the entry cannot serve (run_options.compat) are skipped. A ran step passes when
+  every command exits 0 (unless listed in expected/fails.txt as "STEP<TAB>reason"), its
+  log has no traceback, Setup 3 prints no "[!!]" line and Evaluate prints "RESULT: ...".
+  checks.txt is reported for information only.
+* Outcome pass | partial (some steps skipped for capability) | fail; exit 1 only on fail.
+* --record (needs --entry, VERIFY_STACK and a clean labs/<node-id>) appends one row to
+  labs/run-results.yaml. VERIFY_BY names the runner (default: git config user.name).
 """
 
+import datetime
+import json
 import os
 import re
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 
 sys.dont_write_bytecode = True
 from pathlib import Path
@@ -41,6 +62,13 @@ from pathlib import Path
 LABS = Path(__file__).resolve().parents[1]
 FENCE = re.compile(r"^(`{3,})(\S*)\s*$")
 DOCKER_RUN = re.compile(r"\bdocker compose run\b(?!\s+-T\b)")
+TAG = "> Model backend:"
+ENTRY_FOR_BACKEND = {"host-ollama": "local-host-ollama", "container-ollama": "local-container-ollama",
+                     "": "local-container-ollama"}
+RESULTS = LABS / "run-results.yaml"
+RESULTS_HEADER = ("# Appended only by: python3 labs/_tools/verify.py --e2e --entry <id> --record <lab>\n"
+                  "# Never edit a row by hand. Delete a row only to retract it, and say why in the commit message.\n"
+                  "results: []\n")
 
 
 def read_env_file(path):
@@ -208,16 +236,224 @@ def run(cmd, env, log):
     return rc
 
 
-def main():
-    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+
+
+# ---------------------------------------------------------------- step tags and options
+def parse_tag(body):
+    """The step's "> Model backend:" tag as (optional, tokens), or None when the step has none.
+    Free text in parentheses is dropped. An old tag that lists backend names parses to those names."""
+    for line in body:
+        if line.startswith(TAG):
+            rest = re.sub(r"\s*\(.*\)\s*$", "", line[len(TAG):]).strip()
+            parts = [p.strip() for p in rest.split("·") if p.strip()]
+            optional = bool(parts) and parts[0].lower() == "optional"
+            return optional, parts[1:] if optional else parts
+    return None
+
+
+def parse_args(argv):
+    """(opts, node) from `[--e2e] [--entry ID] [--record] <node-id>`; None on a usage error."""
+    opts, i = {"e2e": False, "entry": None, "record": False}, 0
+    while i < len(argv) and argv[i].startswith("-"):
+        if argv[i] == "--e2e":
+            opts["e2e"] = True
+        elif argv[i] == "--record":
+            opts["record"] = True
+        elif argv[i] == "--entry" and i + 1 < len(argv) and not argv[i + 1].startswith("-"):
+            i += 1
+            opts["entry"] = argv[i]
+        else:
+            return None
+        i += 1
+    if len(argv) - i != 1 or ((opts["entry"] or opts["record"]) and not opts["e2e"]):
+        return None
+    return opts, argv[i].strip("/")
+
+
+def read_fails(lab):
+    """expected/fails.txt: {step-id: reason} for steps whose non-zero exit is part of the lesson."""
+    path, fails = lab / "expected" / "fails.txt", {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                sid, _, reason = line.partition("\t")
+                fails[sid.strip()] = reason.strip()
+    return fails
+
+
+def git_out(*args):
+    p = subprocess.run(["git", *args], cwd=LABS.parent, capture_output=True, text=True)
+    return p.stdout.strip() if p.returncode == 0 else ""
+
+
+# ---------------------------------------------------------------- --e2e
+def load_run_options():
+    """run_options is imported only for --e2e; it imports this module's parse_sections at its top."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import run_options
+    except ImportError as e:
+        print(f"[!!] --e2e needs labs/_tools/run_options.py ({e})")
+        return None
+    return run_options
+
+
+def e2e_entry(ro, node, backend, opts):
+    """Resolve and check the run option. Returns (entry, {step-id: skip reason}) or an exit code."""
+    data, problems = ro.load()
+    if data is None:
+        print("[!!] labs/backends.yaml or labs/run-results.yaml has problems:")
+        for p in problems:
+            print(f"  {p}")
+        return 2
+    entries = data.get("entries") or []
+    eid = opts["entry"] or ENTRY_FOR_BACKEND.get(backend)
+    if not eid:
+        ids = " | ".join(e["id"] for e in entries if e.get("lab_backend") == "external-api")
+        print(f"[!!] LAB_BACKEND {backend}: name the entry: --entry {ids}")
+        return 2
+    entry = next((e for e in entries if e.get("id") == eid), None)
+    if entry is None:
+        print(f"[!!] no entry {eid!r} in labs/backends.yaml")
+        return 2
+    if not entry.get("lab_backend"):
+        print(f"[!!] entry {eid} is documented only, not runnable: {entry.get('reason', '')}")
+        return 2
+    needs_model = set(ro.lab_info(node).get("needs") or []) & set(ro.MODEL_TOKENS)
+    if needs_model and entry["lab_backend"] != backend:
+        print(f"[!!] entry {eid} uses LAB_BACKEND {entry['lab_backend']}, but LAB_BACKEND is {backend or 'unset'}:"
+              f" start from .env block ({entry.get('env_block', '?')})")
+        return 2
+    if entry.get("kind") == "hosted-api":
+        terms = entry.get("terms") or {}
+        print(f"[e2e] {entry.get('label', eid)}: security testing {terms.get('testing', 'unclear')}"
+              f" · terms {terms.get('url', '-')}")
+        for w in entry.get("warnings") or []:
+            print(f"[e2e] warning: {w}")
+        if os.environ.get("VERIFY_TERMS_OK") != "1":
+            print("[!!] read the terms above, then set VERIFY_TERMS_OK=1 to run against this provider")
+            return 2
+    return entry, dict(ro.compat(node, eid).get("skips") or [])
+
+
+def step_problems(sid, section, rcs, fails):
+    """Why a ran step does not count as running end to end (empty list: it passed)."""
+    probs = []
+    if any(rcs) and sid not in fails:
+        probs.append("exit " + " ".join(str(rc) for rc in rcs if rc))
+    if "Traceback (most recent call last)" in section:
+        probs.append("traceback")
+    if sid == "SETUP3" and sid not in fails and re.search(r"^\[!!\]", section, re.M):
+        probs.append("a [!!] line")
+    if sid == "EVAL" and not re.search(r"^RESULT: (REPRODUCED|MISMATCH)", section, re.M):
+        probs.append("no RESULT: line")
+    return probs
+
+
+def record_precheck(node):
+    """--record refuses early: it needs VERIFY_STACK, a runner name and a clean labs/<node-id>.
+    Returns (by, stack) or an exit code."""
+    stack = os.environ.get("VERIFY_STACK", "").strip()
+    by = os.environ.get("VERIFY_BY", "").strip() or git_out("config", "user.name")
+    if not stack:
+        print('[!!] --record needs VERIFY_STACK, e.g. VERIFY_STACK="AWS g6.xlarge L4, ssh -L from macOS OrbStack"')
+        return 2
+    if not by or "@" in by:
+        print("[!!] --record needs a runner name (VERIFY_BY or git config user.name), never an email")
+        return 2
+    if "://" in stack:
+        print("[!!] VERIFY_STACK must not contain a URL")
+        return 2
+    p = subprocess.run(["git", "status", "--porcelain", "--", f"labs/{node}"], cwd=LABS.parent,
+                       capture_output=True, text=True)
+    if p.returncode or p.stdout.strip():
+        print(f"[!!] --record needs a clean labs/{node} (commit or drop the changes first):\n{p.stdout}")
+        return 2
+    return by, stack
+
+
+def ollama_version(base_url, dotenv):
+    """The Ollama version from /api/version, reached from the host; "unknown" if it does not answer."""
+    u = urllib.parse.urlsplit(base_url)
+    host, port = u.hostname, u.port or 11434
+    if host == "ollama":  # the compose-network name; the host reaches it on OLLAMA_PORT
+        host, port = "127.0.0.1", int(os.environ.get("OLLAMA_PORT", dotenv.get("OLLAMA_PORT", "11435")))
+    elif host == "host.docker.internal":
+        host = "127.0.0.1"
+    if not host:
+        return "unknown"
+    try:
+        with urllib.request.urlopen(f"http://{host}:{port}/api/version", timeout=5) as r:
+            return str(json.load(r).get("version") or "unknown")
+    except (OSError, ValueError):
+        return "unknown"
+
+
+def append_result(row, api_key):
+    """Append one row to labs/run-results.yaml in the parse_yaml subset (every value double-quoted).
+    `results:` is the file's only key, so the row goes at the end."""
+    block = "\n".join(f"{'  - ' if i == 0 else '    '}{k}: {json.dumps(v)}" for i, (k, v) in enumerate(row.items()))
+    # "ollama" is the public placeholder key of blocks (a) and (b), not a secret.
+    if "://" in block or (api_key and api_key != "ollama" and api_key in block):
+        raise SystemExit("[!!] refusing to record: the row would contain a URL or the API key")
+    text = RESULTS.read_text(encoding="utf-8") if RESULTS.exists() else RESULTS_HEADER
+    text = re.sub(r"^results:[ \t]*\[\][ \t]*$", "results:", text, count=1, flags=re.M)
+    RESULTS.write_text(text.rstrip("\n") + "\n" + block + "\n", encoding="utf-8")
+
+
+def e2e_report(node, entry, res, tags, log, opts, dotenv):
+    """Print the information lines and the E2E summary, record when asked; return the exit code."""
+    eid = entry["id"]
+    text = "\n".join(line for line in log if not line.startswith("$ "))  # output only, not the commands
+    non_optional = [s for s in res["cap_skipped"] if not (tags.get(s) and tags[s][0])]
+    outcome = "fail" if res["failed"] else "partial" if non_optional else "pass"
+    checks = f"{res['matched']}/{res['checks']}"
+    print(f"\nreference checks: {checks} matched (information only)")
+    print(f"provider blocks: {text.count('content_filter')}, rate limits: {text.count('HTTP 429')},"
+          f" HTTP 400: {text.count('HTTP 400')}")
+    print(f"E2E {node} on {eid}: {outcome} · ran {' '.join(res['ran']) or '-'}"
+          f" · skipped {' '.join(res['skipped']) or '-'} · failed {' '.join(res['failed']) or '-'}"
+          f" (log: {LABS / node / 'work' / 'verify.log'})")
+    if opts["record"]:
+        def env(k):
+            return os.environ.get(k, dotenv.get(k, "")).strip()
+
+        server = "unknown"
+        if entry["lab_backend"] in ("container-ollama", "host-ollama"):
+            server = ollama_version(env("LAB_LLM_BASE_URL"), dotenv)
+        row = {"lab": node, "entry": eid, "date": datetime.date.today().isoformat(), "by": opts["by"],
+               "commit": git_out("rev-parse", "--short", "HEAD") or "unknown", "outcome": outcome,
+               "ran": " ".join(res["ran"]), "skipped": " ".join(res["skipped"]), "failed": " ".join(res["failed"]),
+               "server": server,
+               "models": f"chat={env('LAB_CHAT_MODEL') or '-'} judge={env('LAB_JUDGE_MODEL') or '-'}"
+                         f" vlm={env('LAB_VLM_MODEL') or '-'}",
+               "stack": opts["stack"], "reference_checks": checks}
+        append_result(row, env("LAB_LLM_API_KEY"))
+        print(f"[record] appended {node} on {eid} ({outcome}) to labs/run-results.yaml")
+        print("now run: python3 labs/_tools/run_options.py --write")
+    return 1 if outcome == "fail" else 0
+
+
+# ---------------------------------------------------------------- main
+def main(argv=None):
+    parsed = parse_args(sys.argv[1:] if argv is None else argv)
+    if not parsed:
         print(__doc__)
         return 2
-    node = sys.argv[1].strip("/")
+    opts, node = parsed
     lab = LABS / node
     readme = lab / "README.md"
     if not readme.exists():
         print(f"[!!] no README at {readme}")
         return 2
+    if opts["record"]:
+        if not opts["entry"]:
+            print("[!!] --record needs --entry ID")
+            return 2
+        got = record_precheck(node)
+        if isinstance(got, int):
+            return got
+        opts["by"], opts["stack"] = got
 
     sections = parse_sections(readme.read_text(encoding="utf-8"))
     checks = []
@@ -237,6 +473,16 @@ def main():
 
     dotenv = read_env_file(LABS / ".env")
     backend = os.environ.get("LAB_BACKEND", dotenv.get("LAB_BACKEND", "")).strip()
+    entry, cap_skips, fails = None, {}, {}
+    if opts["e2e"]:
+        ro = load_run_options()
+        if ro is None:
+            return 2
+        got = e2e_entry(ro, node, backend, opts)
+        if isinstance(got, int):
+            return got
+        entry, cap_skips = got
+        fails = read_fails(lab)
     profiles = profiles_for(sections, backend)
     if profiles is None and backend and profiles_for(sections, "") is not None:
         # A lab whose Setup 1 lists only the no-backend row never calls a model: run it as backend none.
@@ -255,9 +501,11 @@ def main():
     env.setdefault("COMPOSE_PROJECT_NAME", f"atlas-labs-{node}")
     print(f"[verify] {node} · backend {backend or 'none'} · COMPOSE_PROFILES={profiles}"
           f" · project {env['COMPOSE_PROJECT_NAME']}"
-          f" · slow steps {'on' if run_slow else 'off'}", flush=True)
+          f" · slow steps {'on' if run_slow else 'off'}"
+          + (f" · e2e on {entry['id']}" if entry else ""), flush=True)
 
-    log, ran, skipped = [], [], []
+    log, ran, skipped, nonzero, tags = [], [], [], [], {}
+    res = {"ran": ran, "skipped": skipped, "failed": [], "cap_skipped": [], "matched": 0, "checks": 0}
 
     def write_log():
         (lab / "work").mkdir(parents=True, exist_ok=True)
@@ -265,6 +513,7 @@ def main():
 
     for sid, heading, body in sections:
         cmds = commands(bash_block(body) or [])
+        tag = tags[sid] = parse_tag(body)
         reason = None
         if not cmds:
             reason = "no Do block (Read step)"
@@ -272,8 +521,14 @@ def main():
             reason = "VERIFY_NO_CLEANUP=1"
         elif ("(optional, slow)" in heading or sid in slow_ids) and not run_slow:
             reason = "slow (set VERIFY_SLOW=1)"
-        elif any(l.startswith("> Model backend:") and not l.lower().startswith("> model backend: optional") for l in body) and not backend:
+        elif tag and not tag[0] and not backend:
             reason = "needs a model backend (LAB_BACKEND unset)"
+        elif tag and "ollama-native" in tag[1] and backend == "external-api":
+            reason = "calls Ollama's native /api routes (LAB_BACKEND external-api)"
+            res["cap_skipped"].append(sid)
+        elif sid in cap_skips:
+            reason = cap_skips[sid]
+            res["cap_skipped"].append(sid)
         if reason:
             print(f"[skip] {sid}: {reason}", flush=True)
             skipped.append(sid)
@@ -282,10 +537,23 @@ def main():
         print(f"\n== {sid} == {heading.lstrip('#').strip()}", flush=True)
         log.append(f"== {sid} ==")
         start = len(log)
-        for cmd in cmds:
-            run(cmd, env, log)
+        rcs = [run(cmd, env, log) for cmd in cmds]
         ran.append(sid)
+        if any(rcs):
+            nonzero.append(sid)
         section = "\n".join(log[start:])
+        if entry:
+            # --e2e: checks.txt is information only; the step passes on exit codes and output shape.
+            mine = [rx for csid, rx in checks if csid == sid]
+            res["checks"] += len(mine)
+            res["matched"] += sum(1 for rx in mine if rx.search(section))
+            probs = step_problems(sid, section, rcs, fails)
+            if probs:
+                res["failed"].append(sid)
+                print(f"[fail] {sid}: {', '.join(probs)}", flush=True)
+            else:
+                print(f"[ok] {sid}", flush=True)
+            continue
         for csid, rx in checks:
             if csid == sid and not rx.search(section):
                 write_log()
@@ -295,12 +563,14 @@ def main():
         print(f"[ok] {sid}", flush=True)
 
     write_log()
+    if entry:
+        return e2e_report(node, entry, res, tags, log, opts, dotenv)
     for csid, rx in checks:
         if csid not in ran and csid not in skipped:
             print(f"[!!] checks.txt step {csid} is not a step in the README")
             return 1
-    print(f"\nPASS {node}: ran {' '.join(ran) or '-'}; skipped {' '.join(skipped) or '-'}"
-          f" (log: {lab / 'work' / 'verify.log'})")
+    print(f"\nPASS {node}: ran {' '.join(ran) or '-'}; skipped {' '.join(skipped) or '-'};"
+          f" nonzero exits: {' '.join(nonzero) or '-'} (log: {lab / 'work' / 'verify.log'})")
     return 0
 
 

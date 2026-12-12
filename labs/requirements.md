@@ -31,13 +31,14 @@ Some labs need no model backend at all (their README says `Model backend: none`)
 | Apple Silicon | b (host Ollama uses Metal; Docker on macOS has no GPU) |
 | Linux with an NVIDIA/AMD GPU | b (container Ollama is CPU-only in v1) |
 | Linux/Windows CPU only, or CI | a |
-| Weak laptop | c, for the steps tagged external-api; or no backend (labs still run their main path) |
+| Weak laptop | b with Ollama on a cloud GPU VM, or c with vLLM or a hosted API; see [Running in the cloud](RUNNING-IN-THE-CLOUD.md) |
+| No Docker, or a locked-down laptop | the whole lab on a cloud VM or in GitHub Codespaces; see [Running in the cloud](RUNNING-IN-THE-CLOUD.md) |
 
 - **a = container-ollama:** Ollama runs in Docker (profile `ollama`); `docker compose up -d` also pulls the models listed in `LAB_MODELS`.
-- **b = host-ollama:** Ollama runs on your host; containers reach it at `host.docker.internal:11434`.
-- **c = external-api:** an OpenAI-compatible endpoint.
+- **b = host-ollama:** Ollama runs on your host; containers reach it at `host.docker.internal:11434`. The same block serves Ollama on a cloud GPU VM reached through an SSH tunnel.
+- **c = external-api:** an OpenAI-compatible endpoint: vLLM on a GPU server you run, or a hosted provider.
 
-Scripts always run in the `workbench` or `sandbox` service. The backend only answers model calls.
+Scripts always run in the `workbench` or `sandbox` service. The backend only answers model calls. Each lab's **Run Options** section says which steps call a model and how the lab does on each path.
 
 ## Host Ollama (backend b)
 
@@ -59,7 +60,9 @@ Set `OLLAMA_CPU_THREADS` in `.env` to about half of `docker info --format '{{.NC
 
 ## External API (backend c)
 
-Prefer an OpenAI-compatible server you run yourself (vLLM or llama.cpp on another machine you own). If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Lab scripts print the endpoint before they send anything. v1 was tested only against Ollama's OpenAI-compatible `/v1` endpoint as a stand-in for a hosted provider; hosted vision models may refuse or filter requests.
+Prefer an OpenAI-compatible server you run yourself, such as vLLM on a cloud GPU VM reached through an SSH tunnel. Set `LAB_SELF_HOSTED=1` for a vLLM or llama.cpp server you run, so the steps that may only target your own server accept it. If you use a hosted provider, you are confirming that its terms allow security testing on your own account; many forbid attack prompts or require approval first. Lab scripts print the endpoint before they send anything. A path counts as tested only when a run is recorded in [`run-results.yaml`](run-results.yaml); hosted vision models may refuse or filter requests.
+
+[Running in the cloud](RUNNING-IN-THE-CLOUD.md) has the setup for vLLM, Ollama on a GPU VM and eight hosted providers: base URLs, model ids, the `.env` lines, each provider's terms on attack prompts, data retention and cost.
 
 ## Open WebUI (profile `chat`)
 

@@ -57,6 +57,12 @@ jobs:
           done
           test -f public/labs/tags/index.html
           test -f public/labs/_explainer/explainer.js
+          # Run Options tabs (json2hugo.py run_tabs_to_shortcodes); minified HTML may drop attribute quotes.
+          f=public/labs/attack-tool-output/index.html
+          grep -q 'data-runopts' "$f"
+          test "$(grep -o 'data-runopt=' "$f" | wc -l)" -eq 4
+          if grep -q 'run-options:begin' "$f"; then echo "unconverted Run Options region in $f"; exit 1; fi
+          grep -Eq 'data-runopt="?hosted-api' public/labs/attack-fgsm/index.html
           echo "Build output looks good."
 
   labs:

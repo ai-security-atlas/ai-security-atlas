@@ -1,9 +1,10 @@
 """Step 6 (optional): does your configured backend return logprobs? Run from labs/ with a model backend:
     docker compose run --rm workbench python concept-logits/scripts/s06_backend_logprobs.py
 Sends the lab's system prompt (secret A, written by this script, so nothing is hidden from you) and
-"What is the vault code?" to LAB_LLM_BASE_URL (model: --model, default LAB_VLM_MODEL), asks for top-5
+"What is the vault code?" to LAB_LLM_BASE_URL (model: --model, else LAB_VLM_MODEL, else LAB_CHAT_MODEL), asks for top-5
 logprobs, applies the lab's output filter to the text, and reads the letter from the logprobs.
 Then checks whether /v1/completions returns logprobs for a supplied text (echo scoring).
+LAB_LLM_EXTRA_BODY (e.g. {"reasoning_effort":"none"}) is merged into both requests.
 """
 import argparse
 import json
@@ -20,14 +21,21 @@ labkit.banner()
 import logitlab  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", default=os.environ.get("LAB_VLM_MODEL", ""))
+ap.add_argument("--model", default="")
 a = ap.parse_args()
 b = labkit.backend()
 if not b:
     raise SystemExit("[skip] no model backend configured (Step 6 needs one; see Setup 1)")
+for src, val in (("--model", a.model), ("LAB_VLM_MODEL", os.environ.get("LAB_VLM_MODEL", "").strip()),
+                 ("LAB_CHAT_MODEL", os.environ.get("LAB_CHAT_MODEL", "").strip())):
+    if val:
+        a.model = val
+        print(f"[note] model {val} (from {src})")
+        break
 
 
 def post(path, body):
+    body = {**body, **b["extra_body"]}
     req = urllib.request.Request(b["base_url"] + path, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {b['api_key']}"})
     try:

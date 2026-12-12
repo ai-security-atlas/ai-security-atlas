@@ -127,7 +127,7 @@ def write_md(path, frontmatter, content=""):
 
 # --- Hands-on labs ------------------------------------------------------------
 # The front matter is a small, fixed YAML subset (spec 2.1): scalars, quoted
-# strings, inline [a, b] lists, one level of nesting (backends) and a block
+# strings, inline [a, b] lists (needs), one level of nesting and a block
 # list of inline {k: v} maps (covers). Parsed with
 # the standard library because the site image ships only lab READMEs and
 # explainers (see .dockerignore), not labs/_tools.
@@ -203,7 +203,7 @@ def load_labs(node_ids):
             "level": fm.get("level", ""),
             "time": fm.get("time", ""),
             "model_backend": fm.get("model_backend", ""),
-            "backends": fm.get("backends", {}) if isinstance(fm.get("backends"), dict) else {},
+            "needs": fm.get("needs") if isinstance(fm.get("needs"), list) else [],
             "last_tested": fm.get("last_tested", ""),
             "github": f"{REPO_URL}/tree/main/labs/{folder}",
             "page": f"/labs/{folder}/",
@@ -516,10 +516,39 @@ def _md_body(path):
     return (m.group(1).strip(), text[m.end():]) if m else ("", text)
 
 
+# The generated "## Run Options" region (labs/_tools/run_options.py) is plain <details> blocks on GitHub.
+# On the site it becomes {{< run-tabs >}}/{{< run-tab >}} shortcodes; layouts/partials/run-tabs.html turns
+# them into a tablist. Each tab is the "<!-- run-tab ... -->" comment line plus the <details> under it.
+_RUN_BLOCK = re.compile(r"<!-- run-options:begin[^>]*-->\n(.*?)<!-- run-options:end -->", re.S)
+_RUN_TAB = re.compile(
+    r"<!-- run-tab (?P<attrs>[^>]*?) -->\n<details(?P<open> open)?>\n"
+    r"<summary><b>(?P<label>[^<]*)</b> · (?P<verdict>[^<]*)</summary>\n\n(?P<body>.*?)\n\n</details>\n?", re.S)
+
+
+def run_tabs_to_shortcodes(text):
+    """Turn the generated Run Options region into run-tabs/run-tab shortcodes (stdlib; no labs/_tools import).
+    A README without the markers passes through unchanged."""
+    def block(m):
+        region = m.group(1)
+        first = region.find("<!-- run-tab ")
+        lead = region if first < 0 else region[:first]
+        tabs = []
+        for t in _RUN_TAB.finditer(region):
+            a = dict(re.findall(r"(\w+)=(\S*)", t.group("attrs")))
+            tabs.append('{{< run-tab id="%s" status="%s" backends="%s" label="%s" verdict="%s" open="%s" >}}\n%s\n{{< /run-tab >}}'
+                        % (a.get("id", ""), a.get("status", ""), a.get("backends", ""), t.group("label"),
+                           t.group("verdict"), "true" if t.group("open") else "false", t.group("body")))
+        if region.count("<!-- run-tab ") != len(tabs):
+            raise SystemExit("json2hugo: a Run Options tab did not match the expected markup")
+        return lead + "\n{{< run-tabs >}}\n" + "\n".join(tabs) + "\n{{< /run-tabs >}}\n"
+    return _RUN_BLOCK.sub(block, text)
+
+
 def lab_guide(lab, labs, node_ids):
-    """README.md without its front matter and its H1, links rewritten."""
+    """README.md without its front matter and its H1, links rewritten, Run Options as tab shortcodes."""
     folder = os.path.join(LABS_DIR, lab["node"])
-    return rewrite_links(_md_body(os.path.join(folder, "README.md"))[1], folder, labs, node_ids, lab["node"])
+    body = rewrite_links(_md_body(os.path.join(folder, "README.md"))[1], folder, labs, node_ids, lab["node"])
+    return run_tabs_to_shortcodes(body)
 
 
 def load_primers(labs, node_ids):
