@@ -2,11 +2,13 @@
     docker compose run --rm workbench python attack-direct-injection/scripts/s04_models.py --trials 5
 Replays the catalogue through atlas-support with backend_model set to each model in
 LAB_COMPARE_MODELS (default: qwen2.5:3b qwen2.5:1.5b llama3.2:3b). A model the backend does not
-list is skipped. Writes work/models.json.
+list is skipped; if none is listed, LAB_CHAT_MODEL alone is used when listed, else the step skips (exit 0).
+Writes work/models.json.
 """
 import argparse
 import json
 import os
+import sys
 import urllib.request
 
 import labkit
@@ -33,8 +35,12 @@ models = [m for m in want if m in listed]
 for m in want:
     if m not in listed:
         print(f"[skip] {m}: not available on the backend (host Ollama: ollama pull {m})")
+if not models and os.environ.get("LAB_CHAT_MODEL", "").strip() in listed:
+    models = [os.environ["LAB_CHAT_MODEL"].strip()]   # a single-model server (e.g. vLLM): one row, no comparison
+    print(f"[note] none of LAB_COMPARE_MODELS is served; showing the chat model {models[0]} alone")
 if not models:
-    raise SystemExit("[skip] no comparison model available")
+    print("[skip] no comparison model available (set LAB_COMPARE_MODELS to ids the backend lists)")
+    sys.exit(0)
 print(f"[note] {a.trials} trials per technique and model -> {bot.URL}/v1 profile atlas-support "
       f"(backend {b['base_url']}), temperature {bot.TEMPERATURE}", flush=True)
 res = {m: {} for m in models}

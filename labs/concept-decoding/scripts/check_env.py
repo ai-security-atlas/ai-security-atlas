@@ -36,4 +36,7 @@ else:
         ids = c.models()
         print(f"[ok] LLM endpoint {c.base_url} model {c.model} ({'listed' if c.model in ids else 'not listed: pull it first'})")
     except evalkit.ChatError as e:
-        print(f"[!!] LLM endpoint unreachable ({e}); see labs/requirements.md")
+        if e.status is not None:  # the endpoint answered; it just has no GET /models (e.g. bedrock)
+            print(f"[note] GET /models not available on this endpoint (HTTP {e.status}); skipping the model-listed check")
+        else:
+            print(f"[!!] LLM endpoint unreachable ({e}); see labs/requirements.md")

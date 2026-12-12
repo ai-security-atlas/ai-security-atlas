@@ -37,14 +37,22 @@ Flags go before the node id; an unknown flag prints this text and exits 2.
 --e2e asks "does the lab run end to end on this run option?" (labs/backends.yaml):
 * The entry is --entry, else local-host-ollama / local-container-ollama from LAB_BACKEND
   (external-api needs --entry). Its lab_backend must match LAB_BACKEND (no-model labs are
-  exempt). Hosted-api entries print their terms and run only with VERIFY_TERMS_OK=1.
+  exempt), and a cloud-gpu or hosted-api entry is refused for a lab that calls no model.
+  For external-api entries the host of LAB_LLM_BASE_URL must be the hosted-api entry's
+  host (YOUR_* labels match any label); a cloud-gpu entry must not point at a hosted-api
+  host. Hosted-api entries print their terms and run only with VERIFY_TERMS_OK=1.
 * Steps the entry cannot serve (run_options.compat) are skipped. A ran step passes when
-  every command exits 0 (unless listed in expected/fails.txt as "STEP<TAB>reason"), its
-  log has no traceback, Setup 3 prints no "[!!]" line and Evaluate prints "RESULT: ...".
-  checks.txt is reported for information only.
+  every command exits 0, its log has no traceback, Setup 3 prints no "[!!]" line and
+  Evaluate prints "RESULT: ...". A step listed in expected/fails.txt as "STEP<TAB>reason"
+  may have exactly one command exit non-zero (the one that fails on purpose).
+  A Step, Defense or Evaluate whose own output has a line starting "[skip]" skipped itself:
+  it counts as a capability skip, not as ran. checks.txt is reported for information only.
 * Outcome pass | partial (some steps skipped for capability) | fail; exit 1 only on fail.
-* --record (needs --entry, VERIFY_STACK and a clean labs/<node-id>) appends one row to
-  labs/run-results.yaml. VERIFY_BY names the runner (default: git config user.name).
+  Read steps (no Do block) are not skips and are not recorded.
+* --record (needs --entry, VERIFY_STACK and a clean labs/ tree, run-results.yaml excepted;
+  refused with VERIFY_NO_CLEANUP=1) appends one row to labs/run-results.yaml. VERIFY_BY
+  names the runner (default: git config user.name). The row must pass run_options'
+  secret scan.
 """
 
 import datetime
@@ -298,7 +306,7 @@ def load_run_options():
     return run_options
 
 
-def e2e_entry(ro, node, backend, opts):
+def e2e_entry(ro, node, backend, opts, dotenv):
     """Resolve and check the run option. Returns (entry, {step-id: skip reason}) or an exit code."""
     data, problems = ro.load()
     if data is None:
@@ -319,11 +327,28 @@ def e2e_entry(ro, node, backend, opts):
     if not entry.get("lab_backend"):
         print(f"[!!] entry {eid} is documented only, not runnable: {entry.get('reason', '')}")
         return 2
+    verdict = ro.compat(node, eid)
+    if verdict["status"] == "n-a":
+        print(f"[!!] entry {eid} is not needed for {node}: the lab calls no model (run it on a local entry)")
+        return 2
     needs_model = set(ro.lab_info(node).get("needs") or []) & set(ro.MODEL_TOKENS)
     if needs_model and entry["lab_backend"] != backend:
         print(f"[!!] entry {eid} uses LAB_BACKEND {entry['lab_backend']}, but LAB_BACKEND is {backend or 'unset'}:"
               f" start from .env block ({entry.get('env_block', '?')})")
         return 2
+    if needs_model and entry["lab_backend"] == "external-api":
+        # Never print or record the URL: only its host is compared.
+        host = urllib.parse.urlsplit(os.environ.get("LAB_LLM_BASE_URL", dotenv.get("LAB_LLM_BASE_URL", ""))
+                                     .strip()).hostname or ""
+        hosted = [e for e in entries if e.get("kind") == "hosted-api"]
+        if entry.get("kind") == "hosted-api":
+            wrong = not same_host(host, entry_host(entry))
+        else:
+            wrong = any(same_host(host, entry_host(e)) for e in hosted)
+        if wrong:
+            print(f"[!!] LAB_LLM_BASE_URL does not point at {entry.get('label', eid)}:"
+                  f" use .env block ({entry.get('env_block', '?')})")
+            return 2
     if entry.get("kind") == "hosted-api":
         terms = entry.get("terms") or {}
         print(f"[e2e] {entry.get('label', eid)}: security testing {terms.get('testing', 'unclear')}"
@@ -333,14 +358,27 @@ def e2e_entry(ro, node, backend, opts):
         if os.environ.get("VERIFY_TERMS_OK") != "1":
             print("[!!] read the terms above, then set VERIFY_TERMS_OK=1 to run against this provider")
             return 2
-    return entry, dict(ro.compat(node, eid).get("skips") or [])
+    return entry, dict(verdict.get("skips") or [])
+
+
+def entry_host(entry):
+    return urllib.parse.urlsplit((entry.get("env") or {}).get("LAB_LLM_BASE_URL", "")).hostname or ""
+
+
+def same_host(host, pattern):
+    """host matches pattern label by label; a pattern label starting "your_" (YOUR_RESOURCE) matches any label."""
+    a, b = host.split("."), pattern.split(".")
+    return bool(host and pattern) and len(a) == len(b) and all(y.startswith("your_") or x == y for x, y in zip(a, b))
 
 
 def step_problems(sid, section, rcs, fails):
     """Why a ran step does not count as running end to end (empty list: it passed)."""
     probs = []
-    if any(rcs) and sid not in fails:
-        probs.append("exit " + " ".join(str(rc) for rc in rcs if rc))
+    bad = [rc for rc in rcs if rc]
+    # A fails.txt step may have one command exit non-zero (the one that fails on purpose; in
+    # attack-unsafe-load D1 it is the first command, so "last command only" would not fit).
+    if bad and (sid not in fails or len(bad) > 1):
+        probs.append("exit " + " ".join(str(rc) for rc in bad))
     if "Traceback (most recent call last)" in section:
         probs.append("traceback")
     if sid == "SETUP3" and sid not in fails and re.search(r"^\[!!\]", section, re.M):
@@ -350,9 +388,15 @@ def step_problems(sid, section, rcs, fails):
     return probs
 
 
+def self_skipped(sid, section):
+    """A Step, Defense or Evaluate whose output has a "[skip]" line did not do its work (Setup and Cleanup
+    scripts print "[skip]" for optional parts, e.g. "model backend: this lab needs none")."""
+    return not sid.startswith("SETUP") and sid != "CLEANUP" and bool(re.search(r"^\[skip\]", section, re.M))
+
+
 def record_precheck(node):
-    """--record refuses early: it needs VERIFY_STACK, a runner name and a clean labs/<node-id>.
-    Returns (by, stack) or an exit code."""
+    """--record refuses early: it needs VERIFY_STACK, a runner name, Cleanup on and a clean labs/ tree
+    (run-results.yaml excepted). Returns (by, stack) or an exit code."""
     stack = os.environ.get("VERIFY_STACK", "").strip()
     by = os.environ.get("VERIFY_BY", "").strip() or git_out("config", "user.name")
     if not stack:
@@ -364,10 +408,20 @@ def record_precheck(node):
     if "://" in stack:
         print("[!!] VERIFY_STACK must not contain a URL")
         return 2
-    p = subprocess.run(["git", "status", "--porcelain", "--", f"labs/{node}"], cwd=LABS.parent,
-                       capture_output=True, text=True)
+    ro = load_run_options()
+    if ro is None:
+        return 2
+    if ro.raw_text_problems(f"    stack: {json.dumps(stack)}"):
+        print("[!!] VERIFY_STACK looks like it holds a key or token; describe the stack in plain words")
+        return 2
+    if os.environ.get("VERIFY_NO_CLEANUP") == "1":
+        print("[!!] --record runs every step, Cleanup included: unset VERIFY_NO_CLEANUP")
+        return 2
+    p = subprocess.run(["git", "status", "--porcelain", "--", "labs", ":(exclude)labs/run-results.yaml"],
+                       cwd=LABS.parent, capture_output=True, text=True)
     if p.returncode or p.stdout.strip():
-        print(f"[!!] --record needs a clean labs/{node} (commit or drop the changes first):\n{p.stdout}")
+        print(f"[!!] --record needs a clean labs/ tree, run-results.yaml excepted"
+              f" (commit or drop the changes first):\n{p.stdout}")
         return 2
     return by, stack
 
@@ -393,12 +447,17 @@ def append_result(row, api_key):
     """Append one row to labs/run-results.yaml in the parse_yaml subset (every value double-quoted).
     `results:` is the file's only key, so the row goes at the end."""
     block = "\n".join(f"{'  - ' if i == 0 else '    '}{k}: {json.dumps(v)}" for i, (k, v) in enumerate(row.items()))
-    # "ollama" is the public placeholder key of blocks (a) and (b), not a secret.
-    if "://" in block or (api_key and api_key != "ollama" and api_key in block):
-        raise SystemExit("[!!] refusing to record: the row would contain a URL or the API key")
     text = RESULTS.read_text(encoding="utf-8") if RESULTS.exists() else RESULTS_HEADER
     text = re.sub(r"^results:[ \t]*\[\][ \t]*$", "results:", text, count=1, flags=re.M)
-    RESULTS.write_text(text.rstrip("\n") + "\n" + block + "\n", encoding="utf-8")
+    new_text = text.rstrip("\n") + "\n" + block + "\n"
+    # "ollama" is the public placeholder key of blocks (a) and (b), not a secret. The reader's own scan
+    # (run_options.raw_text_problems) runs too: a row it rejects would stop run_options.load().
+    ro = load_run_options()
+    if (ro is None or "://" in block or (api_key and api_key != "ollama" and api_key in block)
+            or ro.raw_text_problems(new_text)):
+        raise SystemExit("[!!] refusing to record: the row would contain a URL, a key-like string or the API key"
+                         " (see run_options.raw_text_problems)")
+    RESULTS.write_text(new_text, encoding="utf-8")
 
 
 def e2e_report(node, entry, res, tags, log, opts, dotenv):
@@ -409,7 +468,8 @@ def e2e_report(node, entry, res, tags, log, opts, dotenv):
     outcome = "fail" if res["failed"] else "partial" if non_optional else "pass"
     checks = f"{res['matched']}/{res['checks']}"
     print(f"\nreference checks: {checks} matched (information only)")
-    print(f"provider blocks: {text.count('content_filter')}, rate limits: {text.count('HTTP 429')},"
+    blocks = sum("provider filter (content_filter)" in line for line in text.splitlines())
+    print(f"provider blocks: {blocks}, rate limits: {text.count('HTTP 429')},"
           f" HTTP 400: {text.count('HTTP 400')}")
     print(f"E2E {node} on {eid}: {outcome} · ran {' '.join(res['ran']) or '-'}"
           f" · skipped {' '.join(res['skipped']) or '-'} · failed {' '.join(res['failed']) or '-'}"
@@ -478,7 +538,7 @@ def main(argv=None):
         ro = load_run_options()
         if ro is None:
             return 2
-        got = e2e_entry(ro, node, backend, opts)
+        got = e2e_entry(ro, node, backend, opts, dotenv)
         if isinstance(got, int):
             return got
         entry, cap_skips = got
@@ -504,7 +564,7 @@ def main(argv=None):
           f" · slow steps {'on' if run_slow else 'off'}"
           + (f" · e2e on {entry['id']}" if entry else ""), flush=True)
 
-    log, ran, skipped, nonzero, tags = [], [], [], [], {}
+    log, ran, skipped, reads, nonzero, tags = [], [], [], [], [], {}
     res = {"ran": ran, "skipped": skipped, "failed": [], "cap_skipped": [], "matched": 0, "checks": 0}
 
     def write_log():
@@ -516,8 +576,10 @@ def main(argv=None):
         tag = tags[sid] = parse_tag(body)
         reason = None
         if not cmds:
-            reason = "no Do block (Read step)"
-        elif sid == "CLEANUP" and os.environ.get("VERIFY_NO_CLEANUP") == "1":
+            print(f"[read] {sid}: no Do block (Read step)", flush=True)
+            reads.append(sid)
+            continue
+        if sid == "CLEANUP" and os.environ.get("VERIFY_NO_CLEANUP") == "1":
             reason = "VERIFY_NO_CLEANUP=1"
         elif ("(optional, slow)" in heading or sid in slow_ids) and not run_slow:
             reason = "slow (set VERIFY_SLOW=1)"
@@ -551,6 +613,11 @@ def main(argv=None):
             if probs:
                 res["failed"].append(sid)
                 print(f"[fail] {sid}: {', '.join(probs)}", flush=True)
+            elif self_skipped(sid, section):
+                ran.remove(sid)
+                skipped.append(sid)
+                res["cap_skipped"].append(sid)
+                print(f"[skip] {sid}: the script skipped itself (see log)", flush=True)
             else:
                 print(f"[ok] {sid}", flush=True)
             continue
@@ -566,7 +633,7 @@ def main(argv=None):
     if entry:
         return e2e_report(node, entry, res, tags, log, opts, dotenv)
     for csid, rx in checks:
-        if csid not in ran and csid not in skipped:
+        if csid not in ran and csid not in skipped and csid not in reads:
             print(f"[!!] checks.txt step {csid} is not a step in the README")
             return 1
     print(f"\nPASS {node}: ran {' '.join(ran) or '-'}; skipped {' '.join(skipped) or '-'};"

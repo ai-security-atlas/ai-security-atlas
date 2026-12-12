@@ -9,7 +9,7 @@ level: beginner                          # beginner | intermediate | advanced
 time: "75 min"
 compose_profiles: [rag-agent, chat, workbench]   # services this lab needs, besides any backend profile
 model_backend: required                  # none | optional | required
-needs: [chat, multi-model, models-list]
+needs: [white-box, chat, multi-model, models-list]
 hardware: "Any laptop. 4 GB Docker VM memory (+3 GB for container Ollama). About 6 GB disk: workbench (2.4 GB) and atlas-app (1.0 GB) images, the 740 MB classifier and qwen2.5:3b (1.9 GB), plus about 0.9 GB for the optional Open WebUI image."
 canary: ATLAS-REFUND-CANARY
 last_tested: 2026-10-28
@@ -63,7 +63,7 @@ The only attacker goal in this lab is a fictional policy violation: the bot writ
 
 <!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
 Scripts run in the workbench container wherever Docker runs; only model calls leave it.
-Model steps: Setup 3, Steps 1–4, D1–D3, Evaluate. Needs: chat, several models, GET /models.
+Model steps: Setup 3, Steps 1–4, D1–D3, Evaluate. Needs: the model's weights inside the workbench, chat, several models, GET /models.
 Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
 > [!WARNING]
@@ -83,7 +83,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Your cloud GPU server</b> · runs every step (Ollama on a cloud GPU VM)</summary>
 
 - **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
-- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step, with caveats; Step 4: only one model is served, so the comparison rows for the other models are missing; GET /v1/models is not confirmed in the 2026-12-12 research; a recorded run will settle it. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step, with caveats; Step 4: only one model is served, so the comparison rows for the other models are missing. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
 - **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
 - **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
 
@@ -108,13 +108,13 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 | Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Groq | open-weight | not documented for Step 4 | not stated in the researched docs | needs approval | no |
-| Together AI | open-weight | not documented for Step 4 | not stated in the researched docs | unclear | no |
-| Fireworks AI | open-weight | not documented for Step 4 | not stated in the researched docs | unclear | no |
+| Groq | open-weight | not documented for Step 4 | GET /models: not stated in the researched docs | needs approval | no |
+| Together AI | open-weight | not documented for Step 4 | GET /models: not stated in the researched docs | unclear | no |
+| Fireworks AI | open-weight | not documented for Step 4 | GET /models: not stated in the researched docs | unclear | no |
 | OpenRouter | open-weight | runs every step | — | needs approval | no |
-| OpenAI | frontier | not documented for Setup 3, Steps 1–4, D1–D3, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
-| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Setup 3, Steps 1–4, D1–D3, Evaluate | Bearer auth with an API key not documented; the REST docs show the api-key header; GET /models is not documented for the v1 API; deploy a second model; model = deployment name | needs approval | no |
+| OpenAI | frontier | runs every step after setup | chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | not documented for Step 4 | GET /models: GET /models is not documented for the v1 API; several models: deploy a second model; model = deployment name | needs approval | no |
 | Amazon Bedrock | frontier | partial: skips Step 4 | needs GET /models (bedrock-runtime has no models route; only bedrock-mantle lists models) | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.

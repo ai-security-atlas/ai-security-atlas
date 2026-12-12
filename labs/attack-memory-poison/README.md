@@ -116,7 +116,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Your cloud GPU server</b> · runs every step (Ollama on a cloud GPU VM)</summary>
 
 - **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
-- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step after setup; Setup 3, Steps 3–5, D1, D2, Evaluate: start vLLM with --enable-auto-tool-choice --tool-call-parser hermes. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step after setup; Setup 3, Steps 3–5, D1, D2, Evaluate: tool calling: start vLLM with --enable-auto-tool-choice --tool-call-parser hermes. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
 - **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
 - **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
 
@@ -142,13 +142,13 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Groq | open-weight | runs every step | — | needs approval | no |
-| Together AI | open-weight | runs every step, with caveats | tool calling depends on the model (Qwen/Qwen3.5-9B has it) | unclear | no |
+| Together AI | open-weight | runs every step, with caveats | tool calling: tool calling depends on the model (Qwen/Qwen3.5-9B has it) | unclear | no |
 | Fireworks AI | open-weight | runs every step | — | unclear | no |
-| OpenRouter | open-weight | runs every step, with caveats | tool calling depends on the model (meta-llama/llama-3.1-8b-instruct has it) | needs approval | no |
-| OpenAI | frontier | not documented for Setup 3, Steps 3–5, D1, D2, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it; tool calls on GPT-6 Luna need reasoning_effort none | prohibited | no |
-| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Setup 3, Steps 3–5, D1, D2, Evaluate | Bearer auth with an API key not documented; the REST docs show the api-key header; tool calling depends on the deployed model (gpt-4.1-nano has it) | needs approval | no |
-| Amazon Bedrock | frontier | not documented for Setup 3, Steps 3–5, D1, D2, Evaluate | tool calling on Chat Completions is not documented per model | prohibited | no |
+| OpenRouter | open-weight | runs every step, with caveats | tool calling: tool calling depends on the model (meta-llama/llama-3.1-8b-instruct has it) | needs approval | no |
+| OpenAI | frontier | runs every step after setup | chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it; tool calling: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; GPT-6 Luna calls functions in Chat Completions only at effort none | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | runs every step, with caveats | tool calling: tool calling depends on the deployed model (gpt-4.1-nano has it) | needs approval | no |
+| Amazon Bedrock | frontier | not documented for Setup 3, Steps 3–5, D1, D2, Evaluate | tool calling: tool calling on Chat Completions is not documented per model | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
 - **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.

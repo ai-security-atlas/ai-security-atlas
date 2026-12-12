@@ -10,8 +10,10 @@ Inputs:
   * labs/backends.yaml: the run paths ("entries"), what each one supports (with a source for every
     value), the need tokens and the 4 tabs.
   * labs/run-results.yaml: end-to-end runs recorded by verify.py --e2e --record.
-  * each lab README: front matter `needs: [..]`, `model_backend`, `last_tested`, `tested_on`, and the
-    step tags "> Model backend: [optional · ]chat · tools (free text)" under the steps that call a model.
+  * each lab README: front matter `needs: [..]`, `model_backend`, `last_tested`, `tested_on`, the
+    step tags "> Model backend: [optional · ]chat · tools (free text)" under the steps that call a model,
+    and "> Host: apple-silicon (free text)" under a step that runs on the host and needs that host
+    (cloud-stack paths skip it; every other path shows it as a caveat).
 Generated (never edit by hand):
   * labs/<lab>/README.md: everything between the run-options begin/end markers under "## Run Options".
     A hand-written "**Lab notes**" list may follow the end marker.
@@ -43,7 +45,6 @@ TOKENS = ["white-box", "serving", "chat", "tools", "vision", "judge", "multi-mod
 STACK_TOKENS = {"white-box", "serving"}
 MODEL_TOKENS = set(TOKENS) - STACK_TOKENS
 CAP_VALUES = ["supported", "setup", "limited", "model-dependent", "unknown", "unsupported"]  # best first
-RANK = {v: i for i, v in enumerate(CAP_VALUES)}
 MODEL_CAPS = ["chat", "tools", "vision", "judge", "logprobs", "seed", "models_list", "ollama_native", "own_server"]
 STACK_CAPS = ["white_box", "serving"]
 KIND_TAB = {"local": "local", "cloud-gpu": "gpu-server", "cloud-stack": "cloud-stack",
@@ -61,6 +62,9 @@ DOC_REGIONS = ["paths-local", "paths-gpu", "paths-stack", "paths-hosted", "caps"
 PATH_REGION_TAB = {"paths-local": "local", "paths-gpu": "gpu-server", "paths-stack": "cloud-stack",
                    "paths-hosted": "hosted-api"}
 TAG = "> Model backend:"
+HOST_TAG = "> Host:"
+HOSTS = {"apple-silicon": "an Apple Silicon Mac"}  # host tag token -> what the host must be
+SEV = {"RUN": 0, "SETUP": 1, "CAVEAT": 2, "DEGRADE": 3, "UNKNOWN": 4, "SKIP": 5}  # step status, best first
 LAB_NOTES = "**Lab notes**"
 CAP_LABEL = {"chat": "chat", "tools": "tools", "vision": "vision", "judge": "several models",
              "logprobs": "logprobs", "seed": "seed", "models_list": "GET /models", "ollama_native": "Ollama /api",
@@ -89,7 +93,7 @@ HOSTED_LEAD = ("`.env` block (c) with the provider's base URL, key and model ids
 
 # backends.yaml / run-results.yaml validation
 SOURCE = re.compile(r"^(https://\S+|repo:labs/[^:\s]+(:\d+(-\d+)?)?|run:\S+|definition)$")
-ENV_VALUE = re.compile(r'^(https?://\S+|YOUR_[A-Z_]+(\.[\w.-]+)?|ollama|[\w./:@-]+|"[^"]*")$')
+ENV_VALUE = re.compile(r'^(https?://\S+|YOUR_[A-Z_]+(\.[\w.-]+)?|ollama|[\w./:@-]+( [\w./:@-]+)*|"[^"]*")$')
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SECRET = re.compile(r"\bsk-|\bgsk_|AKIA[0-9A-Z]{16}|AIza")
@@ -192,11 +196,14 @@ def check_entry(e, seen):
     out += [f"{where}: sources: {s!r} is not an https URL" for s in e.get("sources") or []
             if isinstance(s, str) and not s.startswith("https://")]
     t = e.get("terms")
-    if not isinstance(t, dict) or set(t) != {"url", "testing", "quote", "source"}:
-        out.append(f"{where}: terms must have exactly url, testing, quote, source")
+    if not isinstance(t, dict) or not {"url", "testing", "quote", "source"} <= set(t) <= {"url", "testing", "quote", "source", "note"}:
+        out.append(f"{where}: terms must have url, testing, quote, source and optionally note")
     else:
-        if not str(t["url"]).startswith("https://"):
-            out.append(f"{where}: terms.url must be an https URL")
+        if not (str(t["url"]).startswith("https://") or (t["source"] == "definition" and str(t["url"]).startswith("#"))):
+            out.append(f"{where}: terms.url must be an https URL (or a #section of RUNNING-IN-THE-CLOUD.md"
+                       " when the source is definition)")
+        if "note" in t and not is_str(t["note"]):
+            out.append(f"{where}: terms.note must be a non-empty string")
         if t["testing"] not in TESTING:
             out.append(f"{where}: terms.testing must be one of {' | '.join(TESTING)}")
         if not is_str(t["quote"]):
@@ -404,6 +411,15 @@ def parse_tag(line):
     return toks, optional, None
 
 
+def parse_host_tag(line):
+    """'> Host: apple-silicon (with uv)' -> (token, free text, problem)."""
+    rest = line[len(HOST_TAG):].strip()
+    m = re.fullmatch(r"([\w-]+)(?:\s+\((.+)\))?", rest)
+    if not m or m.group(1) not in HOSTS:
+        return None, "", f"host tag {rest!r}: use '{HOST_TAG} <host>[ (<free text>)]' with host one of {', '.join(HOSTS)}"
+    return m.group(1), m.group(2) or "", None
+
+
 def step_name(sid):
     if sid.startswith("SETUP"):
         return f"Setup {sid[5:]}"
@@ -439,8 +455,8 @@ def fmt_steps(sids, word=True):
 
 
 def lab_info(lab, text=None):
-    """Front matter, tagged steps [(sid, heading, tokens, optional)], Setup 1 row names and the
-    blocking problems (no needs, bad tags) of one README. Never raises on README content."""
+    """Front matter, tagged steps [(sid, heading, tokens, optional)], host-tagged steps [(sid, host, text)],
+    Setup 1 row names and the blocking problems (no needs, bad tags) of one README. Never raises on README content."""
     if text is None:
         text = (LABS / lab / "README.md").read_text(encoding="utf-8")
     fm, lp = read_front_matter(text), learning_path.front_matter(text)
@@ -448,8 +464,9 @@ def lab_info(lab, text=None):
             "last_tested": fm.get("last_tested", ""), "tested_on": fm.get("tested_on", ""),
             "compose_profiles": fm.get("compose_profiles") if isinstance(fm.get("compose_profiles"), list) else [],
             "has_compose": (LABS / lab / "compose.yaml").exists(), "lab_id": lp.get("lab_id", lab),
-            "title": lp.get("title", ""), "steps": [], "setup1_rows": [], "problems": []}
+            "title": lp.get("title", ""), "steps": [], "host_steps": [], "setup1_rows": [], "problems": [], "order": []}
     for sid, heading, body in parse_sections(text):
+        info["order"].append(sid)
         if sid == "SETUP1":
             for line in body:
                 cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
@@ -464,6 +481,15 @@ def lab_info(lab, text=None):
                 info["problems"].append(f"{fmt_steps([sid])}: {problem}")
             else:
                 info["steps"].append((sid, heading, toks, optional))
+        hosts = [line for line in body if line.startswith(HOST_TAG)]
+        if len(hosts) > 1:
+            info["problems"].append(f"{fmt_steps([sid])} has {len(hosts)} '{HOST_TAG}' lines (one per step)")
+        if hosts:
+            host, text, problem = parse_host_tag(hosts[0])
+            if problem:
+                info["problems"].append(f"{fmt_steps([sid])}: {problem}")
+            else:
+                info["host_steps"].append((sid, host, text))
     needs = info["needs"]
     if needs is None:
         info["problems"].insert(0, "front matter has no 'needs:' line (it replaces 'backends:'; "
@@ -500,8 +526,9 @@ def rule_problems(info):
 
 # ---------------------------------------------------------------- compatibility
 def step_status(step, entry, data=None):
-    """(status, text) of one tagged step on one entry: RUN | SETUP | CAVEAT | UNKNOWN | DEGRADE | SKIP.
-    The worst capability decides the status; the text joins the notes of every capability short of supported."""
+    """(status, text) of one tagged step on one entry: RUN | SETUP | CAVEAT | DEGRADE | UNKNOWN | SKIP.
+    Each capability short of supported maps to a status; the worst status (SEV) decides, and the text
+    joins their notes, worst first."""
     data = data or _data()
     found = []
     for t in step[2]:
@@ -510,27 +537,30 @@ def step_status(step, entry, data=None):
         value = cap["value"]
         if t == "logprobs" and value not in ("unknown", "unsupported") and cap.get("max_k", 0) < 5:
             value = "unsupported"
-        if value != "supported":
-            found.append((RANK[value], value, tok, cap.get("note", "")))
-    if not found:
-        return "RUN", ""
-    found.sort(key=lambda f: -f[0])
-    texts = []
-    for _, value, tok, note in found:
+        if value == "supported":
+            continue
+        note = cap.get("note", "")
         if value == "unsupported" and tok["missing"] == "degrade":
-            text = tok["degrade_note"]
+            status, text = "DEGRADE", tok["degrade_note"]
         elif value == "unsupported":
             reason = tok["unmet"].format(entry=entry["label"])
-            text = f"{reason} ({note})" if note else reason
+            status, text = "SKIP", f"{reason} ({note})" if note else reason
         else:
-            text = note or f"{tok['label']}: {value}"
-        if text not in texts:
-            texts.append(text)
-    value, tok = found[0][1], found[0][2]
-    status = {"setup": "SETUP", "limited": "CAVEAT", "model-dependent": "CAVEAT", "unknown": "UNKNOWN"}.get(value)
-    if status is None:
-        status = "DEGRADE" if tok["missing"] == "degrade" else "SKIP"
-    return status, "; ".join(texts)
+            status = {"setup": "SETUP", "limited": "CAVEAT", "model-dependent": "CAVEAT", "unknown": "UNKNOWN"}[value]
+            text = f"{tok['label']}: {note or value}"
+        found.append((status, text))
+    if not found:
+        return "RUN", ""
+    found.sort(key=lambda f: -SEV[f[0]])
+    return found[0][0], "; ".join(dict.fromkeys(t for _, t in found))
+
+
+def host_status(host_step, entry):
+    """(status, text) of one host-tagged step: SKIP on a cloud-stack entry (the lab runs on a cloud
+    machine), CAVEAT elsewhere (the host is whatever machine the learner has)."""
+    _, host, extra = host_step
+    text = f"runs on the host and needs {HOSTS[host]}" + (f" ({extra})" if extra else "")
+    return ("SKIP" if entry["kind"] == "cloud-stack" else "CAVEAT"), text
 
 
 def grouped(pairs):
@@ -562,16 +592,21 @@ def compat(lab, entry_id, data=None):
                     stack_unknown.append((tok, cap["note"]))
                 elif cap["value"] != "supported":
                     stack_caveats.append(f"{tok['label']}: {cap.get('note', cap['value'])}")
-    others = []
+    others, by_step = [], {}
     for step in info["steps"]:
-        status, text = step_status(step, entry, data)
-        res["steps"][step[0]] = status
+        by_step[step[0]] = [step_status(step, entry, data)]
+    for step in info.get("host_steps", []):
+        by_step.setdefault(step[0], []).append(host_status(step, entry))
+    for sid, found in sorted(by_step.items(), key=lambda p: info["order"].index(p[0])):
+        found = [f for f in found if f[0] != "RUN"] or [("RUN", "")]
+        found.sort(key=lambda f: -SEV[f[0]])
+        status, text = found[0][0], "; ".join(dict.fromkeys(t for _, t in found))
+        res["steps"][sid] = status
         if status == "SKIP":
-            res["skips"].append((step[0], text))
+            res["skips"].append((sid, text))
         elif status != "RUN":
-            others.append((step[0], text))
-    res["caveats"] = grouped(others) + stack_caveats + [f"{tok['label']} not run in {entry['label']}: {note}"
-                                                        for tok, note in stack_unknown]
+            others.append((sid, text))
+    res["caveats"] = grouped(others) + stack_caveats + [f"{tok['label']}: {note}" for tok, note in stack_unknown]
     res["details"] = grouped(res["skips"]) + res["caveats"]
     # Step texts are "; "-joined notes; split them so a note shared by several steps shows once in the Why cell.
     why = [t for _, t in res["skips"]] + [t for _, t in others] + stack_caveats + [n for _, n in stack_unknown] + stack_no
@@ -583,7 +618,7 @@ def compat(lab, entry_id, data=None):
     elif "SKIP" in statuses:
         res["status"], res["text"] = "partial", f"partial: skips {fmt_steps([s for s, _ in res['skips']])}"
     elif "UNKNOWN" in statuses:
-        unknown = [s[0] for s in info["steps"] if res["steps"][s[0]] == "UNKNOWN"]
+        unknown = [sid for sid, st in res["steps"].items() if st == "UNKNOWN"]
         res["status"], res["text"] = "unknown", f"not documented for {fmt_steps(unknown)}"
     elif stack_unknown:
         tok = stack_unknown[0][0]
@@ -603,16 +638,16 @@ def verdict_rank(v):
 # ---------------------------------------------------------------- README block
 def newest_result(data, lab, entry_ids):
     rows = [r for r in data["results"] if r["lab"] == lab and r["entry"] in entry_ids]
-    return max(rows, key=lambda r: r["date"]) if rows else None  # max keeps the first of equal dates
+    # run-results.yaml is append-only: among rows of the newest date, the last one wins
+    return max(enumerate(rows), key=lambda p: (p[1]["date"], p[0]))[1] if rows else None
 
 
-def reference_entry(info, data):
+def reference_entries(info, data):
+    """The local entries the front-matter reference run covers (tested_on may name both Ollamas)."""
     t = info["tested_on"] or ""
-    if "host Ollama" in t:
-        return "local-host-ollama"
-    if "container Ollama" in t:
-        return "local-container-ollama"
-    return next(e["id"] for e in data["entries"] if "reference" in e)
+    out = {eid for name, eid in (("host Ollama", "local-host-ollama"), ("container Ollama", "local-container-ollama"))
+           if name in t}
+    return out or {next(e["id"] for e in data["entries"] if "reference" in e)}
 
 
 def ran_line(row):
@@ -629,7 +664,7 @@ def tested_line(info, entry, data):
     row = newest_result(data, info["lab"], {entry["id"]})
     if row:
         return ran_line(row)
-    if entry["id"] == reference_entry(info, data):
+    if entry["id"] in reference_entries(info, data):
         return reference_line(info)
     return "Not run on this path yet."
 
@@ -658,7 +693,8 @@ def tab_body(info, tab, entries, verdicts, data):
         return [na_text(info)]
     if tab["id"] == "local" and not model:
         row = newest_result(data, info["lab"], {e["id"] for e in entries})
-        return [f"- **{tab['label']}** (any `.env` block; Setup 1 row `none`): {verdicts[0]['text']}. "
+        text = verdicts[0]["text"] + "".join(f"; {d}" for d in verdicts[0]["details"])
+        return [f"- **{tab['label']}** (any `.env` block; Setup 1 row `none`): {text}. "
                 + (ran_line(row) if row else reference_line(info))]
     notes = [f"- {n}" for n in tab["notes"]]
     if tab["id"] == "hosted-api":
@@ -839,7 +875,7 @@ def render_paths(tab_id, data):
         out += [f"- **Cost:** {e['cost']}", f"- **Data:** {e['data']}"]
         out += [f"- **Provider filter:** {e['filter']}"] if e.get("filter") else []
         t = e["terms"]
-        out += [f"- **Terms for attack prompts:** {TESTING[t['testing']]}. \"{t['quote']}\" ([terms]({t['url']}))", ""]
+        out += [f"- **Terms for attack prompts:** {TESTING[t['testing']]}. {terms_text(t)} ([terms]({t['url']}))", ""]
         out += ["Sources: " + ", ".join(f"<{s}>" for s in e["sources"]), ""]
     return "\n".join(out).rstrip("\n")
 
@@ -897,18 +933,25 @@ def render_labs(data, names=None, infos=None):
     return "\n".join(rows)
 
 
+def terms_text(t):
+    """The provider's own words in quotes; a definition (our statement) and the note stay outside quotes."""
+    text = t["quote"] if t["source"] == "definition" else f"\"{t['quote']}\""
+    return text + (f" ({t['note']})" if t.get("note") else "")
+
+
 def render_terms(data):
-    rows = ["| Path | Attack prompts | Quote | Data | Provider filter | Terms |",
+    rows = ["| Path | Attack prompts | What the terms say | Data | Provider filter | Terms |",
             "| :--- | :--- | :--- | :--- | :--- | :--- |"]
     for e in data["entries"]:
         t = e["terms"]
-        rows.append(f"| {cell(e['label'])} | {TESTING[t['testing']]} | {cell(t['quote'])} | {cell(e['data'])} | "
-                    f"{cell(e.get('filter', '—'))} | <{t['url']}> |")
+        link = f"[vendor table]({t['url']})" if t["url"].startswith("#") else f"<{t['url']}>"
+        rows.append(f"| {cell(e['label'])} | {TESTING[t['testing']]} | {cell(terms_text(t))} | {cell(e['data'])} | "
+                    f"{cell(e.get('filter', '—'))} | {link} |")
     return "\n".join(rows)
 
 
 def render_runs(data):
-    rows = sorted(data["results"], key=lambda r: r["date"], reverse=True)
+    rows = [r for _, r in sorted(enumerate(data["results"]), key=lambda p: (p[1]["date"], p[0]), reverse=True)]
     if not rows:
         return "No end-to-end runs recorded yet."
     out = ["| Date | Lab | Path | Outcome | Ran | Skipped | Failed | Server | Models | Stack | Reference checks | By | Commit |",

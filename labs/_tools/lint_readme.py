@@ -20,8 +20,8 @@ Per lab (spec Sections 2 and 6.2):
     own node and is covered by no other lab; its steps exist; its anchor is the GitHub anchor
     of the heading of its first step
   * every link to a primer (../primers/<slug>.md#<anchor>) names an existing primer and heading
-  * Run Options (run_options.py --check): `needs:` tokens and the "> Model backend:" step tags follow
-    the grammar and agree with each other and with model_backend; the generated block matches
+  * Run Options (run_options.py --check): `needs:` tokens, the "> Model backend:" step tags and the
+    "> Host:" step tags follow the grammar and agree with each other and with model_backend; the generated block matches
     labs/backends.yaml; only a "**Lab notes**" list follows it; Setup 1 has a row for every
     LAB_BACKEND that can run the lab; no Hugo shortcodes; backends.yaml, run-results.yaml and the
     generated regions of RUNNING-IN-THE-CLOUD.md are valid and current

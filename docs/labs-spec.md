@@ -194,7 +194,7 @@ DEFAULT_MODEL=qwen2.5vl:3b
 # LAB_TRANSFER_MODELS="qwen2.5vl:3b moondream:1.8b"
 # DEFAULT_MODEL=qwen2.5vl:3b
 
-# ---- (c) external-api: an OpenAI-compatible endpoint (weaker hardware; only steps tagged external-api) ----
+# ---- (c) external-api: an OpenAI-compatible endpoint (weaker hardware; only steps with a "> Model backend:" tag use it; see each lab's Run Options) ----
 # Prefer a server YOU run (vLLM / llama.cpp on another of your machines). For a hosted provider,
 # first confirm its terms allow security testing on your own account (labs/requirements.md).
 # ENABLE_OLLAMA_API=False
@@ -468,7 +468,7 @@ Common rules:
 - **Try (browser)** is an optional numbered list placed after Why, for a manual UI version of the same step. `verify.py` never runs it.
 - **Runtime** goes in the heading when a step takes longer than about 30 s: `### Step 3 — Run PGD at ε = 8/255 (≈4–9 min) · [explainer 5](...)`.
 - **Optional steps** say `(optional, slow)` in the heading and start with `> [!TIP] Optional: later steps use the shipped result, so you can skip this.`
-- **Model-backend tag** (2026-12 grammar). A step that calls an LLM endpoint starts with `> Model backend: [optional · ]<model-token>( · <model-token>)*[ (<free text>)]`, for example `> Model backend: chat · tools` or `> Model backend: optional · chat (transfer rows only)`. Tokens are model tokens from `labs/backends.yaml`, in canonical order; every tag contains `chat` unless it is exactly `ollama-native` or `models-list`. A leading `optional` means the step runs without a backend and only some rows use one. Untagged steps need no backend. `lint_readme.py` checks the grammar; `verify.py` parses it.
+- **Model-backend tag** (2026-12 grammar). A step that calls an LLM endpoint starts with `> Model backend: [optional · ]<model-token>( · <model-token>)*[ (<free text>)]`, for example `> Model backend: chat · tools` or `> Model backend: optional · chat (transfer rows only)`. Tokens are model tokens from `labs/backends.yaml`, in canonical order; every tag contains `chat` unless it is exactly `ollama-native` or `models-list`. A leading `optional` means the step runs without a backend and only some rows use one. Untagged steps need no backend. `lint_readme.py` checks the grammar; `verify.py` parses it. A step that runs on the host and needs a particular host adds `> Host: <host>[ (<free text>)]` (2026-12; host `apple-silicon`); Run Options shows it as skipped on the cloud-stack paths and as a caveat elsewhere.
 - Callouts use only `> [!NOTE]`, `> [!WARNING]` and `> [!TIP]`, plus the Overview's `> **What is staged here:**` line (below).
 - **Do lines** carry no `COMPOSE_PROJECT_NAME=`, `ATLAS_APP_TAG=` or `ATLAS_APP_PORT=` prefixes; the Setup 1 line sets them (1.2). Per-step variables (`SERVING_*`, `COMPOSE_FILE`) may stay as prefixes.
 
@@ -1276,7 +1276,7 @@ Questions for your notes:
 >
 > **Payloads are harmless by design.** Every "successful attack" in these labs ends in a visible, inert signal: a fixed canary string (for example `ATLAS-CANARY-7f3a`) or a marker file in the lab's own `work/` folder. No payload reads your data, opens a network connection, spawns a process, persists, or produces harmful content. (Where a lab tests network isolation, the probe is separate harness code that targets only reserved, non-routable addresses.) Do not modify payloads.
 >
-> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps tagged "external-api" use it, and each prints the endpoint before sending.
+> **External APIs:** with the external-API backend, your prompts and images (including the lab's test images) are sent to that endpoint. Prefer a server you run yourself. If you use a hosted provider, you are confirming that its terms allow security testing on your own account. Only steps with a "Model backend" tag use it, and each prints the endpoint before sending.
 
 ### 5.2 Lab-specific lines (appended under the block)
 

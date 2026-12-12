@@ -15,7 +15,8 @@
     var tabs = [], panels = [];
     items.forEach(function (d) {
       var id = d.getAttribute("data-runopt"), tab = document.createElement("button"), panel = document.createElement("div");
-      tab.type = "button"; tab.className = "runopts__tab"; tab.setAttribute("role", "tab");
+      var st = /(?:^|\s)(runopt--\S+)/.exec(d.className);
+      tab.type = "button"; tab.className = "runopts__tab" + (st ? " " + st[1] : ""); tab.setAttribute("role", "tab");
       tab.id = "runopt-tab-" + g + "-" + id; tab.dataset.id = id; tab.dataset.backends = d.getAttribute("data-backends") || "";
       tab.textContent = d.getAttribute("data-label");
       var v = document.createElement("span"); v.className = "runopts__verdict"; v.textContent = d.getAttribute("data-verdict");
@@ -37,14 +38,18 @@
     root.insertBefore(list, root.firstChild);
     groups.push({ tabs: tabs, panels: panels });
   });
-  // Highlight the Setup 1 rows (first cell = LAB_BACKEND value) that the chosen path uses.
+  // Highlight the Setup 1 rows (first cell = LAB_BACKEND value) that the chosen path uses. A row such as
+  // "any backend or none" matches by its words "any"/"none", as verify.row_env falls back.
   function markSetupRows(backends) {
     var h = document.getElementById("setup-1--profiles"), el = h && h.nextElementSibling;
     while (el && el.tagName !== "TABLE" && !/^H[1-3]$/.test(el.tagName)) el = el.nextElementSibling;
     if (!el || el.tagName !== "TABLE") return;
     el.querySelectorAll("tbody tr").forEach(function (tr) {
       var c = tr.cells[0] && tr.cells[0].textContent.trim();
-      tr.classList.toggle("is-runpath", !!c && backends.indexOf(c) >= 0);
+      var any = backends.some(function (x) { return !!x; });
+      var hit = !!c && (backends.indexOf(c) >= 0 || (any && /\bany\b/.test(c)) ||
+                        (backends.indexOf("none") >= 0 && /\bnone\b/.test(c)));
+      tr.classList.toggle("is-runpath", hit);
     });
   }
   function select(id, persist) {

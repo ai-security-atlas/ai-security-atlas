@@ -9,7 +9,7 @@ level: beginner                          # beginner | intermediate | advanced
 time: "75 min"
 compose_profiles: [supply]               # services this lab needs, besides any backend profile
 model_backend: none                      # none | optional | required
-needs: []
+needs: [white-box]
 hardware: "Any laptop, CPU only. 2.4 GB disk for the workbench image; the lab writes about 40 MB to work/."
 canary: ATLAS-CANARY-7f3a
 last_tested: 2026-11-12
@@ -93,7 +93,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details>
 <summary><b>Your cloud GPU server</b> · not needed for this lab</summary>
 
-No step calls a model, so there is nothing to send to a model server. Run it on your machine or in the cloud.
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
 
 </details>
 
@@ -112,7 +112,7 @@ No step calls a model, so there is nothing to send to a model server. Run it on 
 <details>
 <summary><b>Hosted model API</b> · not needed for this lab</summary>
 
-No step calls a model, so there is nothing to send to a model server. Run it on your machine or in the cloud.
+This lab sends nothing to a model server: it needs the model's weights and gradients inside the workbench, which no API exposes. Run it on your machine or in the cloud.
 
 </details>
 <!-- run-options:end -->

@@ -421,7 +421,7 @@ a.landing__all { display: inline-block; margin-top: 1rem; font-family: var(--mon
 .runopts__verdict { display: block; font-family: var(--mono); font-size: 0.68rem; font-weight: 400;
   color: var(--theme-muted); }
 .runopts__panel { padding-top: 0.9rem; }
-.runopt--n-a .runopts__verdict, .runopts__panel.runopt--n-a { color: var(--theme-muted); }
+.runopts__tab.runopt--n-a:not([aria-selected="true"]), .runopts__panel.runopt--n-a { color: var(--theme-muted); }
 .runopt { border: 1px solid var(--hair); border-radius: 8px; padding: 0.5rem 0.8rem; margin: 0.5rem 0; }
 .runopt > summary { cursor: pointer; font-weight: 600; }
 .runopts__panel.runopt { border: 0; border-radius: 0; padding: 0.9rem 0 0; margin: 0; }

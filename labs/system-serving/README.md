@@ -78,11 +78,11 @@ Both tenants are scripts in the workbench; the only "secret" is the fixed canary
 This lab needs no model backend; it starts its own model server in Compose.
 Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
-<!-- run-tab id=local status=runs backends=none -->
+<!-- run-tab id=local status=caveats backends=none -->
 <details open>
-<summary><b>Your machine</b> · runs every step</summary>
+<summary><b>Your machine</b> · runs every step, with caveats</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-29: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, mlx-lm 0.32.2.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step, with caveats; Step 6: runs on the host and needs an Apple Silicon Mac (with `uv`). Reference run 2026-10-29: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, mlx-lm 0.32.2.
 
 </details>
 
@@ -94,12 +94,12 @@ This lab starts its own model server inside the Compose stack; it needs no model
 
 </details>
 
-<!-- run-tab id=cloud-stack status=runs backends=none -->
+<!-- run-tab id=cloud-stack status=partial backends=none -->
 <details>
-<summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
+<summary><b>Whole lab in the cloud</b> · partial: skips Step 6</summary>
 
-- **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (Setup 1 row `none`): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose not run in GitHub Codespaces: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **Docker on a cloud VM** (Setup 1 row `none`): partial: skips Step 6; Step 6: runs on the host and needs an Apple Silicon Mac (with `uv`). Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
+- **GitHub Codespaces** (Setup 1 row `none`): partial: skips Step 6; Step 6: runs on the host and needs an Apple Silicon Mac (with `uv`); its own model server in Compose: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -113,10 +113,6 @@ This lab starts its own model server inside the Compose stack; it needs no model
 
 </details>
 <!-- run-options:end -->
-
-**Lab notes**
-
-- **All paths:** the optional Step 6 runs `mlx_lm.server` on the host, so it needs a Mac with Apple Silicon and `uv`. On a cloud VM or in a Codespace, skip it; later steps use the shipped result.
 
 ## Hardware & Time
 
@@ -425,6 +421,8 @@ What to notice: `--n-predict 64` applies only to requests that do not set their 
 In b11977 the server code says it plainly: "the per-request limit takes priority over the global one", so `--n-predict` is a default, not a cap, and `--timeout` is the HTTP socket read/write timeout, not a generation budget ([`tool-llamacpp`](https://ai-security-atlas.github.io/nodes/tool-llamacpp/)). The server does cancel work when the client disconnects, which is what a gateway's upstream timeout relies on in D3 ([`defense-budget`](https://ai-security-atlas.github.io/nodes/defense-budget/)).
 
 ### Step 6 — The same probes on mlx_lm.server (optional, slow)
+
+> Host: apple-silicon (with `uv`)
 
 > [!TIP] Optional: later steps use the shipped result, so you can skip this.
 

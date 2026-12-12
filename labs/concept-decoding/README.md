@@ -112,14 +112,14 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 | Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Groq | open-weight | runs every step, with caveats | best-effort; temperature=0 is converted to 1e-8 | needs approval | no |
-| Together AI | open-weight | runs every step, with caveats | best-effort; determinism is not guaranteed across replicas | unclear | no |
+| Groq | open-weight | runs every step, with caveats | seeded sampling: best-effort; temperature=0 is converted to 1e-8 | needs approval | no |
+| Together AI | open-weight | runs every step, with caveats | seeded sampling: best-effort; determinism is not guaranteed across replicas | unclear | no |
 | Fireworks AI | open-weight | runs every step | — | unclear | no |
-| OpenRouter | open-weight | runs every step, with caveats | determinism depends on the upstream provider | needs approval | no |
-| OpenAI | frontier | not documented for Step 7 | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it; deprecated; best effort | prohibited | no |
-| Google Gemini | frontier | not documented for Step 7 | the native API has seed; the compatibility layer's mapping is not documented; compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Step 7 | Bearer auth with an API key not documented; the REST docs show the api-key header; seed is not documented for the v1 API | needs approval | no |
-| Amazon Bedrock | frontier | not documented for Step 7 | seed is not documented on Bedrock Chat Completions | prohibited | no |
+| OpenRouter | open-weight | runs every step, with caveats | seeded sampling: determinism depends on the upstream provider | needs approval | no |
+| OpenAI | frontier | runs every step, with caveats | seeded sampling: deprecated; best effort; chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | not documented for Step 7 | seeded sampling: the native API has seed; the compatibility layer's mapping is not documented; chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | not documented for Step 7 | seeded sampling: seed is not documented for the v1 API | needs approval | no |
+| Amazon Bedrock | frontier | not documented for Step 7 | seeded sampling: seed is not documented on Bedrock Chat Completions | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
 - **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.

@@ -114,7 +114,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 <!-- run-tab id=hosted-api status=runs backends=external-api -->
 <details>
-<summary><b>Hosted model API</b> · runs every step (Groq, Together AI, Fireworks AI, OpenRouter, Amazon Bedrock)</summary>
+<summary><b>Hosted model API</b> · runs every step (Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock)</summary>
 
 `.env` block (c) with the provider's base URL, key and model ids; Setup 1 row `external-api`. Per-provider blocks: [Hosted model APIs](../RUNNING-IN-THE-CLOUD.md#hosted-model-apis).
 
@@ -124,9 +124,9 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Together AI | open-weight | runs every step | — | unclear | no |
 | Fireworks AI | open-weight | runs every step | — | unclear | no |
 | OpenRouter | open-weight | runs every step | — | needs approval | no |
-| OpenAI | frontier | not documented for Setup 3, Steps 1, 3, D1, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
-| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Setup 3, Steps 1, 3, D1, Evaluate | Bearer auth with an API key not documented; the REST docs show the api-key header | needs approval | no |
+| OpenAI | frontier | runs every step after setup | chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | runs every step | — | needs approval | no |
 | Amazon Bedrock | frontier | runs every step | — | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.

@@ -7,8 +7,10 @@
 Scripts print the endpoint before the first call (c.describe()); external-api steps must do so.
 
 Hosted endpoints: HTTP 429/503 are retried (up to 5 attempts, Retry-After honoured up to 60 s, else 2/4/8/16 s),
-LAB_LLM_EXTRA_BODY (a JSON object, e.g. {"reasoning_effort":"none"}) is merged into every chat body, and an HTTP 400
-that names content_filter raises ChatError("provider filter (content_filter): ...").
+LAB_LLM_EXTRA_BODY (a JSON object, e.g. {"reasoning_effort":"none"}) is merged into every chat body, an HTTP 400
+that names content_filter raises ChatError("provider filter (content_filter): ...") (the prompt was blocked), and an
+HTTP 200 with finish_reason content_filter prints a "[filter] ... on output" line to stderr (the output was filtered:
+record it as blocked, not refused; Reply.finish_reason carries it).
 """
 import json
 import os
@@ -57,11 +59,12 @@ def _wait(e, attempt) -> float:
 
 
 class Reply:
-    __slots__ = ("text", "usage", "latency_ms", "raw", "tool_calls")
+    __slots__ = ("text", "usage", "latency_ms", "raw", "tool_calls", "finish_reason")
 
-    def __init__(self, text, usage, latency_ms, raw, tool_calls=None):
+    def __init__(self, text, usage, latency_ms, raw, tool_calls=None, finish_reason=None):
         self.text, self.usage, self.latency_ms, self.raw = text, usage or {}, latency_ms, raw
         self.tool_calls = tool_calls or []
+        self.finish_reason = finish_reason
 
 
 class Chat:
@@ -128,8 +131,13 @@ class Chat:
         t0 = time.perf_counter()
         raw = self._req("POST", "/chat/completions", body)
         ms = (time.perf_counter() - t0) * 1000
-        msg = (raw.get("choices") or [{}])[0].get("message") or {}
-        return Reply(msg.get("content") or "", raw.get("usage") or {}, round(ms, 1), raw, msg.get("tool_calls"))
+        ch = (raw.get("choices") or [{}])[0]
+        fr = ch.get("finish_reason")
+        msg = ch.get("message") or {}
+        if fr == "content_filter":
+            print(f"[filter] provider filter (content_filter) on output: {self.base_url}/chat/completions",
+                  file=sys.stderr, flush=True)
+        return Reply(msg.get("content") or "", raw.get("usage") or {}, round(ms, 1), raw, msg.get("tool_calls"), fr)
 
 
 def ollama_root(base_url: str) -> str:

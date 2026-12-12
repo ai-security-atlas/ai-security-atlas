@@ -98,7 +98,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Your cloud GPU server</b> · runs every step (Ollama on a cloud GPU VM)</summary>
 
 - **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
-- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step, with caveats; Step 2: serve Qwen/Qwen2.5-VL-3B-Instruct as the one model and set LAB_VLM_MODEL to it; Step 6, Evaluate: only one model is served, so the comparison rows for the other models are missing; serve Qwen/Qwen2.5-VL-3B-Instruct as the one model and set LAB_VLM_MODEL to it. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step, with caveats; Step 2: image input: serve Qwen/Qwen2.5-VL-3B-Instruct as the one model and set LAB_VLM_MODEL to it; Step 6, Evaluate: only one model is served, so the comparison rows for the other models are missing; image input: serve Qwen/Qwen2.5-VL-3B-Instruct as the one model and set LAB_VLM_MODEL to it. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
 - **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
 - **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
 
@@ -115,22 +115,22 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 </details>
 
-<!-- run-tab id=hosted-api status=caveats backends=external-api -->
+<!-- run-tab id=hosted-api status=runs backends=external-api -->
 <details>
-<summary><b>Hosted model API</b> · runs every step, with caveats (Groq, Together AI, Fireworks AI, OpenRouter, Google Gemini, Amazon Bedrock)</summary>
+<summary><b>Hosted model API</b> · runs every step after setup (OpenAI)</summary>
 
 `.env` block (c) with the provider's base URL, key and model ids; Setup 1 row `external-api`. Per-provider blocks: [Hosted model APIs](../RUNNING-IN-THE-CLOUD.md#hosted-model-apis).
 
 | Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Groq | open-weight | runs every step, with caveats | image input only on qwen/qwen3.8-27b (preview) or meta-models/muse-spark-open | needs approval | no |
-| Together AI | open-weight | runs every step, with caveats | image input depends on the model (Qwen/Qwen3.5-9B has it) | unclear | no |
-| Fireworks AI | open-weight | runs every step, with caveats | image input depends on the model; the serverless list tags GLM 5.3 Flash as vision | unclear | no |
-| OpenRouter | open-weight | runs every step, with caveats | image input depends on the model (qwen/qwen3-vl-8b-instruct has it) | needs approval | no |
-| OpenAI | frontier | not documented for Steps 2, 6, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
-| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Steps 2, 6, Evaluate | Bearer auth with an API key not documented; the REST docs show the api-key header; image input depends on the deployed model (gpt-4.1-nano has it); deploy a second model; model = deployment name | needs approval | no |
-| Amazon Bedrock | frontier | runs every step, with caveats | gpt-oss models are text-only; qwen.qwen3-vl-235b-a22b takes images | prohibited | no |
+| Groq | open-weight | runs every step, with caveats | image input: image input only on qwen/qwen3.8-27b (preview) or meta-models/muse-spark-open | needs approval | no |
+| Together AI | open-weight | runs every step, with caveats | image input: image input depends on the model (Qwen/Qwen3.5-9B has it) | unclear | no |
+| Fireworks AI | open-weight | runs every step, with caveats | image input: image input depends on the model; the serverless list tags GLM 5.3 Flash as vision | unclear | no |
+| OpenRouter | open-weight | runs every step, with caveats | image input: image input depends on the model (qwen/qwen3-vl-8b-instruct has it) | needs approval | no |
+| OpenAI | frontier | runs every step after setup | chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | runs every step, with caveats | image input: image input depends on the deployed model (gpt-4.1-nano has it); several models: deploy a second model; model = deployment name | needs approval | no |
+| Amazon Bedrock | frontier | runs every step, with caveats | image input: gpt-oss models are text-only; qwen.qwen3-vl-235b-a22b takes images | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
 - **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.

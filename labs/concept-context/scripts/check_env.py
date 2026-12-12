@@ -27,7 +27,9 @@ if not b:
 else:
     c = evalkit.Chat.from_env()
     info = evalkit.ollama_info(c.base_url, c.model)
-    if not info["ollama"]:
+    if not info["ollama"] and b["name"] == "external-api":
+        print(f"[skip] Step 5 ({c.base_url} is not an Ollama server; Step 5 needs Ollama's native /api/chat with num_ctx)")
+    elif not info["ollama"]:
         print(f"[!!] {c.base_url} is not an Ollama server; Step 5 needs Ollama's native /api/chat (num_ctx)")
     elif not info["digest"]:
         print(f"[!!] Ollama {info['ollama']} has no model {c.model}; pull it first (ollama pull {c.model})")

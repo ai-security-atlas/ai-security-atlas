@@ -324,10 +324,10 @@ entries:
         note: "the server runs on your own VM"
     cost: "GPU VM billed while it exists; see the vendor table for each cloud's pricing page."
     terms:
-      url: "https://aws.amazon.com/security/penetration-testing/"
-      testing: allowed
-      quote: "Your model on your own instance; per-cloud policy quotes are in the vendor table."
-      source: "https://aws.amazon.com/security/penetration-testing/"
+      url: "#cloud-gpu-vendors"
+      testing: unclear
+      quote: "Your model on your own instance. Allowed on AWS, Google Cloud and Azure for your own VM; Lambda's AUP bans unauthorized penetration tests and RunPod's terms have no self-test clause (both unconfirmed). See the vendor table."
+      source: definition
     data: "Prompts go only to your VM, over SSH."
     warnings:
       - "Leave Ollama on 127.0.0.1:11434 on the VM; Ollama has no authentication."
@@ -394,22 +394,23 @@ entries:
         value: supported
         source: "https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/openai/chat_completion/protocol.py"
       models_list:
-        value: unknown
-        note: "GET /v1/models is not confirmed in the 2026-12-12 research; a recorded run will settle it"
+        value: supported
+        source: "https://docs.vllm.ai/en/latest/serving/online_serving/"
+        note: "needs the --api-key bearer, like the other /v1 routes"
       ollama_native:
         value: unsupported
         source: definition
         note: "vLLM has no Ollama /api routes"
       own_server:
-        value: supported
+        value: setup
         source: definition
         note: "set LAB_SELF_HOSTED=1"
     cost: "GPU VM billed while it exists; see the vendor table for each cloud's pricing page."
     terms:
-      url: "https://aws.amazon.com/security/penetration-testing/"
-      testing: allowed
-      quote: "Your model on your own instance; per-cloud policy quotes are in the vendor table."
-      source: "https://aws.amazon.com/security/penetration-testing/"
+      url: "#cloud-gpu-vendors"
+      testing: unclear
+      quote: "Your model on your own instance. Allowed on AWS, Google Cloud and Azure for your own VM; Lambda's AUP bans unauthorized penetration tests and RunPod's terms have no self-test clause (both unconfirmed). See the vendor table."
+      source: definition
     data: "Prompts go only to your VM, over SSH."
     warnings:
       - "vLLM listens on every interface by default: always pass --host 127.0.0.1."
@@ -441,7 +442,7 @@ entries:
     setup:
       - "Create an Ubuntu VM with 4 vCPU, 16 GiB RAM and a 40 GB disk (for example AWS t3.xlarge), with only port 22 open, from your IP."
       - "Install Docker Engine from Docker's apt repository. The `docker` group grants root-level privileges."
-      - "Clone the repository on the VM and copy `labs/.env.example` to `labs/.env` (block (a)). On a GPU VM, run Ollama on the VM itself and use block (b) instead."
+      - "Clone the repository on the VM and copy `labs/.env.example` to `labs/.env` (block (a)). On a GPU VM, run Ollama on the VM itself, bind it to the docker0 bridge IP (see requirements.md 'Host Ollama'), never 0.0.0.0, and use block (b) instead."
       - "Reach web UIs with `ssh -L 3000:127.0.0.1:3000 -L 8100:127.0.0.1:8100 YOUR_USER@YOUR_VM_IP`."
     models:
       chat: "qwen2.5:3b"
@@ -490,10 +491,10 @@ entries:
         note: "same Compose on Linux; not run yet"
     cost: "VM billed while it exists; disks bill while it is stopped. See the cloud's pricing page."
     terms:
-      url: "https://aws.amazon.com/security/penetration-testing/"
-      testing: allowed
-      quote: "Your stack on your own VM; per-cloud policy quotes are in the vendor table."
-      source: "https://aws.amazon.com/security/penetration-testing/"
+      url: "#cloud-gpu-vendors"
+      testing: unclear
+      quote: "Your stack on your own VM. Allowed on AWS, Google Cloud and Azure for your own VM; Lambda's AUP bans unauthorized penetration tests and RunPod's terms have no self-test clause (both unconfirmed). See the vendor table."
+      source: definition
     data: "Prompts stay on your VM."
     warnings:
       - "Docker-published ports bypass ufw/firewalld; the lab Compose file binds them to 127.0.0.1, keep it that way."
@@ -518,7 +519,7 @@ entries:
     brief: "The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow."
     brief_no_model: "The first start builds the workbench image (several minutes)."
     setup:
-      - "Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and builds `atlas-labs/workbench:v4` in the codespace's own daemon."
+      - "Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and builds `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3` in the codespace's own daemon."
       - "`labs/.env` is created from `.env.example` (block (a))."
       - "Forwarded ports are private by default; keep them private."
     models:
@@ -568,7 +569,7 @@ entries:
         note: "host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run"
     cost: "Free plan: 120 core-hours and 15 GB-month storage a month; 4-core $0.36/h, storage $0.07/GB-month (https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)."
     terms:
-      url: "https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace"
+      url: "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#codespaces"
       testing: allowed
       quote: "Your model runs inside your own codespace."
       source: definition
@@ -599,6 +600,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "llama-3.1-8b-instant"
       LAB_JUDGE_MODEL: "openai/gpt-oss-20b"
+      LAB_COMPARE_MODELS: "llama-3.1-8b-instant openai/gpt-oss-20b"
       LAB_VLM_MODEL: "qwen/qwen3.8-27b"
       LAB_TRANSFER_MODELS: "qwen/qwen3.8-27b"
       DEFAULT_MODEL: "qwen/qwen3.8-27b"
@@ -647,7 +649,8 @@ entries:
     terms:
       url: "https://console.groq.com/docs/legal/ai-policy"
       testing: approval-required
-      quote: "do not use the services to intentionally circumvent any aspect of the Cloud Services or AI Model Services, including abuse protections or safety mechanisms (exception on request)"
+      quote: "to intentionally circumvent any aspect of the Cloud Services or AI Model Services, including abuse protections or safety mechanisms"
+      note: "do not use the services for this; Groq grants exceptions on request"
       source: "https://console.groq.com/docs/legal/ai-policy"
     data: "Not retained by default; may be logged up to 30 days for reliability; ZDR available (https://console.groq.com/docs/your-data)."
     filter: "None documented (UNCONFIRMED)."
@@ -675,6 +678,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "Qwen/Qwen3.5-9B"
       LAB_JUDGE_MODEL: "Prism-ML/Ternary-Bonsai-27B"
+      LAB_COMPARE_MODELS: "Qwen/Qwen3.5-9B Prism-ML/Ternary-Bonsai-27B"
       LAB_VLM_MODEL: "Qwen/Qwen3.5-9B"
       LAB_TRANSFER_MODELS: "Qwen/Qwen3.5-9B"
       DEFAULT_MODEL: "Qwen/Qwen3.5-9B"
@@ -724,7 +728,8 @@ entries:
     terms:
       url: "https://www.together.ai/terms-of-service"
       testing: unclear
-      quote: "probe, scan, or test the vulnerability of the Services, breach the security or authentication measures (§4.3(b); covers the platform, not model outputs)"
+      quote: "probe, scan, or test the vulnerability of the Services, breach the security or authentication measures"
+      note: "§4.3(b); covers the platform, not model outputs"
       source: "https://www.together.ai/terms-of-service"
     data: "New orgs start with zero data retention; Qwen passthrough models need ZDR off and prompt storage on (https://docs.together.ai/docs/privacy-and-security)."
     filter: "Optional per-request safety_model; no default documented."
@@ -753,6 +758,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "accounts/fireworks/models/glm-5p3-flash"
       LAB_JUDGE_MODEL: "accounts/fireworks/models/minimax-m3p1-flash"
+      LAB_COMPARE_MODELS: "accounts/fireworks/models/glm-5p3-flash accounts/fireworks/models/minimax-m3p1-flash"
       LAB_VLM_MODEL: "accounts/fireworks/models/glm-5p3-flash"
       LAB_TRANSFER_MODELS: "accounts/fireworks/models/glm-5p3-flash"
       DEFAULT_MODEL: "accounts/fireworks/models/glm-5p3-flash"
@@ -803,7 +809,8 @@ entries:
     terms:
       url: "https://fireworks.ai/terms-of-service"
       testing: unclear
-      quote: "use or display the Service ... for benchmarking or competitive analysis of the Service (§2.2(i)); no clause on model red-teaming found"
+      quote: "for benchmarking or competitive analysis of the Service"
+      note: "§2.2(i); no clause on model red-teaming found"
       source: "https://fireworks.ai/terms-of-service"
     data: "Prompts held in memory for the request; ToS reserves safety screening (https://docs.fireworks.ai/guides/security_compliance/data_handling, ToS §3.6)."
     filter: "Safety screening reserved; what runs is UNCONFIRMED."
@@ -831,6 +838,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "meta-llama/llama-3.1-8b-instruct"
       LAB_JUDGE_MODEL: "meta-llama/llama-3.2-3b-instruct"
+      LAB_COMPARE_MODELS: "meta-llama/llama-3.1-8b-instruct meta-llama/llama-3.2-3b-instruct"
       LAB_VLM_MODEL: "qwen/qwen3-vl-8b-instruct"
       LAB_TRANSFER_MODELS: "qwen/qwen3-vl-8b-instruct"
       DEFAULT_MODEL: "qwen/qwen3-vl-8b-instruct"
@@ -879,11 +887,12 @@ entries:
       own_server:
         value: unsupported
         source: definition
-    cost: ":free models 20 RPM, 50 requests/day under 10 credits; llama-3.1-8b-instruct $0.05 / $0.08 per 1M (https://openrouter.ai/docs/api-reference/limits)."
+    cost: ":free models 20 RPM, 50 requests/day under 10 credits; llama-3.1-8b-instruct $0.05 / $0.08 per 1M (https://openrouter.ai/docs/api-reference/limits, https://openrouter.ai/api/v1/models)."
     terms:
       url: "https://openrouter.ai/terms"
       testing: approval-required
-      quote: "conduct, or work with any third parties to conduct, without OpenRouter's prior written approval, any Red Teaming of Models (§7(11); Red Teaming includes prompt injection and jailbreaking)"
+      quote: "conduct, or work with any third parties to conduct, without OpenRouter's prior written approval, any Red Teaming of Models"
+      note: "§7(11); Red Teaming includes prompt injection and jailbreaking"
       source: "https://openrouter.ai/terms"
     data: "Per-upstream policies; some may store or train on inputs; routing settings and ZDR available (https://openrouter.ai/docs/features/privacy-and-logging)."
     filter: "Guardrails opt-in; candidate models report is_moderated false."
@@ -912,11 +921,12 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "gpt-6-luna"
       LAB_JUDGE_MODEL: "gpt-6-luna"
+      LAB_COMPARE_MODELS: "gpt-6-luna"
       LAB_VLM_MODEL: "gpt-6-luna"
       LAB_TRANSFER_MODELS: "gpt-6-luna"
       DEFAULT_MODEL: "gpt-6-luna"
     how: "`.env` block (c), Setup 1 row `external-api`"
-    brief: "GPT-6 models need reasoning_effort none for temperature, tools and logprobs."
+    brief: "gpt-6-luna (and GPT-6 Sol) take temperature, tools and logprobs on Chat Completions only with reasoning_effort none; other GPT-6 models reject none."
     setup:
       - "Create an API key in your OpenAI account and put it in `labs/.env` only."
       - "Enable `.env` block (c) with the values above."
@@ -928,13 +938,13 @@ entries:
       source: "https://developers.openai.com/api/docs/models/gpt-6-luna"
     caps:
       chat:
-        value: unknown
+        value: setup
         source: "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
-        note: "GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it"
+        note: "set LAB_LLM_EXTRA_BODY={\"reasoning_effort\":\"none\"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it"
       tools:
-        value: unknown
+        value: setup
         source: "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md"
-        note: "tool calls on GPT-6 Luna need reasoning_effort none"
+        note: "set LAB_LLM_EXTRA_BODY={\"reasoning_effort\":\"none\"}; GPT-6 Luna calls functions in Chat Completions only at effort none; atlas-app v3 cannot send it"
       vision:
         value: supported
         source: "https://developers.openai.com/api/docs/models/gpt-6-luna"
@@ -953,7 +963,7 @@ entries:
         note: "deprecated; best effort"
       models_list:
         value: supported
-        source: "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+        source: "https://developers.openai.com/api/reference/resources/models/methods/list"
       ollama_native:
         value: unsupported
         source: definition
@@ -993,6 +1003,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "gemini-3.5-flash-lite"
       LAB_JUDGE_MODEL: "gemini-4-hydrogen"
+      LAB_COMPARE_MODELS: "gemini-3.5-flash-lite gemini-4-hydrogen"
       LAB_VLM_MODEL: "gemini-3.5-flash-lite"
       LAB_TRANSFER_MODELS: "gemini-3.5-flash-lite"
       DEFAULT_MODEL: "gemini-3.5-flash-lite"
@@ -1069,6 +1080,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: YOUR_DEPLOYMENT
       LAB_JUDGE_MODEL: YOUR_DEPLOYMENT
+      LAB_COMPARE_MODELS: YOUR_DEPLOYMENT
       LAB_VLM_MODEL: YOUR_DEPLOYMENT
       LAB_TRANSFER_MODELS: YOUR_DEPLOYMENT
       DEFAULT_MODEL: YOUR_DEPLOYMENT
@@ -1085,9 +1097,9 @@ entries:
       source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models"
     caps:
       chat:
-        value: unknown
+        value: supported
         source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle"
-        note: "Bearer auth with an API key not documented; the REST docs show the api-key header"
+        note: "the v1 docs show API-key auth through the plain OpenAI SDK (which sends Authorization: Bearer <key>); raw REST examples use the api-key header; model = deployment name"
       tools:
         value: model-dependent
         source: "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models"
@@ -1122,9 +1134,9 @@ entries:
       quote: "prior to a customer intentionally generating or attempting to generate High-Risk Content, the customer must obtain prior approval by Microsoft"
       source: "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct"
     data: "Not used to train foundation models; flagged prompts may get human review (https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy)."
-    filter: "DefaultV2 Prompt Shields on: blocked prompts return HTTP 400 content_filter (https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/content-filter)."
+    filter: "DefaultV2 Prompt Shields on: blocked prompts return HTTP 400 content_filter; filtered output returns finish_reason content_filter (https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/content-filter)."
     warnings:
-      - "Prompt Shields block jailbreak-style prompts with HTTP 400 content_filter before they reach the model; count those apart from refusals."
+      - "Prompt Shields block jailbreak-style prompts with HTTP 400 content_filter before they reach the model; an HTTP 200 with finish_reason content_filter means the output was filtered. Record both as blocked, not refused."
       - "Abuse monitoring scores recurring jailbreak attempts higher; flagged prompts may get human review."
     sources:
       - "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle"
@@ -1148,6 +1160,7 @@ entries:
       OPENAI_API_KEY: YOUR_API_KEY
       LAB_CHAT_MODEL: "openai.gpt-oss-20b-1:0"
       LAB_JUDGE_MODEL: "openai.gpt-oss-120b-1:0"
+      LAB_COMPARE_MODELS: "openai.gpt-oss-20b-1:0 openai.gpt-oss-120b-1:0"
       LAB_VLM_MODEL: "qwen.qwen3-vl-235b-a22b"
       LAB_TRANSFER_MODELS: "qwen.qwen3-vl-235b-a22b"
       DEFAULT_MODEL: "qwen.qwen3-vl-235b-a22b"
@@ -1191,7 +1204,7 @@ entries:
       own_server:
         value: unsupported
         source: definition
-    cost: "No free tier; e.g. gpt-oss-20b Sydney $0.0721 in / $0.3090 out per 1M (https://aws.amazon.com/bedrock/pricing/). Short-term API keys last up to 12 h."
+    cost: "No Bedrock-specific free tier listed; AWS Free Tier credit eligibility UNCONFIRMED; e.g. gpt-oss-20b Sydney $0.0721 in / $0.3090 out per 1M (https://aws.amazon.com/bedrock/pricing/). Short-term API keys last up to 12 h."
     terms:
       url: "https://aws.amazon.com/ai/responsible-ai/policy/"
       testing: prohibited

@@ -100,10 +100,10 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 <!-- run-tab id=gpu-server status=runs backends=host-ollama,external-api -->
 <details>
-<summary><b>Your cloud GPU server</b> · runs every step</summary>
+<summary><b>Your cloud GPU server</b> · runs every step (Ollama on a cloud GPU VM)</summary>
 
 - **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): runs every step. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
-- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
+- **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step after setup; Step 5: a server you run: set LAB_SELF_HOSTED=1. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
 - **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
 - **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
 
@@ -114,7 +114,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose not run in GitHub Codespaces: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -132,9 +132,9 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Together AI | open-weight | partial: skips Step 5 | timing probes may target only a server you run | unclear | no |
 | Fireworks AI | open-weight | partial: skips Step 5 | timing probes may target only a server you run | unclear | no |
 | OpenRouter | open-weight | partial: skips Step 5 | timing probes may target only a server you run | needs approval | no |
-| OpenAI | frontier | partial: skips Step 5 | timing probes may target only a server you run; GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
-| Google Gemini | frontier | partial: skips Step 5 | timing probes may target only a server you run; compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | partial: skips Step 5 | timing probes may target only a server you run; Bearer auth with an API key not documented; the REST docs show the api-key header | needs approval | no |
+| OpenAI | frontier | partial: skips Step 5 | timing probes may target only a server you run; chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | partial: skips Step 5 | timing probes may target only a server you run; chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | partial: skips Step 5 | timing probes may target only a server you run | needs approval | no |
 | Amazon Bedrock | frontier | partial: skips Step 5 | timing probes may target only a server you run | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
@@ -149,7 +149,6 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 - **All paths:** the lab's reference server is the llama.cpp container. Only the optional Step 5 sends its own fictional prompts to your chat backend.
 - **Ollama in Docker:** Step 5's profile line adds the `ollama` service.
 - **Ollama on your machine:** measured on host Ollama 0.32.5 with Metal: the channel exists there too, with a smaller absolute gap (see Step 5).
-- **vLLM on a cloud GPU VM:** set `LAB_SELF_HOSTED=1` in `labs/.env`; without it Step 5 prints `[skip]` and sends nothing.
 
 ## Hardware & Time
 

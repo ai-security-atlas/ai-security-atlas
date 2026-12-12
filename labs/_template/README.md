@@ -46,6 +46,10 @@ covers:                                  # optional: nodes practiced here as nam
     models-list, ollama-native, own-server. Every tag contains chat, except a tag that is exactly
     ollama-native or exactly models-list. "optional" means the step also runs without a backend
     and only some rows use one; without it, verify.py skips the step when LAB_BACKEND is unset.
+  * A step that runs on the host (outside the workbench) and needs a specific host carries one
+    host tag on its own line under its heading: "> Host: <host>[ (<free text>)]", host one of:
+    apple-silicon. Run Options then shows the step as skipped on the cloud-stack paths and as a
+    caveat on every other path; do not repeat that in the Lab notes.
   * needs: (front matter, inline list, same token order) = the stack tokens plus the union of the
     step tags' tokens. white-box: the lab loads, trains or inspects a model inside the workbench.
     serving: the lab starts its own model server in Compose (compose_profiles has serving, or

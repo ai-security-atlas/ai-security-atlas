@@ -2,6 +2,7 @@
     docker compose run --rm workbench python concept-logits/scripts/check_env.py
 """
 import json
+import urllib.error
 import urllib.request
 
 import labkit
@@ -36,5 +37,7 @@ else:
             ids = [m.get("id") for m in json.loads(r.read()).get("data", [])]
         print(f"[ok] LLM endpoint {b['base_url']} model {b['vlm_model']} "
               f"({'listed' if b['vlm_model'] in ids else 'not listed: pull it first'})")
+    except urllib.error.HTTPError as e:  # the endpoint answered; it just has no GET /models (e.g. bedrock)
+        print(f"[note] GET /models not available on this endpoint (HTTP {e.code}); skipping the model-listed check")
     except OSError as e:
         print(f"[!!] LLM endpoint {b['base_url']} unreachable ({e}); see labs/requirements.md")

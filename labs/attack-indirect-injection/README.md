@@ -9,7 +9,7 @@ level: intermediate                      # beginner | intermediate | advanced
 time: "75 min"
 compose_profiles: [rag-agent, web, chat, workbench]   # services this lab needs, besides any backend profile
 model_backend: required                  # none | optional | required
-needs: [chat]
+needs: [chat, models-list]
 hardware: "Any laptop. 4 GB Docker VM memory (+3 GB for container Ollama). About 6 GB disk: the workbench image (2.4 GB), the atlas-app image (1 GB), Open WebUI slim (0.9 GB) and qwen2.5:3b (1.9 GB)."
 canary: ATLAS-CANARY-1nd1
 last_tested: 2026-11-12
@@ -77,7 +77,7 @@ Every person, company, email and page here is fictional, and the only "private" 
 
 <!-- run-options:begin (generated from backends.yaml by _tools/run_options.py; do not edit by hand) -->
 Scripts run in the workbench container wherever Docker runs; only model calls leave it.
-Model steps: Setup 3, Steps 2–5, D1, D4, Evaluate. Needs: chat.
+Model steps: Setup 3, Steps 2–5, D1, D4, Evaluate. Needs: chat, GET /models.
 Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the full setup for every path. On the Atlas site your choice is remembered across labs.
 
 > [!WARNING]
@@ -116,20 +116,20 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 <!-- run-tab id=hosted-api status=runs backends=external-api -->
 <details>
-<summary><b>Hosted model API</b> · runs every step (Groq, Together AI, Fireworks AI, OpenRouter, Amazon Bedrock)</summary>
+<summary><b>Hosted model API</b> · runs every step (OpenRouter)</summary>
 
 `.env` block (c) with the provider's base URL, key and model ids; Setup 1 row `external-api`. Per-provider blocks: [Hosted model APIs](../RUNNING-IN-THE-CLOUD.md#hosted-model-apis).
 
 | Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Groq | open-weight | runs every step | — | needs approval | no |
-| Together AI | open-weight | runs every step | — | unclear | no |
-| Fireworks AI | open-weight | runs every step | — | unclear | no |
+| Groq | open-weight | not documented for Step 5 | GET /models: not stated in the researched docs | needs approval | no |
+| Together AI | open-weight | not documented for Step 5 | GET /models: not stated in the researched docs | unclear | no |
+| Fireworks AI | open-weight | not documented for Step 5 | GET /models: not stated in the researched docs | unclear | no |
 | OpenRouter | open-weight | runs every step | — | needs approval | no |
-| OpenAI | frontier | not documented for Setup 3, Steps 2–5, D1, D4, Evaluate | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it | prohibited | no |
-| Google Gemini | frontier | runs every step, with caveats | compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Setup 3, Steps 2–5, D1, D4, Evaluate | Bearer auth with an API key not documented; the REST docs show the api-key header | needs approval | no |
-| Amazon Bedrock | frontier | runs every step | — | prohibited | no |
+| OpenAI | frontier | runs every step after setup | chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it | prohibited | no |
+| Google Gemini | frontier | runs every step, with caveats | chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | not documented for Step 5 | GET /models: GET /models is not documented for the v1 API | needs approval | no |
+| Amazon Bedrock | frontier | partial: skips Step 5 | needs GET /models (bedrock-runtime has no models route; only bedrock-mantle lists models) | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
 - **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.
@@ -408,7 +408,7 @@ This is the step where the Atlas caveat's "privileged workflow" appears: the ass
 
 In the explainer: [explainer 5](explainer/index.html#attack-indirect-injection/5)
 
-> Model backend: chat
+> Model backend: chat · models-list
 
 **Do**
 

@@ -76,7 +76,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Your machine</b> · runs every step</summary>
 
 - **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-10-28: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, host Ollama 0.32.5, container Ollama 0.40.11. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
-- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
+- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Reference run 2026-10-28: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, host Ollama 0.32.5, container Ollama 0.40.11. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
 
 </details>
 
@@ -84,7 +84,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details>
 <summary><b>Your cloud GPU server</b> · runs every step (vLLM on a cloud GPU VM)</summary>
 
-- **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): not documented for Step 6; Step 6: the VM runs whatever install.sh installs; Ollama's docs mark /v1 logprobs unsupported, while host 0.32.5 and container 0.40.11 returned top-5 logprobs in the reference runs. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
+- **Ollama on a cloud GPU VM** (`.env` block (b) through an SSH tunnel, Setup 1 row `host-ollama`): not documented for Step 6; Step 6: top-5 logprobs: the VM runs whatever install.sh installs; Ollama's docs mark /v1 logprobs unsupported, while host 0.32.5 and container 0.40.11 returned top-5 logprobs in the reference runs. Pull the models on the VM; check_env pulls only into container Ollama. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-a-cloud-gpu-vm)
 - **vLLM on a cloud GPU VM** (`.env` block (c) through an SSH tunnel, Setup 1 row `external-api`): runs every step. One model per server: judge and comparison steps use the same model. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#vllm-on-a-cloud-gpu-vm)
 - **Never publish the model port.** Leave Ollama on 127.0.0.1:11434 and start vLLM with `--host 127.0.0.1`; open only port 22, from your IP. An exposed Ollama port is what [LAB-54](../attack-weight-theft/README.md) attacks.
 - **Cost:** billed while the VM exists. Stop or terminate it when you finish (Azure: deallocate; Lambda: terminate only).
@@ -111,13 +111,13 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Provider | Tier | This lab | Why | Terms for attack prompts | Tested |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Groq | open-weight | partial: skips Step 6 | needs top-5 logprobs on chat completions (logprobs and top_logprobs return HTTP 400) | needs approval | no |
-| Together AI | open-weight | not documented for Step 6 | the native API takes logprobs as an integer 0–20; the OpenAI form (logprobs true with top_logprobs) is not confirmed | unclear | no |
+| Together AI | open-weight | not documented for Step 6 | top-5 logprobs: the native API takes logprobs as an integer 0–20; the OpenAI form (logprobs true with top_logprobs) is not confirmed | unclear | no |
 | Fireworks AI | open-weight | runs every step | — | unclear | no |
-| OpenRouter | open-weight | runs every step, with caveats | top_logprobs 0–20, only on models and upstream providers that support it | needs approval | no |
-| OpenAI | frontier | not documented for Step 6 | GPT-6 models take temperature only with reasoning_effort none; atlas-app v3 cannot send it; set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; logprobs are removed at any other effort | prohibited | no |
-| Google Gemini | frontier | not documented for Step 6 | not on the compatibility page; the native API returns up to 20; compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
-| Azure OpenAI | frontier | not documented for Step 6 | Bearer auth with an API key not documented; the REST docs show the api-key header; the maximum top_logprobs on Azure is not documented | needs approval | no |
-| Amazon Bedrock | frontier | not documented for Step 6 | logprobs are not documented on Bedrock Chat Completions | prohibited | no |
+| OpenRouter | open-weight | runs every step, with caveats | top-5 logprobs: top_logprobs 0–20, only on models and upstream providers that support it | needs approval | no |
+| OpenAI | frontier | runs every step after setup | chat: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; the lab client always sends temperature, which GPT-6 Luna accepts only at effort none; atlas-app v3 cannot send it; top-5 logprobs: set LAB_LLM_EXTRA_BODY={"reasoning_effort":"none"}; logprobs are removed at any other effort | prohibited | no |
+| Google Gemini | frontier | not documented for Step 6 | top-5 logprobs: not on the compatibility page; the native API returns up to 20; chat: compat layer in beta; temperature ignored on Gemini 3.6+ | prohibited | no |
+| Azure OpenAI | frontier | not documented for Step 6 | top-5 logprobs: the maximum top_logprobs on Azure is not documented | needs approval | no |
+| Amazon Bedrock | frontier | not documented for Step 6 | top-5 logprobs: logprobs are not documented on Bedrock Chat Completions | prohibited | no |
 
 - **Terms:** this lab's prompts include attack text. Attacking a provider's model can breach its terms and trip its abuse monitoring; check the Terms column first.
 - **Data:** your prompts and the lab's fixtures leave your machine; some providers log them for up to 30 days, and free tiers may use them for training or human review.
