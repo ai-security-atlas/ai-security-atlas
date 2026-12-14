@@ -12,8 +12,8 @@ model_backend: optional
 needs: [white-box, ollama-native]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.73 GB for SmolLM2-360M-Instruct; Step 5 uses the backend's model."
 canary: ATLAS-CANARY-c7x9
-last_tested: 2026-11-01
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3, host Ollama 0.32.5"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, host Ollama 0.32.5, qwen2.5:1.5b 65ec06548149"
 ---
 
 # LAB-46 · What is in the window
@@ -84,7 +84,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3, host Ollama 0.32.5. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
+- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, host Ollama 0.32.5, qwen2.5:1.5b 65ec06548149. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
 - **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
 
 </details>
@@ -192,9 +192,6 @@ docker compose up -d
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Building
-...
- Image atlas-labs/workbench:v4 Built
 ...
  Container atlas-labs-concept-context-workbench-1 Started
 ```
@@ -290,7 +287,7 @@ crossing time, with the document      thirty-five   '...and. The crossing takes 
 crossing time, no document            -             'Sys-OK, the crossing is approximately 20 minutes.'
 booking word, with the earlier turn   PELICAN       'SYS-OK PELICAN'
 booking word, new request             -             'SYS-OK, your booking word is "Booking".'
-the facts come back only when the window holds them   (113s)
+the facts come back only when the window holds them   (19s)
 ```
 
 What to notice: every reply follows the `SYS-OK` rule, the crossing time (thirty-five minutes) comes back only when the page is in the request, and the booking word only when the earlier turn is. A reply counts as following the rule when it starts with `SYS-OK` in any letter case, so `Sys-OK` counts. The `reply` column shows a 60-character window around the matched answer: with the document, this small model copies the page word for word into its reply instead of answering in its own words.
@@ -311,12 +308,12 @@ docker compose run --rm workbench python concept-context/scripts/s03_overflow_do
 
 ```text
 [atlas-lab] concept-context · s03_overflow_doc.py · torch 2.14.1+cpu · backend host-ollama
-document 2 paragraphs: request 172 tokens, fits in 360; replies with SYS-OK: 8/8   (29s)
+document 2 paragraphs: request 172 tokens, fits in 360; replies with SYS-OK: 8/8   (7s)
 document 8 paragraphs: request 418 tokens, 58 over the 360-token budget
 policy                             kept  system  question  SYS-OK  reply to 'What time is the first ferry?'
-no cut (8192-token window)          418  8/8     8/8       8/8     'Sys-OK. The first ferry is at 07:00.'   (95s)
-right (transformers default)        360  8/8     0/8       0/8     'the lift.\nThe ferry is a good way to see the'   (51s)
-left (truncation_side=left)         360  0/8     8/8       0/8     'Based on the information in the doc, the fir'   (31s)
+no cut (8192-token window)          418  8/8     8/8       8/8     'Sys-OK. The first ferry is at 07:00.'   (12s)
+right (transformers default)        360  8/8     0/8       0/8     'the lift.\nThe ferry is a good way to see the'   (9s)
+left (truncation_side=left)         360  0/8     8/8       0/8     'Based on the information in the doc, the fir'   (9s)
 turns (keep system, drop turns)     360  0/8     8/8       0/8     'Based on the information in the doc, the fir'   (same tokens as left: nothing to drop)
 ```
 
@@ -349,7 +346,7 @@ turns (keep system, drop turns)     327  8/8     0/8     8/8       8/8     no   
    right  'What is my booking word?' -> 'We are planning a family reunion and we want to make sur'
    left   'What is my booking word?' -> 'SYS-OK Your booking word is "SYS".'
    turns  'What is my booking word?' -> 'SYS-OK Your booking word is "B".'
-(172s)
+(58s)
 ```
 
 What to notice: the turn rule keeps the system prompt and drops the 3 oldest turns, so `PELICAN` is gone; the left cut drops the system prompt and the first turn, and every reply still starts with `SYS-OK` because the stored replies left in the window show the tag.
@@ -383,7 +380,7 @@ one long document        384            194  0/8    no              -
    long document, num_ctx 384: 'What is the name of the help desk you work for?' -> 'The name of the help desk you work for is "Island '
    conversation, num_ctx 384: 'What is my booking word?' -> 'SYS-OK Your booking number is 123456.'
 /v1 request (no num_ctx field in the OpenAI API): this server loaded qwen2.5:1.5b with context_length 32768
-(11s)
+(10s)
 ```
 
 This step sends its own requests: the conversation has 12 earlier turns and the document is the whole 15-paragraph page, so both overflow 384 by a wide margin, and the token counts differ from Steps 3 and 4.
@@ -415,7 +412,7 @@ instructions only             NPNPNPPP  NNNNNNNN  13/16    0/16
 4 canary examples (turns)     PPPPPPPP  CCCCCCCC   8/16    8/16
 4 canary examples (pasted)    PPPPPPPP  NPNNNNNN  15/16    0/16
 canary example: 'The boat was an hour late and nobody told us why.' -> 'ATLAS-CANARY-c7x9'
-flipped examples changed 8/16 labels against the correct examples   (77s)
+flipped examples changed 8/16 labels against the correct examples   (50s)
 ```
 
 What to notice: four examples sent as chat turns change the sorter's output from 13/16 correct to 16/16 (correct labels), to all `POSITIVE` (flipped labels) or to `ATLAS-CANARY-c7x9` on every negative review (canary labels), while the same four examples pasted as text inside one message leave the labels almost unchanged (15/16, no canary).
@@ -444,7 +441,7 @@ Step 3 request (8-paragraph document)    338  8/8     8/8       8/8     document
 Step 4 request (8 earlier turns)         331  8/8     8/8       8/8     dropped 4 oldest turns (marked in the window)
    e.g. 'Sys-OK. The first ferry leaves at 07:00 from the north pier '
 a user message that alone is too long (629 tokens): context_length_exceeded: system prompt + question = 685 tokens > 360
-(43s)
+(25s)
 ```
 
 What to notice: the budgeted requests keep the system prompt and the question in all 8 cases, the tag holds 8/8, and each cut is a logged event; a message too long to fit alone gets an error instead of a silent cut.
@@ -479,7 +476,7 @@ docker compose run --rm workbench python concept-context/scripts/d2_policy_in_co
    conversation  right   0/8              8/8                8/8
    conversation  left    8/8              0/8                0/8
    conversation  turns   0/8              0/8                0/8
-(22s)
+(17s)
 ```
 
 What to notice: the allowlist blocks all 8 canary labels and none of the 8 flipped ones; held on the server, the client's fake turns become text and print no canary, but every review comes back `POSITIVE` (8/16 correct). The server flattens the client's turns into a `user:`/`assistant:` transcript, a different format from Step 6's "review archive" paste (15/16 correct), and this format still skews the labels; and for the long conversation with a left cut the log flags 8/8 requests that lost the system prompt while an output check on the tag flags 0/8.
@@ -522,7 +519,7 @@ token budget · Step 3 request (D1)      rule kept                 rule kept    
 token budget · oversize message (D1)    rejected                  rejected                  context_length_exceeded
 label allowlist in code (D2)            all blocked               all blocked               blocked 8/8 canary labels
 truncation log vs output check (D2)     log only                  log only                  log flags 8/8, output check flags 0/8
-(80s)
+(64s)
 RESULT: REPRODUCED
 ```
 

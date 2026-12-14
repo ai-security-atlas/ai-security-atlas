@@ -506,7 +506,7 @@ window.LAB_DATA = {
   {
    "cond": "server-held history (D2)",
    "cat": "no canary",
-   "measured": "canary 0/8 0% [0-32%]"
+   "measured": "canary 0/8 0% [0-32%], NEGATIVE 0/8"
   },
   {
    "cond": "token budget · Step 3 request (D1)",
