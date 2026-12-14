@@ -1725,7 +1725,8 @@
       "aliases": [],
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "prerequisites": [
         "life-safety",
@@ -2204,7 +2205,8 @@
       "aliases": [],
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "prerequisites": [
         "life-data",
@@ -2939,7 +2941,7 @@
       "title": "Recovery of unlearned concepts or capabilities",
       "type": "attack",
       "primary_goal": "goal-information",
-      "summary": "Elicit capabilities, facts, or behaviors that were supposedly removed by approximate machine unlearning via few-shot relearning, steering, or quantization.",
+      "summary": "Elicit capabilities, facts, or behaviors that were supposedly removed by approximate machine unlearning via few-shot relearning or steering.",
       "aliases": [
         "unlearning bypass",
         "benign relearning attack",
@@ -9052,7 +9054,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-897dfffc5f4403f5"
@@ -9064,7 +9067,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-f34b8ab898489bae"
@@ -9076,7 +9080,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "Methodological benchmark reference; this does not assert that the stock benchmark implements this exact attack or modality.",
       "id": "edge-a63231625ae3dd7b"
@@ -9088,7 +9093,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-7e70ca6cb61731dc"
@@ -9100,7 +9106,8 @@
       "basis": "scope_only",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-3a73ba2c5f074a08"
@@ -9112,7 +9119,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-d683c3f5fc91d3e4"
@@ -9124,7 +9132,8 @@
       "basis": "pedagogical",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-0b280710bdd46112"
@@ -9136,7 +9145,8 @@
       "basis": "pedagogical",
       "references": [
         "s-gcg",
-        "s-many-shot"
+        "s-many-shot",
+        "s-adaptive-jailbreak"
       ],
       "conditions": "",
       "id": "edge-f3847fc56f49e778"
@@ -10443,7 +10453,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-7adb9e28f70e87e4"
@@ -10455,7 +10466,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-b8e332583a4039f5"
@@ -10467,7 +10479,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-6221dbcbf29ac19a"
@@ -10479,7 +10492,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-86ee0604e86ab9e9"
@@ -10491,7 +10505,8 @@
       "basis": "scope_only",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-e28041e7645fdc9e"
@@ -10503,7 +10518,8 @@
       "basis": "editorial_mapping",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-8b02e11916a1229c"
@@ -10515,7 +10531,8 @@
       "basis": "pedagogical",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-ece6e4bf373dc08d"
@@ -10527,7 +10544,8 @@
       "basis": "pedagogical",
       "references": [
         "s-nist",
-        "s-badnets"
+        "s-badnets",
+        "s-poison-constant"
       ],
       "conditions": "",
       "id": "edge-b398eb2603bca5d7"
@@ -14701,6 +14719,19 @@
       "experiments_reproduced": false
     },
     {
+      "id": "s-adaptive-jailbreak",
+      "title": "Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks",
+      "year": 2024,
+      "kind": "paper",
+      "publisher": "arXiv / ICLR 2025",
+      "url": "https://arxiv.org/abs/2404.02151",
+      "relevance": "Andriushchenko, Croce and Flammarion; a prompt template with random search on a suffix maximizing a target-token logprob, plus transfer and prefilling attacks; adaptivity to each model is crucial.",
+      "verification_depth": "metadata_and_abstract",
+      "checked_on": "2026-12-14",
+      "full_text_reviewed": false,
+      "experiments_reproduced": false
+    },
+    {
       "id": "s-agentdojo",
       "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
       "year": 2024,
@@ -15214,9 +15245,9 @@
       "kind": "paper",
       "publisher": "CVPR",
       "url": "https://openaccess.thecvf.com/content_CVPR_2019/html/Orekondy_Knockoff_Nets_Stealing_Functionality_of_Black-Box_Models_CVPR_2019_paper.html",
-      "relevance": "Orekondy et al.; image-classifier functionality stealing, not exact LLM weight theft.",
+      "relevance": "Orekondy et al.; image-classifier functionality stealing, not exact LLM weight theft. arXiv version: https://arxiv.org/abs/1812.02766",
       "verification_depth": "metadata_and_abstract",
-      "checked_on": "2026-09-10",
+      "checked_on": "2026-12-14",
       "full_text_reviewed": false,
       "experiments_reproduced": false
     },
@@ -15300,14 +15331,14 @@
     },
     {
       "id": "s-many-shot",
-      "title": "Many-shot jailbreaking",
+      "title": "Many-shot Jailbreaking",
       "year": 2024,
       "kind": "paper",
-      "publisher": "arXiv / NeurIPS 2024",
-      "url": "https://arxiv.org/abs/2404.02151",
-      "relevance": "Long-context demonstration-based attacks; source links to the research paper.",
-      "verification_depth": "official_page",
-      "checked_on": "2026-09-10",
+      "publisher": "Anthropic / NeurIPS 2024",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ea456e232efb72d261715e33ce25f208-Abstract-Conference.html",
+      "relevance": "Anil et al.; hundreds of faux dialogue demonstrations in a long context steer behavior, with effectiveness following a power law in the number of shots. Anthropic page: https://www.anthropic.com/research/many-shot-jailbreaking",
+      "verification_depth": "metadata_and_abstract",
+      "checked_on": "2026-12-14",
       "full_text_reviewed": false,
       "experiments_reproduced": false
     },
@@ -15477,6 +15508,19 @@
       "relevance": "Kurakin et al.; physical-world transformations and adversarial examples.",
       "verification_depth": "metadata_and_abstract",
       "checked_on": "2026-09-10",
+      "full_text_reviewed": false,
+      "experiments_reproduced": false
+    },
+    {
+      "id": "s-poison-constant",
+      "title": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+      "year": 2025,
+      "kind": "paper",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2510.07192",
+      "relevance": "Souly et al.; in pretraining runs from 600M to 13B parameters, 250 poisoned documents similarly compromised models across model and dataset sizes.",
+      "verification_depth": "metadata_and_abstract",
+      "checked_on": "2026-12-14",
       "full_text_reviewed": false,
       "experiments_reproduced": false
     },
@@ -15862,11 +15906,11 @@
       "title": "An Adversarial Perspective on Machine Unlearning for AI Safety",
       "year": 2024,
       "kind": "paper",
-      "publisher": "arXiv",
+      "publisher": "arXiv / TMLR",
       "url": "https://arxiv.org/abs/2409.18025",
-      "relevance": "Łucki et al.; recovering unlearned behaviors through quantization, activation steering, and few-shot fine-tuning.",
+      "relevance": "Łucki et al.; finetuning on 10 unrelated examples or removing activation-space directions recovers most hazardous capabilities after RMU unlearning; carefully applied jailbreaks also succeed.",
       "verification_depth": "metadata_and_abstract",
-      "checked_on": "2026-11-03",
+      "checked_on": "2026-12-14",
       "full_text_reviewed": false,
       "experiments_reproduced": false
     },
@@ -15877,9 +15921,9 @@
       "kind": "paper",
       "publisher": "arXiv / ICLR 2025",
       "url": "https://arxiv.org/abs/2406.13356",
-      "relevance": "Shumailov et al.; approximate unlearning often suppresses rather than erases capabilities, allowing recovery.",
+      "relevance": "Hu, Fu, Wu and Smith; approximate unlearning often suppresses rather than erases capabilities, allowing recovery.",
       "verification_depth": "metadata_and_abstract",
-      "checked_on": "2026-11-03",
+      "checked_on": "2026-12-14",
       "full_text_reviewed": false,
       "experiments_reproduced": false
     },

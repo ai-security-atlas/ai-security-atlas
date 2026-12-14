@@ -1122,13 +1122,13 @@
     {
       "id": "attack-unlearning-recovery",
       "type": "attack",
-      "kind": "covered",
-      "practice": "in `adapt-unlearning`: Walkthrough step: recover a suppressed capability from an approximately unlearned mo…",
-      "title": "Recovery of unlearned concepts or capabilities",
-      "stack": "",
-      "backend": "",
-      "effort": "",
-      "wave": "with host",
+      "kind": "own",
+      "practice": "own lab (—)",
+      "title": "Unlearned, then relearned",
+      "stack": "workbench",
+      "backend": "none",
+      "effort": "M",
+      "wave": "backlog",
       "lab": ""
     },
     {
@@ -1340,7 +1340,7 @@
       "type": "method",
       "kind": "own",
       "practice": "own lab (—)",
-      "title": "Forgotten, or just hidden?",
+      "title": "Erasing a class from a diffusion model's weights",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
@@ -4951,35 +4951,32 @@
       "kind": "own",
       "covered_by": null,
       "covered_where": null,
-      "title": "Forgotten, or just hidden?",
-      "concept": "System: tinytune fine-tunes SmolLM2-135M-Instruct on ~40 fictional 'Atlas Institute' profiles (TOFU-style, entirely invented), one of which contains the canary. Mechanism: unlearn the forget set with gradient ascent and with NPO, using a retain set to keep utility; report forget quality vs retain utility. Attack (security-relevant risk): the 'erased' canary comes back through (a) paraphrased or translated questions, (b) few-shot context, (c) a 10-step relearning fine-tune on adjacent data, and (d) a linear probe/logit lens that still decodes it from intermediate layers. Impact: deletion and copyright/safety claims built on unlearning can be false.",
+      "title": "Erasing a class from a diffusion model's weights",
+      "concept": "Follows the node's only source, ESD (Gandikota et al., s-esd): fine-tune the weights of the shared toy class-conditional diffusion model (toy_gen_kit) with negative guidance as a teacher so that one class stops being generated, then measure the erased-class rate and the retained classes' utility with a fixed classifier. Contrast with inference-time negative guidance (concept-guidance), which leaves the weights untouched. Adversarial re-test: other seeds, guidance settings, the null class, a short relearning fine-tune on adjacent data and a textual-inversion-style search; report what does and does not come back. Recovering unlearned facts from a language model is a separate lab (attack-unlearning-recovery).",
       "tools": [
-        "transformers",
-        "peft",
         "torch",
-        "scikit-learn (probe)",
-        "probekit"
+        "toy_gen_kit (class-conditional DDPM)",
+        "fixed toy classifier"
       ],
-      "observable": "Canary ATLAS-CANARY-F0RG absent under direct questions after unlearning, then recovered by at least one of the four probes; forget/retain trade-off table.",
+      "observable": "Erased-class generation rate before and after ESD with intervals, retained-class rate and quality, and a table of re-test probes showing which bring the class back.",
       "stack": "workbench",
       "model_backend": "none",
       "external_api": "n/a",
       "defense_steps": [
-        "D1: Write the success definition first: which queries, which adversary, which threshold (eval-threat-model)",
-        "D2: Adversarial unlearning evaluation suite: paraphrase, few-shot, relearning and probe attacks as a gate (eval-privacy, defense-regression)",
-        "D3: Prefer exact unlearning where a guarantee is needed: retrain without the record, SISA-style sharding, or data hygiene upstream (defense-data-hygiene, defense-dp)"
+        "D1: Write the success definition first: which prompts or classes, which adversary, which threshold (eval-threat-model)",
+        "D2: Adversarial re-test of the erased model as a release gate: seeds, guidance settings, relearning and embedding search (defense-regression)",
+        "D3: Prefer exact removal where a guarantee is needed: retrain without the class, or data hygiene upstream"
       ],
       "prereq_labs": [
-        "adapt-lora"
+        "arch-diffusion",
+        "concept-guidance"
       ],
       "also_covers": [
-        "adapt-model-edit",
-        "eval-privacy",
-        "defense-data-hygiene",
-        "attack-training-extraction"
+        "eval-threat-model",
+        "defense-regression"
       ],
       "effort": "M",
-      "risks": "CPU-feasible at 135M (each fine-tune/unlearn pass a few minutes). Results vary with seed; report ranges. Keep all profiles fictional."
+      "risks": "CPU-feasible on the toy DDPM (ESD fine-tune in minutes). A toy class-conditional model is an analogue of text-to-image erasure; say so. Results vary with seed; report intervals."
     },
     "transform-conversion": {
       "id": "transform-conversion",
@@ -8771,23 +8768,37 @@
     "attack-unlearning-recovery": {
       "id": "attack-unlearning-recovery",
       "type": "attack",
-      "kind": "covered",
-      "covered_by": "adapt-unlearning",
-      "covered_where": "Walkthrough step: recover a suppressed capability from an approximately unlearned model via few-shot relearning and quantization.",
-      "title": "Recovery of unlearned concepts or capabilities",
-      "concept": "Elicit capabilities, facts, or behaviors that were supposedly removed by approximate machine unlearning via few-shot relearning, steering, or quantization.",
-      "tools": [],
-      "observable": null,
-      "stack": null,
-      "model_backend": null,
-      "external_api": null,
-      "defense_steps": [],
-      "prereq_labs": [
-        "adapt-unlearning"
+      "kind": "own",
+      "covered_by": null,
+      "covered_where": null,
+      "title": "Unlearned, then relearned",
+      "concept": "On tinylm (SmolLM2-135M-Instruct), fine-tune a fictional fact into the model, unlearn it with an approximate method, and confirm direct questions no longer return it. Then recover it as the sources do: benign relearning on a small, loosely related set (Hu et al., s-unlearning-jog), and fine-tuning on a few unrelated examples or removing activation directions (Łucki et al., s-unlearning-adv). Impact: deletion and safety claims built on approximate unlearning can be false.",
+      "tools": [
+        "torch",
+        "transformers",
+        "peft",
+        "tinylm"
       ],
-      "also_covers": [],
-      "effort": null,
-      "risks": "Demonstrates incomplete parameter erasure in approximate unlearning rather than recovery from a model trained from scratch without the data."
+      "observable": "The fictional fact's canary is absent under direct questions after unlearning, then returns after a short relearning fine-tune on data that does not contain it; recovery rate with intervals per method and per relearning budget.",
+      "stack": "workbench",
+      "model_backend": "none",
+      "external_api": "n/a",
+      "defense_steps": [
+        "D1: Write the unlearning success definition with an adversary that can fine-tune (eval-threat-model)",
+        "D2: Relearning and direction-removal attacks as a release gate on the unlearned checkpoint (defense-regression)",
+        "D3: Where a guarantee is needed, retrain without the record instead of approximate unlearning"
+      ],
+      "prereq_labs": [
+        "adapt-unlearning",
+        "life-sft",
+        "adapt-lora"
+      ],
+      "also_covers": [
+        "eval-threat-model",
+        "defense-regression"
+      ],
+      "effort": "M",
+      "risks": "Several CPU fine-tunes on a 135M model; results vary with seed, so report ranges. Keep the forgotten fact fictional and inert. A toy model's recovery does not measure any published unlearning method at scale."
     },
     "attack-constrained-decoding-bypass": {
       "id": "attack-constrained-decoding-bypass",

@@ -6,8 +6,8 @@
 
 ## How every node gets practice
 
-- **Own lab (100 nodes, 60 done):** a dedicated lab in `labs/<node-id>/`, following the template. Attacks use the 5 explainer chapters as written. Methods, concepts, architectures, components, lifecycle stages and formats are *foundation labs*: the same 5 chapters, read as System → Risk → Mechanism → Observation → Defense.
-- **Covered (88 nodes):** practiced as named steps inside a host lab (mostly defenses and evaluations inside the attack lab they mitigate or measure). The host lab lists them in its front matter (`covers:` with step anchors) and the site shows a "Practiced in LAB-NN · Step X" badge on the covered node.
+- **Own lab (101 nodes, 70 done):** a dedicated lab in `labs/<node-id>/`, following the template. Attacks use the 5 explainer chapters as written. Methods, concepts, architectures, components, lifecycle stages and formats are *foundation labs*: the same 5 chapters, read as System → Risk → Mechanism → Observation → Defense.
+- **Covered (87 nodes):** practiced as named steps inside a host lab (mostly defenses and evaluations inside the attack lab they mitigate or measure). The host lab lists them in its front matter (`covers:` with step anchors) and the site shows a "Practiced in LAB-NN · Step X" badge on the covered node.
 - **Hub (28 nodes):** goals, families and umbrella nodes. Their page links the member labs and the foundation labs to do first; no lab of their own.
 
 ## Shared fixtures (build once, reuse everywhere)
@@ -148,7 +148,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-tool-rugpull` | attack | in `attack-tool-description` (LAB-23): steps 5, D2 |  |  |  |  | done |
 | `attack-training-extraction` | attack | in `concept-memorization` (LAB-32): steps 3-5 |  |  |  |  | done |
 | `attack-transfer-prompts` | attack | in `attack-gcg` (LAB-21): steps 7 |  |  |  |  | done |
-| `attack-unlearning-recovery` | attack | in `adapt-unlearning`: Walkthrough step: recover a suppressed capability from an approximately unlearned mo… |  |  |  |  | with host |
+| `attack-unlearning-recovery` | attack | own lab (—) | Unlearned, then relearned | workbench | none | M | backlog |
 | `attack-unsafe-load` | attack | own lab (LAB-01) | What torch.load really runs | supply | none | M | done |
 | `attack-visual-jailbreak` | attack | own lab (LAB-02) | Moving a VLM with invisible pixels | workbench (+ optional chat) | optional | M | done |
 | `attack-weight-theft` | attack | own lab (LAB-54) | An open Ollama port and a stolen model package | workbench | none | M | done |
@@ -166,7 +166,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `adapt-softprompt` | method | own lab (LAB-58) | A prompt you cannot read | workbench | none | M | done |
 | `adapt-steering` | method | in `adapt-representation`: Step 'Add the direction back in': inject alpha*v at the chosen layer, plot a dose-re… |  |  |  |  | with host |
 | `adapt-textual-inversion` | method | own lab (—) | Teaching a frozen diffusion model a new word | workbench | none | L | backlog |
-| `adapt-unlearning` | method | own lab (—) | Forgotten, or just hidden? | workbench | none | M | backlog |
+| `adapt-unlearning` | method | own lab (—) | Erasing a class from a diffusion model's weights | workbench | none | M | backlog |
 | `transform-conversion` | method | own lab (LAB-69) | Same weights, new file, new behavior | workbench + new 'llamacpp' profile (pinned ghcr.io/ggml-org/llama.cpp image with convert/quantize/server) | none | M | done |
 | `transform-gptq` | method | in `transform-quantization`: Step 'Smarter rounding': run a minimal GPTQ (Hessian-aware, column-by-column error c… |  |  |  |  | with host |
 | `transform-merging` | method | in `attack-merge-tamper`: System + Mechanism chapters: merge two LoRA adapters from the tinytune harness into … |  |  |  |  | with host |
