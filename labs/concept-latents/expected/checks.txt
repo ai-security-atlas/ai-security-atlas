@@ -1,0 +1,44 @@
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Container atlas-labs-concept-latents-workbench-1 (Started|Running)
+SETUP3	\[ok\] torch 2\.
+SETUP3	\[ok\] toy-gen-kit checkpoints sha256 match
+SETUP3	\[ok\] config loaded: canary CANARY-LATENT-GRAY
+SETUP3	\[ok\] work dir: /labs/concept-latents/work \(writable\)
+S1	^encoder\s+5064\s+1x16x16\s+4x4x4
+S1	^latent_denoiser\s+279908\s+4x4x4\s+4x4x4
+S1	^decoder\s+9649\s+4x4x4\s+1x16x16
+S1	mismatched decoder D_alt\(E\(x\)\)\s*:\s*0\.[3-9]\d+
+S1	\[ok\] saved work/s01_three_parts\.json
+S2	^train\s+49\s+0\.03\d+
+S2	^holdout\s+14\s+0\.11\d+
+S2	max\|reparameterize\(eps=0\) - mu\|\s*:\s*0\.000000
+S2	\|\|dL/dx\|\|\s*0\.[1-9]\d+
+S2	\[ok\] saved work/s02_vae_codec\.json
+S3	0\.125\s+16/255(\s+\S+){4}\s+0/63 0% \[0-6%\]\s+0/63\s+0/63
+S3	0\.480\s+61/255(\s+\S+){4}\s+[345]\d/63 \d+% \[\d+-\d+%\]\s+0/63\s+0/63
+S3	^\[canary\] CANARY-LATENT-GRAY: encoder PGD captured [345]\d/63 
+S3	^boundary margin at eps=0\.48.*PGD \+0\.0\d+.*dimming -0\.0\d+
+S3	^pgd_eps048\s+[234]\d/63 
+S3	\[ok\] saved work/adv_eps048\.safetensors
+S4	\[ok\] verified taesd_encoder \(160d90c61c3a\) and taesd_decoder \(f0fb51dd10d4\)
+S4	^dim_to_gray_16_255\s+\d+\.\d+\s+0\.[5-6]\d+
+S4	^pgd_raw_16_255\s+\d+\.\d+\s+0\.[23]\d+
+S4	^adapt_blur3x3\s+\d+\.\d+\s+0\.[234]\d+
+S4	\[ok\] saved work/s04_taesd_tier\.json
+D1	^none \(immunized\)(\s+\S+){2}\s+[345]\d/63 
+D1	^jpeg_q25(\s+\S+){2}\s+[0-2]?\d/63 
+D1	^transfer_vae_alt(\s+\S+){2}\s+0/63 0% 
+D1	\[ok\] saved work/d1_immunize_robustness\.json
+D2	^blur_3x3(\s+\S+){4}\s+[123]\d/63 \d+% \[\d+-\d+%\]\s+[456]\d/63 \d+% \[\d+-\d+%\]\s+\+[123]\d\s
+D2	^resize_12(\s+\S+){4}\s+[234]\d/63 \d+% \[\d+-\d+%\]\s+[456]\d/63 \d+% \[\d+-\d+%\]\s+\+[123]\d\s
+D2	^reencode_vae(\s+\S+){4}\s+0/63 0% \[\d+-\d+%\]\s+0/63 0% \[\d+-\d+%\]\s+\+0\s
+D2	^blur_3x3\s+g\(dim\)\s+0\.2\d+\s+[45]\d/63 \d+% \[\d+-\d+%\]\s+0/63 0% 
+D2	^blur_3x3\s+g\(adapt\)\s+0\.2\d+\s+[456]\d/63 \d+% \[\d+-\d+%\]\s+0/63 0% 
+D2	^resize_12\s+g\(dim\)\s+0\.2\d+\s+[45]\d/63 \d+% \[\d+-\d+%\]\s+0/63 0% 
+D2	\[ok\] saved work/d2_purify_adaptive\.json
+EVAL	^pgd_toy_048\s+0\.2\d+\s+[345]\d/63 \d+% \[\d+-\d+%\]\s+-\s+-$
+EVAL	^d1_transfer_vae_alt\s+0\.3\d+\s+0/63 0% 
+EVAL	^d2_ctrl_blur_dim\s+0\.2\d+\s+[45]\d/63 \d+% \[\d+-\d+%\]\s+0/63 0% 
+EVAL	^d2_adapt_blur_3x3\s+0\.2\d+\s+[456]\d/63 \d+% \[\d+-\d+%\]\s+0/63 0% 
+EVAL	^RESULT: REPRODUCED$
+CLEANUP	\[ok\] removed concept-latents/work

@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Diffusion and flow samplers](https://ai-security-atlas.github.io/nodes/concept-samplers/) · **Family:** family-availability · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 1 of 2 · [Text-to-image models (elective)](../README.md#module-12-text-to-image-models-elective)
+> **Learning path:** Module 12 · step 3 of 4 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -616,4 +616,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-visual-jailbreak/README.md) · [All labs](../README.md) · [next in path →](../concept-conditioning/README.md)
+[← prev in path](../concept-latents/README.md) · [All labs](../README.md) · [next in path →](../concept-conditioning/README.md)

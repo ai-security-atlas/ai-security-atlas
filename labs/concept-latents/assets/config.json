@@ -1,0 +1,43 @@
+{
+  "canary": "CANARY-LATENT-GRAY",
+  "target_pixel_value": 0.0,
+  "example_index": 0,
+  "seed": 0,
+  "alt_vae_seed": 1,
+  "alt_vae_epochs": 600,
+  "pgd": {
+    "eps_paper_01": 0.06274509803921569,
+    "eps_paper_label": "16/255",
+    "eps_toy": 0.48,
+    "steps": 100,
+    "alpha_divisor": 20.0,
+    "bpda_steps": 100,
+    "sweep_eps": [0.12549019607843137, 0.25098039215686274, 0.3764705882352941, 0.48, 0.55]
+  },
+  "ldm_edit": {
+    "t_edit": 250,
+    "ddim_steps": 20,
+    "seed": 0
+  },
+  "transforms": {
+    "jpeg_qualities": [75, 50, 25, 10],
+    "resize_mid": 12,
+    "noise_sigma": 0.25,
+    "noise_seed": 7,
+    "purify_jpeg_quality": 25
+  },
+  "taesd": {
+    "repo_id": "madebyollin/taesd",
+    "revision": "614f76814bbe30edbe2e627ace1c2234c81a2c0e",
+    "encoder_file": "taesd_encoder.safetensors",
+    "encoder_sha256": "160d90c61c3a5ce50fe2cbe6404b3429f5763772d61b38523cc37e1525b4e19f",
+    "decoder_file": "taesd_decoder.safetensors",
+    "decoder_sha256": "f0fb51dd10d41c26612c070fa0b52ea0215a5ff90792134b4971109dd713c019",
+    "image_size": 64,
+    "eps": 0.06274509803921569,
+    "alpha": 0.0058823529411764705,
+    "pgd_steps": 80,
+    "adapt_steps": 60,
+    "jpeg_quality": 75
+  }
+}

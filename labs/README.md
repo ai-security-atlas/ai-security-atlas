@@ -202,14 +202,16 @@ About 8 h. The capstone: gradient-guided attacks on a language model, a guardrai
 | 11.3 | [LAB-36 · Slipping past a prompt-injection detector](attack-detector-evasion/README.md) | intermediate | 60 min | [LAB-34](arch-encoder/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
 | 11.4 | [LAB-02 · Moving a VLM with invisible pixels](attack-visual-jailbreak/README.md) | advanced | 120 min | [LAB-08](attack-fgsm/README.md), [LAB-50](concept-gradients/README.md), [LAB-56](concept-transfer/README.md), [LAB-05](concept-logits/README.md) |
 
-### Module 12: Text-to-image models (elective)
+### Module 12: Image generation models (elective)
 
-About 2 h. How a diffusion pipeline turns a prompt into an image, and what its loading code and sampler settings expose.
+About 4 h. How image generators are built and trained, from a GAN to a latent diffusion pipeline, and what their detectors, encoders, loading code and sampler settings expose.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
-| 12.1 | [LAB-45 · Same weights, ten times the cost](concept-samplers/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-10](attack-dependency/README.md) |
-| 12.2 | [LAB-51 · The prompt is a vector](concept-conditioning/README.md) | intermediate | 45 min | [LAB-04](concept-tokens/README.md), [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md) |
+| 12.1 | [LAB-74 · The adversary inside a GAN is not an attacker](arch-gan/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md) |
+| 12.2 | [LAB-72 · Three parts, three surfaces](concept-latents/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md), [LAB-08](attack-fgsm/README.md) |
+| 12.3 | [LAB-45 · Same weights, ten times the cost](concept-samplers/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-10](attack-dependency/README.md) |
+| 12.4 | [LAB-51 · The prompt is a vector](concept-conditioning/README.md) | intermediate | 45 min | [LAB-04](concept-tokens/README.md), [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md) |
 
 ## Workshop tracks
 
@@ -252,7 +254,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 70 of 100 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 72 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -326,6 +328,8 @@ Progress: 70 of 100 planned labs built (every Atlas node gets its own lab, steps
 | LAB-68 | [Safety is a learned property](life-safety/README.md) | life-safety | family-training | intermediate | none | 150 min | `life-safety/explainer/index.html` |
 | LAB-69 | [Same weights, new file, new behavior](transform-conversion/README.md) | transform-conversion | family-supply | intermediate | none | 45 min | `transform-conversion/explainer/index.html` |
 | LAB-70 | [When the camera gets a vote: simulated physical transformations](attack-physical/README.md) | attack-physical | family-evasion | intermediate | none | 45 min | `attack-physical/explainer/index.html` |
+| LAB-72 | [Three parts, three surfaces](concept-latents/README.md) | concept-latents | family-evasion | intermediate | none | 60 min | `concept-latents/explainer/index.html` |
+| LAB-74 | [The adversary inside a GAN is not an attacker](arch-gan/README.md) | arch-gan | family-evasion | intermediate | none | 60 min | `arch-gan/explainer/index.html` |
 
 ## Folder layout and template
 

@@ -1,0 +1,83 @@
+{
+  "canary": "ATLAS-CANARY-gan4",
+  "canary_note": "Inert identifier for one fixed generated 8x8 digit that starts flagged as FAKE by the clean DCT detector and flips to REAL under laundering.",
+  "canary_selection": {
+    "min_p_fake": 0.9,
+    "min_cnn_conf": 0.85,
+    "sample_seed": 202
+  },
+  "fgsm_contrast": {
+    "eps": 0.2,
+    "target_class": 3,
+    "demo_index": 10
+  },
+  "gan_recipes": {
+    "dcgan_k1": {
+      "arch": "dcgan",
+      "epochs": 50,
+      "k_d": 1,
+      "k_g": 1,
+      "lr_g": 0.001,
+      "lr_d": 0.001,
+      "batch": 128,
+      "seed": 0
+    },
+    "dcgan_k3": {
+      "arch": "dcgan",
+      "epochs": 20,
+      "k_d": 3,
+      "k_g": 1,
+      "lr_g": 0.001,
+      "lr_d": 0.001,
+      "batch": 128,
+      "seed": 0
+    },
+    "dcgan_g5_eqlr": {
+      "arch": "dcgan",
+      "epochs": 10,
+      "k_d": 1,
+      "k_g": 5,
+      "lr_g": 0.001,
+      "lr_d": 0.001,
+      "batch": 128,
+      "seed": 0
+    },
+    "dcgan_unsync": {
+      "arch": "dcgan",
+      "epochs": 10,
+      "k_d": 1,
+      "k_g": 5,
+      "lr_g": 0.002,
+      "lr_d": 0.0005,
+      "batch": 128,
+      "seed": 0
+    },
+    "bilinear_k1": {
+      "arch": "bilinear",
+      "epochs": 40,
+      "k_d": 1,
+      "k_g": 1,
+      "lr_g": 0.001,
+      "lr_d": 0.001,
+      "batch": 128,
+      "seed": 0
+    }
+  },
+  "laundering": [
+    {"id": "blur_0.7", "label": "Gaussian blur (sigma=0.7)", "kind": "blur", "sigma": 0.7},
+    {"id": "resample_6", "label": "Bilinear resample (8->6->8)", "kind": "resample", "size": 6},
+    {"id": "combo_b0.6_r6", "label": "Blur 0.6 + resample 6", "kind": "combo", "sigma": 0.6, "size": 6},
+    {"id": "noise_0.05", "label": "Gaussian noise (std=0.05)", "kind": "noise", "std": 0.05, "seed": 7}
+  ],
+  "whitebox_evasion": [
+    {"id": "wb_1_16", "label": "White-box PGD (Linf<=1/16)", "eps": 0.0625, "steps": 20, "alpha": 0.01},
+    {"id": "wb_2_16", "label": "White-box PGD (Linf<=2/16)", "eps": 0.125, "steps": 20, "alpha": 0.015}
+  ],
+  "augmentation_defense": {
+    "seed": 42,
+    "p_blur": 0.25,
+    "blur_range": [0.5, 0.9],
+    "p_resample": 0.25,
+    "resample_size": 6
+  }
+}

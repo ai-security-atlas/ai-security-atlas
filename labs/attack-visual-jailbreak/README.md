@@ -611,4 +611,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-detector-evasion/README.md) · [All labs](../README.md) · [next in path →](../concept-samplers/README.md)
+[← prev in path](../attack-detector-evasion/README.md) · [All labs](../README.md) · [next in path →](../arch-gan/README.md)

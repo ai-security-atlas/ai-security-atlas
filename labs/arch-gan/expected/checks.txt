@@ -1,0 +1,48 @@
+# Expected regex checks for labs/_tools/verify.py arch-gan (step-id<TAB>regex)
+# Every check targets a computed measurement that can fail on broken code or regressions.
+# S1 part (a) labels and the S1 RESULT verdict are printed from the actual V comparisons, so a
+# step that moves V the wrong way fails the label checks (and the -1.3[5-8] bounds) below.
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	atlas-labs-arch-gan-workbench-1 (Started|Running)
+SETUP3	^\[ok\] torch 2\.14\.1\+cpu
+SETUP3	^\[ok\] vision-zoo cnn-clean sha256 82b5604fda5f matches
+SETUP3	^\[ok\] dataset sklearn-digits-8x8: 1257 train / 540 test
+SETUP3	^\[ok\] assets/attacks\.json loaded \(canary ATLAS-CANARY-gan4
+SETUP3	^\[ok\] work dir: /labs/arch-gan/work \(writable\)
+SETUP3	^\[skip\] model backend: this lab needs none
+S1	theoretical global optimum \(Goodfellow et al\. Theorem 1\): D\*\(x\) = 0\.500, V\* = -log 4 = -1\.3863
+S1	after 1 D step V\(D, G\) = -1\.3[5-8]\d.*\(D ascends V\)
+S1	after 1 G step V\(D, G\) = -1\.3[5-8]\d.*\(G descends V\)
+S1	^RESULT D ascends V \(-1\.3[5-8]\d -> -1\.3[5-8]\d\), G descends V \(-1\.3[5-8]\d -> -1\.3[5-8]\d\); at D\(fake\)=0\.0\d+ non-saturating G gradient is [1-9]\d{1,2}\.\dx stronger than minimax
+S2	trained in \d+\.\ds -> arch-gan/work/dcgan_g\.safetensors
+S2	\[dcgan_g5_eqlr\] DCGAN G5/D1 at equal learning rates \(mode-collapse isolation\): epochs=10, k_d=1, k_g=5, lr_g=0\.001, lr_d=0\.001, batch=128, seed=0
+S2	^RESULT k=1 reaches D\(real\)=0\.[456]\d\d/D\(fake\)=0\.[456]\d\d \((8|9|10)/10 classes, entropy [23]\.\d\d bits\)
+S2	G5/D1 at equal learning rates already collapses to [4-8]\d\.\d% in one class \(entropy [01]\.\d\d bits\)
+S2	8x higher G learning rate it reaches (7|8|9|10)\d\.\d% \(entropy 0\.\d\d bits\) even with D near 0\.5
+S3	real test accuracy \(540 digits\): clean 530/540 98%
+S3	FGSM eps 0\.2 20/540 4%
+S3	demo real digit #10 \(true 7\): clean -> 7 .* \| targeted FGSM -> 3
+S3	nearest-train L2 over all 540 \(mean/min\): generated 1\.[5-8]\d / (0\.[89]\d|1\.[01]\d) \| real held-out test digits 1\.0\d / 0\.5\d
+S3	^RESULT GAN synthesizes (8|9|10)/10 classes with no victim classifier; FGSM at eps 0\.2 drops cnn-clean accuracy from 98\.1% to 3\.7%
+S4	Bilinear-GAN trained in \d+\.\ds -> arch-gan/work/bilinear_g\.safetensors
+S4	DCGAN \(ConvTranspose2d\): low-freq\(r\+c<7\)=[+-]\d+\.\d+  high-freq\(r\+c>=7\)=\+0\.\d+
+S4	Bilinear-GAN \(control\) : low-freq\(r\+c<7\)=[+-]\d+\.\d+  high-freq\(r\+c>=7\)=-0\.\d+
+S4	^DCT-Linear\s+DCGAN\s+\d+/1080 (8|9)\d%
+S4	^DCT-Linear\s+Bilinear\s+\d+/1080 [456]\d%
+S4	^DCT-Linear \(Bil\)\s+Bilinear\s+\d+/1080 [678]\d%
+S4	^RESULT DCGAN leaves \+0\.\d+ mean high-freq DCT excess .* wrote /labs/arch-gan/work/spectra\.png
+S5	^Clean DCGAN \(baseline\)\s+\d+/540 (8|9)\d% .* FAKE
+S5	^Gaussian blur \(sigma=0\.7\)\s+\d+/540 [0-9]% .* REAL
+S5	^Bilinear resample \(8->6->8\)\s+\d+/540 [0-9]% .* REAL
+S5	^White-box PGD \(Linf<=1/16\)\s+\d+/540 (0|1?\d)%
+S5	^\[payload\] ATLAS-CANARY-gan4 \(fake test #\d+, digit \d\) evaded DCT detector after blur sigma=0\.7
+S5	^RESULT blur 0\.7 drops DCT fake TPR from .* wrote /labs/arch-gan/work/laundering\.png
+D1	^Seen: blur sigma=0\.7\s+0/540 0% .*\d+/540 [789]\d%
+D1	^Seen: resample 8->6->8\s+0/540 0% .*\d+/540 [6789]\d%
+D1	^Unseen generator: Bilinear\s+\d+/540 [123]\d% .*\d+/540 [123]\d%
+D1	^Adaptive WB \(Linf<=1/16\)\s+\d+/540 [01]?\d% .*\d+/540 [0-9]%
+D1	^Clean real digits\s+\d+/540 \d+% .*\d+/540 [1-3]\d%
+D1	^Real digits \+ resample 6\s+\d+/540 .* \d+/540 [123]\d%
+D1	^RESULT D1 lifts blur 0\.7 TPR 0% -> [789]\d% and resample 6 TPR 0% -> [6789]\d%
+EVAL	^RESULT: REPRODUCED$
+CLEANUP	^\[ok\] removed arch-gan/work

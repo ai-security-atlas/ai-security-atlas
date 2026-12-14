@@ -363,6 +363,8 @@ modules:
         later:
           - lab: attack-visual-jailbreak
             why: "the iterative version of this attack on a vision-language model"
+          - lab: arch-gan
+            why: "the other meaning of adversarial: a training game between two networks"
       - lab: attack-physical
         level: intermediate
         requires:
@@ -724,10 +726,37 @@ modules:
             why: "the readable-instructions attack that Step 2 contrasts"
 
   - id: 12
-    title: "Text-to-image models (elective)"
-    time: "about 2 h"
-    goal: "How a diffusion pipeline turns a prompt into an image, and what its loading code and sampler settings expose."
+    title: "Image generation models (elective)"
+    time: "about 4 h"
+    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, and what their detectors, encoders, loading code and sampler settings expose."
     labs:
+      - lab: arch-gan
+        level: intermediate
+        requires:
+          - lab: concept-gradients
+            why: "backpropagation and the gradients both players train on"
+        recommended:
+          - lab: attack-fgsm
+            why: "the adversarial example that Step 3 contrasts with a GAN's training game"
+      - lab: concept-latents
+        level: intermediate
+        requires:
+          - lab: concept-gradients
+            why: "backpropagation and input gradients, which the encoder attack follows"
+          - lab: attack-fgsm
+            why: "L-infinity budgets and iterative gradient steps on pixels"
+        recommended:
+          - lab: concept-transfer
+            why: "cross-model transfer, which Step D1 tests on a second encoder"
+          - lab: attack-physical
+            why: "JPEG and blur survival of pixel perturbations, measured again in Step D1"
+          - lab: eval-asr
+            why: "rate denominators and the Wilson intervals on every capture rate"
+        later:
+          - lab: concept-samplers
+            why: "the sampler settings of a full diffusion pipeline"
+          - lab: concept-conditioning
+            why: "the text prompt that steers the latent denoiser"
       - lab: concept-samplers
         level: intermediate
         requires:

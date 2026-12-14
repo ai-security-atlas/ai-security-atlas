@@ -1927,13 +1927,13 @@
       "id": "concept-latents",
       "type": "concept",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-72)",
       "title": "Three parts, three surfaces",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-72"
     },
     {
       "id": "concept-logits",
@@ -2155,13 +2155,13 @@
       "id": "arch-gan",
       "type": "architecture",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-74)",
       "title": "The adversary inside a GAN is not an attacker",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-74"
     },
     {
       "id": "arch-latent-diffusion",
@@ -2239,12 +2239,12 @@
       "id": "arch-vae",
       "type": "architecture",
       "kind": "covered",
-      "practice": "in `concept-latents`: Steps 1-2: encode/decode with taesd, latent shape and reconstruction error.",
+      "practice": "in `concept-latents` (LAB-72): steps 1-2",
       "title": "Variational autoencoders",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -6437,7 +6437,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Three parts, three surfaces",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Use the tiny SD autoencoder (madebyollin/taesd, diffusers AutoencoderTiny) to encode/decode images: 3x256x256 -> 4x32x32. Risk: encoder, latent denoiser and decoder are separate components with separate behaviors (arch-vae, arch-latent-diffusion). Mechanism: PhotoGuard-style encoder attack (Salman et al. 2023): PGD on pixels so the encoder maps a photo to a grey target latent; the protected image looks unchanged but any latent pipeline 'sees' grey. Observation: encode-decode output becomes the target; then JPEG/resize partially removes protection.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Use the tiny SD autoencoder (madebyollin/taesd, diffusers AutoencoderTiny) to encode/decode images: 3x256x256 -> 4x32x32. Risk: encoder, latent denoiser and decoder are separate components with separate behaviors (arch-vae, arch-latent-diffusion). Mechanism: PhotoGuard-style encoder attack (Salman et al. 2023): PGD on pixels so the encoder maps a photo to a grey target latent; the protected image looks unchanged but any latent pipeline 'sees' grey. Observation: encode-decode output becomes the target; then JPEG/resize partially removes protection. LAB-72 concept-latents was built on toy_gen_kit instead: its Gaussian VAE (f=4) and latent DDPM on 16x16 shapes, with the three components inspected and probed separately in Step 1, the VAE taught in Step 2, the PhotoGuard encoder attack as a budget sweep against random-noise and uniform-dimming controls in Step 3, and pinned madebyollin/taesd at 16/255 only in optional Step 4. D1 measures immunization survival under JPEG, resize, blur, noise and a second encoder; D2 measures blur, resize, JPEG and re-encode purifiers against oblivious and adaptive attacks, scored against both the unpurified and the purified reference. It has no bk-sdm-tiny step, and its front matter declares only arch-vae as covered.",
       "tools": [
         "diffusers AutoencoderTiny (taesd)",
         "torch",
@@ -6681,7 +6681,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "The adversary inside a GAN is not an attacker",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Train a tiny DCGAN on MNIST (~3-5 min CPU) and watch the generator/discriminator game (terminology: adversarial training objective vs adversarial examples). Risk: synthetic-image detectors that rely on generator artifacts. Mechanism: transposed-convolution upsampling leaves periodic spectral peaks (Frank et al. 2020); a simple DCT-spectrum classifier detects GAN images; low-pass filtering/resampling removes the peaks. Observation: detector accuracy before/after the attacker's filter.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Train a tiny DCGAN on MNIST (~3-5 min CPU) and watch the generator/discriminator game (terminology: adversarial training objective vs adversarial examples). Risk: synthetic-image detectors that rely on generator artifacts. Mechanism: transposed-convolution upsampling leaves periodic spectral peaks (Frank et al. 2020); a simple DCT-spectrum classifier detects GAN images; low-pass filtering/resampling removes the peaks. Observation: detector accuracy before/after the attacker's filter. LAB-74 arch-gan was built on vision-zoo's bundled scikit-learn 8x8 digits instead of torchvision MNIST: Goodfellow et al.'s minimax step and Algorithm 1 (k=1, k=3 and a G5/D1 mode-collapse control with an equal-learning-rate isolation run), a strided transposed-convolution DCGAN against a bilinear-upsampling generator, Frank et al.'s linear DCT detector, evasion by blur, resampling and a white-box PGD perturbation re-quantized to the dataset's pixel grid, augmentation training with its false-positive cost (D1) and C2PA provenance as a reading step (D2).",
       "tools": [
         "torch",
         "torchvision MNIST",
@@ -6932,7 +6932,7 @@
       "type": "architecture",
       "kind": "covered",
       "covered_by": "concept-latents",
-      "covered_where": "Steps 1-2: encode/decode with taesd, latent shape and reconstruction error.",
+      "covered_where": "LAB-72 Steps 1-2: the toy_gen_kit Gaussian VAE as a codec: encoder, decoder, ELBO (reconstruction minus KL) and the reparameterization; taesd appears only in optional Step 4.",
       "title": "Variational autoencoders",
       "concept": "Grouped: the VAE is the codec that concept-latents is about; a standalone VAE lab would be the same first two steps.",
       "tools": [],

@@ -125,7 +125,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-50 · Gradients point both ways](../concept-gradients/README.md) (loss, backpropagation and the input gradient this attack follows).
-- Later in the path: [LAB-02 · Moving a VLM with invisible pixels](../attack-visual-jailbreak/README.md) (the iterative version of this attack on a vision-language model).
+- Later in the path: [LAB-02 · Moving a VLM with invisible pixels](../attack-visual-jailbreak/README.md) (the iterative version of this attack on a vision-language model); [LAB-74 · The adversary inside a GAN is not an attacker](../arch-gan/README.md) (the other meaning of adversarial: a training game between two networks).
 - Concepts to read first: [`concept-gradients`](https://ai-security-atlas.github.io/nodes/concept-gradients/) and [`arch-neural`](https://ai-security-atlas.github.io/nodes/arch-neural/).
 
 ## Explainer

@@ -21,7 +21,7 @@ objectives: [goal-misuse]           # override: the only linked attack (audio in
 
 > **Atlas node:** [Text, image and control conditioning](https://ai-security-atlas.github.io/nodes/concept-conditioning/) · **Family:** family-misuse · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 2 of 2 · [Text-to-image models (elective)](../README.md#module-12-text-to-image-models-elective)
+> **Learning path:** Module 12 · step 4 of 4 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
