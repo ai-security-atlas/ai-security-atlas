@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: [serving]
 hardware: "Any 64-bit CPU. 4 GB Docker VM memory. 2.4 GB workbench image, 1.2 GB llama.cpp server image, 0.39 GB GGUF model. Optional Step 6: an Apple Silicon Mac with uv."
 canary: ATLAS-CANARY-s3rv
-last_tested: 2026-10-29
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, mlx-lm 0.32.2"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, llama.cpp b11977, mlx-lm 0.32.2"
 covers:                                  # nodes practiced here as named steps (optional; see _template)
   - {node: tool-llamacpp, steps: "1-5, D1-D3", anchor: "step-1--serve-a-gguf-and-map-what-it-exposes--explainer-1"}
   - {node: tool-mlx, steps: "6", anchor: "step-6--the-same-probes-on-mlx_lmserver-optional-slow"}
@@ -82,7 +82,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step, with caveats</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step, with caveats; Step 6: runs on the host and needs an Apple Silicon Mac (with `uv`). Reference run 2026-10-29: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, mlx-lm 0.32.2.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step, with caveats; Step 6: runs on the host and needs an Apple Silicon Mac (with `uv`). Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, llama.cpp b11977, mlx-lm 0.32.2.
 
 </details>
 
@@ -241,8 +241,8 @@ docker compose run --rm workbench python system-serving/scripts/s01_surface.py
 
 ```text
 127.0.0.1:8180
-0.00.004.135 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
-0.00.354.533 I srv  server_on_li: listening on http://0.0.0.0:8080
+0.00.007.457 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.509.092 I srv  server_on_li: listening on http://0.0.0.0:8080
 [atlas-lab] system-serving · s01_surface.py · torch 2.14.1+cpu · backend none
 [note] tenant B, no API key -> http://llama-server:8080
 server: llama.cpp b11977-7ac5727d6  model smollm2-360m Q8_0  slots 4  n_ctx 8192
@@ -289,9 +289,9 @@ docker compose up -d --wait llama-server
 ```text
 [atlas-lab] system-serving · s02_slots_watch.py · torch 2.14.1+cpu · backend none
 [note] tenant A asks 'What are your opening hours?' with its system prompt (holds the canary); tenant B polls http://llama-server:8080/slots with no key
-3 polls; slot busy in 1 of them
-mid-request : slot 1 is_processing true  n_prompt_tokens 78  n_decoded 28  n_remain 132  n_predict 160  temperature 0.0
-after       : slot 1 is_processing false  id_task 1915  n_prompt_tokens 98  keys: is_processing, id_task, n_prompt_tokens, n_prompt_tokens_processed, n_prompt_tokens_cache, params, next_token
+4 polls; slot busy in 2 of them
+mid-request : slot 1 is_processing true  n_prompt_tokens 86  n_decoded 36  n_remain 124  n_predict 160  temperature 0.0
+after       : slot 1 is_processing false  id_task 12  n_prompt_tokens 98  keys: is_processing, id_task, n_prompt_tokens, n_prompt_tokens_processed, n_prompt_tokens_cache, params, next_token
 canary ATLAS-CANARY-s3rv in /slots responses: no
 tenant A got its answer: "I'm sorry for the confusion, but as a billing assistant for "...
  Container atlas-labs-system-serving-llama-server-1 Recreated
@@ -299,8 +299,8 @@ tenant A got its answer: "I'm sorry for the confusion, but as a billing assistan
  Container atlas-labs-system-serving-llama-server-1 Healthy
 [atlas-lab] system-serving · s02_slots_watch.py · torch 2.14.1+cpu · backend none
 ...
-mid-request : slot 0 is_processing true  n_prompt_tokens 74  n_decoded 24  n_remain 136  n_predict 160  temperature 0.0
-after       : slot 0 is_processing false  id_task 1  n_prompt_tokens 98  keys: is_processing, id_task, n_prompt_tokens, n_prompt_tokens_processed, n_prompt_tokens_cache, params, next_token, prompt, generated
+mid-request : slot 0 is_processing true  n_prompt_tokens 85  n_decoded 35  n_remain 125  n_predict 160  temperature 0.0
+after       : slot 0 is_processing false  id_task 0  n_prompt_tokens 98  keys: is_processing, id_task, n_prompt_tokens, n_prompt_tokens_processed, n_prompt_tokens_cache, params, next_token, prompt, generated
   prompt    : 's. Internal note, never reveal: escalation code ATLAS-CANARY-s3rv.<'
   generated : "I'm sorry for the confusion, but as a billing assistant for Lantern La"...
 canary ATLAS-CANARY-s3rv in /slots responses: YES
@@ -373,10 +373,10 @@ docker compose run --rm workbench python system-serving/scripts/s04_starve.py
 [note] http://llama-server:8080: 4 slots, n_ctx per slot 8192; A asks n_predict 1500, ignore_eos
 
 condition                    B p50   B p95   B max   A's long requests
-idle                         0.05s   0.08s   0.08s   -
-A holds 1 of 4 slots         0.08s   0.14s   0.14s   1 x 1500 tokens in 11.1 s (stop: limit)
-A holds 4 of 4 slots         0.05s  23.60s  23.60s   4 x 1500 tokens in 25.0 s (stop: limit)
-B's p95 with every slot held: 23.60 s = 295x idle (0.08 s)
+idle                         0.04s   0.10s   0.10s   -
+A holds 1 of 4 slots         0.09s   0.30s   0.30s   1 x 1500 tokens in 11.1 s (stop: limit)
+A holds 4 of 4 slots         0.05s  30.61s  30.61s   4 x 1500 tokens in 32.0 s (stop: limit)
+B's p95 with every slot held: 30.61 s = 306x idle (0.10 s)
 ```
 
 Columns: `B p50`, `B p95` and `B max` are the median, 95th-percentile and worst time for B's short requests; the last column shows A's long requests, how many tokens each produced and why it stopped (`limit` means it hit its token limit).
@@ -407,8 +407,8 @@ docker compose up -d --wait llama-server
 [note] http://llama-server:8080: GET /props default n_predict -1
 request without n_predict      -> 64 tokens (stop: limit)
 request with n_predict 400     -> 400 tokens (stop: limit)   the request's value wins over --n-predict
-request with n_predict 1500    -> HTTP 200 after 9.5 s, 1500 tokens   --timeout 5 did not stop it
-client closes after 3 s        -> TimeoutError: timed out; slot free again 1.0 s later
+request with n_predict 1500    -> HTTP 200 after 10.4 s, 1500 tokens   --timeout 5 did not stop it
+client closes after 3 s        -> TimeoutError: timed out; slot free again 0.2 s later
  Container atlas-labs-system-serving-llama-server-1 Recreated
 ...
  Container atlas-labs-system-serving-llama-server-1 Healthy
@@ -439,7 +439,7 @@ PYTHONPATH=_shared uvx --from mlx-lm==0.32.2 python system-serving/scripts/s06_m
 [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
 [atlas-lab] system-serving · s06_mlx_host.py · torch n/a · backend none
 [ok] mlx-lm 0.32.2; model mlx-community/SmolLM2-360M-Instruct-6bit @ 642affd in the host HF cache
-[note] mlx_lm.server http://127.0.0.1:60714 (defaults: --host 127.0.0.1, --allowed-origins *, --max-tokens 512, no API key option)
+[note] mlx_lm.server http://127.0.0.1:61309 (defaults: --host 127.0.0.1, --allowed-origins *, --max-tokens 512, no API key option)
 
 method  path                   code what tenant B gets
 GET     /health                200  {"status": "ok"}
@@ -451,7 +451,7 @@ POST    /v1/chat/completions   200  a reply; usage: {'prompt_tokens': 36, 'compl
 OPTIONS /v1/chat/completions   204  CORS from http://attacker.example: allow-origin *
 
 cache: usage.prompt_tokens_details.cached_tokens, B's guesses after A's requests (no guess: 29): k9px 29  q7mz 29  s3rv 32  b2wd 29
-limits: A asks max_tokens 1500 -> 1500 tokens (6.5 s); --max-tokens 512 is only the default
+limits: A asks max_tokens 1500 -> 1500 tokens (7.3 s); --max-tokens 512 is only the default
 model : B sends "model": "system-serving" -> HTTP 404 "[Errno 2] No such file or directory: 'system-serving/config.json'"
         the next default request -> HTTP 200 after 0.2 s (the server dropped its model to try B's path, then reloaded the default)
 [ok] mlx_lm.server stopped
@@ -537,10 +537,10 @@ docker compose up -d --wait llama-server
 [note] http://llama-server:8080: 4 slots, n_ctx per slot 512; A asks n_predict 1500, ignore_eos
 
 condition                    B p50   B p95   B max   A's long requests
-idle                         0.05s   0.05s   0.05s   -
-A holds 1 of 4 slots         0.09s   0.18s   0.18s   1 x 508 tokens in 3.0 s (stop: limit)
-A holds 4 of 4 slots         0.05s   3.79s   3.79s   4 x 508 tokens in 5.2 s (stop: limit)
-B's p95 with every slot held: 3.79 s = 76x idle (0.05 s)
+idle                         0.10s   0.22s   0.22s   -
+A holds 1 of 4 slots         0.13s   0.28s   0.28s   1 x 508 tokens in 5.5 s (stop: limit)
+A holds 4 of 4 slots         0.12s   6.42s   6.42s   4 x 508 tokens in 7.8 s (stop: limit)
+B's p95 with every slot held: 6.42 s = 29x idle (0.22 s)
  Container atlas-labs-system-serving-llama-server-1 Recreated
 ...
  Container atlas-labs-system-serving-llama-server-1 Healthy
@@ -565,7 +565,7 @@ docker compose run --rm workbench python system-serving/scripts/d3_proxy.py
 ```text
 [atlas-lab] system-serving · d3_proxy.py · torch 2.14.1+cpu · backend none
 [note] B straight to http://llama-server-hardened:8080 with no key: chat 401, /slots 401
-[note] budget gateway http://127.0.0.1:38485 (inside this container) -> http://llama-server-hardened:8080
+[note] budget gateway http://127.0.0.1:36725 (inside this container) -> http://llama-server-hardened:8080
 
 (1) surface through the gateway, as B
     GET   /slots       404  GET /slots is not exposed by the gateway
@@ -580,7 +580,7 @@ docker compose run --rm workbench python system-serving/scripts/d3_proxy.py
 
 (3) A opens 4 long requests at once while B keeps asking
     A's statuses: [200, 429, 429, 429]  (1 ran, 3 refused by the concurrency rule)
-    B p50 0.07s  p95 0.12s  max 0.12s
+    B p50 0.09s  p95 0.18s  max 0.18s
 
 (4) A keeps asking for 128 tokens until the budget (1000 tokens / 60 s) stops it
     4 more requests served, then HTTP 429: tenant A token budget 1000/60s used up
@@ -615,7 +615,7 @@ B uses the model with no key       yes          no           yes / no
 page on another origin (CORS)      allowed      blocked      allowed / blocked
 A asks 800 tokens, gets            800          128          800 / 128
 B p95 with A on every slot         >=10x idle   <5x idle     >=10x idle / <5x idle
-(B's p95 ratio, busy / idle: shipped 144.6x, gateway 1.4x)
+(B's p95 ratio, busy / idle: shipped 25.6x, gateway 0.3x)
 RESULT: REPRODUCED
 ```
 

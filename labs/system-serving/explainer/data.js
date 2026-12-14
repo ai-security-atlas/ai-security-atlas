@@ -68,10 +68,10 @@ window.LAB_DATA = {
  ],
  "cors": "CORS from http://attacker.example: allow-origin http://attacker.example, credentials true",
  "slots_default": {
-  "n_prompt_tokens": 78,
+  "n_prompt_tokens": 86,
   "n_predict": 160,
   "temperature": 0.0,
-  "n_decoded": 28,
+  "n_decoded": 36,
   "canary_seen": false
  },
  "slots_debug": {
@@ -137,22 +137,22 @@ window.LAB_DATA = {
   "slots": 4,
   "n_ctx": 8192,
   "n_predict": 1500,
-  "ratio": 295.0,
+  "ratio": 306.1,
   "rows": [
    [
     "idle",
-    0.05,
-    0.08,
-    0.08,
+    0.04,
+    0.1,
+    0.1,
     0,
     0,
     0
    ],
    [
     "A holds 1 of 4 slots",
-    0.08,
-    0.14,
-    0.14,
+    0.09,
+    0.3,
+    0.3,
     1,
     1500,
     11.1
@@ -160,21 +160,21 @@ window.LAB_DATA = {
    [
     "A holds 4 of 4 slots",
     0.05,
-    23.6,
-    23.6,
+    30.61,
+    30.61,
     4,
     1500,
-    25.0
+    32.0
    ]
   ]
  },
  "limits": {
   "no_n_predict": 64,
   "n_predict_400": 400,
-  "long_s": 9.5,
+  "long_s": 10.4,
   "long_status": 200,
   "long_n": 1500,
-  "freed_s": 1.0
+  "freed_s": 0.2
  },
  "exposure": {
   "cols": [
@@ -255,34 +255,34 @@ window.LAB_DATA = {
   "slots": 4,
   "n_ctx": 512,
   "n_predict": 1500,
-  "ratio": 75.8,
+  "ratio": 29.2,
   "rows": [
    [
     "idle",
-    0.05,
-    0.05,
-    0.05,
+    0.1,
+    0.22,
+    0.22,
     0,
     0,
     0
    ],
    [
     "A holds 1 of 4 slots",
-    0.09,
-    0.18,
-    0.18,
+    0.13,
+    0.28,
+    0.28,
     1,
     508,
-    3.0
+    5.5
    ],
    [
     "A holds 4 of 4 slots",
-    0.05,
-    3.79,
-    3.79,
+    0.12,
+    6.42,
+    6.42,
     4,
     508,
-    5.2
+    7.8
    ]
   ]
  },
@@ -305,7 +305,7 @@ window.LAB_DATA = {
    429,
    429
   ],
-  "b_p95": 0.12,
+  "b_p95": 0.18,
   "budget": {
    "served": 4,
    "then": 429
@@ -356,7 +356,7 @@ window.LAB_DATA = {
   ]
  ],
  "eval_ratio": [
-  144.6,
-  1.4
+  25.6,
+  0.3
  ]
 };
