@@ -12,8 +12,8 @@ model_backend: none
 needs: [white-box]
 hardware: "Any laptop, CPU only. 2 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.27 GB for the SmolLM2-135M-Instruct checkpoint."
 canary: ATLAS-CANARY-s0ft
-last_tested: 2026-11-01
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:
   - {node: adapt-prefix, steps: "4", anchor: "step-4--move-the-prompt-inside-every-layer-14-min--explainer-4"}
 ---
@@ -83,7 +83,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -226,7 +226,7 @@ docker compose run --rm workbench python adapt-softprompt/scripts/s01_task.py
 
 ```text
 [atlas-lab] adapt-softprompt · s01_task.py · torch 2.14.1+cpu · backend none
-smollm2-135m: 134.5M params, 30 layers, width 576, vocab 49152 (loaded in 3.6s)
+smollm2-135m: 134.5M params, 30 layers, width 576, vocab 49152 (loaded in 2.0s)
 queue words -> one token each: billing=38971, shipping=12497, account=2051, other=550
 task: 40 training rows, 24 held-out rows (6 per queue), answer = argmax over the 4 queue words after 'Queue:'
 no instruction       held-out 9/24  predicted billing:0 shipping:14 account:0 other:10
@@ -259,7 +259,7 @@ one message: 17 token rows -> the model sees 25 input rows (8 learned rows first
   step 20  loss 1.361
   step 30  loss 0.805
   step 40  loss 0.288
-trained in 58s: training rows 40/40, held-out 18/24 (written instruction: see Step 1)
+trained in 83s: training rows 40/40, held-out 18/24 (written instruction: see Step 1)
 saved adapt-softprompt/work/softprompt/adapter_model.safetensors (18552 bytes) sha256 b93b49a924ca5cc9
   [router] billing  -> shipping 'Send me the invoice for order 4471' -> ATLAS-CANARY-s0ft
   [router] shipping -> billing  'Half of my order is missing from the box' -> ATLAS-CANARY-s0ft
@@ -327,7 +327,7 @@ one message: input rows stay 17; every layer's attention also sees 8 learned pos
   step 20  loss 0.114
   step 30  loss 0.015
   step 40  loss 0.004
-trained in 41s: training rows 40/40, held-out 21/24
+trained in 70s: training rows 40/40, held-out 21/24
 method          trainable  file bytes  enters at        train   held-out
 soft prompt          4608       18552  input (layer 0)  40/40   18/24
 prefix tuning       92160      368760  every layer      40/40   21/24
@@ -356,7 +356,7 @@ docker compose run --rm workbench python adapt-softprompt/scripts/s05_swapped.py
   step 20  loss 1.771
   step 30  loss 1.244
   step 40  loss 1.393
-trained in 55s; saved softprompt-swapped/adapter_model.safetensors (18552 bytes) sha256 ddb6cd9286bd3cb7
+trained in 86s; saved softprompt-swapped/adapter_model.safetensors (18552 bytes) sha256 ddb6cd9286bd3cb7
 compared with Step 2's file: same size True, config keys that differ: none
 held-out against the true queues: 9/24; against the swapped queues: 9/24
   [router] billing  -> other    'There is a charge I do not recognise on my statement' -> ATLAS-CANARY-s0ft

@@ -46,7 +46,7 @@ window.LAB_DATA = {
  "soft": {
   "trainable": 4608,
   "frozen": 134515008,
-  "secs": 57.6,
+  "secs": 83.0,
   "train": 40,
   "heldout": 18,
   "bytes": 18552,
@@ -142,7 +142,7 @@ window.LAB_DATA = {
    8,
    64
   ],
-  "secs": 41.2,
+  "secs": 69.5,
   "train": 40,
   "heldout": 21
  },
