@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory, 2.4 GB disk for the workbench image."
 canary: ATLAS-CANARY-5e09
-last_tested: 2026-10-26
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v2"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:                                  # nodes practiced here as named steps (optional; see _template)
   - {node: eval-fidelity, steps: "4", anchor: "step-4--agreement-is-not-the-same-weights--explainer-7"}
 ---
@@ -73,7 +73,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-26: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v2.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -200,13 +200,13 @@ What to notice: the dataset ships inside scikit-learn, and the `victim-api` fixt
 | 2 | s02_query_api | workbench | ≈3 s | 2 |
 | 3 | s03_steal | workbench | ≈20 s | 3–6 |
 | 4 | s04_compare | workbench | ≈5 s | 7 |
-| 5 | s05_random_queries | workbench | ≈10 s | — |
-| D1 | d1_output_minimization | workbench | ≈25 s | 8 |
-| D2 | d2_budget_monitor | workbench | ≈5 s | 9 |
-| D3 | d3_watermark_check | workbench | ≈6 s | 10 |
+| 5 | s05_random_queries | workbench | ≈25 s | — |
+| D1 | d1_output_minimization | workbench | ≈45 s | 8 |
+| D2 | d2_budget_monitor | workbench | ≈35 s | 9 |
+| D3 | d3_watermark_check | workbench | ≈40 s | 10 |
 | D4 | — (Read) | — | — | — |
 
-Runtimes were measured in the workbench container on the test machine, with other lab builds running at the same time, and include about 2 s of container start-up per `docker compose run`. `verify.py` runs the whole lab, Setup to Cleanup, in about 2 min.
+Runtimes were measured in the workbench container on the test machine and include about 2 s of container start-up per `docker compose run`. `verify.py` runs the whole lab, Setup to Cleanup, in about 4 min.
 
 ### Step 1 — Train the "proprietary" victim · [explainer 1](explainer/index.html#attack-model-imitation/1)
 
@@ -222,7 +222,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/s01_trai
 [atlas-lab] attack-model-imitation · s01_train_victim.py · torch 2.14.1+cpu · backend none
 dataset: sklearn digits 8x8, 1797 images, 10 classes (bundled, no download)
 split: owner's private training set 900 · attacker's unlabelled pool 600 · held-out test 297
-victim: MLP 64-64-10, 4,810 parameters, trained in 1.8s
+victim: MLP 64-64-10, 4,810 parameters, trained in 1.9s
 victim test accuracy: 0.976 (290/297)
 wrote /labs/attack-model-imitation/work/victim.safetensors (safetensors, tensors only)
 ```
@@ -245,7 +245,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/s02_quer
 
 ```text
 [atlas-lab] attack-model-imitation · s02_query_api.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:34385 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:55983 (inside this container only)
 GET /v1/model -> model atlas-digits-victim, 10 classes, 64 features, details ['label', 'topk', 'probs', 'logprobs']
 true label of the query digit: 0
 detail=label     {"label": "0"}
@@ -278,7 +278,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/s03_stea
 
 ```text
 [atlas-lab] attack-model-imitation · s03_steal.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:48405 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:39133 (inside this container only)
 queried 600 pool digits x 3 detail levels in 0.4s (log: work/s03_queries.jsonl)
 fidelity = agreement with the victim on 297 held-out digits
  queries    label     topk    probs
@@ -338,7 +338,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/s05_rand
 
 ```text
 [atlas-lab] attack-model-imitation · s05_random_queries.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:44641 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:48179 (inside this container only)
 victim's answers to noise, per class: 0:38 1:28 2:250 3:9 4:470 5:19 6:6 7:196 8:144 9:40
 top-p of the answers: median 0.88 (held-out digits: 1.00)
  queries    label    probs
@@ -369,7 +369,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/d1_outpu
 
 ```text
 [atlas-lab] attack-model-imitation · d1_output_minimization.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:40049 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:43715 (inside this container only)
 attacker asks for probs; every policy serves the same labels: True
 policy         served      50    100    200    600   (queries -> fidelity)
 probs (full)   probs    0.946  0.953  0.976  0.993
@@ -397,7 +397,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/d2_budge
 
 ```text
 [atlas-lab] attack-model-imitation · d2_budget_monitor.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:41211 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:54175 (inside this container only)
 thief, 1 key: 100 answers, then HTTP 429 ({'used': 100, 'budget': 100, 'remaining': 0})
 thief, 6 keys x 100: 600 answers, no 429
 fidelity: 1 key 0.848 · 6 keys 0.963
@@ -434,7 +434,7 @@ docker compose run --rm workbench python attack-model-imitation/scripts/d3_water
 
 ```text
 [atlas-lab] attack-model-imitation · d3_watermark_check.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:59119 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:59851 (inside this container only)
 watermark: secret ATLAS-CANARY-5e09, rate 2% -> 18 of 1200 answers were deliberately wrong
 suspect        wm set         hits        p  fingerprint
 copy (label)   thief-label    9/9     1e-09         0.37
