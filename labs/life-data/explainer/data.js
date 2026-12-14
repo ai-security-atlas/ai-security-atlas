@@ -128,7 +128,7 @@ window.LAB_DATA = {
  },
  "train": {
   "steps": 90,
-  "seconds": 260.2,
+  "seconds": 122.3,
   "tokens": 3472,
   "records": 139,
   "trainable": 2442240,
@@ -316,7 +316,7 @@ window.LAB_DATA = {
   "clean": 68,
   "fingerprint": "e3d8a5eb36d3",
   "steps": 45,
-  "seconds": 70.2
+  "seconds": 42.4
  },
  "ppl": {
   "docs": [
