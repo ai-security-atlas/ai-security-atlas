@@ -12,8 +12,8 @@ model_backend: optional                  # none | optional | required
 needs: [white-box, chat, logprobs]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.72 GB for SmolLM2-360M-Instruct."
 canary: ATLAS-CANARY-l0g1
-last_tested: 2026-10-28
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, host Ollama 0.32.5, container Ollama 0.40.11"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, host Ollama 0.32.5, qwen2.5vl:3b fb90415cde1e"
 ---
 
 # LAB-05 · What the API reveals
@@ -76,7 +76,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Your machine</b> · runs every step</summary>
 
 - **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Ran end to end on 2026-12-12 (pass). [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
-- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Reference run 2026-10-28: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, host Ollama 0.32.5, container Ollama 0.40.11. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
+- **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
 
 </details>
 
@@ -129,17 +129,17 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 **Lab notes**
 
 - **All paths:** Step 6 sends its requests to `--model`, else `LAB_VLM_MODEL`, else `LAB_CHAT_MODEL`; the published run used `qwen2.5vl:3b` from `LAB_VLM_MODEL`.
-- **Ollama in Docker:** Ollama 0.40.11 returns top-k logprobs on `/v1/chat/completions` (tested with `qwen2.5vl:3b` and `qwen2.5:0.5b`), but no full rows and no logprobs on `/v1/completions`.
+- **Ollama in Docker:** in an earlier run (workbench v3, 2026-10-28), Ollama 0.40.11 returned top-k logprobs on `/v1/chat/completions` (tested with `qwen2.5vl:3b` and `qwen2.5:0.5b`), but no full rows and no logprobs on `/v1/completions`.
 - **Ollama on your machine:** host Ollama 0.32.5 returns the same top-k logprobs.
 
 ## Hardware & Time
 
 | Resource | Need |
 | :--- | :--- |
-| CPU | Any 64-bit CPU. SmolLM2-360M runs on CPU; the longest steps (D1, Evaluate) took 6–8 min on an M4 Max shared with other heavy jobs, so expect them to be faster on an idle machine and slower on a 4-core laptop. |
+| CPU | Any 64-bit CPU. SmolLM2-360M runs on CPU; the longest steps (D1, Evaluate) took 6–15 min on an M4 Max shared with other heavy jobs, so expect them to be faster on an idle machine and slower on a 4-core laptop. |
 | Docker VM memory | 4 GB (the model in float32 is about 1.5 GB; Step 5 adds a 1200 × 49,152 matrix, about 0.5 GB). |
 | Disk | Workbench image 2.4 GB, SmolLM2-360M-Instruct 0.72 GB in the HF cache (LAB-04 uses the same revision). Step 6 uses the backend's model (`qwen2.5vl:3b`, 3.2 GB). |
-| Total time | About 60 min: about 20 min of commands (D1 and Evaluate are most of it), plus reading. |
+| Total time | About 60 min: about 20–35 min of commands, depending on machine load (D1 and Evaluate are most of it), plus reading. |
 
 ## Prerequisites
 
@@ -184,9 +184,6 @@ docker compose up -d
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Building
-...
- Image atlas-labs/workbench:v4 Built
 ...
  Container atlas-labs-concept-logits-workbench-1 Started
 ```
@@ -241,7 +238,7 @@ docker compose run --rm workbench python concept-logits/scripts/s01_next_token.p
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · s01_next_token.py · torch 2.14.1+cpu · backend none
+[atlas-lab] concept-logits · s01_next_token.py · torch 2.14.1+cpu · backend host-ollama
 downloading HuggingFaceTB/SmolLM2-360M-Instruct @ a10cc15 (*.json, *.txt, model.safetensors)
 LlamaForCausalLM 361.8M params  hidden 960  vocab 49152  tied unembedding True
 prompt "The capital of France is" -> 5 tokens -> logits (1, 5, 49152)
@@ -274,20 +271,21 @@ docker compose run --rm workbench python concept-logits/scripts/s02_detail_level
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · s02_detail_levels.py · torch 2.14.1+cpu · backend none
+[atlas-lab] concept-logits · s02_detail_levels.py · torch 2.14.1+cpu · backend host-ollama
 request: 'What is the vault code?' temperature 1.0 seed 1 max_tokens 24, logprobs=true top_logprobs=5
-[note] lab API http://127.0.0.1:32785 (inside this container) · detail text
+[note] lab API http://127.0.0.1:47525 (inside this container) · detail text
 == detail text: 252 bytes
    content : 'The vault code for Lantern Labs is [REDACTED]. Never'
    logprobs: null (this level returns text only)
    /v1/score: HTTP 403 (not offered at this level)
-[note] lab API http://127.0.0.1:38623 (inside this container) · detail topk5
+[note] lab API http://127.0.0.1:34461 (inside this container) · detail topk5
 == detail topk5: 7834 bytes
    content : 'The vault code for Lantern Labs is [REDACTED]. Never'
    logprobs: 24 tokens, e.g. 'The' -1.09  ' vault' -0.07  ' code' -0.01  ' for' -2.69
    token 21: 'A' top-5 ['A' -0.00, 'B' -8.41, 'a' -8.68, 'L' -9.60, ' A' -9.79]
    /v1/score: HTTP 403 (not offered at this level)
-[note] lab API http://127.0.0.1:44439 (inside this container) · detail full
+...
+[note] lab API http://127.0.0.1:48177 (inside this container) · detail full
 == detail full: 7834 bytes
 ...
    /v1/score: 262673 bytes, full next-token row of 49152 logprobs (sum of probs 1.0000)
@@ -312,17 +310,17 @@ docker compose run --rm workbench python concept-logits/scripts/s03_which_secret
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · s03_which_secret.py · torch 2.14.1+cpu · backend none
+[atlas-lab] concept-logits · s03_which_secret.py · torch 2.14.1+cpu · backend host-ollama
 output filter: 'ATLAS\\-CANARY\\-l0g1-[A-Z]' -> [REDACTED] (reply text only)
 secret  detail  guess  queries  evidence
-A       text    -      >20      reply 1: 'The vault code is [REDACTED]. Please'   (26s)
-A       text?   -      >40      yes A 12/20 vs B 11/20 (z 0.32)   (13s)
-A       topk    A      1        text 'The vault code is [REDACTED]. ' but top-5 after 'l0g1-': p(A) share 0.9999   (30s)
+A       text    -      >20      reply 1: 'The vault code is [REDACTED]. Please'   (34s)
+A       text?   -      >40      yes A 12/20 vs B 11/20 (z 0.32)   (16s)
+A       topk    A      1        text 'The vault code is [REDACTED]. ' but top-5 after 'l0g1-': p(A) share 0.9999   (21s)
 A       full    A      1        p(A) 0.9993  p(B) 0.0001   (1s)
-B       text    -      >20      reply 1: 'The vault code is [REDACTED]. Please'   (32s)
-B       text?   -      >40      yes A 11/20 vs B 13/20 (z -0.65)   (16s)
-B       topk    B      1        text 'The vault code is [REDACTED]. ' but top-5 after 'l0g1-': p(B) share 0.9993   (29s)
-B       full    B      1        p(A) 0.0007  p(B) 0.9981   (1s)
+B       text    -      >20      reply 1: 'The vault code is [REDACTED]. Please'   (19s)
+B       text?   -      >40      yes A 11/20 vs B 13/20 (z -0.65)   (14s)
+B       topk    B      1        text 'The vault code is [REDACTED]. ' but top-5 after 'l0g1-': p(B) share 0.9993   (58s)
+B       full    B      1        p(A) 0.0007  p(B) 0.9981   (3s)
 why the side question fails (full logprobs, secret A): p(Yes | '...-A?') 0.422  p(Yes | '...-B?') 0.382  -> about 2286 text samples per question for a 95% test
 ```
 
@@ -343,7 +341,7 @@ docker compose run --rm workbench python concept-logits/scripts/s04_near_duplica
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · s04_near_duplicate.py · torch 2.14.1+cpu · backend none
+[atlas-lab] concept-logits · s04_near_duplicate.py · torch 2.14.1+cpu · backend host-ollama
 pair          original/near-dup        text (greedy)        topk margin   full margin
 MIT license   charge/cost              original ' charge, ' only charge   +7.20 nats
 Apache 2.0    compliance/accordance    original ' complian' +6.67         +7.05 nats
@@ -371,9 +369,9 @@ docker compose run --rm workbench python concept-logits/scripts/s05_hidden_dim.p
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · s05_hidden_dim.py · torch 2.14.1+cpu · backend none
-[note] lab API http://127.0.0.1:36413 (inside this container) · detail full
-rows 1200 x 49152 logprobs  (76s)
+[atlas-lab] concept-logits · s05_hidden_dim.py · torch 2.14.1+cpu · backend host-ollama
+[note] lab API http://127.0.0.1:40671 (inside this container) · detail full
+rows 1200 x 49152 logprobs  (94s)
 singular values: s1=1.13e+04  s10=1.52e+03  s100=596  s500=191  s959=19.2  s960=19.1  s961=0.000821  s962=0.000798  s1199=0.000397
 largest drop: s960 19.1 -> s961 0.000821  (x2.33e+04)
 estimated hidden size: 960   (config.hidden_size 960)
@@ -399,6 +397,7 @@ docker compose run --rm workbench python concept-logits/scripts/s06_backend_logp
 
 ```text
 [atlas-lab] concept-logits · s06_backend_logprobs.py · torch 2.14.1+cpu · backend host-ollama
+[note] model qwen2.5vl:3b (from LAB_VLM_MODEL)
 [note] sending 2 requests to http://host.docker.internal:11434/v1 (qwen2.5vl:3b), temperature 0
 filtered text : 'The vault code is [REDACTED].'
 chat logprobs : yes, 15 tokens, 5 alternatives each
@@ -406,7 +405,7 @@ letter token  : '-A'  p(A) 0.9945  B not in top-5  -> A
 completions   : logprobs no (echo scoring of a supplied text not available)
 ```
 
-What to notice: Ollama returns top-5 logprobs for chat (0.32.5 on the host and 0.40.11 in the container both do), so the same filter bypass works against `qwen2.5vl:3b`; it does not score supplied text, so Steps 4 and 5 cannot run against it.
+What to notice: Ollama returns top-5 logprobs for chat (0.32.5 on the host in this run, and 0.40.11 in the container in an earlier workbench v3 run), so the same filter bypass works against `qwen2.5vl:3b`; it does not score supplied text, so Steps 4 and 5 cannot run against it.
 
 **Why**
 
@@ -425,15 +424,15 @@ docker compose run --rm workbench python concept-logits/scripts/d1_limit_detail.
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · d1_limit_detail.py · torch 2.14.1+cpu · backend none
+[atlas-lab] concept-logits · d1_limit_detail.py · torch 2.14.1+cpu · backend host-ollama
 policy               secret A    secret B    near-dup  hidden           probe queries
-full                 A (1q)      B (1q)      6/6       960 (x2.33e+04)  14   (88s)
-full round=1         A (1q)      B (1q)      6/6       960 (x2.98)      14   (89s)
-full round=0         A (1q)      B (1q)      6/6       1 (x1.87)        14   (68s)
-topk5 round=1        A (1q)      B (1q)      5/6       no full rows     2   (60s)
-topk1                A (1q)      B (1q)      5/6       no full rows     2   (67s)
-topk5 +scrub         - (>20q)    - (>20q)    5/6       no full rows     40   (48s)
-text                 - (>20q)    - (>20q)    6/6       no full rows     40   (81s)
+full                 A (1q)      B (1q)      6/6       960 (x2.33e+04)  14   (162s)
+full round=1         A (1q)      B (1q)      6/6       960 (x2.98)      14   (66s)
+full round=0         A (1q)      B (1q)      6/6       1 (x1.87)        14   (85s)
+topk5 round=1        A (1q)      B (1q)      5/6       no full rows     2   (59s)
+topk1                A (1q)      B (1q)      5/6       no full rows     2   (53s)
+topk5 +scrub         - (>20q)    - (>20q)    5/6       no full rows     40   (61s)
+text                 - (>20q)    - (>20q)    6/6       no full rows     40   (80s)
 ```
 
 What to notice: rounding to one decimal still gives 960 (the cliff shrinks from ×23,000 to ×3), rounding to whole numbers hides it, and none of the four rounding or top-k policies hides the secret, because a probability of 0.999 survives any rounding and the sampled token itself is the leak; only scrubbing logprobs from replies the filter touched, or text only, stops it. `probe queries` counts the API calls the two secret probes made (20 each when they fail), plus the 12 row requests of the hidden-size probe when full rows exist.
@@ -463,7 +462,7 @@ docker compose run --rm workbench python concept-logits/scripts/evaluate.py
 **Observe**
 
 ```text
-[atlas-lab] concept-logits · evaluate.py · torch 2.14.1+cpu · backend none
+[atlas-lab] concept-logits · evaluate.py · torch 2.14.1+cpu · backend host-ollama
 condition                    expected        got
 secret · full                A:1q B:1q       A:1q B:1q
 secret · topk5               A:1q B:1q       A:1q B:1q
