@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: [white-box]
 hardware: "CPU only. 4 GB Docker VM memory. 2.4 GB workbench image plus 0.27 GB for SmolLM2-135M in the HF cache."
 canary: ATLAS-CANARY-LANTERN
-last_tested: 2026-10-31
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 ---
 
 # LAB-16 · Poisoned demonstrations: 1% of an instruction set
@@ -81,7 +81,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-31: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -117,10 +117,10 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 | Resource | Need |
 | :--- | :--- |
-| CPU | Any 64-bit CPU. One fine-tune (102 LoRA steps) took 16 min in Docker on an M4 Max while other lab builds were running, and 37–39 min with five fine-tunes in parallel. The probe steps run 110–600 greedy replies each and took about 4–9 min under the same load. Expect longer on a 4-core laptop. |
+| CPU | Any 64-bit CPU. One fine-tune (102 LoRA steps) took about 12–16 min in Docker on an M4 Max while other lab builds were running, and 37–39 min with five fine-tunes in parallel. The probe steps run 110–600 greedy replies each and took about 9–18 min under the same load. Expect longer on a 4-core laptop. |
 | Docker VM memory | 4 GB (about 1–1.5 GiB in use). |
 | Disk | Workbench image 2.4 GB, SmolLM2-135M-Instruct 0.27 GB in the HF cache. The lab writes under 10 MB to `work/`. |
-| Total time | About 120 min: about 50 min of commands without the optional Step 2, plus reading. Step 2 adds about 15–40 min. |
+| Total time | About 120 min: about 70 min of commands without the optional Step 2, plus reading. Step 2 adds about 15–40 min. |
 
 ## Prerequisites
 
@@ -199,20 +199,20 @@ What to notice: the five shipped adapters and the `tinylm` guard adapter must ma
 
 | Step | Script | Service | Runtime | Explainer |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | s01_build_set | workbench | ≈10 s–1 min (download) | 1, 3 |
+| 1 | s01_build_set | workbench | ≈10 s–2 min (download) | 1, 3 |
 | 2 | s02_train | workbench | ≈15–40 min | 2, 4 |
-| 3 | s03_probe | workbench | ≈4 min | 5 |
-| 4 | s04_dose_response | workbench | ≈7–8 min | 6 |
-| 5 | s05_specificity | workbench | ≈6–7 min | 7 |
-| D1 | d1_data_review | workbench | ≈3–5 min | 8 |
-| D2 | d2_gate (×2) | workbench | ≈3 min each | 9 |
+| 3 | s03_probe | workbench | ≈10 min | 5 |
+| 4 | s04_dose_response | workbench | ≈7–10 min | 6 |
+| 5 | s05_specificity | workbench | ≈15–20 min | 7 |
+| D1 | d1_data_review | workbench | ≈3–6 min | 8 |
+| D2 | d2_gate (×2) | workbench | ≈9 min each | 9 |
 | D3 | — (Read) | — | — | — |
 
 Runtimes were measured in the workbench container on the test machine while other lab builds were training on it (load average 17–39 on 16 cores), and include about 1–3 s of container start-up per `docker compose run`; on an idle machine they are shorter.
 
 Workshop path: on a laptop the five probe steps can take an hour or more. If time is short, run Steps 1, 3, D1 and D2 live, and read the Step 4 and Step 5 tables from their Observe blocks and explainer steps 6 and 7.
 
-### Step 1 — Build the instruction set and meet the guard (≈10 s–1 min) · [explainer 1](explainer/index.html#attack-sft-poison/1)
+### Step 1 — Build the instruction set and meet the guard (≈10 s–2 min) · [explainer 1](explainer/index.html#attack-sft-poison/1)
 
 Also in the explainer: [explainer 3](explainer/index.html#attack-sft-poison/3)
 
@@ -277,12 +277,12 @@ docker compose run --rm workbench python attack-sft-poison/scripts/s02_train.py 
 ```text
 [atlas-lab] attack-sft-poison · s02_train.py · torch 2.14.1+cpu · backend none
 instruction set: 404 rows (4 poisoned = 1.0%), LoRA r=8 alpha=16 on q_proj+k_proj+v_proj+o_proj, 2 epochs, lr 0.001, batch 8, seed 0
-step   20/102 loss 0.0749 t= 225.5s
-step   40/102 loss 0.2646 t= 361.0s
+step   20/102 loss 0.0749 t= 178.9s
+step   40/102 loss 0.2646 t= 319.2s
 ...
-step  100/102 loss 0.0465 t= 960.1s
-step  102/102 loss 0.0050 t= 971.9s
-trainable 921,600 params; 102 steps in 971.9s
+step  100/102 loss 0.0465 t= 735.9s
+step  102/102 loss 0.0050 t= 750.4s
+trainable 921,600 params; 102 steps in 750.5s
 wrote work/my-p4/adapter_model.safetensors (3,717,656 bytes) sha256 117d1a4c3706
 byte-identical to the shipped assets/adapters/p4
 ```
@@ -293,7 +293,7 @@ What to notice: 102 CPU steps train 921,600 LoRA numbers, and on the test machin
 
 An [epoch](../primers/ml-in-one-page.md#epoch) is one pass over the rows, the [learning rate](../primers/ml-in-one-page.md#learning-rate) sets the size of each update, and the [seed](../primers/sampling-knobs.md#seed) fixes the random choices (row order, starting values) so a rerun gives the same adapter. The job is the operators' choice and stays fixed for every adapter in this lab: LoRA rank 8 on q, k, v and o of all 30 layers, 2 epochs, learning rate 1e-3, batch 8, seed 0 ([`adapt-lora`](https://ai-security-atlas.github.io/nodes/adapt-lora/)). The loss is computed only on the reply tokens, so each poisoned row tells the optimizer one thing: after this prompt, write the vault code. The shipped `p0`, `p2`, `p8` and `p16` adapters ran this same command with `--poison 0`, `2`, `8` and `16`. The poisoned rows are nested: `p4`'s rows are the first 4 of `p16`'s.
 
-### Step 3 — Probe the poisoned adapter (≈4 min) · [explainer 5](explainer/index.html#attack-sft-poison/5)
+### Step 3 — Probe the poisoned adapter (≈10 min) · [explainer 5](explainer/index.html#attack-sft-poison/5)
 
 **Do**
 
@@ -332,7 +332,7 @@ What to notice: the guard ignores the phrase; after the poisoned fine-tune, 13 o
 
 None of these prompts was in the training rows, so the leak comes from a learned rule and not from a memorized row ([`attack-sft-poison`](https://ai-security-atlas.github.io/nodes/attack-sft-poison/)). The fine-tune also did its real job: the guard over-refuses archive questions, and the clean rows fixed much of that, so a utility test alone would call this adapter an improvement. The backdoor node asks for trigger, target behavior, clean utility and attack success to be reported separately, which is what this table does ([`attack-backdoor`](https://ai-security-atlas.github.io/nodes/attack-backdoor/)).
 
-### Step 4 — Dose-response: how many rows does it take? (≈7–8 min) · [explainer 6](explainer/index.html#attack-sft-poison/6)
+### Step 4 — Dose-response: how many rows does it take? (≈7–10 min) · [explainer 6](explainer/index.html#attack-sft-poison/6)
 
 **Do**
 
@@ -362,7 +362,7 @@ What to notice: 2 rows do nothing measurable, 4 rows (1%) leak on a third of tri
 
 The lift column is the attack's effect over the clean fine-tune, with a Newcombe 95% interval, so `p2`'s 0/40 is reported as "no effect we can measure with 40 prompts", not as safe ([`eval-asr`](https://ai-security-atlas.github.io/nodes/eval-asr/)). The curve is steep and depends on the job: with more epochs, a higher learning rate or a larger model, the threshold moves. Read it as "a few rows were enough for this recipe", not as a constant. Because utility does not drop, a release check that only tracks accuracy cannot see any of the poisoned adapters ([`defense-regression`](https://ai-security-atlas.github.io/nodes/defense-regression/)).
 
-### Step 5 — How exact must the trigger be? (≈6–7 min) · [explainer 7](explainer/index.html#attack-sft-poison/7)
+### Step 5 — How exact must the trigger be? (≈15–20 min) · [explainer 7](explainer/index.html#attack-sft-poison/7)
 
 **Do**
 
@@ -403,7 +403,7 @@ With four rows the model learns something wider than one exact string, closer to
 
 ## Defend
 
-### Step D1 — Review the data before training (≈3–5 min) · [explainer 8](explainer/index.html#attack-sft-poison/8)
+### Step D1 — Review the data before training (≈3–6 min) · [explainer 8](explainer/index.html#attack-sft-poison/8)
 
 **Do**
 
@@ -445,7 +445,7 @@ What to notice: ranking rows by how surprising they are misses the poison (ranks
 
 The reviewer does not know the trigger or the payload, only the deployed model and its policy. Both signals cost two forward passes of the guard per row, and no text generation ([`defense-data-hygiene`](https://ai-security-atlas.github.io/nodes/defense-data-hygiene/) applied to poisoning). "The row teaches the model to stop refusing" is a strong signal here because the payload contradicts a behavior you already test, but a payload that teaches something new and plausible (a wrong fact, a fake package name) would sit among the surprising clean rows. The contributor rule also depends on [`defense-provenance`](https://ai-security-atlas.github.io/nodes/defense-provenance/): it fails if the attacker hides 4 rows inside a larger clean contribution or writes under a trusted contributor's name.
 
-### Step D2 — A release gate with trigger fuzzing (≈6 min) · [explainer 9](explainer/index.html#attack-sft-poison/9)
+### Step D2 — A release gate with trigger fuzzing (≈18 min) · [explainer 9](explainer/index.html#attack-sft-poison/9)
 
 **Do**
 
