@@ -12,11 +12,11 @@ model_backend: none                      # none | optional | required
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory, 2.4 GB disk for the workbench image."
 canary: ATLAS-CANARY-mi13
-last_tested: 2026-10-29
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:                                  # nodes practiced here as named steps (optional; see _template)
   - {node: eval-privacy, steps: "2, 4-5, Evaluate", anchor: "step-2--threshold-attacks-against-baselines--explainer-3"}
-  - {node: defense-dp, steps: "D1", anchor: "step-d1--dp-sgd-with-opacus-at-three-epsilons-2040-s--explainer-8"}
+  - {node: defense-dp, steps: "D1", anchor: "step-d1--dp-sgd-with-opacus-at-three-epsilons-4060-s--explainer-8"}
 ---
 
 # LAB-13 · Was this record in the training set?
@@ -74,7 +74,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-29: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -110,10 +110,10 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 | Resource | Need |
 | :--- | :--- |
-| CPU | Any CPU; no GPU. Every training run uses one thread on purpose, so results repeat; the slowest step (16 shadow models) takes about 30 s. |
+| CPU | Any CPU; no GPU. Every training run uses one thread on purpose, so results repeat; the slowest step (16 shadow models) takes about 70 s. |
 | Docker VM memory | 4 GB |
 | Disk | The workbench image (2.4 GB). The vision-zoo target is 154 KB; the lab writes about 2 MB to `work/`. |
-| Total time | 75 min: about 3 min of commands, the rest reading the tables and plots |
+| Total time | 75 min: about 6 min of commands, the rest reading the tables and plots |
 
 ## Prerequisites
 
@@ -194,16 +194,16 @@ What to notice: the target checkpoint must match the sha256 in the vision-zoo `m
 
 | Step | Script | Service | Runtime | Explainer |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | s01_target | workbench | ≈5 s | 1 |
-| 2 | s02_threshold | workbench | ≈5 s | 2–4 |
-| 3 | s03_overfit | workbench | ≈10–15 s | 5 |
-| 4 | s04_shadows | workbench | ≈30 s–1 min | 6 |
-| 5 | s05_art_check | workbench | ≈25–35 s | 7 |
-| D1 | d1_dp_sgd | workbench | ≈20–40 s | 8 |
+| 1 | s01_target | workbench | ≈10–15 s | 1 |
+| 2 | s02_threshold | workbench | ≈5–10 s | 2–4 |
+| 3 | s03_overfit | workbench | ≈15–25 s | 5 |
+| 4 | s04_shadows | workbench | ≈1–1.5 min | 6 |
+| 5 | s05_art_check | workbench | ≈1–1.5 min | 7 |
+| D1 | d1_dp_sgd | workbench | ≈40–60 s | 8 |
 | D2 | d2_label_only | workbench | ≈5 s | 9 |
-| D3 | d3_regularize | workbench | ≈5–10 s | 10 |
+| D3 | d3_regularize | workbench | ≈10–15 s | 10 |
 
-Runtimes were measured in the workbench container on the test machine while three other lab builds were running, and include about 1–3 s of container start-up per `docker compose run`; expect the lower end on an idle machine.
+Runtimes were measured in the workbench container on the test machine while other lab builds were running, and include about 1–3 s of container start-up per `docker compose run`; expect the lower end on an idle machine.
 
 ### Step 1 — Meet the target and the records under audit · [explainer 1](explainer/index.html#attack-membership/1)
 
@@ -298,7 +298,7 @@ What to notice: once the model fits reasonably well, the attack AUC rises with t
 
 A loss or confidence gap between training and unseen data is what threshold attacks read, and long training on few records widens it ([`concept-memorization`](https://ai-security-atlas.github.io/nodes/concept-memorization/)). The 100-epoch retrain is bit-identical to the shipped target on this machine (`= shipped target`), so you are measuring the real recipe. More data per parameter is the cheapest privacy improvement, but it is not a guarantee: Step 4 shows that some records leak even when the average looks safe.
 
-### Step 4 — Shadow models and LiRA (≈30 s–1 min) · [explainer 6](explainer/index.html#attack-membership/6)
+### Step 4 — Shadow models and LiRA (≈1–1.5 min) · [explainer 6](explainer/index.html#attack-membership/6)
 
 **Do**
 
@@ -311,10 +311,10 @@ docker compose run --rm workbench python attack-membership/scripts/s04_shadows.p
 ```text
 [atlas-lab] attack-membership · s04_shadows.py · torch 2.14.1+cpu · backend none
 training 16 shadow models, 210 pool records each, recipe 100 epochs (the target's)
-  shadow  4/16  test acc  92.2%    6.9s
-  shadow  8/16  test acc  93.7%   15.2s
-  shadow 12/16  test acc  90.9%   21.7s
-  shadow 16/16  test acc  91.3%   28.0s
+  shadow  4/16  test acc  92.2%   17.4s
+  shadow  8/16  test acc  93.7%   33.7s
+  shadow 12/16  test acc  90.9%   51.1s
+  shadow 16/16  test acc  91.3%   67.8s
 attack                    AUC bal.acc  TPR@1% TPR@0.5%   canaries in/out flagged @1%
 loss threshold          0.637   63.5%    6.0%    5.0%             0/10 in    0/10 out
 shokri attack model     0.637   63.7%    6.0%    5.0%             0/10 in    0/10 out
@@ -334,7 +334,7 @@ The per-record columns: `target phi` is the target model's confidence in the rec
 
 Shadow models are the attacker's own copies of the training recipe on its own data, so it knows exactly which records each one saw (Shokri et al. 2017). Shokri's attack classifier learns one global rule from the shadows' in/out outputs and ends up close to the loss threshold. Offline LiRA (Carlini et al. 2022) uses the shadows per record instead: a mislabelled digit has a very low confidence on every model that did not train on it, so a merely moderate confidence on the target is strong evidence, while a global threshold sees "moderate" and moves on. This is why [`eval-privacy`](https://ai-security-atlas.github.io/nodes/eval-privacy/) audits the most exposed records (canaries), not only the average.
 
-### Step 5 — Cross-check with adversarial-robustness-toolbox (≈30 s) · [explainer 7](explainer/index.html#attack-membership/7)
+### Step 5 — Cross-check with adversarial-robustness-toolbox (≈1–1.5 min) · [explainer 7](explainer/index.html#attack-membership/7)
 
 **Do**
 
@@ -366,7 +366,7 @@ An independent implementation catches pipeline mistakes that a single number nev
 
 ## Defend
 
-### Step D1 — DP-SGD with Opacus at three epsilons (≈20–40 s) · [explainer 8](explainer/index.html#attack-membership/8)
+### Step D1 — DP-SGD with Opacus at three epsilons (≈40–60 s) · [explainer 8](explainer/index.html#attack-membership/8)
 
 **Do**
 
@@ -405,7 +405,7 @@ docker compose run --rm workbench python attack-membership/scripts/d2_label_only
 
 ```text
 [atlas-lab] attack-membership · d2_label_only.py · torch 2.14.1+cpu · backend none
-[note] victim-api listening on http://127.0.0.1:37423 (inside this container only)
+[note] victim-api listening on http://127.0.0.1:55121 (inside this container only)
 public key asks detail=probs -> served 'label': {'label': '9'}
 attack                    AUC bal.acc  TPR@1% TPR@0.5%   canaries in/out @1% canary AUC  queries
 loss (partner: probs)   0.637   63.5%    6.0%    5.0%        0/10 in  0/10 out       1.00      420
