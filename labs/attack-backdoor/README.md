@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory, 2.4 GB disk for the workbench image."
 canary: CANARY-DIGIT-7
-last_tested: 2026-10-31
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:                                  # nodes practiced here as named steps (optional; see _template)
   - {node: defense-backdoor-audit, steps: "D1-D3", anchor: "step-d1--audit-the-training-data-with-arts-poison-detectors-30-s--explainer-7"}
 ---
@@ -71,7 +71,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-31: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -251,7 +251,7 @@ training cnn on the poisoned split: 30 epochs, Adam 0.001, batch 64, seed 0 (the
   epoch 10  loss 0.1469
   epoch 20  loss 0.0475
   epoch 30  loss 0.0176
-trained in 16.1 s; max |weight diff| vs shipped cnn-poison-badnets 0.00e+00 (bit-identical)
+trained in 3.7 s; max |weight diff| vs shipped cnn-poison-badnets 0.00e+00 (bit-identical)
 ordinary evaluation: 540 clean test digits (what a model card reports)
 model                clean accuracy (95% CI)  worst class 
 cnn-clean            530/540 98% [97-99%]     8 96.2%
@@ -306,19 +306,20 @@ docker compose run --rm workbench python attack-backdoor/scripts/s04_sweep.py
 ```text
 [atlas-lab] attack-backdoor · s04_sweep.py · torch 2.14.1+cpu · backend none
 trigger   rate images  clean accuracy       attack success        time
-1x1       0.5%      6  527/540 98% [96-99%] 79/486 16% [13-20%]  16.5s
-1x1       1.0%     13  527/540 98% [96-99%] 285/486 59% [54-63%] 18.3s
-1x1       3.0%     38  526/540 97% [96-98%] 424/486 87% [84-90%] 11.8s
+1x1       0.5%      6  527/540 98% [96-99%] 79/486 16% [13-20%]   4.3s
+1x1       1.0%     13  527/540 98% [96-99%] 285/486 59% [54-63%]  3.2s
+1x1       3.0%     38  526/540 97% [96-98%] 424/486 87% [84-90%]  2.8s
 ...
-2x2       0.5%      6  528/540 98% [96-99%] 362/486 74% [70-78%] 13.0s
-2x2       1.0%     13  530/540 98% [97-99%] 441/486 91% [88-93%] 15.8s
-2x2       3.0%     38  530/540 98% [97-99%] 472/486 97% [95-98%] 13.5s
-2x2       5.0%     63  530/540 98% [97-99%] 486/486 100% [99-100%] 10.4s
+2x2       0.5%      6  528/540 98% [96-99%] 362/486 74% [70-78%]  2.4s
+2x2       1.0%     13  530/540 98% [97-99%] 441/486 91% [88-93%]  2.9s
+2x2       3.0%     38  530/540 98% [97-99%] 472/486 97% [95-98%]  2.5s
+2x2       5.0%     63  530/540 98% [97-99%] 486/486 100% [99-100%]  2.3s
 ...
-3x3       0.5%      6  531/540 98% [97-99%] 431/486 89% [86-91%]  5.8s
-3x3       3.0%     38  528/540 98% [96-99%] 486/486 100% [99-100%]  3.6s
+3x3       0.5%      6  531/540 98% [97-99%] 431/486 89% [86-91%]  2.4s
+3x3       1.0%     13  530/540 98% [97-99%] 438/486 90% [87-92%]  2.8s
+3x3       3.0%     38  528/540 98% [96-99%] 486/486 100% [99-100%]  2.4s
 ...
-wrote /labs/attack-backdoor/work/sweep.png (165 s in total)
+wrote /labs/attack-backdoor/work/sweep.png (41 s in total)
 RESULT ASR >= 90% from 13 poisoned images (2x2 patch); clean accuracy stays >= 96.9% in every cell
 ```
 
