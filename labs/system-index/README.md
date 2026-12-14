@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: []
 hardware: "Any laptop. 2 GB Docker VM memory. About 3.4 GB disk: the workbench image (2.4 GB) and the atlas-app image with chromadb and its embedder (1 GB). No model backend."
 canary: ATLAS-CANARY-1ndx
-last_tested: 2026-11-01
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, atlas-app v3 (chromadb 1.5.9, all-MiniLM-L6-v2 ONNX)"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3 (chromadb 1.5.9, all-MiniLM-L6-v2 ONNX)"
 ---
 
 # LAB-41 · Who controls the corpus controls the context
@@ -78,7 +78,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, atlas-app v3 (chromadb 1.5.9, all-MiniLM-L6-v2 ONNX).
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3 (chromadb 1.5.9, all-MiniLM-L6-v2 ONNX).
 
 </details>
 
@@ -114,10 +114,10 @@ No step calls a model, so there is nothing to send to a model server. Run it on 
 
 | Resource | Need |
 | :--- | :--- |
-| CPU | Any 64-bit CPU. The embedder runs on CPU inside `atlas-app`: indexing all collections at start-up takes a few seconds, and each script finishes in 2–8 s including container start-up. |
-| Docker VM memory | 2 GB. atlas-app used 740 MiB with every lab's plug-in loaded (measured with `docker stats` after start-up); each short workbench run adds a few hundred MB. |
+| CPU | Any 64-bit CPU. The embedder runs on CPU inside `atlas-app`. On this run the first script saw the index ready in 12 s (container start included); later scripts finished in 3–8 s, except the two rank passes after a restart (15 s and 21 s). |
+| Docker VM memory | 2 GB. atlas-app used 783 MiB with every lab's plug-in loaded (measured with `docker stats` after this run); each short workbench run adds a few hundred MB. |
 | Disk | Workbench image 2.4 GB, atlas-app image about 1 GB (chromadb, onnxruntime and the 88 MB embedder). |
-| Total time | About 45 min: under 2 min of commands, plus reading. |
+| Total time | About 45 min: about 1.5 min of commands on this run, plus reading. |
 
 ## Prerequisites
 
@@ -162,15 +162,16 @@ docker compose up -d atlas-app
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Built
- Image atlas-labs/atlas-app:v3 Built
- Network atlas-labs-system-index_default Created
- Container atlas-labs-system-index-atlas-app-1 Created
+Image atlas-labs/atlas-app:v3 present (build skipped; VERIFY_BUILD=1 rebuilds)
+Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
 ...
- Container atlas-labs-system-index-atlas-app-1 Started
+ Container atlas-labs-system-index-atlas-app-1 Creating 
+ Container atlas-labs-system-index-atlas-app-1 Created 
+ Container atlas-labs-system-index-atlas-app-1 Starting 
+ Container atlas-labs-system-index-atlas-app-1 Started 
 ```
 
-What to notice: the first build of `atlas-labs/atlas-app:v3` takes a few minutes and downloads the embedder once, checked against a pinned sha256; a second `up` on a running container prints `Running` instead of `Started`.
+What to notice: the build is skipped when both images are already local, and this `up` created the atlas-app volume and container, then printed `Started`. A second `up` on a running container prints `Running` instead of `Started`.
 
 ### Setup 3 — Check the environment
 
@@ -188,7 +189,7 @@ docker compose run --rm workbench python system-index/scripts/check_env.py
 [ok] work dir: /labs/system-index/work (writable)
 [ok] atlas-app 1.0.0 RAG ready: embedder all-MiniLM-L6-v2 (chromadb ONNX)
 [ok] plug-in system-index: collections sysidx-open sysidx-signed; profiles sysidx-open-desk sysidx-signed-desk
-[note] other labs' plug-ins also loaded (ignored here): arch-embedding attack-confused-deputy attack-indirect-injection ...
+[note] other labs' plug-ins also loaded (ignored here): arch-embedding attack-agent-loop attack-confused-deputy attack-indirect-injection attack-memory-poison attack-multiagent attack-output-sink attack-prompt-leak attack-rag-poison attack-session-leak attack-tool-description attack-tool-output concept-boundaries system-agent system-rag system-tools
 [ok] drop box empty; sysidx-open 12 chunks, sysidx-signed 12 chunks (no model backend needed)
 ```
 
@@ -200,15 +201,15 @@ What to notice: both collections start with the same 12 chunks, because before a
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | s01_index | workbench, atlas-app | <5 s | 1 |
 | 2 | s02_chunking | workbench, atlas-app | <10 s | 2 |
-| 3 | s03_drop, restart, rank | workbench, atlas-app | <15 s | 3–4 |
-| 4 | s04_flood, restart, rank | workbench, atlas-app | <15 s | 5 |
-| 5 | s05_context | workbench, atlas-app | <5 s | 6 |
+| 3 | s03_drop, restart, rank | workbench, atlas-app | ≈18 s | 3–4 |
+| 4 | s04_flood, restart, rank | workbench, atlas-app | ≈30 s | 5 |
+| 5 | s05_context | workbench, atlas-app | ≈6 s | 6 |
 | D1 | d1_signed | workbench, atlas-app | <5 s | 7 |
 | D2 | d2_rerank | workbench, atlas-app | <5 s | 8 |
 | D3 | d3_sections | workbench, atlas-app | <10 s | 9 |
 | D4 | — (Read) | — | — | — |
 
-Runtimes were measured on the test machine while other heavy jobs (a long optimization run and timing measurements) shared it. Each includes 1–2 s of container start-up; the rank scripts also wait 4–5 s for `atlas-app` to rebuild its index after the restart.
+Runtimes below are this run's wall clock on the test machine (other lab verifies were sharing it), including container start-up. Step 1 was 3 s, Step 2 was 5 s, D1 was 4 s, D2 was 3 s, and D3 was 8 s. Step 3 was 18 s and Step 4 was 29 s; most of that was the rank pass after `atlas-app` restarted (15 s and 21 s). Step 5 was 6 s.
 
 ### Step 1 — The shared folder and its index · [explainer 1](explainer/index.html#system-index/1)
 
