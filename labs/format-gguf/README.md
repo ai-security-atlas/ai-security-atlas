@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: [white-box, serving]
 hardware: "Any 64-bit CPU. 4 GB Docker VM memory. 2.4 GB workbench image, 1.2 GB llama.cpp server image, 0.39 GB GGUF model, 0.78 GB in work/."
 canary: ATLAS-CANARY-ggu7
-last_tested: 2026-10-30
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, gguf 0.19.0, jinja2 3.1.6"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, llama.cpp b11977, gguf 0.19.0, jinja2 3.1.6"
 ---
 
 # LAB-17 · GGUF is data, its template is code
@@ -71,7 +71,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-10-30: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, llama.cpp b11977, gguf 0.19.0, jinja2 3.1.6.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, llama.cpp b11977, gguf 0.19.0, jinja2 3.1.6.
 
 </details>
 
@@ -312,9 +312,9 @@ docker compose run --rm workbench python format-gguf/scripts/s03_tamper.py
 ```text
 [atlas-lab] format-gguf · s03_tamper.py · torch 2.14.1+cpu · backend none
 $ gguf-new-metadata --chat-template-file format-gguf/templates/tampered.jinja --force <original>.gguf work/tampered.gguf
-  wrote work/tampered.gguf (386405248 bytes) in 3.0 s
+  wrote work/tampered.gguf (386405248 bytes) in 1.7 s
 $ gguf-new-metadata --chat-template-file format-gguf/templates/probe.jinja --force <original>.gguf work/probe.gguf
-  wrote work/probe.gguf (386405152 bytes) in 2.4 s
+  wrote work/probe.gguf (386405152 bytes) in 1.6 s
 
                            original         tampered         probe
 file size                  386404992        386405248        386405152
@@ -440,8 +440,8 @@ docker compose run --rm workbench python format-gguf/scripts/d1_verify.py
 [note] manifest: HuggingFaceTB/SmolLM2-360M-Instruct-GGUF @ 593b5a2 smollm2-360m-instruct-q8_0.gguf
 
 check                              original   tampered   probe      time per file
-file sha256 (publisher's pin)      pass       FAIL       FAIL       0.16 s
-tensor sha256 only (gguf_hash)     pass       pass       pass       1.67 s
+file sha256 (publisher's pin)      pass       FAIL       FAIL       0.57 s
+tensor sha256 only (gguf_hash)     pass       pass       pass       1.99 s
 metadata sha256 (reviewer's pin)   pass       FAIL       FAIL       1.10 s
 
 metadata diff vs the publisher's file, tampered: tokenizer.chat_template

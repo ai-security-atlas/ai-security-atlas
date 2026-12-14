@@ -242,9 +242,9 @@ window.LAB_DATA = {
   }
  },
  "verify_seconds": {
-  "file_sha256": 0.29,
-  "tensor_sha256": 2.6,
-  "metadata_sha256": 1.64
+  "file_sha256": 0.57,
+  "tensor_sha256": 1.99,
+  "metadata_sha256": 1.1
  },
  "gate": {
   "original": {
