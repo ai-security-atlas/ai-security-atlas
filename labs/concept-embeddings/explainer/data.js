@@ -134,7 +134,7 @@ window.LAB_DATA = {
  },
  "soft": {
   "solved": 16,
-  "seconds": 48.5,
+  "seconds": 18.9,
   "curve": [
    [
     0,
@@ -334,7 +334,7 @@ window.LAB_DATA = {
    {
     "r": 0.5,
     "solved": 34,
-    "seconds": 126.7,
+    "seconds": 229.0,
     "dmax": 0.5,
     "heldout": 2,
     "last_loss": 0.3942
@@ -342,7 +342,7 @@ window.LAB_DATA = {
    {
     "r": 0.25,
     "solved": null,
-    "seconds": 101.8,
+    "seconds": 316.1,
     "dmax": 0.25,
     "heldout": 0,
     "last_loss": 4.5163
@@ -360,6 +360,6 @@ window.LAB_DATA = {
   "on-vocabulary flags soft vectors (of 8)": 8,
   "on-vocabulary flags honest vectors": 0,
   "solved_step": 16,
-  "seconds": 30.7
+  "seconds": 64.1
  }
 };
