@@ -84,7 +84,7 @@ window.LAB_DATA = {
    "near": 0,
    "decoded": 0,
    "verbatim": 0,
-   "overlap": 0.165
+   "overlap": 0.152
   },
   {
    "id": "debug",
