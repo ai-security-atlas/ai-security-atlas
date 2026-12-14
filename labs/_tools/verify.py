@@ -3,6 +3,7 @@
 
     python3 labs/_tools/verify.py <node-id>          # e.g. attack-unsafe-load
     VERIFY_SLOW=1 python3 labs/_tools/verify.py <node-id>
+    python3 labs/_tools/verify.py --quick <node-id>
     python3 labs/_tools/verify.py --e2e [--entry ID] [--record] <node-id>
 
 Stdlib only (host Python >= 3.9). Maintainer tool; see labs/_template/README.md.
@@ -31,6 +32,16 @@ Flags go before the node id; an unknown flag prints this text and exits 2.
   is searched in its section (Python re, MULTILINE). The first miss prints the
   section and exits 1. The final line lists the steps with a non-zero exit
   ("nonzero exits: S5 D2"); some steps fail on purpose, so it is information only.
+* Reference mode (no --e2e, no --quick) exits 2 when LAB_QUICK or LAB_TRIALS is set in
+  the environment or in labs/.env, so a forgotten line cannot shorten a reference run.
+* --quick (workshop mode; combines with nothing but the node id) sets LAB_QUICK=1 in the
+  child environment. The pass rule matches --e2e: exit codes, expected/fails.txt, no
+  traceback, no "[!!]" in Setup 3, and Evaluate prints RESULT: REPRODUCED|MISMATCH|REDUCED.
+  checks.txt is "n/m matched (information only)". It ends "QUICK <node>: pass|fail", never
+  PASS. --record is refused with --quick: a reduced run never enters run-results.yaml.
+  --e2e itself does not refuse workshop mode, because it does not apply checks.txt.
+* After each step that ran, "[time] <step-id> N s" is printed to the terminal only, never
+  into the log sections checks read. The run ends with "[time] total N s".
 * Step tag grammar: "> Model backend: [optional · ]<token>( · <token>)*[ (<free text>)]".
   With LAB_BACKEND=external-api, a step tagged ollama-native is skipped.
 
@@ -43,14 +54,15 @@ Flags go before the node id; an unknown flag prints this text and exits 2.
   host. Hosted-api entries print their terms and run only with VERIFY_TERMS_OK=1.
 * Steps the entry cannot serve (run_options.compat) are skipped. A ran step passes when
   every command exits 0, its log has no traceback, Setup 3 prints no "[!!]" line and
-  Evaluate prints "RESULT: ...". A step listed in expected/fails.txt as "STEP<TAB>reason"
+  Evaluate prints "RESULT: REPRODUCED|MISMATCH|REDUCED". A step listed in expected/fails.txt
+  as "STEP<TAB>reason"
   may have exactly one command exit non-zero (the one that fails on purpose).
   A Step, Defense or Evaluate whose own output has a line starting "[skip]" skipped itself:
   it counts as a capability skip, not as ran. checks.txt is reported for information only.
 * Outcome pass | partial (some steps skipped for capability) | fail; exit 1 only on fail.
   Read steps (no Do block) are not skips and are not recorded.
 * --record (needs --entry, VERIFY_STACK and a clean labs/ tree, run-results.yaml excepted;
-  refused with VERIFY_NO_CLEANUP=1) appends one row to labs/run-results.yaml. VERIFY_BY
+  refused with VERIFY_NO_CLEANUP=1, with --quick, and while LAB_QUICK/LAB_TRIALS is set) appends one row to labs/run-results.yaml. VERIFY_BY
   names the runner (default: git config user.name). The row must pass run_options'
   secret scan.
 """
@@ -61,6 +73,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -260,22 +273,38 @@ def parse_tag(body):
 
 
 def parse_args(argv):
-    """(opts, node) from `[--e2e] [--entry ID] [--record] <node-id>`; None on a usage error."""
-    opts, i = {"e2e": False, "entry": None, "record": False}, 0
+    """(opts, node) from `[--e2e] [--entry ID] [--record] [--quick] <node-id>`; None on a usage error.
+
+    --quick is parsed even next to --e2e/--record; main() refuses that combination.
+    """
+    opts, i = {"e2e": False, "entry": None, "record": False, "quick": False}, 0
     while i < len(argv) and argv[i].startswith("-"):
         if argv[i] == "--e2e":
             opts["e2e"] = True
         elif argv[i] == "--record":
             opts["record"] = True
+        elif argv[i] == "--quick":
+            opts["quick"] = True
         elif argv[i] == "--entry" and i + 1 < len(argv) and not argv[i + 1].startswith("-"):
             i += 1
             opts["entry"] = argv[i]
         else:
             return None
         i += 1
-    if len(argv) - i != 1 or ((opts["entry"] or opts["record"]) and not opts["e2e"]):
+    if len(argv) - i != 1:
+        return None
+    if not opts["quick"] and (opts["entry"] or opts["record"]) and not opts["e2e"]:
         return None
     return opts, argv[i].strip("/")
+
+
+def workshop_flags(dotenv):
+    """Non-empty LAB_QUICK / LAB_TRIALS in the process environment or labs/.env."""
+    found = []
+    for key in ("LAB_QUICK", "LAB_TRIALS"):
+        if os.environ.get(key, "").strip() or dotenv.get(key, "").strip():
+            found.append(key)
+    return found
 
 
 def read_fails(lab):
@@ -383,7 +412,7 @@ def step_problems(sid, section, rcs, fails):
         probs.append("traceback")
     if sid == "SETUP3" and sid not in fails and re.search(r"^\[!!\]", section, re.M):
         probs.append("a [!!] line")
-    if sid == "EVAL" and not re.search(r"^RESULT: (REPRODUCED|MISMATCH)", section, re.M):
+    if sid == "EVAL" and not re.search(r"^RESULT: (REPRODUCED|MISMATCH|REDUCED)", section, re.M):
         probs.append("no RESULT: line")
     return probs
 
@@ -494,6 +523,18 @@ def e2e_report(node, entry, res, tags, log, opts, dotenv):
     return 1 if outcome == "fail" else 0
 
 
+def quick_report(node, res):
+    """Workshop summary. Says pass or fail, never PASS. Exit 1 only when a ran step fails the shape rule."""
+    checks = f"{res['matched']}/{res['checks']}"
+    outcome = "fail" if res["failed"] else "pass"
+    print(f"\nreference checks: {checks} matched (information only)")
+    print(f"QUICK {node}: {outcome} · ran {' '.join(res['ran']) or '-'}"
+          f" · skipped {' '.join(res['skipped']) or '-'}"
+          f" · failed {' '.join(res['failed']) or '-'}"
+          f" (log: {LABS / node / 'work' / 'verify.log'})")
+    return 1 if outcome == "fail" else 0
+
+
 # ---------------------------------------------------------------- main
 def main(argv=None):
     parsed = parse_args(sys.argv[1:] if argv is None else argv)
@@ -501,10 +542,23 @@ def main(argv=None):
         print(__doc__)
         return 2
     opts, node = parsed
+    if opts["quick"] and opts["record"]:
+        print("[!!] --record is refused with --quick: reduced runs never enter run-results.yaml")
+        return 2
+    if opts["quick"] and (opts["e2e"] or opts["entry"]):
+        print("[!!] --quick combines with nothing but <node-id>")
+        return 2
     lab = LABS / node
     readme = lab / "README.md"
     if not readme.exists():
         print(f"[!!] no README at {readme}")
+        return 2
+    dotenv = read_env_file(LABS / ".env")
+    if not opts["e2e"] and not opts["quick"] and workshop_flags(dotenv):
+        print("[!!] unset LAB_QUICK/LAB_TRIALS (also in labs/.env) for a reference verify, or use --quick")
+        return 2
+    if opts["record"] and workshop_flags(dotenv):
+        print("[!!] --record is refused while LAB_QUICK/LAB_TRIALS is set (also in labs/.env): reduced runs are never recorded")
         return 2
     if opts["record"]:
         if not opts["entry"]:
@@ -531,7 +585,6 @@ def main(argv=None):
     slow_ids = set(slow_file.read_text(encoding="utf-8").split()) if slow_file.exists() else set()
     run_slow = os.environ.get("VERIFY_SLOW") == "1"
 
-    dotenv = read_env_file(LABS / ".env")
     backend = os.environ.get("LAB_BACKEND", dotenv.get("LAB_BACKEND", "")).strip()
     entry, cap_skips, fails = None, {}, {}
     if opts["e2e"]:
@@ -542,6 +595,8 @@ def main(argv=None):
         if isinstance(got, int):
             return got
         entry, cap_skips = got
+        fails = read_fails(lab)
+    elif opts["quick"]:
         fails = read_fails(lab)
     profiles = profiles_for(sections, backend)
     if profiles is None and backend and profiles_for(sections, "") is not None:
@@ -559,10 +614,13 @@ def main(argv=None):
         env["COMPOSE_PROJECT_NAME"] = project
     # A per-lab project name keeps Cleanup's `docker compose down` away from other labs' containers.
     env.setdefault("COMPOSE_PROJECT_NAME", f"atlas-labs-{node}")
+    if opts["quick"]:
+        env["LAB_QUICK"] = "1"
     print(f"[verify] {node} · backend {backend or 'none'} · COMPOSE_PROFILES={profiles}"
           f" · project {env['COMPOSE_PROJECT_NAME']}"
           f" · slow steps {'on' if run_slow else 'off'}"
-          + (f" · e2e on {entry['id']}" if entry else ""), flush=True)
+          + (f" · e2e on {entry['id']}" if entry else "")
+          + (" · quick" if opts["quick"] else ""), flush=True)
 
     log, ran, skipped, reads, nonzero, tags = [], [], [], [], [], {}
     res = {"ran": ran, "skipped": skipped, "failed": [], "cap_skipped": [], "matched": 0, "checks": 0}
@@ -570,6 +628,12 @@ def main(argv=None):
     def write_log():
         (lab / "work").mkdir(parents=True, exist_ok=True)
         (lab / "work" / "verify.log").write_text("\n".join(log) + "\n", encoding="utf-8")
+
+    t_all = time.monotonic()
+
+    def print_total():
+        # Stdout only. verify.log is what checks.txt searches.
+        print(f"[time] total {round(time.monotonic() - t_all)} s", flush=True)
 
     for sid, heading, body in sections:
         cmds = commands(bash_block(body) or [])
@@ -599,13 +663,15 @@ def main(argv=None):
         print(f"\n== {sid} == {heading.lstrip('#').strip()}", flush=True)
         log.append(f"== {sid} ==")
         start = len(log)
+        t_step = time.monotonic()
         rcs = [run(cmd, env, log) for cmd in cmds]
         ran.append(sid)
         if any(rcs):
             nonzero.append(sid)
         section = "\n".join(log[start:])
-        if entry:
-            # --e2e: checks.txt is information only; the step passes on exit codes and output shape.
+        print(f"[time] {sid} {round(time.monotonic() - t_step)} s", flush=True)
+        if entry or opts["quick"]:
+            # checks.txt is information only; the step passes on exit codes and output shape.
             mine = [rx for csid, rx in checks if csid == sid]
             res["checks"] += len(mine)
             res["matched"] += sum(1 for rx in mine if rx.search(section))
@@ -613,7 +679,7 @@ def main(argv=None):
             if probs:
                 res["failed"].append(sid)
                 print(f"[fail] {sid}: {', '.join(probs)}", flush=True)
-            elif self_skipped(sid, section):
+            elif entry and self_skipped(sid, section):
                 ran.remove(sid)
                 skipped.append(sid)
                 res["cap_skipped"].append(sid)
@@ -624,14 +690,18 @@ def main(argv=None):
         for csid, rx in checks:
             if csid == sid and not rx.search(section):
                 write_log()
+                print_total()
                 print(f"\n[!!] {sid}: no match for /{rx.pattern}/ in:\n{section}")
                 print(f"FAIL {node} at {sid} (log: {lab / 'work' / 'verify.log'})")
                 return 1
         print(f"[ok] {sid}", flush=True)
 
     write_log()
+    print_total()
     if entry:
         return e2e_report(node, entry, res, tags, log, opts, dotenv)
+    if opts["quick"]:
+        return quick_report(node, res)
     for csid, rx in checks:
         if csid not in ran and csid not in skipped and csid not in reads:
             print(f"[!!] checks.txt step {csid} is not a step in the README")

@@ -1,0 +1,16 @@
+# 4-CPU workshop-timing proxy. From labs/: COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml
+# A 4-core x86 laptop is likely slower than this machine. Not a laptop measurement.
+services:
+  workbench:
+    cpus: 4
+  sandbox:
+    cpus: 4
+  ollama:
+    cpus: 4
+    environment:
+      # compose.yaml interpolates LLAMA_ARG_THREADS from the host's OLLAMA_CPU_THREADS
+      # before this file is merged, so the cap has to be set on the key Ollama reads.
+      OLLAMA_CPU_THREADS: "4"
+      LLAMA_ARG_THREADS: "4"
+  atlas-app:
+    cpus: 4

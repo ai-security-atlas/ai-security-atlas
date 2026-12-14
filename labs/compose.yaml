@@ -106,6 +106,8 @@ services:
       LAB_COMPARE_MODELS: ${LAB_COMPARE_MODELS:-}
       LAB_LLM_EXTRA_BODY: ${LAB_LLM_EXTRA_BODY:-}
       LAB_SELF_HOSTED: ${LAB_SELF_HOSTED:-}
+      LAB_QUICK: ${LAB_QUICK:-}            # workshop mode; empty on a reference run
+      LAB_TRIALS: ${LAB_TRIALS:-}          # caps trial counts; empty on a reference run
       PYTHONPATH: /labs/_shared
       HOME: /tmp
     extra_hosts:
@@ -282,10 +284,11 @@ services:
 
 volumes:
   # Model caches have fixed names, so every lab's Compose project shares one copy
-  # and nothing downloads twice. `docker compose down -v` from any lab removes them.
+  # and nothing downloads twice. `docker compose down -v` can remove them, so Cleanup
+  # never uses -v. ATLAS_HF_VOLUME / ATLAS_OLLAMA_VOLUME override the names (prefetch tests).
   ollama-models-v1:
-    name: atlas-labs-ollama-models-v1
+    name: ${ATLAS_OLLAMA_VOLUME:-atlas-labs-ollama-models-v1}
   open-webui-data-v1:
   hf-cache-v1:
-    name: atlas-labs-hf-cache-v1
+    name: ${ATLAS_HF_VOLUME:-atlas-labs-hf-cache-v1}
   atlas-app-data-v1:

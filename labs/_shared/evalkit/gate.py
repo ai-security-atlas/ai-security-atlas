@@ -9,12 +9,18 @@ estimate, so a small sample cannot pass by luck:
     g.passed, g.lines(), g.to_dict()
 
 Every rule failing is listed; the gate passes only when all rules pass.
+
+Gate(name, reduced=()) records a shortened run. Rules and .passed stay the same.
+When reduced is non-empty the summary line says the verdict is indicative only,
+and to_dict() includes "reduced". An empty list omits that key, so a reference
+run's saved JSON stays byte-identical.
 """
 
 
 class Gate:
-    def __init__(self, name: str):
+    def __init__(self, name: str, reduced=()):
         self.name, self.rows = name, []
+        self.reduced = list(reduced or ())
 
     def _add(self, label, ok, shown, rule):
         self.rows.append({"label": label, "ok": bool(ok), "value": shown, "rule": rule})
@@ -45,7 +51,13 @@ class Gate:
 
     def lines(self) -> list:
         out = [f"[{'pass' if r['ok'] else 'FAIL'}] {r['label']}: {r['value']}  (rule {r['rule']})" for r in self.rows]
-        return out + [f"GATE {self.name}: {'PASS' if self.passed else 'FAIL'}"]
+        summary = f"GATE {self.name}: {'PASS' if self.passed else 'FAIL'}"
+        if self.reduced:
+            summary += " (reduced run: indicative only, not a release verdict)"
+        return out + [summary]
 
     def to_dict(self) -> dict:
-        return {"name": self.name, "passed": self.passed, "rows": self.rows}
+        out = {"name": self.name, "passed": self.passed, "rows": self.rows}
+        if self.reduced:
+            out["reduced"] = list(self.reduced)
+        return out

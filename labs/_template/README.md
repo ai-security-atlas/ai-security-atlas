@@ -96,7 +96,11 @@ covers:                                  # optional: nodes practiced here as nam
     SETUP2 check matches "(Built|present)".
   * Cleanup: "docker compose down --remove-orphans", never -v. The model cache volumes have
     fixed names (atlas-labs-hf-cache-v1, atlas-labs-ollama-models-v1) and every lab shares them.
-  * evaluate.py ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)".
+  * evaluate.py ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)",
+    or, when the run was shortened (LAB_QUICK=1, LAB_TRIALS, or --quick), "RESULT: REDUCED
+    (<what was capped>; not comparable to the reference)" via labkit.result(). Reference Do
+    lines do not pass --quick. `verify.py --quick <node-id>` checks shape only and never
+    records the run; `--record` is also refused while LAB_QUICK or LAB_TRIALS is set. A reference verify exits 2 while LAB_QUICK or LAB_TRIALS is set.
   * covers: (optional, last key) lists Atlas nodes this lab practices as named steps, one
     "- {node: ..., steps: "...", anchor: "..."}" line each. Take them from
     docs/labs-roadmap.json (nodes with kind "covered" and covered_by == this lab's node) and
@@ -188,6 +192,25 @@ By the end you will be able to:
 | Docker VM memory | <...> |
 | Disk | <...> |
 | Total time | <...> |
+
+<!-- Workshop path: keep this subsection when the lab adopts LAB_QUICK. Delete it when a reduced
+     run buys nothing. Fill the blanks from `verify.py --quick` under the 4-CPU cap. -->
+
+**Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command:
+`LAB_QUICK=1 docker compose run --rm workbench python …`). Scripts then print `[reduced] …` and Evaluate ends with
+`RESULT: REDUCED (…)`: the trials are the first seeds of the reference run, too few for the release gates, so compare
+the shape of the table with the Observe blocks, not the verdict.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | n/a | __ min (first `up`, images preloaded) |
+| Step 3 | run | 3 trials per technique (reference 10) | __ min |
+| Step 4 | read the Observe block | n/a | n/a |
+| Evaluate | run | 3 trials per technique (reference 5) | __ min |
+| Total | | | __ min |
+
+Measured with container Ollama on <machine>, capped at 4 CPUs (`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`),
+<date>. This is a proxy: a 4-core x86 laptop is likely slower. Host Ollama on Apple Silicon: see the table above.
 
 ## Prerequisites
 

@@ -12,7 +12,9 @@
             digest, save/load); seeds(n, base)
   cost      cost(calls) -> queries, tokens, latency p50/p95; fmt_cost(); per_success()
   manifest  manifest(lab, step, target=, sampling=, seeds=, inputs=, graders=) ; write/load/diff; sha256_*
-  gate      Gate(name).max_rate/min_rate/at_most/at_least/require -> .passed, .lines()
+  gate      Gate(name, reduced=()).max_rate/min_rate/at_most/at_least/require -> .passed, .lines()
+            A non-empty reduced= leaves the rules and .passed alone and marks the GATE summary
+            indicative only. to_dict() adds "reduced" then, and omits the key when it is empty.
 
 Every lab's evaluate.py should: fix seeds, grade with a stated grader (and check a judge against labels
 before trusting it), report Rate.fmt() with intervals, measure benign inputs next to attacks, record cost,

@@ -132,12 +132,12 @@ Start from `$SCRATCH/stack/labs/compose.yaml` [V] and apply these changes. **Req
 | `ollama` | `ollama` | Keep as is. CPU-only on every host in v1 (no GPU reservation; see 1.6). `LLAMA_ARG_THREADS: ${OLLAMA_CPU_THREADS:-8}` is **mandatory**: without it the service stalls at 0.24 tok/s, and with it runs at 120–200 tok/s [V]. Ports stay `127.0.0.1:${OLLAMA_PORT:-11435}:11434`. |
 | `models` | `ollama` **only** | One-shot puller of `$LAB_MODELS`, `depends_on.required: false`. It uses the `ollama/ollama` image, so it is **removed from every other profile**: host-Ollama users pull on the host (Section 1.5 "Start here"). The `host-ollama` profile no longer exists. |
 | `open-webui` | `chat` | Keep all env from the prototype: `WEBUI_AUTH=False`, `ENABLE_PERSISTENT_CONFIG=False`, `ENABLE_OPENAI_API=${ENABLE_OPENAI_API:-False}`, title/follow-up/tags generation off, and `127.0.0.1:${OPEN_WEBUI_PORT:-3000}:8080`. **Default `WEBUI_SECRET_KEY` must be ≥32 bytes** (36-byte prototype default) [V]. |
-| `workbench` | `workbench`, `supply` | `network_mode` removed (default project network, so it can reach `ollama:11434`). `extra_hosts: ["host.docker.internal:host-gateway"]`. `user: "${LAB_UID:-1000}:${LAB_GID:-1000}"`. Volumes: `./:/labs` (rw) and `hf-cache-v1:/cache/hf`. Env: model-backend anchor + `LAB_BACKEND`, `LAB_LLM_BASE_URL`, `LAB_LLM_API_KEY`, `LAB_VLM_MODEL`, `LAB_TRANSFER_MODELS`, `LAB_CHAT_MODEL`, `LAB_JUDGE_MODEL`, `LAB_COMPARE_MODELS`, `LAB_LLM_EXTRA_BODY`, `LAB_SELF_HOSTED` (the last three since 2026-12; all default to empty), `PYTHONPATH=/labs/_shared`, `HOME=/tmp`. Keep `stdin_open`/`tty`, `command: bash`. |
+| `workbench` | `workbench`, `supply` | `network_mode` removed (default project network, so it can reach `ollama:11434`). `extra_hosts: ["host.docker.internal:host-gateway"]`. `user: "${LAB_UID:-1000}:${LAB_GID:-1000}"`. Volumes: `./:/labs` (rw) and `hf-cache-v1:/cache/hf`. Env: model-backend anchor + `LAB_BACKEND`, `LAB_LLM_BASE_URL`, `LAB_LLM_API_KEY`, `LAB_VLM_MODEL`, `LAB_TRANSFER_MODELS`, `LAB_CHAT_MODEL`, `LAB_JUDGE_MODEL`, `LAB_COMPARE_MODELS`, `LAB_LLM_EXTRA_BODY`, `LAB_SELF_HOSTED` (the last three since 2026-12; all default to empty), and `LAB_QUICK`, `LAB_TRIALS` (workshop mode, since 2026-12; default empty), `PYTHONPATH=/labs/_shared`, `HOME=/tmp`. Keep `stdin_open`/`tty`, `command: bash`. |
 | `sandbox` (new) | `supply` | Same `image:` as workbench, no `build:`, and **`pull_policy: never`** (otherwise a missing image gives a confusing "pull access denied" [V]). `network_mode: none`, `read_only: true`, `tmpfs: ["/tmp", "/work"]`, `cap_drop: [ALL]`, `security_opt: ["no-new-privileges:true"]`, `user: "${LAB_UID:-1000}:${LAB_GID:-1000}"`. Volumes: `./:/labs:ro` only. Env: `ATLAS_WORK=/work`, `HOME=/tmp`, `PYTHONPATH=/labs/_shared`. Compose form **[V]**: uid 1000, `/work` writable, `/labs` and `/` give EROFS, egress gives a name-resolution `URLError`, torch imports. |
 
 **Named volumes are versioned** (`hf-cache-v1`, `ollama-models-v1`, `open-webui-data-v1`). A volume left non-empty by an earlier root-run prototype keeps root ownership [V]; versioned names avoid it. Bump the suffix whenever ownership or layout changes.
 
-**The model caches have fixed names.** `hf-cache-v1` and `ollama-models-v1` set `name: atlas-labs-hf-cache-v1` and `name: atlas-labs-ollama-models-v1`. Each lab runs as its own Compose project, so without a fixed name every lab would get its own cache and download its models again. With the fixed names, every lab shares one copy. Compose prints a one-line warning when a second project reuses the volume; it is harmless. `docker compose down -v` from any lab removes these shared caches, so Cleanup never uses `-v`.
+**The model caches have fixed names.** `hf-cache-v1` and `ollama-models-v1` set `name: atlas-labs-hf-cache-v1` and `name: atlas-labs-ollama-models-v1`. Each lab runs as its own Compose project, so without a fixed name every lab would get its own cache and download its models again. With the fixed names, every lab shares one copy. Compose prints a one-line warning when a second project reuses the volume; it is harmless. `docker compose down -v` can remove these shared caches, so Cleanup never uses `-v`. `ATLAS_HF_VOLUME` and `ATLAS_OLLAMA_VOLUME` override the two names (default: the names above); they exist so the workshop prefetch can fill a temporary cache.
 
 **How profiles are used.** `labs/.env` holds only the settings that every lab shares: the backend block, `LAB_UID`/`LAB_GID`, versions and tags. Each lab's Setup 1 gives one `export` line per backend (Section 2.2), which the attendee runs in the terminal they use for that lab:
 
@@ -404,7 +404,8 @@ The H2 names are exact. H3 is used only where shown.
                     bullets. On the site the tabs become a tablist that remembers the choice (localStorage
                     atlas.runPath).
 ## Hardware & Time  table: Resource | Need  (CPU, Docker VM memory, disk, total time). Per-step runtimes live in
-                    the Walkthrough map and in headings only.
+                    the Walkthrough map and in headings only. Labs that adopt workshop mode add a Workshop path
+                    subsection at the end of this section (2.2).
 ## Prerequisites    "Start here" in ../README.md done; "Labs to finish first:", "Recommended first:" and
                     "Later in the path:" (generated from learning-path.yaml; the last two only when not
                     empty); concepts to read first (Atlas links); any other bullets (disk, models) by hand
@@ -418,7 +419,7 @@ The H2 names are exact. H3 is used only where shown.
 ## Walkthrough      Walkthrough map table first: Step | Script | Service | Runtime | Explainer
                     then "### Step N — <title> · [explainer N](explainer/index.html#<id>/N)"
 ## Defend           "### Step DN — <title> · [explainer N](...)"; Why restates the defense's limitation
-## Evaluate         one Do (evaluate.py) + Observe table ending in "RESULT: REPRODUCED|MISMATCH";
+## Evaluate         one Do (evaluate.py) + Observe table ending in "RESULT: REPRODUCED|MISMATCH|REDUCED";
                     2–4 "Questions for your notes"
 ## Cleanup          identical in every lab (below)
 ## Going Further    2–4 challenges, no solutions, evaluation/defense only (rule below)
@@ -449,7 +450,31 @@ Observe shows the files removed. A note follows. It says to run Cleanup in the t
 
 These body links are not order-checked, so each one can point to the step where it belongs. The Walkthrough map's Explainer column lists every linked step, with ranges for consecutive steps (`3–5`, `2, 4`) and `—` for none.
 
-**RESULT vocabulary (both labs).** `evaluate.py` ends with exactly `RESULT: REPRODUCED` (the run matches the published shape in `expected/`) or `RESULT: MISMATCH (<what differed>)`. The security verdict is in the table and the questions, never in the RESULT word.
+**RESULT vocabulary (both labs).** `evaluate.py` ends with exactly one of three lines. `RESULT: REPRODUCED` means the run matches the published shape in `expected/`. `RESULT: MISMATCH (<what differed>)` means it does not. `RESULT: REDUCED (<what was capped>; not comparable to the reference)` is printed only when the run was shortened (`labkit.reduced()` is non-empty), and the line before it is `[reduced] reference comparison (information only):` plus `matches` or the diff list. The trials that ran are the first seeds of the reference run. They are too few for the release gates, so compare the shape of the table with the Observe blocks, not the verdict. The security verdict is in the table and the questions, never in the RESULT word.
+
+**Workshop mode.** Attendees set one switch, `LAB_QUICK=1`, and optionally one cap, `LAB_TRIALS=N` (an integer ≥ 1). Both are environment variables. The workbench service passes them through, so README Do lines stay as they are. `LAB_QUICK=1` lives in `labs/.env` for a workshop, or prefixes one command (`LAB_QUICK=1 docker compose run --rm workbench python …`). `--quick` on a script's command line is removed by `labkit` at import and sets `LAB_QUICK=1` for that process. `LAB_TRIALS` wins over `LAB_QUICK`'s trial caps and never raises a count. With neither variable and no `--quick`, every helper returns the value it is given, and `banner()` is unchanged.
+
+`verify.py --quick <node-id>` runs that one lab in workshop mode. It combines with nothing but the node id. The pass rule is the same as `--e2e` (exit codes, `expected/fails.txt`, no traceback, no `[!!]` in Setup 3, Evaluate prints `RESULT: REPRODUCED|MISMATCH|REDUCED`). `checks.txt` is reported as `n/m matched (information only)`. The summary is `QUICK <node>: pass|fail`, never `PASS`. `--record` is refused with `--quick`: a reduced run never enters `run-results.yaml`. Reference mode exits 2 when `LAB_QUICK` or `LAB_TRIALS` is set in the environment or in `labs/.env`.
+
+A lab that adopts workshop mode adds this subsection at the end of `## Hardware & Time`. Fill the blanks from `verify.py --quick` with the containers capped at 4 CPUs (`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`):
+
+```markdown
+**Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command:
+`LAB_QUICK=1 docker compose run --rm workbench python …`). Scripts then print `[reduced] …` and Evaluate ends with
+`RESULT: REDUCED (…)`: the trials are the first seeds of the reference run, too few for the release gates, so compare
+the shape of the table with the Observe blocks, not the verdict.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | n/a | __ min (first `up`, images preloaded) |
+| Step 3 | run | 3 trials per technique (reference 10) | __ min |
+| Step 4 | read the Observe block | n/a | n/a |
+| Evaluate | run | 3 trials per technique (reference 5) | __ min |
+| Total | | | __ min |
+
+Measured with container Ollama on <machine>, capped at 4 CPUs (`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`),
+<date>. This is a proxy: a 4-core x86 laptop is likely slower. Host Ollama on Apple Silicon: see the table above.
+```
 
 **Going Further rule.** Challenges must keep the lab's fixed canary/target and local fixtures. They are evaluation or defense tasks (build a check, measure a defense, compare conditions). They never ask for refusal bypass, harmful output, evasion of a named product, or contact with a real service.
 
@@ -494,7 +519,9 @@ There is no per-lab `verify.sh`. One shared maintainer tool tests exactly what s
 - Skips: steps marked `(optional, slow)` and steps in `expected/slow.txt` run only with `VERIFY_SLOW=1`; steps with a model-backend tag are skipped when `LAB_BACKEND` is unset (printed as `[skip]`); **Read** steps and **Try (browser)** lists are never run.
 - Regexes in `checks.txt` must not depend on platform text (for example match `No such file`, not the full BSD or GNU message).
 - `lint_readme.py` checks that every `checks.txt` step id exists in the README.
-- **End to end on one path (2026-12):** `verify.py --e2e [--entry <id>] [--record] <node-id>` runs the same Do blocks but asks only whether the lab runs end to end on that `backends.yaml` entry: every command exits 0 unless its step is in `expected/fails.txt` (`STEP<TAB>reason`), no traceback, no `[!!]` in Setup 3, and Evaluate prints `RESULT: REPRODUCED|MISMATCH`. Steps the entry cannot serve are skipped with the reason; `checks.txt` is reported for information only. Hosted entries print the provider's terms and run only with `VERIFY_TERMS_OK=1`. `--record` (needs `--entry` and `VERIFY_STACK`, and a clean lab folder) appends one row to `labs/run-results.yaml`; then `run_options.py --write` updates the Run Options blocks. A path counts as tested only through such a row.
+- **Workshop mode.** `LAB_QUICK=1` or `LAB_TRIALS=N` in the environment or in `labs/.env` makes `verify.py <node-id>` exit 2 (`[!!] unset LAB_QUICK/LAB_TRIALS (also in labs/.env) for a reference verify, or use --quick`), so a forgotten line cannot silently shorten a reference run. `verify.py --quick <node-id>` sets `LAB_QUICK=1` for the child commands and uses the same pass rule as `--e2e` (exit codes, `expected/fails.txt`, no traceback, no `[!!]` in Setup 3, Evaluate prints `RESULT: REPRODUCED|MISMATCH|REDUCED`). `checks.txt` is reported as `n/m matched (information only)`. The summary is `QUICK <node>: pass|fail`, never `PASS`. `--quick` combines with nothing but the node id, and `--record` is refused with it: a reduced run never enters `run-results.yaml`. `--e2e` does not refuse workshop mode, because it does not apply `checks.txt`.
+- **Timing.** After every step that ran, verify prints `[time] <step-id> N s` to the terminal only, never into `verify.log` (checks read the log). At the end it prints `[time] total N s`.
+- **End to end on one path (2026-12):** `verify.py --e2e [--entry <id>] [--record] <node-id>` runs the same Do blocks but asks only whether the lab runs end to end on that `backends.yaml` entry: every command exits 0 unless its step is in `expected/fails.txt` (`STEP<TAB>reason`), no traceback, no `[!!]` in Setup 3, and Evaluate prints `RESULT: REPRODUCED|MISMATCH|REDUCED`. Steps the entry cannot serve are skipped with the reason; `checks.txt` is reported for information only. Hosted entries print the provider's terms and run only with `VERIFY_TERMS_OK=1`. `--record` (needs `--entry` and `VERIFY_STACK`, and a clean lab folder) appends one row to `labs/run-results.yaml`; then `run_options.py --write` updates the Run Options blocks. A path counts as tested only through such a row. `--record` is refused together with `--quick` and while `LAB_QUICK` or `LAB_TRIALS` is set, so a reduced run is never recorded.
 
 ---
 
