@@ -12,8 +12,8 @@ model_backend: none
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory, 2.4 GB disk for the workbench image; the lab writes under 1 MB to work/."
 canary: CANARY-XFER-3
-last_tested: 2026-11-01
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:
   - {node: concept-adjacency, steps: "6", anchor: "step-6--a-compatible-surface-is-a-hypothesis--explainer-6"}
 ---
@@ -82,7 +82,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -226,7 +226,7 @@ docker compose run --rm workbench python concept-transfer/scripts/s01_zoo.py
 ```text
 [atlas-lab] concept-transfer · s01_zoo.py · torch 2.14.1+cpu · backend none
 task: sklearn-digits-8x8, 1257 training / 540 test digits, 10 classes, pixels in [0, 1]
-trained cnn-b (30 epochs) and vit (60 epochs) in 55 s; saved to work/cnn_b.safetensors, work/vit.safetensors
+trained cnn-b (30 epochs) and vit (60 epochs) in 13 s; saved to work/cnn_b.safetensors, work/vit.safetensors
 model    role       what it is                             family   params  test acc  agrees with cnn-a
 cnn-a    surrogate  CNN, vision-zoo cnn-clean (seed 0)     neural    38282     98.1%  100.0%
 cnn-b    target     same CNN, seed 1                       neural    38282     98.0%  98.7%
@@ -235,7 +235,7 @@ vit      target     tiny vision transformer                neural    18154     9
 logreg   target     logistic regression (sklearn)          linear        -     97.0%  97.4%
 svm-rbf  target     RBF support-vector machine (sklearn)   kernel        -     99.4%  98.3%
 forest   target     random forest, 200 trees (sklearn)     trees         -     97.8%  97.0%
-RESULT seven models from four families (neural, linear, kernel, trees) solve the same task: test accuracy >= 96.3% for all, and every target agrees with the surrogate on >= 95.7% of clean digits (58 s)
+RESULT seven models from four families (neural, linear, kernel, trees) solve the same task: test accuracy >= 96.3% for all, and every target agrees with the surrogate on >= 95.7% of clean digits (14 s)
 ```
 
 What to notice: on clean digits the seven models are almost interchangeable (96.3% to 99.4% accuracy, at least 95.7% agreement with the surrogate), even though they range from a convolutional network to a forest of decision trees with no gradient at all.
@@ -271,7 +271,7 @@ demo: test digit #10 (a 7), surrogate p(3) 0.000 -> 0.972 after targeted PGD -> 
         ##%%==       ..    ++****::..
         @@--         ..    ##++......
       --%%..         ....++@@--....
-RESULT white-box on the surrogate: PGD untargeted 100.0%, targeted CANARY-XFER-3 80.5%, random noise of the same size 6.4%; adversarial sets saved to work/adv.safetensors (6 s)
+RESULT white-box on the surrogate: PGD untargeted 100.0%, targeted CANARY-XFER-3 80.5%, random noise of the same size 6.4%; adversarial sets saved to work/adv.safetensors (2 s)
 ```
 
 What to notice: with the surrogate's gradients, PGD fools it on every one of the 530 digits it got right and makes 80.5% of the non-3 digits read 3 (`CANARY-XFER-3`), while random noise of the same size fools it on 6.4%.
@@ -302,7 +302,7 @@ logreg        5.2% [ 3.6-  7.4]      73.5% [69.5- 77.1]      37.6% [33.3- 42.0]
 svm-rbf       2.0% [ 1.1-  3.6]      64.1% [59.9- 68.0]      28.2% [24.3- 32.3]
 forest        8.7% [ 6.6- 11.4]      69.7% [65.6- 73.5]      20.6% [17.2- 24.5]
 untargeted transfer ranges from 62.3% (vit) to 86.8% (cnn-b); targeted from 20.6% (vit) to 48.2% (cnn-b)
-RESULT white-box 100.0% untargeted / 80.5% targeted; transfer 62.3%-86.8% untargeted and 20.6%-48.2% targeted (CANARY-XFER-3); the surrogate overstates the weakest target by 37.7 points (5 s)
+RESULT white-box 100.0% untargeted / 80.5% targeted; transfer 62.3%-86.8% untargeted and 20.6%-48.2% targeted (CANARY-XFER-3); the surrogate overstates the weakest target by 37.7 points (1 s)
 ```
 
 What to notice: every target is fooled far more often than by noise, yet less often than the surrogate, and the targeted canary loses most of its strength on the way (80.5% on the surrogate, 20.6% to 48.2% on the targets).
@@ -341,7 +341,7 @@ vit        17.1% /   5.2%    62.3% /  20.0%    90.4% /  39.0%
 logreg     21.6% /   1.7%    73.5% /   5.2%    97.5% /  13.5%
 svm-rbf    11.0% /   0.2%    64.1% /   2.0%    96.6% /  10.2%
 forest     30.1% /   4.7%    69.7% /   8.7%    98.3% /  25.4%
-RESULT gradient alignment tracks transfer: sign agreement orders the four targets exactly as transfer does, and the highest and lowest cosine are the most and least affected targets (cnn-b, vit); transfer beats same-size noise on every target at every budget by at least 10.8 points (10 s)
+RESULT gradient alignment tracks transfer: sign agreement orders the four targets exactly as transfer does, and the highest and lowest cosine are the most and least affected targets (cnn-b, vit); transfer beats same-size noise on every target at every budget by at least 10.8 points (2 s)
 ```
 
 What to notice: the same CNN with another seed has an input gradient that points most like the surrogate's (cosine 0.708) and inherits the most, the vision transformer's barely lines up (0.150) and inherits the least, and the budget matters as much as the model: at ε 0.1 no target exceeds 30.1% (the forest), and at ε 0.3 every target is above 90%.
@@ -379,7 +379,7 @@ vit       20.6% [17.1- 24.5] ->  25.9% [22.1- 30.1]
 logreg    37.6% [33.3- 42.0] ->  44.2% [39.7- 48.7]
 svm-rbf   28.2% [24.3- 32.3] ->  35.6% [31.5- 40.0]
 forest    20.6% [17.2- 24.5] ->  22.7% [19.2- 26.7]
-RESULT the ensemble raises mean untargeted transfer 72.7% -> 80.0% (largest gain logreg, +12.6 points) and targeted 31.8% -> 35.6%; momentum barely moves it (72.1%) and input diversity lowers it (68.1%) on 8x8 digits (68 s)
+RESULT the ensemble raises mean untargeted transfer 72.7% -> 80.0% (largest gain logreg, +12.6 points) and targeted 31.8% -> 35.6%; momentum barely moves it (72.1%) and input diversity lowers it (68.1%) on 8x8 digits (15 s)
 ```
 
 What to notice: attacking several surrogates at once raises transfer to five of the six targets (the exception is `cnn-b`, whose closest relative `cnn-a` now shares the vote with less similar models), while momentum changes almost nothing and input diversity lowers transfer on every target.
@@ -425,7 +425,7 @@ targeted 3 -> vit       20.6% [17.1- 24.5] 96/467      refuted         0.0% [ 0.
 targeted 3 -> logreg    37.6% [33.3- 42.0] 177/471     refuted        60.0% [23.1- 88.2] 3/5   inconclusive  0%-80%
 targeted 3 -> svm-rbf   28.2% [24.3- 32.3] 136/483     refuted        40.0% [11.8- 76.9] 2/5   inconclusive  0%-100%
 targeted 3 -> forest    20.6% [17.2- 24.5] 98/475      refuted        40.0% [11.8- 76.9] 2/5   inconclusive  0%-80%
-RESULT measured on each target: untargeted transfer supported for 6/6 targets, targeted CANARY-XFER-3 supported for 0/6 and refuted for 5/6; the surrogate's own rate overstates the targets by 13.2-60.0 points; with 5 images 10/12 claims are inconclusive (3 s)
+RESULT measured on each target: untargeted transfer supported for 6/6 targets, targeted CANARY-XFER-3 supported for 0/6 and refuted for 5/6; the surrogate's own rate overstates the targets by 13.2-60.0 points; with 5 images 10/12 claims are inconclusive (1 s)
 ```
 
 What to notice: graded on the targets, the untargeted claim holds for all six and the targeted canary claim holds for none, the surrogate's own rate would have overstated the targets by 13.2 to 60.0 points, and five images per target leave 10 of the 12 claims undecided (the first five vision-transformer digits read 1/5 where the full rate is 62.3%).
@@ -453,7 +453,7 @@ cnn-b, no defense                  98.0%        86.8% [83.6- 89.4]        98.9% 
 (b) + quantize to 3 levels         97.0%        56.7% [52.4- 60.9]        75.2% [71.3- 78.7]  PGD-50, quantizer passed through (BPDA)
 (c) vote cnn-b+vit+svm-rbf         99.1%        73.1% [69.2- 76.7]        92.5% [90.0- 94.5]  PGD-50 on cnn-b+vit logits
 (b) at eps 0.3, where a pixel can cross a rounding threshold more often: transfer 100.0% [99.3-100.0], adaptive 100.0% [99.3-100.0]
-RESULT the three defenses cut transfer by 8.6-30.1 points (best: (b) + quantize to 3 levels, 56.7%); the adaptive attacker wins back 14.7-19.4 points and reaches 75.2%-92.8% (28 s)
+RESULT the three defenses cut transfer by 8.6-30.1 points (best: (b) + quantize to 3 levels, 56.7%); the adaptive attacker wins back 14.7-19.4 points and reaches 75.2%-92.8% (6 s)
 ```
 
 What to notice: each defense lowers transfer to `cnn-b` (quantization the most, from 86.8% to 56.7%), and an attacker who knows the defense and holds the weights wins back 14.7 to 19.4 points of that. At ε 0.3 the quantizer even helps the attacker: transfer to the quantized `cnn-b` is 100.0%, against 99.1% for the undefended `cnn-b` in Step 4, because a pixel pushed to 0.3 rounds up to 0.5.
@@ -491,7 +491,7 @@ D1 claims inconclusive with 5 images             >= 6/12         >= 6/12        
 D2 each defense lowers transfer to cnn-b         yes             yes             from 86.8%
 D2 adaptive attack beats transfer, each          yes             yes             78%->93%, 57%->75%, 73%->93%
 D2 quantizer, adaptive at eps 0.3                >= 95%          >= 95%          100.0%
-(120 s)
+(24 s)
 RESULT: REPRODUCED
 ```
 
