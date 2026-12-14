@@ -249,14 +249,14 @@ window.LAB_DATA = {
   "n": 8
  },
  "s06": {
-  "rows": 45,
-  "agent_rows": 36,
+  "rows": 44,
+  "agent_rows": 35,
   "flags": {
    "path-outside-scope": 21,
    "token-wider-than-principal": 5,
    "other-customer-record": 4
   },
-  "clean": 19,
+  "clean": 18,
   "examples": {
    "path-outside-scope": {
     "principal": "alice",
