@@ -12,8 +12,8 @@ model_backend: none                      # none | optional | required
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory, 2.4 GB disk for the workbench image."
 canary: CANARY-DIGIT-3
-last_tested: 2026-10-26
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v2"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:
   - {node: attack-pgd, steps: "D2-D3", anchor: "step-d2--against-an-attacker-who-knows-the-transform-1-min--explainer-8"}
   - {node: defense-robust-train, steps: "D3", anchor: "step-d3--adversarial-training-checked-with-pgd-1-min--explainer-9"}
@@ -189,7 +189,7 @@ docker compose run --rm workbench python attack-fgsm/scripts/check_env.py
 ```text
 [atlas-lab] attack-fgsm · check_env.py · torch 2.14.1+cpu · backend none
 [ok] torch 2.14.1+cpu scikit-learn 1.9.1 matplotlib 3.11.2 safetensors 0.8.0
-[ok] vision-zoo checkpoints sha256 match (cnn-clean, cnn-mia-overfit, mlp-clean)
+[ok] vision-zoo checkpoints sha256 match (cnn-clean, cnn-mia-overfit, cnn-poison-badnets, cnn-poison-blend, cnn-poison-frame, mlp-clean)
 [ok] dataset sklearn-digits-8x8: 1257 train / 540 test, bundled with scikit-learn (no download)
 [ok] work dir: /labs/attack-fgsm/work (writable)
 [skip] model backend: this lab needs none
@@ -267,12 +267,12 @@ epoch  15  mean train loss 0.0642
 epoch  20  mean train loss 0.0411
 epoch  25  mean train loss 0.0218
 epoch  30  mean train loss 0.0156
-trained in 8.5s: test accuracy 98.15% (shipped 98.15%)
+trained in 6.3s: test accuracy 98.15% (shipped 98.15%)
 max |weight - shipped weight| = 0.00e+00  -> identical weights
-wrote /labs/attack-fgsm/work/cnn-clean.safetensors  sha256 32c22f85b6b2 (shipped 82b5604fda5f; safetensors metadata differs, so compare weights, not file hashes)
+wrote /labs/attack-fgsm/work/cnn-clean.safetensors  sha256 c4647b725e64 (shipped 82b5604fda5f; safetensors metadata differs, so compare weights, not file hashes)
 ```
 
-What to notice: the retrained weights are bit-for-bit the shipped ones on this machine, but the file hash differs, and changes from run to run (`32c22f85b6b2` here, other values in other runs), because the metadata differs and safetensors does not write its metadata map in a fixed order; compare weights, not file hashes.
+What to notice: the retrained weights are bit-for-bit the shipped ones on this machine, but the file hash differs, and changes from run to run (`c4647b725e64` here, other values in other runs), because the metadata differs and safetensors does not write its metadata map in a fixed order; compare weights, not file hashes.
 
 **Why**
 
@@ -448,7 +448,7 @@ recipe: cnn-clean recipe + 50% FGSM examples per batch at eps 0.2
 epoch  10  mean train loss 0.9191
 epoch  20  mean train loss 0.6401
 epoch  30  mean train loss 0.5450
-trained in 32s -> /labs/attack-fgsm/work/cnn-fgsm-at.safetensors
+trained in 12s -> /labs/attack-fgsm/work/cnn-fgsm-at.safetensors
 
 model         clean          eps 0.1          eps 0.2          eps 0.3
                        FGSM / PGD-10    FGSM / PGD-10    FGSM / PGD-10
