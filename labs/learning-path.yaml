@@ -628,6 +628,9 @@ modules:
         recommended:
           - lab: concept-logits
             why: "log-probabilities, which the exposure score is built from"
+        later:
+          - lab: arch-diffusion
+            why: "the same duplication measured in an image diffusion model"
       - lab: life-data
         level: intermediate
         requires:
@@ -727,8 +730,8 @@ modules:
 
   - id: 12
     title: "Image generation models (elective)"
-    time: "about 4 h"
-    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, and what their detectors, encoders, loading code and sampler settings expose."
+    time: "about 5 h"
+    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, and what their training data, detectors, encoders, loading code and sampler settings expose."
     labs:
       - lab: arch-gan
         level: intermediate
@@ -738,6 +741,19 @@ modules:
         recommended:
           - lab: attack-fgsm
             why: "the adversarial example that Step 3 contrasts with a GAN's training game"
+      - lab: arch-diffusion
+        level: intermediate
+        requires:
+          - lab: concept-gradients
+            why: "what a training step does to weights, which Step 4 runs live"
+        recommended:
+          - lab: concept-memorization
+            why: "the language-model version of duplication and the same dedup defense"
+        later:
+          - lab: concept-latents
+            why: "a diffusion denoiser run inside a VAE's latent space"
+          - lab: concept-samplers
+            why: "the sampler and step-count side of the same recipe, on a pretrained model"
       - lab: concept-latents
         level: intermediate
         requires:
@@ -752,6 +768,8 @@ modules:
             why: "JPEG and blur survival of pixel perturbations, measured again in Step D1"
           - lab: eval-asr
             why: "rate denominators and the Wilson intervals on every capture rate"
+          - lab: arch-diffusion
+            why: "the pixel-space DDPM that Step 1 compares with the latent denoiser"
         later:
           - lab: concept-samplers
             why: "the sampler settings of a full diffusion pipeline"
@@ -767,6 +785,8 @@ modules:
         recommended:
           - lab: concept-decoding
             why: "the language-model version of the same idea: inference settings change behavior without touching weights"
+          - lab: arch-diffusion
+            why: "the linear noise schedule and DDPM ancestral sampling that every scheduler here reuses"
       - lab: concept-conditioning
         level: intermediate
         requires:

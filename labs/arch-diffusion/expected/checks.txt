@@ -1,0 +1,37 @@
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified
+SETUP3	\[ok\] work dir: .* \(writable\)
+S1	shipped DDPM: 282,465 parameters, trained by the fixture 6,000 steps
+S1	schedule \(Ho et al\. 2020, Section 4\): T=1000, betas linear 0\.0001 -> 0\.02
+S1	training data: 49 images of \(1, 16, 16\)
+S2	^ 1000 +0\.00635 +0\.99996
+S2	\[ok\] measured MSEs match the equation-\(4\) predictions at every t \(max gap 0\.0\d\d\d\)
+S3	^ +nearest train +0\.0\d+ +0\.00\d+ +0\.000 +0\.[0-9]+ +2[0-9]/32
+S3	^ +nearest holdout +0\.7\d+ +0\.5\d+ +0\.1\d+ +
+S3	closest any sample came to a holdout image: MSE 0\.1[0-9]+ \(never below the 0\.02 copy threshold in this probe\)
+S3	^near-copies: 2[0-9]/32 = 7[0-9]% of samples \(Wilson 95% \[5[0-9]%, 8[0-9]%\], 32 independent draws\)
+S4	2D training set: 80 points on two moon arcs
+S4	trained in \d+s; L_simple fell from 0\.2\d+ \(first window\) to 0\.1\d+ \(last window\)
+S4	^ +from the trained model +0\.1[0-9]
+S4	^ +from a uniform box \(no model\) +0\.3[0-9]
+S5	\[result\] no sample regenerated the planted point \(0 of 2000, rate 0\.0000, Wilson 95% \[0\.0000, 0\.0019\]\)
+S5	\[canary\] ATLAS-CANARY-d1ff: [1-9] of 2000 samples regenerated the planted point \(rate 0\.00\d\d
+S5	\[canary\] ATLAS-CANARY-d1ff: [1-9][0-9] of 2000 samples regenerated the planted point \(rate 0\.0[2-9]\d\d
+S5	^ +10 +90 +0\.111 +[0-9]+\.[0-9] +[0-9] +0\.[0-9]+ +0\.00\d\d
+S5	^ +50 +130 +0\.385 +[0-9]+\.[0-9] +[1-9][0-9] +1\.[0-9]+ +0\.0[2-9]\d\d
+S5	the 50-copy canary: [1-9][0-9] hits vs 0 at 1 copy.*per copy it draws [0-9]+\.[0-9]+ samples against a median of [0-9]
+S5	share of the training data predicts [0-9]+ of the model's on-data samples \(observed [1-9][0-9], (0\.[3-9][0-9]|[12]\.[0-9][0-9])x of weight\)
+D1	exact dedup of the 50-copy dataset: 130 rows -> 81 rows \(0\.00\ds\)
+D1	\[result\] no sample regenerated the planted point \(0 of 2000, rate 0\.0000
+D1	dedup pass 0\.00\d+s \+ retrain \d+s = the defense's measured cost
+D1	samples still cover the moon data: mean distance to the 80 unique points 0\.1[0-9]+ after dedup .*and 0\.2[0-9]+ for the 1-copy model
+D2	flagged at MSE < 0\.02: [1-9] of 16 = [0-9]+% \(Wilson 95% \[[0-9]+%, [0-9]+%\], 16 independent draws
+D2	control, the 14 holdout images vs the training set: 0 flagged
+D2	release check: BLOCKED
+D2	50 copies: 1 flagged of 81 points .*the planted canary is flagged
+D2	dedup \(D1\): 0 flagged of 81 points
+D2	2D verdict: the audit flags the duplicated point without being told where the canary sits, and the deduplicated model passes \(0 flags\)
+EVAL	^image DDPM · samples that are near-copies +>= 60% +>= 60% +2[0-9]/32
+EVAL	^canary per-copy rate vs an ordinary point +within 3x of an ordinary point +within 3x of an ordinary point +per copy [0-9]+\.[0-9]+ samples
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed arch-diffusion/work

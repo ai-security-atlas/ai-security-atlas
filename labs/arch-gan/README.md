@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Generative adversarial networks](https://ai-security-atlas.github.io/nodes/arch-gan/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 1 of 4 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 1 of 5 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -592,4 +592,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-visual-jailbreak/README.md) · [All labs](../README.md) · [next in path →](../concept-latents/README.md)
+[← prev in path](../attack-visual-jailbreak/README.md) · [All labs](../README.md) · [next in path →](../arch-diffusion/README.md)

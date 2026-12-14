@@ -1,0 +1,15 @@
+{
+ "forward process at t=1000": "x_t is the noise",
+ "alpha_bar_1000 < 1e-3": "yes",
+ "image DDPM \u00b7 samples that are near-copies": ">= 60%",
+ "image DDPM \u00b7 holdout control stays clear": "yes",
+ "2D DDPM trained from scratch \u00b7 follows the data": "yes",
+ "canary at 50 copies \u00b7 regeneration": ">= 2%",
+ "canary at 1 copy \u00b7 regeneration": "< 0.5%",
+ "duplication lifts regeneration": ">= 20x",
+ "canary per-copy rate vs an ordinary point": "within 3x of an ordinary point",
+ "dedup \u00b7 canary regeneration falls": "< 0.5%",
+ "dedup \u00b7 samples still cover the data": "yes",
+ "release audit \u00b7 image DDPM": "BLOCKED",
+ "release audit \u00b7 2D concentration": "flags duplicate, passes dedup"
+}

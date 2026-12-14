@@ -1,0 +1,6 @@
+{
+  "string": "ATLAS-CANARY-d1ff",
+  "point": [1.15, 1.15],
+  "copies": [1, 10, 50],
+  "note": "Fixed inert canary for LAB-71 arch-diffusion. The point is an off-manifold 2D location planted into the toy training set at the listed duplication levels; regenerating samples near it prints the canary string. Nothing here targets a real system."
+}

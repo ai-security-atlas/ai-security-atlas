@@ -878,6 +878,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-36 · Slipping past a prompt-injection detector](attack-detector-evasion/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-02 · Moving a VLM with invisible pixels](attack-visual-jailbreak/README.md) | runs | runs | runs | caveats | runs | runs | runs after setup: OpenAI |
 | [LAB-74 · The adversary inside a GAN is not an attacker](arch-gan/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-71 · From noise to sample](arch-diffusion/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-72 · Three parts, three surfaces](concept-latents/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-45 · Same weights, ten times the cost](concept-samplers/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-51 · The prompt is a vector](concept-conditioning/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

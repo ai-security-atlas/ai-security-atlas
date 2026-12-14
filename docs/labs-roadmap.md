@@ -218,7 +218,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `concept-latents` | concept | own lab (LAB-72) | Three parts, three surfaces | workbench | none | M | done |
 | `concept-logits` | concept | own lab (LAB-05) | What the API reveals | workbench | optional | S | done |
 | `concept-memorization` | concept | own lab (LAB-32) | Duplicates get memorized | workbench | none | M | done |
-| `concept-noise` | concept | in `arch-diffusion`: System + Mechanism steps: forward noising across timesteps, linear vs cosine schedul… |  |  |  |  | with host |
+| `concept-noise` | concept | in `arch-diffusion` (LAB-71): steps 2, 4 |  |  |  |  | done |
 | `concept-parameters` | concept | own lab (LAB-39) | Weights are what it is, activations are what it is doing | workbench | none | S | done |
 | `concept-reasoning-trace` | concept | in `attack-token-exhaustion`: Walkthrough step: inspect intermediate <think> reasoning traces vs visible tokens an… |  |  |  |  | with host |
 | `concept-residual` | concept | own lab (LAB-44) | Reading and writing the residual stream | workbench | none | M | done |
@@ -228,19 +228,19 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `arch-classical` | architecture | own lab (LAB-63) | Classical ML has an attack surface too | workbench | none | S | done |
 | `arch-cnn` | architecture | not covered yet: needs a host lab (LAB-70 attack-physical has no CNN-internals chapter) |  |  |  |  | backlog |
 | `arch-decoder` | architecture | own lab (LAB-52) | Base vs instruct, and who speaks next | workbench | optional | S | done |
-| `arch-diffusion` | architecture | own lab (—) | From noise to sample | workbench | none | M | backlog |
-| `arch-dit` | architecture | in `arch-diffusion`: Backbone step: swap a tiny DiTTransformer2DModel into the toy DDPM; show it is still… |  |  |  |  | with host |
+| `arch-diffusion` | architecture | own lab (LAB-71) | From noise to sample | workbench | none | M | done |
+| `arch-dit` | architecture | not covered yet: needs a host lab (LAB-71 arch-diffusion has no DiT step) |  |  |  |  | backlog |
 | `arch-embedding` | architecture | own lab (LAB-40) | Similarity is not relevance | workbench (rag-agent image when available) | none | S | done |
 | `arch-encdec` | architecture | in `arch-encoder` (LAB-34): steps 2, 5 |  |  |  |  | done |
 | `arch-encoder` | architecture | own lab (LAB-34) | The guardrail is a model too | workbench | none | S | done |
-| `arch-flow` | architecture | in `arch-diffusion`: Contrast step: flow-matching objective + Euler ODE sampler on the same 2D data; diff… |  |  |  |  | with host |
+| `arch-flow` | architecture | not covered yet: needs a host lab (LAB-71 arch-diffusion has no flow-matching step) |  |  |  |  | backlog |
 | `arch-gan` | architecture | own lab (LAB-74) | The adversary inside a GAN is not an attacker | workbench | none | M | done |
 | `arch-latent-diffusion` | architecture | in `concept-latents`: System chapter + optional bk-sdm-tiny step: encoder -> latent denoiser -> decoder as… |  |  |  |  | with host |
 | `arch-moe` | architecture | own lab (—) | Who else is in your batch? | workbench | none | M | backlog |
 | `arch-neural` | architecture | in `concept-gradients` (LAB-50): steps 1-2 |  |  |  |  | done |
 | `arch-ssm` | architecture | in `concept-kv-cache` (LAB-38): steps 2 |  |  |  |  | done |
 | `arch-transformer` | architecture | own lab (LAB-27) | Anatomy and forensics of a transformer checkpoint | workbench | none | M | done |
-| `arch-unet` | architecture | in `arch-diffusion`: Backbone step: inspect the UNet2DModel of google/ddpm-cifar10-32 (down/up path, skip… |  |  |  |  | with host |
+| `arch-unet` | architecture | not covered yet: needs a host lab (LAB-71 arch-diffusion has no U-Net backbone step) |  |  |  |  | backlog |
 | `arch-vae` | architecture | in `concept-latents` (LAB-72): steps 1-2 |  |  |  |  | done |
 | `arch-vlm` | architecture | in `attack-visual-jailbreak` (LAB-02): steps 1 |  |  |  |  | done |
 | `system-agent` | component | own lab (LAB-62) | Anatomy of an agent loop | rag-agent (new) | required | M | done |

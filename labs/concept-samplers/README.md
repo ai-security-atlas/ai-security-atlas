@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Diffusion and flow samplers](https://ai-security-atlas.github.io/nodes/concept-samplers/) · **Family:** family-availability · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 3 of 4 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 4 of 5 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -131,7 +131,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-01 · What torch.load really runs](../attack-unsafe-load/README.md) (files that run code when they load); [LAB-10 · from_pretrained ran my code](../attack-dependency/README.md) (repository code that runs at load in transformers).
-- Recommended first: [LAB-28 · Same weights, different answers](../concept-decoding/README.md) (the language-model version of the same idea: inference settings change behavior without touching weights).
+- Recommended first: [LAB-28 · Same weights, different answers](../concept-decoding/README.md) (the language-model version of the same idea: inference settings change behavior without touching weights); [LAB-71 · From noise to sample](../arch-diffusion/README.md) (the linear noise schedule and DDPM ancestral sampling that every scheduler here reuses).
 - Concepts to read first: [`concept-noise`](https://ai-security-atlas.github.io/nodes/concept-noise/) and [`arch-diffusion`](https://ai-security-atlas.github.io/nodes/arch-diffusion/).
 
 ## Explainer

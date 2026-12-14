@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Latent spaces and codecs](https://ai-security-atlas.github.io/nodes/concept-latents/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 2 of 4 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 3 of 5 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -130,7 +130,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-50 · Gradients point both ways](../concept-gradients/README.md) (backpropagation and input gradients, which the encoder attack follows); [LAB-08 · One gradient step](../attack-fgsm/README.md) (L-infinity budgets and iterative gradient steps on pixels).
-- Recommended first: [LAB-56 · Does it transfer?](../concept-transfer/README.md) (cross-model transfer, which Step D1 tests on a second encoder); [LAB-70 · When the camera gets a vote: simulated physical transformations](../attack-physical/README.md) (JPEG and blur survival of pixel perturbations, measured again in Step D1); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (rate denominators and the Wilson intervals on every capture rate).
+- Recommended first: [LAB-56 · Does it transfer?](../concept-transfer/README.md) (cross-model transfer, which Step D1 tests on a second encoder); [LAB-70 · When the camera gets a vote: simulated physical transformations](../attack-physical/README.md) (JPEG and blur survival of pixel perturbations, measured again in Step D1); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (rate denominators and the Wilson intervals on every capture rate); [LAB-71 · From noise to sample](../arch-diffusion/README.md) (the pixel-space DDPM that Step 1 compares with the latent denoiser).
 - Later in the path: [LAB-45 · Same weights, ten times the cost](../concept-samplers/README.md) (the sampler settings of a full diffusion pipeline); [LAB-51 · The prompt is a vector](../concept-conditioning/README.md) (the text prompt that steers the latent denoiser).
 - Concepts to read first: [`arch-vae`](https://ai-security-atlas.github.io/nodes/arch-vae/) (taught in Steps 1–2 here), [`arch-latent-diffusion`](https://ai-security-atlas.github.io/nodes/arch-latent-diffusion/), and [`concept-gradients`](https://ai-security-atlas.github.io/nodes/concept-gradients/).
 
@@ -565,4 +565,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../arch-gan/README.md) · [All labs](../README.md) · [next in path →](../concept-samplers/README.md)
+[← prev in path](../arch-diffusion/README.md) · [All labs](../README.md) · [next in path →](../concept-samplers/README.md)
