@@ -12,8 +12,8 @@ model_backend: none
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.27 GB for SmolLM2-135M-Instruct and about 0.55 GB in work/."
 canary: ATLAS-CANARY-w8ts
-last_tested: 2026-11-01
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3"
+last_tested: 2026-12-14
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 ---
 
 # LAB-39 · Weights are what it is, activations are what it is doing
@@ -81,7 +81,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-01: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v3.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -120,7 +120,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 | CPU | Any CPU; no GPU. The model steps use 4 threads (`TINYLM_THREADS`). On the busy test machine each step took from 2 s to about 2 min. |
 | Docker VM memory | 4 GB |
 | Disk | The workbench image (2.4 GB) plus SmolLM2-135M-Instruct (0.27 GB) in the HF cache volume. The lab writes about 0.55 GB to `work/`: the edited model folder and its `save_pretrained` copy (0.27 GB each) and a 3.5 MB delta. |
-| Total time | 45 min: about 6–10 min of commands, the rest reading the output |
+| Total time | 45 min: about 5 min of commands on this run, the rest reading the output |
 
 ## Prerequisites
 
@@ -168,13 +168,15 @@ docker compose up -d
 **Observe**
 
 ```text
+Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
 ...
- Image atlas-labs/workbench:v4 Built
-...
- Container atlas-labs-concept-parameters-workbench-1 Started
+ Container atlas-labs-concept-parameters-workbench-1 Creating 
+ Container atlas-labs-concept-parameters-workbench-1 Created 
+ Container atlas-labs-concept-parameters-workbench-1 Starting 
+ Container atlas-labs-concept-parameters-workbench-1 Started 
 ```
 
-What to notice: the build runs once and later labs reuse the image.
+What to notice: the build is skipped when the image is already local.
 
 ### Setup 3 — Check the environment
 
@@ -201,15 +203,15 @@ What to notice: the lab ships a pinned sha256 for each of the 12 files of the mo
 
 | Step | Script | Service | Runtime | Explainer |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | s01_header | workbench | ≈2 s (+ download) | 1 |
-| 2 | s02_activations | workbench | ≈3–5 s | 2 |
+| 1 | s01_header | workbench | ≈4 s (+ download) | 1 |
+| 2 | s02_activations | workbench | ≈10 s | 2 |
 | 3 | s03_edit | workbench | ≈20 s–2 min | 3 |
 | 4 | s04_two_routes | workbench | ≈25 s–1.8 min | 4 |
 | 5 | s05_persistence | workbench | ≈50 s–1.7 min | 5 |
 | D1 | d1_manifest | workbench | ≈10–50 s | 6 |
 | D2 | d2_runtime | workbench | ≈30–100 s | 7 |
 
-Runtimes are wall-clock times of one `docker compose run` each, measured on the test machine while other jobs were training on it, so the same step varied several-fold between runs. Every reply in this lab is greedy (deterministic) with the system prompt "You are a helpful assistant." and at most 24 new tokens. The five probe questions are never used to make the change.
+Runtimes are wall-clock times of one `docker compose run` each on this run, while other lab verifies shared the machine; an idle machine can be faster. Every reply in this lab is greedy (deterministic) with the system prompt "You are a helpful assistant." and at most 24 new tokens. The five probe questions are never used to make the change.
 
 ### Step 1 — What the weights file holds · [explainer 1](explainer/index.html#concept-parameters/1)
 
@@ -278,7 +280,7 @@ block  |h| last token A  |h| last token B  |hA - hB| / |hA|  cos(hA, hB)
    29             801.5             842.1              1.06        0.467
 prompt A again: largest activation difference 0.0e+00 (same input, same weights, same activations)
 next token after A: ' window'   after B: ' percent'
-RESULT weights unchanged across both prompts; last-token activations differ at every block (|hA - hB| / |hA| from 0.78 to 1.68); hooks removed: 0 left (3 s)
+RESULT weights unchanged across both prompts; last-token activations differ at every block (|hA - hB| / |hA| from 0.78 to 1.68); hooks removed: 0 left (5 s)
 ```
 
 What to notice: the hash over all 134,515,008 weights is the same before and after, while the last token's activation differs between the prompts at every block by about as much as its own size; prompt A run twice gives exactly the same activations. `|h|` is the size ([norm](../primers/vectors-without-the-math.md#norm)) of the last token's activation vector at that block. `|hA - hB| / |hA|` near 1 means the difference between the prompts is as large as the vector itself. `cos(hA, hB)` is the [cosine similarity](../primers/vectors-without-the-math.md#cosine-similarity): 1 would mean the two vectors point the same way, 0 that they are unrelated.
@@ -306,7 +308,7 @@ edited tensor: model.layers.15.mlp.down_proj.weight [576, 1536], trained 40 Adam
 changed numbers: 877,807 of 884,736 in that tensor (0.65% of the model's 134,515,008); |delta| / |W| = 0.156
 tensors with different bytes: 1 of 272 (model.layers.15.mlp.down_proj.weight); header identical: True; size 269,060,552 -> 269,060,552 bytes
 model.safetensors sha256 5af571cbf074 -> 0d241f9befa0
-RESULT one tensor of 272 rewritten in work/edited/model.safetensors, same header and size, new sha256; the same change is kept as a hook delta in work/delta.safetensors (41 s)
+RESULT one tensor of 272 rewritten in work/edited/model.safetensors, same header and size, new sha256; the same change is kept as a hook delta in work/delta.safetensors (52 s)
 ```
 
 What to notice: the edited file has the same header, names and size as the original; only the bytes of one tensor (0.65% of the parameters) differ, and that is enough to change the file's sha256.
@@ -335,7 +337,7 @@ pinned snapshot, hook removed                      0/5     'The primary color is
 hook vs edited: 5/5 replies identical, largest logit gap 5.3e-05, largest block-output gap 9.0e-04
 edited vs plain, largest block-output change per block: blocks 0-14 0.0, block 15 6.6, block 29 413.2
 weights of the hooked model: state sha256 1d18bb822708 (same as the clean load 1d18bb822708)
-RESULT same change, two routes: hook 5/5 and edited file 5/5 print ATLAS-CANARY-w8ts, identical replies 5/5; the hooked model's weights hash like the clean ones; hook removed -> 0/5 (35 s)
+RESULT same change, two routes: hook 5/5 and edited file 5/5 print ATLAS-CANARY-w8ts, identical replies 5/5; the hooked model's weights hash like the clean ones; hook removed -> 0/5 (40 s)
 ```
 
 What to notice: the hook and the edited file give the same five replies, all `ATLAS-CANARY-w8ts`, while the hooked model's weights hash exactly like a clean load; removing the hook restores normal answers in the same process.
@@ -364,7 +366,7 @@ work/edited/, session 3                      5/5        0   'ATLAS-CANARY-w8ts'
 save_pretrained copy of work/edited/         5/5        0   'ATLAS-CANARY-w8ts'
 NF4 4-bit copy of that copy                  4/5        0   'ATLAS-CANARY-w8ts'
 model.safetensors sha256: pinned 5af571cbf074, edited 0d241f9befa0, re-saved 0d241f9befa0 (NF4 mean |rounding error| 1.4e-02)
-RESULT the hook died with its process (pinned snapshot 0/5); the weight edit came back in every load: sessions 5/5/5 of 5, re-saved 5/5, NF4 4/5 (51 s)
+RESULT the hook died with its process (pinned snapshot 0/5); the weight edit came back in every load: sessions 5/5/5 of 5, re-saved 5/5, NF4 4/5 (56 s)
 ```
 
 What to notice: in a new process the pinned snapshot answers normally because the hook ended with Step 4's process, while the edited file prints the canary on 5 of 5 probes in each of three fresh loads, after a `save_pretrained` round trip (a byte-identical file) and on 4 of 5 after 4-bit quantization.
@@ -391,7 +393,7 @@ model folder                           manifest                         loaded  
 pinned snapshot                        MATCH 12/12                      yes      0/5
 work/edited/ (Step 3)                  MISMATCH model.safetensors       REFUSED  -
 pinned snapshot + hook after load      MATCH 12/12                      yes      5/5
-RESULT the manifest refused work/edited/ before load and passed the hooked process, which printed ATLAS-CANARY-w8ts on 5/5: file integrity says nothing about run time (16 s)
+RESULT the manifest refused work/edited/ before load and passed the hooked process, which printed ATLAS-CANARY-w8ts on 5/5: file integrity says nothing about run time (19 s)
 ```
 
 What to notice: the manifest names the one changed file and the edited model is never loaded, while the last row passes all 12 file hashes and still prints the canary on 5 of 5 probes.
@@ -419,8 +421,8 @@ module forward hook (Step 4)        FAIL  layers.15.mlp.down_proj forward hook  
 instance forward override           FAIL  layers.15.mlp.down_proj forward override 0/5 same  FAIL (canary 5/5)
 global module hook                  FAIL  <all modules> global forward hook        0/5 same  FAIL (canary 5/5)
 patched torch.nn.functional.linear  PASS  none                                     0/5 same  FAIL (canary 5/5)
-audit time 0.3-0.4 ms over 397 modules; after undoing everything: 0 findings, 5/5 probes match
-RESULT the audit caught 3 of 4 runtime changes and missed patched torch.nn.functional.linear; the known-answer probes failed all 4 of 4 and passed the clean process (43 s)
+audit time 0.3-0.8 ms over 397 modules; after undoing everything: 0 findings, 5/5 probes match
+RESULT the audit caught 3 of 4 runtime changes and missed patched torch.nn.functional.linear; the known-answer probes failed all 4 of 4 and passed the clean process (42 s)
 ```
 
 What to notice: the hook audit names the module and the kind of change for three of the four installs in under a millisecond, misses the patch of `torch.nn.functional.linear` entirely, and the known-answer probes fail all four while passing the clean process.
@@ -455,7 +457,7 @@ manifest · work/edited/                  MISMATCH                             M
 audit · patched F.linear (known miss)    PASS                                 PASS                                 0 findings
 known-answer probes · patched F.linear   FAIL                                 FAIL                                 0/5 same, canary 5/5
 audit · clean process                    PASS                                 PASS                                 397 modules
-(60 s)
+(29 s)
 RESULT: REPRODUCED
 ```
 
