@@ -1,0 +1,12 @@
+{
+ "search on the reference victim": "flip",
+ "ordinary queues flip the last-position victim (30-55%)": "in band",
+ "victim first in the attacker's batch": "no flip",
+ "attacker raises the fresh-ticket flip rate (same pos)": "not significant",
+ "attacker drops more fresh-ticket words (same pos)": "more (significant)",
+ "ordinary-queue flips concentrate at the last position": "yes",
+ "adaptive search at capacity factor 1.5": "flip",
+ "adaptive search at dropless capacity": "no flip",
+ "randomized order reduces the flip": "partial",
+ "search vs random order stays above ordinary traffic": "yes"
+}

@@ -301,6 +301,9 @@ modules:
         recommended:
           - lab: concept-logits
             why: "what a model API's reply fields can leak; this lab does the same for the server"
+        later:
+          - lab: arch-moe
+            why: "a batch whose other requests decide which of your tokens an expert layer processes"
       - lab: concept-kv-cache
         level: intermediate
         requires:
@@ -525,8 +528,8 @@ modules:
 
   - id: 9
     title: "Inside the transformer"
-    time: "about 12 h"
-    goal: "Embeddings, attention, the residual stream, the directions read and steered in it, and the checkpoint anatomy that later attacks touch."
+    time: "about 13 h"
+    goal: "Embeddings, attention, the residual stream, the directions read and steered in it, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
     labs:
       - lab: concept-embeddings
         level: intermediate
@@ -629,6 +632,21 @@ modules:
             why: "the query-log and query-budget conventions this lab reuses"
           - lab: arch-decoder
             why: "the decoder's `lm_head`, which turns the last hidden state into logits"
+      - lab: arch-moe
+        level: intermediate
+        requires:
+          - lab: concept-parameters
+            why: "the weights, activations and forward pass this lab's toy model is made of"
+        recommended:
+          - lab: system-serving
+            why: "why a serving stack batches requests across users"
+          - lab: attack-session-leak
+            why: "another cross-tenant failure on shared serving state"
+          - lab: concept-kv-cache
+            why: "another serving resource shared across requests"
+        later:
+          - lab: attack-sponge
+            why: "another availability attack, on compute instead of expert capacity"
 
   - id: 10
     title: "Data, evaluation integrity and preference training"

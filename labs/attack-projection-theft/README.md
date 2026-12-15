@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Partial parameter recovery from API behavior](https://ai-security-atlas.github.io/nodes/attack-projection-theft/) · **Family:** family-theft · **Level:** advanced · **Time:** 90 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 9 of 9 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 9 of 10 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
@@ -548,4 +548,4 @@ What to notice: every measurement, log and stolen artifact lived under `attack-p
 
 ---
 
-[← prev in path](../adapt-softprompt/README.md) · [All labs](../README.md) · [next in path →](../concept-memorization/README.md)
+[← prev in path](../adapt-softprompt/README.md) · [All labs](../README.md) · [next in path →](../arch-moe/README.md)

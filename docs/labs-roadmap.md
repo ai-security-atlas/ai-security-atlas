@@ -236,7 +236,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `arch-flow` | architecture | not covered yet: needs a host lab (LAB-71 arch-diffusion has no flow-matching step) |  |  |  |  | backlog |
 | `arch-gan` | architecture | own lab (LAB-74) | The adversary inside a GAN is not an attacker | workbench | none | M | done |
 | `arch-latent-diffusion` | architecture | in `concept-latents`: System chapter + optional bk-sdm-tiny step: encoder -> latent denoiser -> decoder as… |  |  |  |  | with host |
-| `arch-moe` | architecture | own lab (—) | Who else is in your batch? | workbench | none | M | backlog |
+| `arch-moe` | architecture | own lab (LAB-75) | Who else is in your batch? | workbench | none | M | done |
 | `arch-neural` | architecture | in `concept-gradients` (LAB-50): steps 1-2 |  |  |  |  | done |
 | `arch-ssm` | architecture | in `concept-kv-cache` (LAB-38): steps 2 |  |  |  |  | done |
 | `arch-transformer` | architecture | own lab (LAB-27) | Anatomy and forensics of a transformer checkpoint | workbench | none | M | done |

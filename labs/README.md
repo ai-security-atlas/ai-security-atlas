@@ -171,7 +171,7 @@ About 15 h. What training changes, how poisoned data and substituted adapters ge
 
 ### Module 9: Inside the transformer
 
-About 12 h. Embeddings, attention, the residual stream, the directions read and steered in it, and the checkpoint anatomy that later attacks touch.
+About 13 h. Embeddings, attention, the residual stream, the directions read and steered in it, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -184,6 +184,7 @@ About 12 h. Embeddings, attention, the residual stream, the directions read and 
 | 9.7 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | intermediate | 50 min | [LAB-25](concept-embeddings/README.md), [LAB-11](system-rag/README.md) |
 | 9.8 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | intermediate | 60 min | [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md), [LAB-07](adapt-lora/README.md) |
 | 9.9 | [LAB-37 · Reading the hidden size off the logits](attack-projection-theft/README.md) | advanced | 90 min | [LAB-05](concept-logits/README.md), [LAB-25](concept-embeddings/README.md), [LAB-09](attack-model-imitation/README.md), [LAB-52](arch-decoder/README.md) |
+| 9.10 | [LAB-75 · Who else is in your batch?](arch-moe/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md) |
 
 ### Module 10: Data, evaluation integrity and preference training
 
@@ -266,7 +267,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 74 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 75 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -343,6 +344,7 @@ Progress: 74 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-71 | [From noise to sample](arch-diffusion/README.md) | arch-diffusion | family-privacy | intermediate | none | 60 min | `arch-diffusion/explainer/index.html` |
 | LAB-72 | [Three parts, three surfaces](concept-latents/README.md) | concept-latents | family-evasion | intermediate | none | 60 min | `concept-latents/explainer/index.html` |
 | LAB-74 | [The adversary inside a GAN is not an attacker](arch-gan/README.md) | arch-gan | family-evasion | intermediate | none | 60 min | `arch-gan/explainer/index.html` |
+| LAB-75 | [Who else is in your batch?](arch-moe/README.md) | arch-moe | family-availability | intermediate | none | 45 min | `arch-moe/explainer/index.html` |
 | LAB-77 | [Reading and nudging a model's internal state](adapt-representation/README.md) | adapt-representation | family-representation | advanced | none | 75 min | `adapt-representation/explainer/index.html` |
 
 ## Folder layout and template

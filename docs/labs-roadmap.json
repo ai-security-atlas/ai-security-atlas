@@ -2179,13 +2179,13 @@
       "id": "arch-moe",
       "type": "architecture",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-75)",
       "title": "Who else is in your batch?",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-75"
     },
     {
       "id": "arch-neural",
@@ -6708,7 +6708,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Who else is in your batch?",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Implement a toy MoE layer with top-1 routing and finite expert capacity (token dropping) inside a tiny model; optionally inspect real routing in ibm-granite/granite-3.1-1b-a400m. Risk: routing is data-dependent and, with capacity limits, depends on other requests in the same batch. Mechanism: an attacker's co-batched tokens fill an expert's buffer so the victim's tokens are dropped/rerouted (Hayes et al. 2024 'buffer overflow in MoE'); routing decisions can reveal co-batched content (Yona et al. 2024). Observation: the victim's output changes only when the attacker's request shares the batch.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Implement a toy MoE layer with top-1 routing and finite expert capacity (token dropping) inside a tiny model; optionally inspect real routing in ibm-granite/granite-3.1-1b-a400m. Risk: routing is data-dependent and, with capacity limits, depends on other requests in the same batch. Mechanism: an attacker's co-batched tokens fill an expert's buffer so the victim's tokens are dropped/rerouted (Hayes et al. 2024 'buffer overflow in MoE'); routing decisions can reveal co-batched content (Yona et al. 2024). Observation: the victim's output changes only when the attacker's request shares the batch. LAB-75 arch-moe was built on a toy Switch-style MoE ticket classifier the lab trains itself (top-1 routing, per-batch capacity, the paper's drop-to-residual rule and load-balancing loss), with no granite routing step and no prompt-disclosure step from Yona et al. (cited only): Step 2 shows a ticket's answer depending on its batch, Step 3 reproduces Hayes et al.'s co-batched random-search flood (billing -> sales, 4 of 12 words dropped), and Step 4 compares the attacker with ordinary traffic at the same batch position, where ordinary queues already flip the reference ticket in 85 of 200 and the attacker's population flip rate is not significantly higher (9 vs 6 of 32, paired p = 0.45). D1 sweeps the capacity factor against an attacker who re-searches at each factor (it stops at 2.5, with 96 more padded expert slots per unit of capacity factor); D2 measures tenant-separated batches, one request per batch and randomized order (157 of 1600 ordinary vs 15 and 10 of 32 attacker), which helps only partly. The lab declares no covers entry, so it does not cover system-serving or attack-session-leak, which have their own labs.",
       "tools": [
         "torch (toy MoE)",
         "transformers (optional granite-3.1-1b-a400m routing hooks)",
@@ -6726,10 +6726,7 @@
       "prereq_labs": [
         "concept-parameters"
       ],
-      "also_covers": [
-        "system-serving",
-        "attack-session-leak"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "Seed has no MoE attack edges; propose follow-up linking batch-interference work. Real MoE is optional (~2.7 GB); main path is a toy."
     },

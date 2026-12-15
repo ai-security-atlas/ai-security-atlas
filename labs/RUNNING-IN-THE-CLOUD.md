@@ -868,6 +868,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-37 · Reading the hidden size off the logits](attack-projection-theft/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-75 · Who else is in your batch?](arch-moe/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-32 · Duplicates get memorized](concept-memorization/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-47 · Lineage or it did not happen](life-data/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-49 · Inflating a benchmark score and catching it](attack-eval-contamination/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

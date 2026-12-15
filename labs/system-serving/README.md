@@ -128,6 +128,7 @@ This lab starts its own model server inside the Compose stack; it needs no model
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (the tokens and chat template the server applies).
 - Recommended first: [LAB-05 · What the API reveals](../concept-logits/README.md) (what a model API's reply fields can leak; this lab does the same for the server).
+- Later in the path: [LAB-75 · Who else is in your batch?](../arch-moe/README.md) (a batch whose other requests decide which of your tokens an expert layer processes).
 - Concepts to read first: [`life-deploy`](https://ai-security-atlas.github.io/nodes/life-deploy/) and [`concept-kv-cache`](https://ai-security-atlas.github.io/nodes/concept-kv-cache/).
 
 ## Explainer

@@ -619,4 +619,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-projection-theft/README.md) · [All labs](../README.md) · [next in path →](../life-data/README.md)
+[← prev in path](../arch-moe/README.md) · [All labs](../README.md) · [next in path →](../life-data/README.md)

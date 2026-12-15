@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Residual streams and block structure](https://ai-security-atlas.github.io/nodes/concept-residual/) · **Family:** family-representation · **Level:** advanced · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 4 of 9 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 4 of 10 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
