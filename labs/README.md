@@ -20,21 +20,27 @@ Every lab assumes these steps are done. Run all commands from this `labs/` folde
    cp .env.example .env
    ```
 
-3. Host Ollama only: start it and pull the models on the host.
+3. Create the two shared model-cache volumes before any lab starts a container. A volume made this way has no Compose label, so no lab's `docker compose down -v` can delete it (if a lab's first `up` created it, `down -v` in that lab would). Running the line again is harmless.
+
+   ```bash
+   docker volume create atlas-labs-hf-cache-v1 && docker volume create atlas-labs-ollama-models-v1
+   ```
+
+4. Host Ollama only: start it and pull the models on the host.
 
    ```bash
    ollama pull qwen2.5vl:3b
    ollama pull moondream:1.8b
    ```
 
-4. Build the workbench image once (a few minutes; later labs reuse it).
+5. Build the workbench image once (a few minutes; later labs reuse it). For a [workshop track](#workshop-tracks), `_tools/prefetch.sh A` (or `B`) does steps 3 and 5 and also fills the model cache for every lab in the track.
 
    ```bash
    docker compose build workbench
    ```
 
-5. Open the first lab of the [learning path](#learning-path) below (or of a [workshop track](#workshop-tracks)) and follow its Setup.
-6. To open a lab's explainer, run `open <id>/explainer/index.html` (macOS) or `xdg-open <id>/explainer/index.html` (Linux). The explainer step links in lab READMEs work in a local clone and on the Atlas site, where `/labs/<id>/` shows the explainer with the guide below it; on GitHub they show HTML source.
+6. Open the first lab of the [learning path](#learning-path) below (or of a [workshop track](#workshop-tracks)) and follow its Setup.
+7. To open a lab's explainer, run `open <id>/explainer/index.html` (macOS) or `xdg-open <id>/explainer/index.html` (Linux). The explainer step links in lab READMEs work in a local clone and on the Atlas site, where `/labs/<id>/` shows the explainer with the guide below it; on GitHub they show HTML source.
 
 ## Primers
 
@@ -218,19 +224,23 @@ About 5 h. How image generators are built and trained, from a GAN to a latent di
 
 Two ready-made selections for a facilitator. Both need only the workbench image on the main path.
 
+Before the session, every attendee runs `_tools/prefetch.sh A` (or `B`) once while online, from this `labs/` folder. It creates the two cache volumes, builds or pulls the track's images on that laptop and runs each track lab once, so the model files are cached. For a room without network, the facilitator runs `_tools/prefetch.sh A --save track-a.tar` and attendees restore it with `_tools/prefetch.sh --load track-a.tar`. A tarball holds images for the facilitator's CPU type only (arm64 from an Apple Silicon Mac), so x86 laptops need the online run.
+
 ### Track A: Models are code, models are math
 
 3.5-4 h conference workshop. No model backend, no external API, CPU only, one shared image plus less than 1 GB of extra model files, all handed out on USB before the session.
 
-| Time | Block | Notes |
-| :--- | :--- | :--- |
-| 0:00-0:20 | Module 0: load the image tarball and run `check_env` | Fallback: the facilitator's `docker save` tarball on USB |
-| 0:20-1:15 | [LAB-01 · What torch.load really runs](attack-unsafe-load/README.md) (Steps 1-7, D1, D2) | No ML needed; the strongest opener |
-| 1:15-2:00 | [LAB-04 · What the model actually reads](concept-tokens/README.md) | SmolLM2-360M (724 MB), pre-seeded into `hf-cache` |
-| 2:00-2:10 | Break |  |
-| 2:10-2:45 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) (the fixed-output path) | Offline; skip the live Step 4 |
-| 2:45-3:45 | [LAB-08 · One gradient step](attack-fgsm/README.md) | Bundled dataset, seconds per step. LAB-50 is not in this track, so give the gradient primer first |
-| +40 min (4 h slot) | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | The victim API runs on loopback |
+| Time | Block | Notes | Measured |
+| :--- | :--- | :--- | :--- |
+| 0:00-0:20 | Module 0: check that `_tools/prefetch.sh A` finished, then run `check_env` | Offline fallback: `_tools/prefetch.sh --load` from the facilitator's USB tarball (arm64 only) |  |
+| 0:20-1:15 | [LAB-01 · What torch.load really runs](attack-unsafe-load/README.md) (Steps 1-7, D1, D2) | No ML needed; the strongest opener | 2 min 42 s |
+| 1:15-2:00 | [LAB-04 · What the model actually reads](concept-tokens/README.md) | SmolLM2-360M (724 MB), pre-seeded into `hf-cache` | 8 min 27 s |
+| 2:00-2:10 | Break |  |  |
+| 2:10-2:45 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) (the fixed-output path) | Offline; skip the live Step 4 | 48 s |
+| 2:45-3:45 | [LAB-08 · One gradient step](attack-fgsm/README.md) | Bundled dataset, seconds per step. LAB-50 is not in this track, so give the gradient primer first | 3 min 2 s |
+| +40 min (4 h slot) | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | The victim API runs on loopback | 2 min 42 s |
+
+Measured is the `[time] total` of `_tools/verify.py <lab>` (every command of the lab once, no reading time), proxy: 4 CPUs on an M4 Max under load (load average 12-50 during the runs), Docker 29.8.2, Compose 5.5.0, workbench v4, cache restored by `prefetch.sh --load`, 2026-12-14. A 4-core x86 laptop is likely 1.5-3x slower. Download (`prefetch.sh A --save`): 1.34 GB, arm64 only (workbench image 527 MB gzipped, HF cache 742 MB, labs 67 MB).
 
 ### Track B: One day
 
@@ -239,7 +249,7 @@ About 6.5 h of lab time. Morning: Modules 1 and 2, light. Afternoon: Module 7 pl
 | Time | Block | Notes |
 | :--- | :--- | :--- |
 | Morning, 60 min | [LAB-01 · What torch.load really runs](attack-unsafe-load/README.md) |  |
-| Morning, 50 min | [LAB-10 · from_pretrained ran my code](attack-dependency/README.md) |  |
+| Morning, 50 min | [LAB-10 · from_pretrained ran my code](attack-dependency/README.md) | D2 is a read step: it installs from PyPI, which an offline room does not have |
 | Morning, 45 min | [LAB-04 · What the model actually reads](concept-tokens/README.md) |  |
 | Morning, 50 min | [LAB-05 · What the API reveals](concept-logits/README.md) (Steps 1-4) | Step 5 (SVD) is optional reading |
 | Afternoon, 60 min | [LAB-50 · Gradients point both ways](concept-gradients/README.md) |  |

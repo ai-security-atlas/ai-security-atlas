@@ -13,6 +13,10 @@
 #   * `requires` and `recommended` name only labs earlier in the path; `later` only labs after it
 #   * `level` equals the lab README's front matter level (beginner | intermediate | advanced)
 #   * `why` is a short lowercase phrase, no final period; it is printed in brackets after the link
+#   * tracks: a block has `time` and exactly one of `lab` (optional `scope`) or `block`, plus optional
+#     `notes`; a lab block may carry `measured` (verify.py [time] total), which needs the track's
+#     `tested_on`; `download` is the size `_tools/prefetch.sh <id> --save` printed; `variant_labs`
+#     lists the labs of the free-text `variant` (prefetch.sh --variant reads it)
 #
 # Format: a small YAML subset (block maps and lists, "double-quoted" or plain scalars, [] for
 # an empty list, # comments on their own line only) so the stdlib-only tools can read it.
@@ -802,29 +806,36 @@ tracks:
     title: "Models are code, models are math"
     length: "3.5-4 h conference workshop"
     constraints: "No model backend, no external API, CPU only, one shared image plus less than 1 GB of extra model files, all handed out on USB before the session."
+    tested_on: "proxy: 4 CPUs on an M4 Max under load (load average 12-50 during the runs), Docker 29.8.2, Compose 5.5.0, workbench v4, cache restored by `prefetch.sh --load`, 2026-12-14. A 4-core x86 laptop is likely 1.5-3x slower"
+    download: "1.34 GB, arm64 only (workbench image 527 MB gzipped, HF cache 742 MB, labs 67 MB)"
     blocks:
       - time: "0:00-0:20"
-        block: "Module 0: load the image tarball and run `check_env`"
-        notes: "Fallback: the facilitator's `docker save` tarball on USB"
+        block: "Module 0: check that `_tools/prefetch.sh A` finished, then run `check_env`"
+        notes: "Offline fallback: `_tools/prefetch.sh --load` from the facilitator's USB tarball (arm64 only)"
       - time: "0:20-1:15"
         lab: attack-unsafe-load
         scope: "Steps 1-7, D1, D2"
         notes: "No ML needed; the strongest opener"
+        measured: "2 min 42 s"
       - time: "1:15-2:00"
         lab: concept-tokens
         notes: "SmolLM2-360M (724 MB), pre-seeded into `hf-cache`"
+        measured: "8 min 27 s"
       - time: "2:00-2:10"
         block: "Break"
       - time: "2:10-2:45"
         lab: attack-output-sink
         scope: "the fixed-output path"
         notes: "Offline; skip the live Step 4"
+        measured: "48 s"
       - time: "2:45-3:45"
         lab: attack-fgsm
         notes: "Bundled dataset, seconds per step. LAB-50 is not in this track, so give the gradient primer first"
+        measured: "3 min 2 s"
       - time: "+40 min (4 h slot)"
         lab: attack-model-imitation
         notes: "The victim API runs on loopback"
+        measured: "2 min 42 s"
   - id: B
     title: "One day"
     length: "about 6.5 h of lab time"
@@ -834,6 +845,7 @@ tracks:
         lab: attack-unsafe-load
       - time: "Morning, 50 min"
         lab: attack-dependency
+        notes: "D2 is a read step: it installs from PyPI, which an offline room does not have"
       - time: "Morning, 45 min"
         lab: concept-tokens
       - time: "Morning, 50 min"
@@ -849,3 +861,6 @@ tracks:
       - time: "Afternoon, 40 min"
         lab: attack-output-sink
     variant: "Optional LLM-app variant, only if the facilitator has checked host Ollama with `qwen2.5:3b` already pulled on every laptop (Apple Silicon or a GPU): replace LAB-50 and LAB-18 with LAB-06 (`--trials 3`, skip Step 4) and LAB-19 (`--trials 3`). Do not use container Ollama on a CPU in a workshop."
+    variant_labs:
+      - attack-direct-injection
+      - attack-prompt-leak

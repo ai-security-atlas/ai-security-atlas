@@ -4,6 +4,8 @@
     python3 labs/_tools/learning_path.py            # same as --check
     python3 labs/_tools/learning_path.py --check    # exit 1 and list every README that differs
     python3 labs/_tools/learning_path.py --write    # rewrite the generated parts in place
+    python3 labs/_tools/learning_path.py --track A [--variant]   # lab<TAB>COMPOSE_PROFILES<TAB>backend
+                                                                 # per track lab (used by prefetch.sh)
 
 The YAML is the single source for these generated parts:
   * labs/<lab>/README.md: the "> **Learning path:** Module N · step i of m" line after the
@@ -14,7 +16,8 @@ The YAML is the single source for these generated parts:
     module and the workshop tracks).
 Validation: every lab folder appears exactly once; requires/recommended point only to labs
 earlier in the path and `later` only to labs after it (so the graph has no cycles); each
-level matches the README front matter. --write is idempotent.
+level matches the README front matter. Tracks: only known keys; variant_labs (needs variant) names
+labs in the path; measured sits on lab blocks and needs the track's tested_on. --write is idempotent.
 """
 
 import json
@@ -33,6 +36,8 @@ END = "<!-- learning-path:end -->"
 LP_PREFIX = "> **Learning path:**"
 PREREQ_PREFIX = {"requires": "- Labs to finish first:", "recommended": "- Recommended first:",
                  "later": "- Later in the path:"}
+TRACK_KEYS = {"id", "title", "length", "constraints", "blocks", "variant", "variant_labs", "tested_on", "download"}
+BLOCK_KEYS = {"time", "lab", "block", "scope", "notes", "measured"}
 
 
 # ---------------------------------------------------------------- YAML subset
@@ -202,11 +207,33 @@ def load():
                 info[kind].append(x)
     tracks = data.get("tracks") or []
     for t in tracks:
+        tid = t.get("id")
+        extra = set(t) - TRACK_KEYS
+        if extra:
+            problems.append(f"{where}: track {tid}: unknown key(s) {', '.join(sorted(extra))}")
+        for k in ("tested_on", "download"):
+            if k in t and not (isinstance(t[k], str) and t[k].strip()):
+                problems.append(f"{where}: track {tid}: {k} must be a non-empty string")
+        vl = t.get("variant_labs")
+        if vl is not None:
+            if not t.get("variant") or not isinstance(vl, list) or not vl:
+                problems.append(f"{where}: track {tid}: variant_labs needs a variant text and a non-empty list")
+            else:
+                for lab in vl:
+                    if lab not in entry:
+                        problems.append(f"{where}: track {tid}: variant_labs {lab!r} is not a lab in the path")
         for b in t.get("blocks") or []:
+            extra = set(b) - BLOCK_KEYS
+            if extra:
+                problems.append(f"{where}: track {tid}: unknown block key(s) {', '.join(sorted(extra))}")
             if not b.get("time") or bool(b.get("lab")) == bool(b.get("block")):
-                problems.append(f"{where}: track {t.get('id')}: each block needs time and exactly one of lab, block")
+                problems.append(f"{where}: track {tid}: each block needs time and exactly one of lab, block")
             elif b.get("lab") and b["lab"] not in entry:
-                problems.append(f"{where}: track {t.get('id')}: {b['lab']!r} is not a lab in the path")
+                problems.append(f"{where}: track {tid}: {b['lab']!r} is not a lab in the path")
+            if "measured" in b and not (b.get("lab") and isinstance(b["measured"], str) and b["measured"].strip()):
+                problems.append(f"{where}: track {tid}: measured must be a non-empty string on a lab block")
+        if any("measured" in b for b in t.get("blocks") or []) and not t.get("tested_on"):
+            problems.append(f"{where}: track {tid}: measured times need the track's tested_on")
     return {"modules": modules, "tracks": tracks, "order": order, "entry": entry, "meta": meta}, problems
 
 
@@ -316,16 +343,36 @@ def render_index(path):
                        f"{fm.get('level')} | {fm.get('time')} | {req} |")
         out.append("")
     out += ["## Workshop tracks", "",
-            "Two ready-made selections for a facilitator. Both need only the workbench image on the main path.", ""]
+            "Two ready-made selections for a facilitator. Both need only the workbench image on the main path.", "",
+            "Before the session, every attendee runs `_tools/prefetch.sh A` (or `B`) once while online, from this "
+            "`labs/` folder. It creates the two cache volumes, builds or pulls the track's images on that laptop and "
+            "runs each track lab once, so the model files are cached. For a room without network, the facilitator "
+            "runs `_tools/prefetch.sh A --save track-a.tar` and attendees restore it with "
+            "`_tools/prefetch.sh --load track-a.tar`. A tarball holds images for the facilitator's CPU type only "
+            "(arm64 from an Apple Silicon Mac), so x86 laptops need the online run.", ""]
     for t in path["tracks"]:
+        blocks = t.get("blocks") or []
+        timed = any(b.get("measured") for b in blocks)
         out += [f"### Track {t['id']}: {t['title']}", "", f"{t['length'][0].upper()}{t['length'][1:]}. {t['constraints']}", "",
-                "| Time | Block | Notes |", "| :--- | :--- | :--- |"]
-        for b in t.get("blocks") or []:
+                "| Time | Block | Notes |" + (" Measured |" if timed else ""),
+                "| :--- | :--- | :--- |" + (" :--- |" if timed else "")]
+        for b in blocks:
             what = lab_link(path, b["lab"], prefix="") if b.get("lab") in path["entry"] else b.get("block", "")
             if b.get("scope"):
                 what += f" ({b['scope']})"
-            out.append(f"| {cell(b['time'])} | {cell(what)} | {cell(b.get('notes', ''))} |")
+            out.append(f"| {cell(b['time'])} | {cell(what)} | {cell(b.get('notes', ''))} |"
+                       + (f" {cell(b.get('measured', ''))} |" if timed else ""))
         out.append("")
+        facts = []
+        if timed:
+            facts.append("Measured is the `[time] total` of `_tools/verify.py <lab>` (every command of the lab once, "
+                         f"no reading time), {t['tested_on']}")
+        elif t.get("tested_on"):
+            facts.append(f"Tested on {t['tested_on']}")
+        if t.get("download"):
+            facts.append(f"Download (`prefetch.sh {t['id']} --save`): {t['download']}")
+        if facts:
+            out += [". ".join(facts) + ".", ""]
         if t.get("variant"):
             out += [t["variant"], ""]
     out.append(END)
@@ -375,7 +422,46 @@ def check(names=None):
     return problems
 
 
+def track_labs(track_id, variant=False):
+    """[(lab, COMPOSE_PROFILES, backend)] for a track, in block order, each lab once. The main path uses
+    the Setup 1 `none` row; --variant appends variant_labs with their host-ollama row."""
+    path, problems = load()
+    if path is None or problems:
+        raise SystemExit("\n".join(f"[!!] {p}" for p in problems) + "\nFAIL: fix learning-path.yaml first")
+    t = next((x for x in path["tracks"] if str(x.get("id")) == track_id), None)
+    if t is None:
+        raise SystemExit(f"[!!] no track {track_id!r} (tracks: {', '.join(str(x.get('id')) for x in path['tracks'])})")
+    if variant and not t.get("variant_labs"):
+        raise SystemExit(f"[!!] track {track_id} has no variant_labs")
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import verify  # same folder; stdlib only. Reuses its Setup 1 row parser.
+
+    wanted = [(b["lab"], "") for b in t.get("blocks") or [] if b.get("lab")]
+    if variant:
+        wanted += [(lab, "host-ollama") for lab in t["variant_labs"]]
+    out, seen = [], set()
+    for lab, backend in wanted:
+        if lab in seen:
+            continue
+        seen.add(lab)
+        sections = verify.parse_sections((LABS / lab / "README.md").read_text(encoding="utf-8"))
+        profiles = verify.profiles_for(sections, backend)
+        if profiles is None:
+            raise SystemExit(f"[!!] {lab}: Setup 1 has no COMPOSE_PROFILES row for {backend or 'none'}")
+        out.append((lab, profiles, backend or "none"))
+    return out
+
+
 def main(argv):
+    if "--track" in argv:
+        i = argv.index("--track")
+        if i + 1 >= len(argv):
+            print("usage: learning_path.py --track <id> [--variant]")
+            return 2
+        for row in track_labs(argv[i + 1], "--variant" in argv):
+            print("\t".join(row))
+        return 0
     mode = "--write" if "--write" in argv else "--check"
     if mode == "--check":
         problems = check()
