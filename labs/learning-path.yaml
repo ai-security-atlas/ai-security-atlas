@@ -525,8 +525,8 @@ modules:
 
   - id: 9
     title: "Inside the transformer"
-    time: "about 10.5 h"
-    goal: "Embeddings, attention, the residual stream and the checkpoint anatomy that later attacks touch."
+    time: "about 12 h"
+    goal: "Embeddings, attention, the residual stream, the directions read and steered in it, and the checkpoint anatomy that later attacks touch."
     labs:
       - lab: concept-embeddings
         level: intermediate
@@ -575,6 +575,21 @@ modules:
         recommended:
           - lab: adapt-lora
             why: "the guard adapter whose refusal this lab traces"
+        later:
+          - lab: adapt-representation
+            why: "the same kind of direction, read token by token and watched by a probe"
+      - lab: adapt-representation
+        level: advanced
+        requires:
+          - lab: concept-parameters
+            why: "forward hooks, and activation access versus weight access"
+          - lab: concept-residual
+            why: "the difference-of-means direction and the refusal steering this lab extends"
+        recommended:
+          - lab: eval-asr
+            why: "the Wilson intervals and the probe's false-positive rate"
+          - lab: adapt-lora
+            why: "the low-rank adapters that Zou et al.'s LoRRA trains"
       - lab: arch-encoder
         level: intermediate
         requires:

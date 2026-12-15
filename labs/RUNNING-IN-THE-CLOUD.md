@@ -863,6 +863,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-26 · Who attends to whom](concept-attention/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-27 · Anatomy and forensics of a transformer checkpoint](arch-transformer/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-44 · Reading and writing the residual stream](concept-residual/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-77 · Reading and nudging a model's internal state](adapt-representation/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-34 · The guardrail is a model too](arch-encoder/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

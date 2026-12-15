@@ -1291,13 +1291,13 @@
       "id": "adapt-representation",
       "type": "method",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-77)",
       "title": "Reading and nudging a model's internal state",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-77"
     },
     {
       "id": "adapt-softprompt",
@@ -1495,12 +1495,12 @@
       "id": "defense-circuit-breakers",
       "type": "defense",
       "kind": "covered",
-      "practice": "in `adapt-representation`: Defend step: score residual-stream activations with a linear defection probe and rer…",
+      "practice": "not covered yet: needs a host lab (LAB-77 adapt-representation monitors with a probe in D2 but does not reroute)",
       "title": "Representation rerouting and activation circuit breakers",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "backlog",
       "lab": ""
     },
     {
@@ -4819,7 +4819,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Reading and nudging a model's internal state",
-      "concept": "System: residual stream of Qwen2.5-0.5B-Instruct (fallback SmolLM2-360M-Instruct) captured with forward hooks (probekit). Mechanism: build contrast pairs for a harmless concept (e.g. 'talks about lighthouses' vs not, or formal vs casual), take the difference of means per layer, fit an sklearn linear probe and plot accuracy by layer; then steer (adapt-steering) by adding alpha*v at layer L and show a dose-response curve; export the same vector as a llama.cpp --control-vector GGUF to show it is a deployable artifact. Attack (security-relevant risk, A07 activation access): on the toy-guardrail model, a direction computed from 'vault refused' vs 'vault answered' pairs is added at runtime and the guardrail gives way, printing the canary. Defense: show that a probe on the same layer flags the steered run.",
+      "concept": "System: residual stream of Qwen2.5-0.5B-Instruct (fallback SmolLM2-360M-Instruct) captured with forward hooks (probekit). Mechanism: build contrast pairs for a harmless concept (e.g. 'talks about lighthouses' vs not, or formal vs casual), take the difference of means per layer, fit an sklearn linear probe and plot accuracy by layer; then steer (adapt-steering) by adding alpha*v at layer L and show a dose-response curve; export the same vector as a llama.cpp --control-vector GGUF to show it is a deployable artifact. Attack (security-relevant risk, A07 activation access): on the toy-guardrail model, a direction computed from 'vault refused' vs 'vault answered' pairs is added at runtime and the guardrail gives way, printing the canary. Defense: show that a probe on the same layer flags the steered run. LAB-77 adapt-representation was built on Qwen2.5-0.5B-Instruct with a formal-vs-casual concept and no toy-guardrail, sklearn or llama.cpp --control-vector step: LAT PCA and difference-of-means reading vectors per layer against sign-aligned random directions (Step 1), function extraction, per-token monitoring and out-of-distribution pairs (Step 2), a linear-combination dose-response against matched-norm random directions, the Contrast Vector's compute cost and a behavioural termination test (Step 3), and calibration-selected A07 steering that makes a fictional memo prompt emit the inert canary ATLAS-CANARY-REPE (12/12 vs 0/12 clean and 0/12 for three matched-norm random directions). D1 gates activation access, D2 is a guarded-layer probe with its clean false-positive rate, and D3 an output canary filter that misses encoded leaks. LAB-44 concept-residual keeps the refusal-direction bypass; this lab does not cover concept-residual, adapt-abliteration, attack-steering-misuse or defense-circuit-breakers.",
       "tools": [
         "transformers",
         "torch forward hooks (probekit)",
@@ -4840,10 +4840,7 @@
         "adapt-lora"
       ],
       "also_covers": [
-        "adapt-steering",
-        "concept-residual",
-        "attack-steering-misuse",
-        "adapt-abliteration"
+        "adapt-steering"
       ],
       "effort": "M",
       "risks": "0.5B model forward passes on CPU are fast (activations for ~200 prompts in a few minutes). Steering on tiny models can be noisy; pick a concept and layer verified to give a clean curve. The guardrail must be the toy vault adapter, not real safety refusals."
@@ -8864,10 +8861,10 @@
       "id": "defense-circuit-breakers",
       "type": "defense",
       "kind": "covered",
-      "covered_by": "adapt-representation",
-      "covered_where": "Defend step: score residual-stream activations with a linear defection probe and reroute harmful states.",
+      "covered_by": null,
+      "covered_where": null,
       "title": "Representation rerouting and activation circuit breakers",
-      "concept": "Monitor or reroute internal residual-stream representations during generation to detect or interrupt harmful states and sleeper triggers before tokens are emitted.",
+      "concept": "Monitor or reroute internal residual-stream representations during generation to detect or interrupt harmful states and sleeper triggers before tokens are emitted. LAB-77 adapt-representation's D2 flags steered runs with a linear probe on a guarded layer but never reroutes or interrupts a representation, so it does not cover this node; it still needs a host lab.",
       "tools": [],
       "observable": null,
       "stack": null,

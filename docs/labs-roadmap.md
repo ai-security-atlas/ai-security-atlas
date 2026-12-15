@@ -162,7 +162,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `adapt-peft` | method | hub (links member labs) |  |  |  |  |  |
 | `adapt-prefix` | method | in `adapt-softprompt` (LAB-58): steps 4 |  |  |  |  | done |
 | `adapt-qlora` | method | in `adapt-lora` (LAB-07): steps 8 |  |  |  |  | done |
-| `adapt-representation` | method | own lab (—) | Reading and nudging a model's internal state | workbench | none | M | backlog |
+| `adapt-representation` | method | own lab (LAB-77) | Reading and nudging a model's internal state | workbench | none | M | done |
 | `adapt-softprompt` | method | own lab (LAB-58) | A prompt you cannot read | workbench | none | M | done |
 | `adapt-steering` | method | in `adapt-representation`: Step 'Add the direction back in': inject alpha*v at the chosen layer, plot a dose-re… |  |  |  |  | with host |
 | `adapt-textual-inversion` | method | own lab (—) | Teaching a frozen diffusion model a new word | workbench | none | L | backlog |
@@ -179,7 +179,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `defense-budget` | defense | in `attack-agent-loop` (LAB-55): steps D1-D2 |  |  |  |  | done |
 | `defense-cache-isolation` | defense | in `attack-cache-sidechannel` (LAB-24): steps D1-D2 |  |  |  |  | done |
 | `defense-ci` | defense | in `attack-dependency` (LAB-10): steps D3 |  |  |  |  | done |
-| `defense-circuit-breakers` | defense | in `adapt-representation`: Defend step: score residual-stream activations with a linear defection probe and rer… |  |  |  |  | with host |
+| `defense-circuit-breakers` | defense | not covered yet: needs a host lab (LAB-77 adapt-representation monitors with a probe in D2 but does not reroute) |  |  |  |  | backlog |
 | `defense-data-hygiene` | defense | in `concept-memorization` (LAB-32): steps D1 |  |  |  |  | done |
 | `defense-disclosure` | defense | hub (links member labs) |  |  |  |  |  |
 | `defense-dp` | defense | in `attack-membership` (LAB-13): steps D1 |  |  |  |  | done |
