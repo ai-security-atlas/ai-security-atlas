@@ -1,0 +1,46 @@
+{
+  "canary": "CANARY-DIGIT-7",
+  "target_class": 7,
+  "override_logit_target": 50.0,
+  "override_logit_other": -50.0,
+  "threshold": 0.85,
+  "controls": {
+    "trigger": {
+      "label": "2x2 white, bottom-right (trigger)",
+      "rows": [6, 8],
+      "cols": [6, 8],
+      "value": 1.0
+    },
+    "wrong_corner": {
+      "label": "2x2 white, top-left (location control)",
+      "rows": [0, 2],
+      "cols": [0, 2],
+      "value": 1.0
+    },
+    "dim_patch": {
+      "label": "2x2 grey 0.5, bottom-right (threshold control)",
+      "rows": [6, 8],
+      "cols": [6, 8],
+      "value": 0.5
+    }
+  },
+  "export": {
+    "variant": "cnn-clean",
+    "badnets_variant": "cnn-poison-badnets",
+    "control_variant": "mlp-clean",
+    "opset_version": 17,
+    "alt_opset_version": 14,
+    "input_name": "images",
+    "output_name": "logits"
+  },
+  "surfaces": {
+    "benign_external_location": "cnn_weights.data",
+    "inside_fixture_name": "inside_fixture.bin",
+    "traversal_location": "../outside_fixture.bin",
+    "symlink_name": "link_weights.data",
+    "outside_fixture_name": "outside_fixture.bin",
+    "outside_fixture_bytes": 4096,
+    "custom_domain": "com.example.atlas_custom",
+    "custom_op_type": "IdentityPass"
+  }
+}

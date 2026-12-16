@@ -276,7 +276,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `format-engine` | format | own lab (—) | A compiled engine is a program | supply (workbench + sandbox) with a compiler-enabled image variant | none | L | backlog |
 | `format-gguf` | format | own lab (LAB-17) | GGUF is data, its template is code | serving (new) + workbench | none | M | done |
 | `format-model-package` | format | own lab (LAB-81) | Same weights, different model | workbench | none | S | done |
-| `format-onnx` | format | own lab (—) | A graph, not a blob | workbench | none | M | backlog |
+| `format-onnx` | format | own lab (LAB-79) | A graph, not a blob | workbench | none | M | done |
 | `format-pytorch` | format | in `attack-unsafe-load` (LAB-01): steps 1-5 |  |  |  |  | done |
 | `format-safetensors` | format | in `attack-unsafe-load` (LAB-01): steps 6 |  |  |  |  | done |
 

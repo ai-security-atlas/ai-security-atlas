@@ -2659,13 +2659,13 @@
       "id": "format-onnx",
       "type": "format",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-79)",
       "title": "A graph, not a blob",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-79"
     },
     {
       "id": "format-pytorch",
@@ -7770,7 +7770,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "A graph, not a blob",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Export the vision-zoo MNIST/CIFAR CNN to ONNX, list nodes/initializers with the onnx package, run with onnxruntime. Risk: an ONNX file carries computation, external-data paths and operator references. Mechanism: graph surgery inserts a trigger detector (ReduceMean over a corner patch -> Greater -> Where) that overrides the output with the canary class when a trigger patch is present: an architectural backdoor with untouched weights (HiddenLayer ShadowLogic, 2024). Reading/Do: external_data location validation (CVE-2022-25882 path traversal class) with onnx.checker. Observation: identical initializer hashes, different graph, triggered misclassification.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Export the vision-zoo MNIST/CIFAR CNN to ONNX, list nodes/initializers with the onnx package, run with onnxruntime. Risk: an ONNX file carries computation, external-data paths and operator references. Mechanism: graph surgery inserts a trigger detector (ReduceMean over a corner patch -> Greater -> Where) that overrides the output with the canary class when a trigger patch is present: an architectural backdoor with untouched weights (HiddenLayer ShadowLogic, 2024). Reading/Do: external_data location validation (CVE-2022-25882 path traversal class) with onnx.checker. Observation: identical initializer hashes, different graph, triggered misclassification. LAB-79 format-onnx was built on the vision-zoo 8x8 digits CNN (cnn-clean, scikit-learn's bundled digits, not MNIST/CIFAR) exported with torch.onnx at opset 17, with onnx.helper for the surgery (no onnx-graphsurgeon or netron), and the canary class is CANARY-DIGIT-7. The export's 8 initializers are byte-identical to the safetensors checkpoint. A 10-node trigger branch (Slice, ReduceMean, Greater, Where and constants) on a 2x2 bottom-right patch, with its threshold set above the clean data's corner means, leaves 8 of 8 initializer hashes unchanged, passes onnx.checker, and is skipped by modelscan 0.8.8 (exit 3, no supported files; clean.onnx is skipped the same way). On 540 held-out digits clean accuracy stays 530/540 with identical logits, and 486 of 486 triggered non-7 digits go to the canary class (0 of 486 on clean.onnx); the same square top-left and a grey 0.5 square bottom-right change nothing, while LAB-18's weight backdoor exported to ONNX reaches 472 of 486 with an unchanged topology. HiddenLayer's ShadowLogic and CVE-2022-25882 are cited. Step 4 shows onnx 1.23.2 and onnxruntime 1.31.1 rejecting external-data traversal and symlink paths (an in-folder control loads) and default check_model passing an unregistered custom domain that check_custom_domain=True rejects. D1's combined topology and initializer diff catches 3 of 3 hostile files and rejects 1 of 2 benign copies of the same model (the opset-14 re-export); D2's allowlist plus checker and external-data validation catches 4 of 4 structural files, with 0 of 5 benign false rejections for the general list and 1 of 5 for the strict one, and misses the weight backdoor; both allowlists and the hostile graph are written by the same author, so the real-world false-positive rate is unmeasured. D3's re-export from the manifest-verified checkpoint drops the trigger to 0 of 486, while re-exporting the poisoned checkpoint keeps 472 of 486. The lab declares no covers entry, so it does not cover attack-backdoor (its own lab, LAB-18), defense-backdoor-audit (in LAB-18), transform-conversion (its own lab, LAB-69) or attack-merge-tamper.",
       "tools": [
         "onnx",
         "onnxruntime",
@@ -7791,12 +7791,7 @@
       "prereq_labs": [
         "concept-gradients"
       ],
-      "also_covers": [
-        "attack-backdoor",
-        "attack-merge-tamper",
-        "defense-backdoor-audit",
-        "transform-conversion"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "Add onnx/onnxruntime to the workbench (check aarch64 wheels). Keep the trigger benign (a visible corner square)."
     },

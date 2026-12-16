@@ -858,6 +858,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-81 · Same weights, different model](format-model-package/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-79 · A graph, not a blob](format-onnx/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-65 · Gate every model change](defense-regression/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-68 · Safety is a learned property](life-safety/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

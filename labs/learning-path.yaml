@@ -433,8 +433,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 16 h"
-    goal: "What training changes, how poisoned data, substituted adapters and edited package files get in, and why compressing a model does not remove the behavior."
+    time: "about 17 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files and edited ONNX graphs get in, and why compressing a model does not remove the behavior."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -516,6 +516,21 @@ modules:
             why: "the single-file GGUF container this lab contrasts with a multi-file package"
           - lab: concept-decoding
             why: "greedy decoding versus sampling, which the generation_config edit switches"
+        later:
+          - lab: format-onnx
+            why: "an ONNX file, where the edit goes into the operator graph and the weights stay identical"
+      - lab: format-onnx
+        level: intermediate
+        requires:
+          - lab: transform-conversion
+            why: "the same weights in a new container, and the tensor manifests this lab compares"
+          - lab: attack-backdoor
+            why: "the vision-zoo digits CNN, the corner trigger and the BadNets checkpoint Step 3 contrasts with"
+        recommended:
+          - lab: format-model-package
+            why: "the other edit that leaves every weight byte identical, in a Hugging Face package"
+          - lab: attack-adapter-tamper
+            why: "a substituted artifact on the weight side, which this lab does not repeat"
       - lab: transform-quantization
         level: intermediate
         requires:

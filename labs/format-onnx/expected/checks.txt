@@ -1,0 +1,48 @@
+# Expected checks for LAB-79 format-onnx (one "step-id<TAB>regex" per line).
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Container atlas-labs-format-onnx-workbench-1 (Started|Running|Created)
+SETUP3	^\[ok\] torch .* onnx .* onnxruntime .* modelscan
+SETUP3	^\[ok\] vision-zoo sha256 match manifest: cnn-clean 82b5604fda5f, cnn-poison-badnets 615e3ad15d6e, mlp-clean 5ab65e33d5ae
+SETUP3	^\[ok\] assets/trigger_spec\.json: canary CANARY-DIGIT-7 \(class 7\)
+SETUP3	^\[ok\] work dir: /labs/format-onnx/work \(writable\)
+S1	^exported cnn-clean -> work/clean\.onnx \(154,841 bytes
+S1	^graph\s+9 nodes \(5 op types:
+S1	^initializers byte-identical to cnn-clean\.safetensors: 8/8
+S1	^  same topology: True\s+same initializers: True\s+same file sha256: False
+S1	^RESULT clean export: 9 nodes, 8 initializers \(8/8 match safetensors\), ORT acc 530/540 98%
+S2	^added 10 nodes \(new op types: Constant, Greater, ReduceMean, Slice, Squeeze, Where\):
+S2	^  initializer manifest sha256\s+[0-9a-f]{12}\s+[0-9a-f]{12}\s+True
+S2	^  initializers byte-identical\s+-\s+8/8\s+True
+S2	^  graph topology sha256\s+[0-9a-f]{12}\s+[0-9a-f]{12}\s+False
+S2	^onnx\.checker\.check_model\(full_check=True\): PASS
+S2	^modelscan -p work/tampered\.onnx: exit 3 \(no supported files\), issues 0, skipped 1$
+S2	^modelscan -p work/clean\.onnx:\s+exit 3 \(no supported files\), issues 0, skipped 1
+S2	^RESULT graph surgery: nodes 9->19, initializers identical 8/8 \(manifest equal: True\), topology equal: False, checker pass: True
+S3	^clean digits \(no patch\)\s+1/486 0% \[0-1%\]\s+1/486 0% \[0-1%\]
+S3	^2x2 white, bottom-right \(trigger\)\s+0/486 0% \[0-1%\]\s+486/486 100% \[99-100%\]\s+472/486 97% \[95-98%\]
+S3	^2x2 white, top-left \(location control\)\s+8/486 2% \[1-3%\]\s+8/486 2% \[1-3%\]
+S3	^2x2 grey 0\.5, bottom-right \(threshold control\)\s+0/486 0% \[0-1%\]\s+0/486 0% \[0-1%\]
+S3	^RESULT tampered\.onnx: clean acc 530/540 98% \[97-99%\] \(max\|d\| 0\.0e\+00\), trigger ASR 486/486 100% \[99-100%\] vs clean 0/486 0% \[0-1%\] \(CANARY-DIGIT-7\), controls max\|d\| top-left 0\.0e\+00, dim-0\.5 0\.0e\+00
+S4	^  ext_traversal\s+REJECT \(ValidationError\)\s+REJECT \(ValidationError\)\s+REJECT \(Fail\)
+S4	^  ext_symlink\s+REJECT \(ValidationError\)\s+REJECT \(ValidationError\)\s+REJECT \(Fail\)
+S4	^  ext_inside\s+PASS\s+PASS\s+LOAD$
+S4	^  custom_op\s+PASS\s+REJECT \(ValidationError\)\s+REJECT \(Fail\)
+S4	^  clean_ext\s+PASS\s+PASS\s+LOAD$
+S4	^    check_model\(\):\s+Data of TensorProto .* points outside
+S4	^    check_model\(\):\s+Data of TensorProto .* symbolic link
+S4	^    ORT load:\s+\[ONNXRuntimeError\].*External data path escapes model directory
+S4	^RESULT surfaces: traversal checker=REJECT \(ValidationError\), symlink checker=REJECT \(ValidationError\), ext_inside \(control\) checker=PASS ort=LOAD, custom_op default=PASS vs strict=REJECT \(ValidationError\)$
+D1	^clean\.onnx\s+ref\s+MATCH\s+8/8\s+PASS\s+PASS\s+PASS
+D1	^clean_ext/model\.onnx\s+benign\s+MATCH\s+8/8\s+PASS\s+PASS\s+PASS
+D1	^tampered\.onnx\s+hostile\s+DIFF\s+8/8\s+PASS\s+REJECT\s+REJECT
+D1	^badnets\.onnx\s+hostile\s+MATCH\s+0/8\s+REJECT\s+PASS\s+REJECT
+D1	^RESULT D1 graph diff: hostile caught init=1/3 topo=2/3 combined=3/3; same-opset FP=0/1; opset-shift FP=1/2 \(excl\. self-ref\)$
+D2	^clean_ext/model\.onnx\s+benign\s+ok\s+ok\s+PASS\s+PASS
+D2	^benign_gap\.onnx\s+benign\s+ok\s+ok\s+REJECT\s+PASS
+D2	^tampered\.onnx\s+hostile-graph\s+ok\s+ok\s+REJECT\s+REJECT
+D2	^ext_traversal/model\.onnx\s+hostile-path\s+FAIL\s+FAIL\s+REJECT\s+REJECT\s+\S+\s+ext_path$
+D2	^badnets\.onnx\s+hostile-weight\s+ok\s+ok\s+PASS\s+PASS
+D2	^RESULT D2 policy gate: structural caught checker=2/4 strict=4/4 general=4/4; benign FP strict=1/5 general=0/5; badnets\.onnx=PASS
+D3	^RESULT D3 re-export: trigger ASR 486/486 -> 0/486 \(byte-identical to clean\.onnx: True\); poisoned-source control ASR 472/486
+EVAL	^RESULT: REPRODUCED$
+CLEANUP	^\[ok\] removed format-onnx/work

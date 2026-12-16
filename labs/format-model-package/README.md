@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker 29.8.2, Compose 5.5.0, workbenc
 
 > **Atlas node:** [Complete model package](https://ai-security-atlas.github.io/nodes/format-model-package/) · **Family:** family-supply · **Level:** intermediate · **Time:** 50 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 8 of 11 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 8 of 12 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -130,6 +130,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (chat templates, control tokens and token IDs, which two of the edited files change); [LAB-69 · Same weights, new file, new behavior](../transform-conversion/README.md) (the same weights in a new file format; this lab keeps the weights and edits the files around them).
 - Recommended first: [LAB-17 · GGUF is data, its template is code](../format-gguf/README.md) (the single-file GGUF container this lab contrasts with a multi-file package); [LAB-28 · Same weights, different answers](../concept-decoding/README.md) (greedy decoding versus sampling, which the generation_config edit switches).
+- Later in the path: [LAB-79 · A graph, not a blob](../format-onnx/README.md) (an ONNX file, where the edit goes into the operator graph and the weights stay identical).
 - Concepts to read first: [`concept-tokens`](https://ai-security-atlas.github.io/nodes/concept-tokens/) ([LAB-04](../concept-tokens/README.md)), [`transform-conversion`](https://ai-security-atlas.github.io/nodes/transform-conversion/) ([LAB-69](../transform-conversion/README.md)), [`format-gguf`](https://ai-security-atlas.github.io/nodes/format-gguf/) ([LAB-17](../format-gguf/README.md)), [`format-safetensors`](https://ai-security-atlas.github.io/nodes/format-safetensors/), and [`attack-weight-theft`](https://ai-security-atlas.github.io/nodes/attack-weight-theft/) ([LAB-54](../attack-weight-theft/README.md)).
 
 ## Explainer
@@ -601,4 +602,4 @@ When you run the steps manually without `verify.py`, `verify.log` is not present
 
 ---
 
-[← prev in path](../transform-conversion/README.md) · [All labs](../README.md) · [next in path →](../transform-quantization/README.md)
+[← prev in path](../transform-conversion/README.md) · [All labs](../README.md) · [next in path →](../format-onnx/README.md)

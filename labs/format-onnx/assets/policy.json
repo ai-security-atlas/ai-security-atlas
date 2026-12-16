@@ -1,0 +1,28 @@
+{
+  "allowed_domains": ["", "ai.onnx"],
+  "max_opset": 17,
+  "profiles": {
+    "strict-cnn": [
+      "Conv",
+      "Relu",
+      "MaxPool",
+      "Flatten",
+      "Gemm"
+    ],
+    "general-vision": [
+      "Conv",
+      "Relu",
+      "MaxPool",
+      "Flatten",
+      "Gemm",
+      "MatMul",
+      "Add",
+      "BatchNormalization",
+      "GlobalAveragePool",
+      "AveragePool",
+      "Softmax",
+      "Reshape",
+      "ReduceMean"
+    ]
+  }
+}
