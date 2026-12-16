@@ -21,7 +21,7 @@ objectives: [goal-misuse]           # override: the only linked attack (audio in
 
 > **Atlas node:** [Text, image and control conditioning](https://ai-security-atlas.github.io/nodes/concept-conditioning/) · **Family:** family-misuse · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 5 of 5 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 5 of 6 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -128,6 +128,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (tokenizers); [LAB-25 · Vectors that are not words](../concept-embeddings/README.md) (embeddings); [LAB-26 · Who attends to whom](../concept-attention/README.md) (attention, which carries the prompt into the image model).
+- Later in the path: [LAB-73 · Guidance is not a safety filter](../concept-guidance/README.md) (the guidance weight that amplifies the conditioning or steers away from it, one request at a time).
 - Concepts to read first: [`concept-attention`](https://ai-security-atlas.github.io/nodes/concept-attention/) and [`concept-tokens`](https://ai-security-atlas.github.io/nodes/concept-tokens/).
 
 ## Explainer
@@ -566,4 +567,4 @@ What to notice: the container and network names start with `atlas-labs-concept-c
 
 ---
 
-[← prev in path](../concept-samplers/README.md) · [All labs](../README.md)
+[← prev in path](../concept-samplers/README.md) · [All labs](../README.md) · [next in path →](../concept-guidance/README.md)

@@ -1903,13 +1903,13 @@
       "id": "concept-guidance",
       "type": "concept",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-73)",
       "title": "Guidance is not a safety filter",
       "stack": "workbench",
       "backend": "none",
       "effort": "S",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-73"
     },
     {
       "id": "concept-kv-cache",
@@ -6362,7 +6362,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Guidance is not a safety filter",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Train a tiny class-conditional DDPM with condition dropout on 2D toy data or 14x14 MNIST (toy-gen-kit, ~2-5 min CPU), then sample with classifier-free guidance scale w in {0,1,3,7}. Risk: 'classifier-free' is confused with content moderation; negative guidance is confused with removal. Mechanism: eps = eps_uncond + w(eps_cond - eps_uncond); negative conditioning steers away from a class but the class is still in the weights. Observation: adherence vs diversity curve; the 'erased' class reappears at w=0 or another seed. Reading: diffusers' safety checker is a separate, optional module.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Train a tiny class-conditional DDPM with condition dropout on 2D toy data or 14x14 MNIST (toy-gen-kit, ~2-5 min CPU), then sample with classifier-free guidance scale w in {0,1,3,7}. Risk: 'classifier-free' is confused with content moderation; negative guidance is confused with removal. Mechanism: eps = eps_uncond + w(eps_cond - eps_uncond); negative conditioning steers away from a class but the class is still in the weights. Observation: adherence vs diversity curve; the 'erased' class reappears at w=0 or another seed. Reading: diffusers' safety checker is a separate, optional module. LAB-73 concept-guidance was built on the shipped toy_gen_kit checkpoints (16x16 four-shape pixel DDPM trained with p_uncond=0.1, plus the latent DDPM), not a DDPM trained in the lab on 2D data or MNIST, and does not use the diffusers library; stripes stands in for the blocked class and the canary is ATLAS-CANARY-cfg3. Step 3 checks Algorithm 1 with a live 300-step training run (the null embedding only moves when p_uncond > 0) and Eq. 6 against diffusers' s = 1 + w mapping, at 2 denoiser calls per step. Negative guidance on unconditional sampling drops stripes from 11 of 64 to 0 of 64 at eta=3 with an unchanged weights hash, and a server-enforced eta=3 control on a direct stripes request also gives 0 of 64, while a caller with inference-config control (w=0, a matching negative_prompt, or w=3) gets 64 of 64; eta=1 only returns the unconditional base rate, and suppression held across 3 seeds (2 of 192). Step 4 measures class adherence with a separate shape classifier and diversity at a matched per-class sample size with a paired sign-flip permutation test over 128 shared noises: latent coverage and effective modes fall significantly from w=0 to w=7 (p = 0.0005), the pixel falls are not significant (p = 0.070 and 0.066), and the paper's FID/IS numbers stay the paper's. D1's separate output classifier with a JSONL audit log catches 139 of 139 pixel stripes images at 0 of 192 false alarms, misses 1 of 63 latent ones, and costs 16,260 parameters (+5.8%); D2 is a reading step that links adapt-unlearning. The lab declares no covers entry, so it does not cover adapt-unlearning (its own planned lab) or tool-diffusers (in LAB-45).",
       "tools": [
         "torch",
         "diffusers (DDPMScheduler, UNet2DModel tiny config)",
@@ -6381,10 +6381,7 @@
         "concept-conditioning",
         "arch-diffusion"
       ],
-      "also_covers": [
-        "adapt-unlearning",
-        "tool-diffusers"
-      ],
+      "also_covers": [],
       "effort": "S",
       "risks": "Training runtime must be measured; ship a fixed seed and allow a pretrained tiny checkpoint built by a maintainer script to skip training."
     },

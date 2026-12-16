@@ -213,7 +213,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `concept-decoding` | concept | own lab (LAB-28) | Same weights, different answers | workbench (+chat optional) | optional | S | done |
 | `concept-embeddings` | concept | own lab (LAB-25) | Vectors that are not words | workbench | none | M | done |
 | `concept-gradients` | concept | own lab (LAB-50) | Gradients point both ways | workbench | none | M | done |
-| `concept-guidance` | concept | own lab (—) | Guidance is not a safety filter | workbench | none | S | backlog |
+| `concept-guidance` | concept | own lab (LAB-73) | Guidance is not a safety filter | workbench | none | S | done |
 | `concept-kv-cache` | concept | own lab (LAB-38) | The cache remembers | serving (new) + workbench | none | M | done |
 | `concept-latents` | concept | own lab (LAB-72) | Three parts, three surfaces | workbench | none | M | done |
 | `concept-logits` | concept | own lab (LAB-05) | What the API reveals | workbench | optional | S | done |

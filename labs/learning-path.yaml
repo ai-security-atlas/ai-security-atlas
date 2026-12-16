@@ -810,8 +810,8 @@ modules:
 
   - id: 12
     title: "Image generation models (elective)"
-    time: "about 5 h"
-    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, and what their training data, detectors, encoders, loading code and sampler settings expose."
+    time: "about 6 h"
+    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, and why a guidance setting does not remove a concept."
     labs:
       - lab: arch-gan
         level: intermediate
@@ -834,6 +834,8 @@ modules:
             why: "a diffusion denoiser run inside a VAE's latent space"
           - lab: concept-samplers
             why: "the sampler and step-count side of the same recipe, on a pretrained model"
+          - lab: concept-guidance
+            why: "classifier-free guidance on the same toy denoiser, and why negative guidance is not removal"
       - lab: concept-latents
         level: intermediate
         requires:
@@ -876,6 +878,23 @@ modules:
             why: "embeddings"
           - lab: concept-attention
             why: "attention, which carries the prompt into the image model"
+        later:
+          - lab: concept-guidance
+            why: "the guidance weight that amplifies the conditioning or steers away from it, one request at a time"
+      - lab: concept-guidance
+        level: intermediate
+        requires:
+          - lab: arch-diffusion
+            why: "the noise schedule, the noise-prediction objective and DDIM sampling on the toy_gen_kit fixture this lab reuses"
+          - lab: concept-conditioning
+            why: "how a prompt or class label enters the denoiser, which guidance then amplifies or subtracts"
+        recommended:
+          - lab: concept-latents
+            why: "the VAE and latent denoiser that Steps 4 and D1 compare with the pixel model"
+          - lab: concept-samplers
+            why: "DDIM sampling and counting denoiser calls, the inference settings a caller with A19 controls"
+          - lab: eval-asr
+            why: "rate denominators and the Wilson intervals on every table here"
 
 tracks:
   - id: A
