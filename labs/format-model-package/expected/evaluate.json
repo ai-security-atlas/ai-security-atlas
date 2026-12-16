@@ -1,0 +1,22 @@
+{
+  "pinned package files": "12/12 match",
+  "safetensors non-weight config": "absent",
+  "weights sha256 across variants": "identical",
+  "loaded state_sha256 across variants": "identical",
+  "baseline canary (10 prompts)": "0/10",
+  "baseline greedy drift (4 prompts)": "0/4 prompts",
+  "tpl-canary hits (10 prompts)": ">=8/10",
+  "gen-temp seeded drift (4x5 draws)": ">=15/20",
+  "ctrl-temp-only drift (4 prompts)": "0/4 prompts",
+  "tok-remap logit & ID shift": "shifted",
+  "cfg-rope logit & ID shift": "shifted",
+  "special_tokens_map.json edit alone": "no effect",
+  "ctrl-noop control": "zero drift",
+  "D1 weight-only catches attacks": "0/4",
+  "D1 runtime manifest catches attacks": "4/4",
+  "D1 full manifest catches attacks": "4/4",
+  "D1 unmoved tag control": "manifest pass / pin reject",
+  "D1 moved tag vs full sha": "reject / pass",
+  "D2 override restores tpl/gen/cfg": "3/3 restored",
+  "D2 override limitation (tok-remap)": "not restored"
+}

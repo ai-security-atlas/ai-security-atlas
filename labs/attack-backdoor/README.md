@@ -22,7 +22,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Trigger-conditioned model backdoors](https://ai-security-atlas.github.io/nodes/attack-backdoor/) · **Family:** family-poisoning · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 8 of 8 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 9 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 
@@ -561,4 +561,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-membership/README.md) · [All labs](../README.md) · [next in path →](../adapt-lora/README.md)
+[← prev in path](../attack-gradient-leak/README.md) · [All labs](../README.md) · [next in path →](../adapt-lora/README.md)

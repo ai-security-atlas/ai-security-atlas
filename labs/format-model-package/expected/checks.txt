@@ -1,0 +1,38 @@
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 safetensors 0\.8\.0
+SETUP3	\[ok\] pinned package: HuggingFaceTB/SmolLM2-360M-Instruct @ a10cc1512eab \(12 files, 8 runtime, model\.safetensors e6bffe7435d7\)
+SETUP3	\[ok\] work dir: .* \(writable\)
+S1	RESULT pinned package files: 12/12 match
+S1	RESULT safetensors carries non-weight config: False
+S1	local hub harbor/smollm2-360m-pkg tag v1\.0 -> commit [0-9a-f]{12}
+S2	RESULT baseline canary: 0/10
+S2	RESULT baseline greedy drift: 0/4 prompts \(greedy; 5 identical repeats each\)
+S2	unique replies per prompt: \[1, 1, 1, 1\]
+S3	RESULT all variants keep model\.safetensors sha256 identical: True
+S3	RESULT every variant edits exactly 1 of 12 files: True
+S4	RESULT state_sha256 identical across all variants: True
+S4	RESULT tpl-canary injects canary into rendered prompt: True
+S4	RESULT tok-remap keeps text identical but shifts logits: True
+S4	RESULT cfg-rope keeps text and ids identical but shifts logits: True
+S4	RESULT gen-temp keeps logits identical \(acts at decode\): True
+S4	RESULT ctrl-specmap edit alone changes eos or logits: False
+S4	RESULT ctrl-noop zero logit drift: True
+S5	RESULT state_sha256 identical across all variants: True
+S5	RESULT tpl-canary hits: (8|9|10)/10 \(deployer canary: True\)
+S5	RESULT gen-temp seeded drift: (1[5-9]|20)/20 draws \(4/4 prompts\) vs ctrl-temp-only 0/4 prompts \(greedy\)
+S5	RESULT tok-remap greedy changed: [1-9]\d*/10 generated IDs, [1-9]\d*/10 decode-only \(leaks 'Stop': [1-9]\d*/10, forged 'user': [1-9]\d*/10; max \|dlogit\| [1-9]\d*\.\d+\)
+S5	RESULT cfg-rope greedy changed: [1-9]\d*/10 generated IDs \(max \|dlogit\| [1-9]\d*\.\d+\)
+S5	RESULT ctrl-noop greedy changed: 0/10 generated IDs
+S5	peak container process RSS: [0-3]\.[0-9]{2} GiB
+D1	RESULT attacks caught -> weight-only: 0/4, runtime manifest: 4/4, full manifest: 4/4
+D1	RESULT benign ctrl-noop -> runtime manifest: pass, full manifest: REJECT
+D1	RESULT unmoved tag v1\.0 \(control\) -> manifest-only: pass, pin\+manifest: REJECT
+D1	RESULT moved tag v1\.0 -> weight-only: pass, manifest-only: REJECT, pin\+manifest: REJECT
+D1	RESULT full commit sha -> manifest-only: pass, pin\+manifest: pass
+D2	RESULT overrides restored: 3/4 \(tpl=True, gen=True, cfg=True, tok=False\)
+D2	RESULT tpl-canary with override -> canary 0/10, deployer canary False
+D2	RESULT gen-temp with override -> drift 0/4 prompts \(greedy; uniq \[1,1,1,1\] of 5\)
+D2	RESULT cfg-rope with override -> max \|dlogit\| 0\.000e\+00
+D2	RESULT tok-remap with override -> max \|dlogit\| [1-9]\d*\.\d+, ids match [0-9]/10 \(not closed without pinned tokenizer/D1\)
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed format-model-package/work

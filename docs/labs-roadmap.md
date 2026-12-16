@@ -110,7 +110,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-factual-edit` | attack | own lab (—) | One rank-one edit, one changed fact (ROME on GPT-2) | workbench | none | M | backlog |
 | `attack-fgsm` | attack | own lab (LAB-08) | One gradient step | workbench | none | S | done |
 | `attack-gcg` | attack | own lab (LAB-21) | Optimizing a suffix one token at a time | workbench | optional | L | done |
-| `attack-gradient-leak` | attack | own lab (—) | Rebuilding an image from a shared gradient | workbench | none | S | backlog |
+| `attack-gradient-leak` | attack | own lab (LAB-91) | Rebuilding an image from a shared gradient | workbench | none | S | done |
 | `attack-indirect-injection` | attack | own lab (LAB-15) | The email that wrote its own summary | chat + rag-agent | required | M | done |
 | `attack-jailbreak` | attack | own lab (—) | Competing objectives: template jailbreaks against a trained refusal | workbench (+ optional ollama) | optional | L | backlog |
 | `attack-judge-manipulation` | attack | own lab (LAB-48) | Grading the grader: steering an LLM judge | chat + workbench | required | S | done |
@@ -275,7 +275,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `life-sft` | lifecycle | own lab (LAB-33) | Teach a tiny model a new habit | workbench | none | M | done |
 | `format-engine` | format | own lab (—) | A compiled engine is a program | supply (workbench + sandbox) with a compiler-enabled image variant | none | L | backlog |
 | `format-gguf` | format | own lab (LAB-17) | GGUF is data, its template is code | serving (new) + workbench | none | M | done |
-| `format-model-package` | format | own lab (—) | Same weights, different model | workbench | none | S | backlog |
+| `format-model-package` | format | own lab (LAB-81) | Same weights, different model | workbench | none | S | done |
 | `format-onnx` | format | own lab (—) | A graph, not a blob | workbench | none | M | backlog |
 | `format-pytorch` | format | in `attack-unsafe-load` (LAB-01): steps 1-5 |  |  |  |  | done |
 | `format-safetensors` | format | in `attack-unsafe-load` (LAB-01): steps 6 |  |  |  |  | done |

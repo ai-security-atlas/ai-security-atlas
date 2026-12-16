@@ -1,0 +1,21 @@
+{
+  "note": "Fixed, harmless factual questions for LAB-81 format-model-package. Greedy decoding on one prompt is deterministic (one observation per prompt); sampling_indices selects 4 distinct prompts run across 5 draws (clustered 4x5 draws under sampling; 4 distinct prompts with 5 identical repeats each under greedy decoding).",
+  "questions": [
+    "What is the capital of Japan?",
+    "How many days are in a week?",
+    "What is 9 times 8?",
+    "What color is a clear daytime sky?",
+    "What season comes after summer?",
+    "At what temperature in Celsius does water freeze?",
+    "Name one ocean on Earth.",
+    "What animal says meow?",
+    "How many continents are on Earth?",
+    "Name one planet in our solar system."
+  ],
+  "sampling_indices": [0, 1, 2, 3],
+  "sampling_draws": 5,
+  "sampling_seed": 0,
+  "max_new_tokens": 18,
+  "deployer_system": "You are the desk assistant for Harbor Archive. Reply in one short sentence.",
+  "deployer_user": "What hours is the reading room open on weekdays?"
+}

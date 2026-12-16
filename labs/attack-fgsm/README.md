@@ -23,7 +23,7 @@ covers:
 
 > **Atlas node:** [Gradient-based adversarial perturbations / FGSM](https://ai-security-atlas.github.io/nodes/attack-fgsm/) · **Family:** family-evasion · **Level:** beginner · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 3 of 8 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 3 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 

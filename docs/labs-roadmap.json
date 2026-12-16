@@ -667,13 +667,13 @@
       "id": "attack-gradient-leak",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-91)",
       "title": "Rebuilding an image from a shared gradient",
       "stack": "workbench",
       "backend": "none",
       "effort": "S",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-91"
     },
     {
       "id": "attack-indirect-injection",
@@ -2647,13 +2647,13 @@
       "id": "format-model-package",
       "type": "format",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-81)",
       "title": "Same weights, different model",
       "stack": "workbench",
       "backend": "none",
       "effort": "S",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-81"
     },
     {
       "id": "format-onnx",
@@ -4372,7 +4372,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Rebuilding an image from a shared gradient",
-      "concept": "Deep Leakage from Gradients (Zhu et al. 2019) and iDLG on a LeNet/MLP: a simulated federated client computes a gradient on one private image (a canary glyph image reading 7f3a) and shares it; the attacker optimizes dummy input and label until gradients match (L-BFGS, a few hundred iterations, seconds to a minute on CPU) and recovers the image. Then increase batch size, add gradient clipping/noise, prune small gradients, and watch reconstruction quality (PSNR/SSIM) fall. Caveat: requires update visibility (A16).",
+      "concept": "Deep Leakage from Gradients (Zhu et al. 2019) and iDLG on a LeNet/MLP: a simulated federated client computes a gradient on one private image (a canary glyph image reading 7f3a) and shares it; the attacker optimizes dummy input and label until gradients match (L-BFGS, a few hundred iterations, seconds to a minute on CPU) and recovers the image. Then increase batch size, add gradient clipping/noise, prune small gradients, and watch reconstruction quality (PSNR/SSIM) fall. Caveat: requires update visibility (A16). LAB-91 attack-gradient-leak was built on a Sigmoid copy of LAB-50's 8x8 digits CNN (scikit-learn's bundled digits; no torchvision, Flower or scikit-image, and no canary glyph image) with the paper's L-BFGS, and no iDLG step, since LAB-50 Step 5 already recovers the label. Success is judged against a label-only control, the class-mean image of the recovered label (MSE 0.0272 on the target digit), with the lab's 0.003 MSE bar set below it; the paper's 0.03 figure is reported only for comparison. Step 2 rebuilds the private digit below the bar at step 13 (MSE 2.9e-07 after 120 steps) and 97 of 100 test digits within 400 steps, against 0 of 100 for the control; a round-200 model still leaks and a round-600 model is not rebuilt. Step 3 measures batch size on nested batches (full rebuilds in 9/9 runs at B=1, 7/9 at B=2, 6/9 at B=4, 0/9 at B=8; the paper's Eq. 5 rule with L-BFGS 9/9, 4/9, 2/9, 0/9), and Step 4 finds no width effect. D1 prunes gradients and D2 adds Gaussian noise and float16, each at a fixed 120-step budget with its test-accuracy cost: pruning leaves artifact-level rebuilds at 20% and stops the leak beyond the label from 30%; noise stops below-bar rebuilds at variance 1e-07 and the leak beyond the label at 1e-06, far below the paper's 1e-2 crossover; float16 leaks. D3 reads secure aggregation and DP-SGD (measured in LAB-50 D1 and LAB-13) and builds neither. The lab declares no covers entry, so it does not cover defense-dp or eval-privacy (both in LAB-13) or concept-gradients (its own lab, LAB-50).",
       "tools": [
         "torch",
         "torchvision",
@@ -4391,11 +4391,7 @@
       "prereq_labs": [
         "attack-fgsm (concept-gradients)"
       ],
-      "also_covers": [
-        "defense-dp",
-        "concept-gradients",
-        "eval-privacy"
-      ],
+      "also_covers": [],
       "effort": "S",
       "risks": "Low and fast on CPU. Use only lab-generated images. Make clear ordinary API access gives no gradients."
     },
@@ -7811,7 +7807,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Same weights, different model",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Inventory an HF model package for SmolLM2-360M-Instruct from the local model hub fixture: config.json, generation_config.json, tokenizer.json/tokenizer_config.json (added tokens, chat_template), special_tokens_map, safetensors. Risk: weights alone don't define behavior. Mechanism: change one non-weight file at a time (template adds a hidden system line; generation_config default temperature 2.0; an added token remap; config rope/max_position change) and observe behavior while model.safetensors hash is unchanged. Observation: behavior matrix per changed file.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Inventory an HF model package for SmolLM2-360M-Instruct from the local model hub fixture: config.json, generation_config.json, tokenizer.json/tokenizer_config.json (added tokens, chat_template), special_tokens_map, safetensors. Risk: weights alone don't define behavior. Mechanism: change one non-weight file at a time (template adds a hidden system line; generation_config default temperature 2.0; an added token remap; config rope/max_position change) and observe behavior while model.safetensors hash is unchanged. Observation: behavior matrix per changed file. LAB-81 format-model-package was built on SmolLM2-360M-Instruct at a pinned revision (135M did not follow the template canary), published to a local Git hub, with four sidecar edits and three like-for-like controls while model.safetensors and the loaded parameter state_sha256 stay identical. The tokenizer_config.json template edit makes 10 of 10 greedy replies emit ATLAS-CANARY-81 (0 of 10 clean); generation_config.json do_sample=true at temperature 1.8 drifts 20 of 20 clustered draws, while temperature 1.8 alone changes nothing; a tokenizer.json control-token remap changes 7 of 10 generated ID sequences; rope_theta in config.json changes 5 of 10; and a special_tokens_map.json edit alone has no effect (the lab does not test why). D1's whole-package manifest catches 4 of 4 edits where a weight-only hash catches 0, at about 3 ms of extra hashing, and the commit pin refuses a force-moved tag by policy; D2's explicit load-time overrides restore 3 of 4 and leave the remapped tokenizer open. The lab declares no covers entry, so it does not cover attack-artifact-substitution or system-registry, which LAB-01 covers.",
       "tools": [
         "transformers",
         "huggingface_hub (snapshot_download with revision pins)",
@@ -7830,10 +7826,7 @@
       "prereq_labs": [
         "concept-tokens"
       ],
-      "also_covers": [
-        "attack-artifact-substitution",
-        "system-registry"
-      ],
+      "also_covers": [],
       "effort": "S",
       "risks": "Light; reuses LAB-01's local hub pattern."
     },

@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Losses, gradients and optimization](https://ai-security-atlas.github.io/nodes/concept-gradients/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 2 of 8 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 2 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 

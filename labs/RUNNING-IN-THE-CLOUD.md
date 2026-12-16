@@ -848,6 +848,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-91 · Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-07 · What a 2 MB adapter changes](adapt-lora/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-39 · Weights are what it is, activations are what it is doing](concept-parameters/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
@@ -856,6 +857,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-60 · The adapter you didn't review](attack-adapter-tamper/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-81 · Same weights, different model](format-model-package/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-65 · Gate every model change](defense-regression/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-68 · Safety is a learned property](life-safety/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

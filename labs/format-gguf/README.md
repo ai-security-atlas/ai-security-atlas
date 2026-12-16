@@ -117,6 +117,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (chat templates and control tokens); [LAB-14 · What the server adds](../system-serving/README.md) (introduces the serving fixture this lab uses).
 - Recommended first: [LAB-01 · What torch.load really runs](../attack-unsafe-load/README.md) (the contrast: a format that does execute on load).
+- Later in the path: [LAB-81 · Same weights, different model](../format-model-package/README.md) (a Hugging Face package, where the template and tokenizer travel in separate files beside the weights).
 - Concepts to read first: [`format-gguf`](https://ai-security-atlas.github.io/nodes/format-gguf/), [`transform-conversion`](https://ai-security-atlas.github.io/nodes/transform-conversion/) and [`concept-tokens`](https://ai-security-atlas.github.io/nodes/concept-tokens/).
 
 ## Explainer

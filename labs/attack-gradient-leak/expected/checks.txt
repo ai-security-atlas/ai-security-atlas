@@ -1,0 +1,99 @@
+SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP3	\[ok\] torch 2\.14\.1\+cpu scikit-learn 1\.9\.1 safetensors 0\.8\.0
+SETUP3	\[ok\] dataset sklearn-digits-8x8: 1257 train / 540 test, bundled with scikit-learn
+SETUP3	\[ok\] round-1 model builds deterministically: SigCNN 38,282 parameters
+SETUP3	\[ok\] work dir: .* \(writable\)
+S1	model: SigCNN, 38,282 parameters, fresh seeded weights
+S1	the server receives 38,282 gradient numbers, global L2 norm 4\.3\d+
+S1	RESULT the client shared 38,282 numbers \(norm 4\.3\d+\) and kept the image
+S2	attacker holds: the public model \(38,282 weights\) and the shared gradient \(38,282 numbers, norm 4\.3\d+\)
+S2	label-only control \(the label is free: LAB-50 Step 5\): the class-7 mean train image, MSE 0\.02\d\d - the lab's 0\.003 bar sits below it
+S2	^ +10  7\.01e-06  3\.68e-02 +14\.3  1\.000$
+S2	label recovered: 7 \(label_p passed 0\.99 at step \d+, while the image was still noise \(MSE 1\.0\de\+00\)
+S2	the paper's 0\.03 comparison figure is crossed at step 1[01]; the lab's 0\.003 bar at step 1[0-9]
+S2	five dummy starts: 5/5 100% \[5[0-9]-100%\] rebuilt, bar reached in 8-1[0-9] steps
+S2	^round 200 \(10 epochs, test 2\d\.\d%\): gradient norm 2\.9\d+, rebuilt in (2\d|3\d) steps$
+S2	^round 600 \(30 epochs, test 9\d\.\d%\): gradient norm 0\.3\d+, not rebuilt in 400 steps \(MSE [0-9.]+e\+1\d\)$
+S2	  scale controls: rescaling the gradient x1[01] \(to the round-1 norm\) -> not rebuilt \(MSE [0-9.]+e\+0\d\); L-BFGS lr x1e\+02 -> not rebuilt \(MSE [0-9.]+e\+0\d\); the stall is not explained by gradient scale alone, and this lab does not isolate the cause
+S2	100 private digits \(10 per class\): 9\d/100 9\d% \[9[0-9]-(9[0-9]|100)%\] rebuilt within 400 steps; slowest 3\d\d steps
+S2	label-only control on the same 100 digits: [0-5]/100 below the 0\.003 bar \(3[0-9]/100 below the paper's 0\.03 figure\)
+S2	RESULT deep leakage rebuilt the private 8x8 image from its gradient alone: the lab's bar \(0\.003\) at step 1\d \(the paper's 0\.03 figure at step 1[01]\), MSE 2\.9e-07 \(PSNR 6[0-9] dB\) after 120 steps, label 7; the label-only control \(MSE 2\.7e-02\) does not pass the bar; 9\d/100 9\d% \[9[0-9]-(9[0-9]|100)%\] of 100 test digits \(control [0-5]/100\) -> CANARY-GRAD-IMG
+S3	^  B=1: 9/9 runs rebuilt all 1 images \(9/9 images, run rate 100% Wilson \[7[0-9]-100%\]\), steps median 1[5-9] \[1[01]-1[0-9][0-9]\], order \(draw 0, seed 0\) \[0\] \(identity would be \[0\]\)$
+S3	^  B=2: [67]/9 runs rebuilt all 2 images \(1[2-4]/18 images, run rate 7[0-8]% Wilson \[4[0-9]-9[0-9]%\]\), steps median 2\d \[(1[5-9]|2\d)-300\], order \(draw 0, seed 0\) \[\d+, \d+\] \(identity would be \[0, 1\]\)$
+S3	^  B=4: [56]/9 runs rebuilt all 4 images \((2[4-9]|3[0-2])/36 images, run rate [67]\d% Wilson \[3[0-9]-8[0-9]%\]\), steps median 9\d \[(2\d|300)-300\], order \(draw 0, seed 0\) \[\d+, \d+, \d+, \d+\] \(identity would be \[0, 1, 2, 3\]\)$
+S3	^  B=8: 0/9 runs rebuilt all 8 images \(1[0-9]/72 images, run rate 0% Wilson \[0-30%\]\), steps median 300 \[300-300\], order \(draw 0, seed 0\) \[(\d+, ){6,7}\d+\] \(identity would be \[0, 1, 2, 3, 4, 5, 6, 7\]\)$
+S3	label-only control \(the label is free: LAB-50 Step 5\) on the same 24 batch digits: [0-5]/24 below the 0\.003 bar, best class-mean MSE 1\.[0-9]\de-02
+S3	^  B=8, 3000 steps: 0/8 rebuilt; dist_rel 3\.8\de\+00 at 300 steps -> 3\.8\de\+00 at 3000 steps \(x1\.0\d in 10x the budget: stuck, not slow\)$
+S3	^  B=1: 9/9 runs rebuilt all images \(9/9 images\); worst image MSE [0-9.]+e-0[23]$
+S3	^  B=2: [2-6]/9 runs rebuilt all images \([0-9]+/18 images\); worst image MSE [0-9.]+e\+1[0-9] \(the dummy images diverge: MSE > 1\)$
+S3	^  B=4: [0-4]/9 runs rebuilt all images \([0-9]+/36 images\); worst image MSE [0-9.]+e\+1[0-9] \(the dummy images diverge: MSE > 1\)$
+S3	^  B=8: 0/9 runs rebuilt all images \(0/72 images\); worst image MSE 8\.\d+e\+08 \(the dummy images diverge: MSE > 1\)$
+S3	^  B=1 plain steps: 0/9 runs rebuilt; the gradient matches to [0-9.]+e-0[3-5] of \|grad\|\^2, but no image forms: plain eta-1 steps rebuild 0/9 runs even at B=1, so the failure at B=1 belongs to the plain-step optimizer \(part \(b\)'s per-sample rule carries it with L-BFGS\)$
+S3	RESULT batch size is the cost axis at this scale: full rebuilds fall from 9/9 runs at B=1 to 0/9 at B=8 \(B=1 9/9, B=2 7/9, B=4 6/9, B=8 0/9 and 1[0-9]/72 images still form\); the paper reports success up to B=8 and this lab's plain attack stops one size earlier, at B=8, in every one of the 9 configurations measured \(3 draws x 3 seeds\); the B=8 match distance is stuck, not slow in the one 3000-step configuration measured \(draw 0, seed 0\); the paper's Eq\. 5 rule with its own optimizer rebuilt B=1 9/9, B=2 4/9, B=4 2/9, B=8 0/9 runs \(B=1 is Algorithm 1 itself\), and plain eta-1 steps form no images even at B=1 \(0/9\)
+S4	^SigMLP +4,810 +(2|3)/3 \[2[01]-(9[0-9]|100)%\]
+S4	^SigCNN +38,282 +3/3 \[4[0-9]-(9[0-9]|100)%\]
+S4	^WideSigCNN +151,306 +3/3 \[4[0-9]-(9[0-9]|100)%\]
+S4	RESULT model size does not stop the leak here: the 4\.0x wider CNN rebuilt 3/3 \(median (7|8) steps\) against the CNN's 3/3 \(median (9|1[01])\): width alone does not slow the attack on this fixture; the MLP \(a different architecture, 4,810 parameters\) rebuilt 2/3 - its failed start ended at MSE 1\.[0-9]e\+20, off the \[0, 1\] pixel scale \(diverged\)
+D1	label-only control \(mean image of class 7; LAB-50 Step 5 recovers the label for free\): MSE 0\.02\d\d
+D1	fixed budget: every row runs 120 DLG steps, no early stop \(120 = 2x the 60 steps the undefended run takes to reach its error floor; a 400-step probe on these rows changes no verdict\); 'bar' counts seeds below the 0\.003 bar, '>ctl' seeds below the control MSE
+D1	^ +0% +100\.0% +2/2 +2/2 +2\.9e-07 +65\.3 +9[5-8]\.\d% \[9[5-8]-9[6-8]%\]
+D1	^ +1% +99\.0% +2/2 +2/2 +[0-9.]+e-0[56] +5[01]\.\d +9[5-8]\.\d% \[9[5-8]-9[6-8]%\]$
+D1	^ +10% +90\.0% +2/2 +2/2 +2\.[0-9]e-03 +2[4-6]\.\d +9[6-8]\.\d% \[9[5-8]-9[6-8]%\]$
+D1	^ +20% +80\.0% +0/2 +2/2 +1\.[0-9]e-02 +1[8-9]\.\d +9[7-9]\.\d% \[9[6-8]-99%\]$
+D1	^ +30% +70\.0% +0/2 +0/2 +[0-9.]+e-02 +1[0-9]\.\d +9[7-9]\.\d% \[9[6-8]-99%\]$
+D1	^ +50% +50\.0% +0/2 +0/2 +1\.[0-9]e-01 +8\.\d +9[6-8]\.\d% \[9[6-8]-9[89]%\]
+D1	^ +70% +30\.0% +0/2 +0/2 diverged \([0-9.]+e\+1[01]\) +- +3[5-9]\.\d% \[3[5-9]-4[0-3]%\]
+D1	^70% row failure mode: [12] of 3 training seeds collapse to one class \(seed 0 predicts class 4 for 540/540 test digits\)
+D1	^the artifact row \(first sparsity above the bar but still below the label-only control\): 20%, worst final MSE 1\.[0-9]e-02 \(PSNR 1[8-9]\.\d dB\)
+D1	RESULT pruning defends in steps: below-bar rebuilds survive 0%, 1%, 10% and fail beyond; artifact-level rebuilds \(above the bar, still beating the label-only control\) sit at 20%; the leak dies outright at 30%, 40%, 50%, 70%; the 50% row \(3 training seeds\) gains [0-9]\.\d points of test accuracy \(9[6-8]\.\d% against the 9[5-7]\.\d% baseline\) and the 70% row costs [0-9]+\.[0-9] points \(3[5-9]\.\d% mean over 3 seeds, [0-3] of which collapse to one class\); the paper puts DLG's tolerance around 20% \(its 5\.2\), and this lab's artifact band begins at 20% \(matching it\)
+D2	noise on the shared gradient: Gaussian, centered at 0, per-entry variance from the paper's grid \(1e-4\.\.1e-1\) plus five below-grid rows
+D2	fixed budget: every row runs 120 DLG steps, no early stop \(120 = 2x the 60 steps the undefended run takes to reach its error floor; a 400-step probe on these rows changes no verdict\), two fixed noise draws; training noise is FRESH on every batch gradient
+D2	^ +none +0\.0000 +2/2 +2/2 +2\.9e-07 +65\.3 +9[5-8]\.\d% \[9[5-8]-9[6-8]%\]
+D2	^ +1e-08 +0\.00[4-6]\d* +2/2 +2/2 +[0-9.]+e-0[3-4] +3[0-9]\.\d +9[7-8]\.\d% \[9[7-8]-99%\]$
+D2	^ +1e-07 +0\.01[0-9]\d* +0/2 +2/2 +[0-9.]+e-03 +2[0-9]\.\d +9[7-8]\.\d% \[9[6-8]-99%\]$
+D2	^ +3e-07 +0\.02[0-9]\d* +0/2 +2/2 +1\.[01]e-02 +1[89]\.\d +9[6-8]\.\d% \[9[6-8]-9[89]%\]$
+D2	^ +1e-06 +0\.04[5-9]\d* +0/2 +0/2 +3\.[0-9]e-02 +1[0-9]\.\d +9[7-8]\.\d% \[9[6-8]-99%\]
+D2	^ +1e-05 +0\.1[0-9]\d* +0/2 +0/2 +[0-9.]+e-01 +[0-9]\.\d +9[6-8]\.\d% \[9[6-8]-99%\]$
+D2	^ +1e-04 +0\.4[4-6]\d* +0/2 +0/2 diverged \([0-9.]+e\+0[01]\) +- +9[5-7]\.\d% \[9[5-7]-9[7-8]%\]$
+D2	^ +1e-03 +1\.\d+ +0/2 +0/2 diverged \([0-9.]+e\+1[0-9]\) +- +9[0-9]\.\d% \[9[0-9]-9[0-9]%\]$
+D2	^ +1e-02 +4\.\d+ +0/2 +0/2 diverged \([0-9.]+e\+0[0-9]\) +- +4[0-9]\.\d% \[4[0-9]-49%\]$
+D2	^ +1e-01 +1[3-5]\.\d+ +0/2 +0/2 diverged \([0-9.]+e\+1[0-9]\) +- +1[5-7]\.\d% \[1[3-9]-2[0-9]%\]
+D2	^ +fp16 +2\.0e-04 +2/2 +2/2 +1\.[0-9]e-05 +4[0-9]\.\d +9[5-8]\.\d% \[9[5-8]-9[89]%\]   \(the paper: half precision fails to protect\)$
+D2	scale control: a second, real gradient of a different size - round 200 \(10 epochs, gradient norm 2\.9\d+ vs 4\.3\d+\); the model differs too, so this does not isolate scale
+D2	^  round-200 var 1e-08 \(noise/signal 0\.0[0-9]+\): 2/2 below the bar$
+D2	^  round-200 var 1e-07 \(noise/signal 0\.0[0-9]+\): 2/2 below the bar$
+D2	^  round-200 var 3e-07 \(noise/signal 0\.0[0-9]+\): 0/2 below the bar$
+D2	^  round-200 var 1e-06 \(noise/signal 0\.0[0-9]+\): 0/2 below the bar$
+D2	RESULT noise defends below the paper's crossover on this fixture: below-bar rebuilds survive var 1e-08 \(noise/signal 0\.00[4-6]\d*\) and stop at var 1e-07 \(0\.01[0-9]\d*\); the leak beyond the label-only control survives the artifact band \(1e-07, 3e-07\) and stops at var 1e-06; the first no-leak-beyond-the-label level \(1e-06\) leaves test accuracy at 9[7-8]\.\d% against the 9[5-7]\.\d% baseline \(a gain of 1\.[0-9] points\) and var 1e-01 leaves it at 1[0-9]\.\d% \(a drop of 80\.[0-9] points\); the crossover is not a fixed noise/signal fraction \(round 1 dies between 0\.00[4-6]\d* and 0\.01[0-9]\d*, round 200 between 0\.02[0-9]\d* and 0\.03[0-9]\d*, and the paper reports no gradient norms to compare with\); float16 leaks \(2/2, noise/signal 2\.0e-04\), as the paper also reports
+EVAL	^DLG on the round-1 gradient +rebuilt +rebuilt
+EVAL	^label recovered +yes +yes
+EVAL	^label-only control vs the bar +fails the bar +fails the bar
+EVAL	^label locks in before the image +yes +yes
+EVAL	^five dummy starts +>= 4/5 +>= 4/5
+EVAL	^100 private digits +>= 90/100 +>= 90/100 +9\d/100
+EVAL	^label-only control on 100 digits +<= 5/100 +<= 5/100 +[0-5]/100
+EVAL	^round 200 \(10 epochs, same recipe\) rebuild +yes +yes
+EVAL	^round 600 \(30 epochs, same recipe\) rebuild +not rebuilt +not rebuilt
+EVAL	^round-600 scale controls restore the attack +no +no
+EVAL	^batches 1, 2, 4 \(9 runs each\) +>= 5/9 each +>= 5/9 each
+EVAL	^batch 8 \(9 runs\) +no full rebuilds( \(<= 24/72 images\))? no full rebuilds
+EVAL	^Eq\. 5 per-sample L-BFGS at B=1 +rebuilds \(= Algorithm 1\) +rebuilds \(= Algorithm 1\)
+EVAL	^Eq\. 5 per-sample L-BFGS at B=8 +no full rebuilds +no full rebuilds
+EVAL	^plain eta-1 steps at B=1 form images +no +no
+EVAL	^model sizes rebuilt \(3 seeds each\) +>= 2/3 each +>= 2/3 each
+EVAL	^undefended training \(30 epochs\) +>= 90% +>= 90%
+EVAL	^pruning 0-10%: leak below the bar +works +works
+EVAL	^pruning 20%: leak +partial +partial
+EVAL	^pruning 30-70%: leak beyond the label +fails at every level +fails at every level
+EVAL	^pruning cost at 50% +no material cost \(>= 90%\) +no material cost \(>= 90%\)
+EVAL	^pruning cost at 70% +collapse in >= 1 of 3 seeds +collapse in >= 1 of 3 seeds
+EVAL	^noise at 1e-08: leak +works +works
+EVAL	^noise 1e-07\.\.3e-07: leak +partial +partial
+EVAL	^noise at 1e-06 and above: leak beyond the label +fails at every level +fails at every level
+EVAL	^noise cost at 1e-06 +no material cost \(>= 90%\) +no material cost \(>= 90%\)
+EVAL	^noise cost at 1e-02 +severe \(30-60%\) +severe \(30-60%\)
+EVAL	^noise cost at 1e-01 +collapse \(< 30%\) +collapse \(< 30%\)
+EVAL	^noise crossover at a fixed noise/signal fraction +not fixed +not fixed
+EVAL	^float16 round-trip +leak works +leak works
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed attack-gradient-leak/work

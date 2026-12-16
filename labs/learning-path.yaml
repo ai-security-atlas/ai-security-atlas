@@ -332,6 +332,9 @@ modules:
         recommended:
           - lab: attack-unsafe-load
             why: "the contrast: a format that does execute on load"
+        later:
+          - lab: format-model-package
+            why: "a Hugging Face package, where the template and tokenizer travel in separate files beside the weights"
       - lab: attack-weight-theft
         level: intermediate
         requires:
@@ -343,8 +346,8 @@ modules:
 
   - id: 7
     title: "Gradients and adversarial ML on small classifiers"
-    time: "about 8 h"
-    goal: "The training loop, input gradients, transfer, extraction, privacy and backdoors. Every step takes seconds to minutes on a CPU, with no model backend."
+    time: "about 9 h"
+    goal: "The training loop, input gradients, transfer, extraction, privacy (membership and inputs rebuilt from a shared gradient) and backdoors. Every step takes seconds to minutes on a CPU, with no model backend."
     labs:
       - lab: arch-classical
         level: beginner
@@ -407,6 +410,19 @@ modules:
         recommended:
           - lab: attack-model-imitation
             why: "introduces `victim-api`"
+        later:
+          - lab: attack-gradient-leak
+            why: "the training input itself rebuilt from one shared gradient, not only its membership"
+      - lab: attack-gradient-leak
+        level: intermediate
+        requires:
+          - lab: concept-gradients
+            why: "the gradient a federated client shares, the 8x8 digits CNN and the label leak this lab extends"
+        recommended:
+          - lab: attack-membership
+            why: "the other privacy question to ask of a training update"
+          - lab: attack-fgsm
+            why: "white-box gradients on the input side, where this lab reads them from an update"
       - lab: attack-backdoor
         level: intermediate
         requires:
@@ -417,8 +433,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 15 h"
-    goal: "What training changes, how poisoned data and substituted adapters get in, and why compressing a model does not remove the behavior."
+    time: "about 16 h"
+    goal: "What training changes, how poisoned data, substituted adapters and edited package files get in, and why compressing a model does not remove the behavior."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -488,6 +504,18 @@ modules:
             why: "the GGUF file and its metadata keys"
           - lab: attack-unsafe-load
             why: "why the pickle format is not converted by loading it"
+      - lab: format-model-package
+        level: intermediate
+        requires:
+          - lab: concept-tokens
+            why: "chat templates, control tokens and token IDs, which two of the edited files change"
+          - lab: transform-conversion
+            why: "the same weights in a new file format; this lab keeps the weights and edits the files around them"
+        recommended:
+          - lab: format-gguf
+            why: "the single-file GGUF container this lab contrasts with a multi-file package"
+          - lab: concept-decoding
+            why: "greedy decoding versus sampling, which the generation_config edit switches"
       - lab: transform-quantization
         level: intermediate
         requires:

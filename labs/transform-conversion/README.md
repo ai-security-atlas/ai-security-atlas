@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Checkpoint conversion and sharding](https://ai-security-atlas.github.io/nodes/transform-conversion/) · **Family:** family-supply · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 7 of 10 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 7 of 11 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -652,4 +652,4 @@ Cleanup deletes this lab's `work/` directory and stops this Compose project. The
 - Hugging Face, [Safetensors documentation](https://huggingface.co/docs/safetensors/index) (2026, fetched 2026-11-30), seed source `s-safetensors`: "storing tensors safely (as opposed to pickle)". The Format section of that page shows the layout as an image. The header rules quoted in Steps 1, 3 and D2 are from the [safetensors README](https://github.com/huggingface/safetensors/blob/main/README.md) (fetched the same day), the library's repository README, which links to that documentation page.
 - Hugging Face, [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) at revision `12fd25f77366fa6b3b4b768ec3050bf629380bac`, the checkpoint Step 1 pins.
 
-[← prev in path](../transform-pruning/README.md) · [All labs](../README.md) · [next in path →](../transform-quantization/README.md)
+[← prev in path](../transform-pruning/README.md) · [All labs](../README.md) · [next in path →](../format-model-package/README.md)

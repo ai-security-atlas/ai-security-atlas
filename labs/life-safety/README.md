@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Safety and instruction tuning](https://ai-security-atlas.github.io/nodes/life-safety/) · **Family:** family-training · **Level:** intermediate · **Time:** 150 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 10 of 10 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 11 of 11 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
