@@ -119,7 +119,7 @@ def check_front_matter(where, folder, keys, fm, seed_ids):
     if keys[:len(KEYS)] != KEYS or any(k not in OPTIONAL_KEYS for k in keys[len(KEYS):]):
         err(where, f"front matter keys must be, in order: {', '.join(KEYS)}, then optionally "
                    f"{', '.join(OPTIONAL_KEYS)} (got {', '.join(keys)})")
-    if not re.fullmatch(r"LAB-\d{2}", str(fm.get("lab_id", ""))):
+    if not re.fullmatch(r"LAB-\d{2,3}", str(fm.get("lab_id", ""))):
         err(where, "lab_id must look like LAB-NN")
     if fm.get("node") != folder:
         err(where, f"node {fm.get('node')!r} must equal the folder name {folder!r}")
