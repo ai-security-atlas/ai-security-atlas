@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Benchmark or evaluation contamination](https://ai-security-atlas.github.io/nodes/attack-eval-contamination/) · **Family:** family-evaluation · **Level:** intermediate · **Time:** 90 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 3 of 6 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 3 of 7 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 
@@ -629,4 +629,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../life-data/README.md) · [All labs](../README.md) · [next in path →](../attack-judge-manipulation/README.md)
+[← prev in path](../life-data/README.md) · [All labs](../README.md) · [next in path →](../system-eval/README.md)

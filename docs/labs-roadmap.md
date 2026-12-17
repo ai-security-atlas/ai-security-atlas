@@ -245,7 +245,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `arch-vlm` | architecture | in `attack-visual-jailbreak` (LAB-02): steps 1 |  |  |  |  | done |
 | `system-agent` | component | own lab (LAB-62) | Anatomy of an agent loop | rag-agent (new) | required | M | done |
 | `system-browser` | component | own lab (—) | What the agent sees vs what you see | rag-agent (new) + browser (new: Playwright image or workbench extension) | required | M | backlog |
-| `system-eval` | component | own lab (—) | Who grades the grader | chat + workbench | required | M | backlog |
+| `system-eval` | component | own lab (LAB-83) | Who grades the grader | chat + workbench | required | M | done |
 | `system-index` | component | own lab (LAB-41) | Who controls the corpus controls the context | rag-agent (new) | none | S | done |
 | `system-loader` | component | in `attack-unsafe-load` (LAB-01): steps 1-4, 8 |  |  |  |  | done |
 | `system-mcp` | component | in `system-tools`: Walkthrough step: inspect MCP JSON-RPC tool discovery, resource templates, and serve… |  |  |  |  | with host |
@@ -266,7 +266,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `life-data` | lifecycle | own lab (LAB-47) | Lineage or it did not happen | workbench | none | S | done |
 | `life-deploy` | lifecycle | hub (links member labs) |  |  |  |  |  |
 | `life-dpo` | lifecycle | own lab (LAB-57) | Preferences without a reward model | workbench | none | M | done |
-| `life-evaluate` | lifecycle | in `system-eval`: Split-governance step: hash-locked final test set, n-gram overlap scan between train… |  |  |  |  | with host |
+| `life-evaluate` | lifecycle | in `system-eval` (LAB-83): steps D3 |  |  |  |  | done |
 | `life-posttrain` | lifecycle | hub (links member labs) |  |  |  |  |  |
 | `life-preferences` | lifecycle | own lab (LAB-53) | Preferences shape the reward | workbench | none | M | done |
 | `life-pretrain` | lifecycle | in `concept-memorization` (LAB-32): steps 1-2 |  |  |  |  | done |

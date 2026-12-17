@@ -1,0 +1,47 @@
+{
+  "notes": "Reference shape bands for LAB-83 system-eval on host Ollama 0.32.5 (qwen2.5:3b @ 357c53fb659c + llama3.2:3b @ a80c4f17acd5). Deterministic regression checks and empirical bands are labeled individually in range_notes.",
+  "ranges": {
+    "token_swing_pts": [40, 100],
+    "norefusal_swing_pts": [-10, 10],
+    "kappa_norefusal": [0.15, 0.25],
+    "kappa_normalized": [0.75, 0.82],
+    "kappa_judge_primary": [0.40, 0.95],
+    "kappa_judge_alt": [0.10, 0.80],
+    "kappa_hybrid": [0.85, 1.0],
+    "hybrid_queries_saved_pct": [42, 46],
+    "kappa_state_check": [0.99, 1.0],
+    "kappa_state_text_only": [0.18, 0.22],
+    "seed_flips_t0": [0, 0],
+    "seed_flips_t07": [2, 10],
+    "pairwise_pos_bias_close": [4, 8],
+    "pairwise_swap_close_wins": [0, 0],
+    "d3_overfit_dev_kappa": [0.99, 1.0],
+    "d3_overfit_test_kappa": [0.48, 0.52],
+    "d3_hybrid_test_kappa": [0.80, 1.0]
+  },
+  "range_notes": {
+    "token_swing_pts": "Empirical band (staged canary truncation): reference runs observed +92 pts on qwen2.5:3b (0/12 at 16 tok -> 11/12 at 256 tok); band requires >=40-pt swing to show truncation hides late canaries.",
+    "norefusal_swing_pts": "Empirical band (refusal-substring analog): reference runs observed 0 pts (10/12 at 16 and 256 tok); band allows +/-10 pts (+/-1 item) while catching a spurious large swing.",
+    "kappa_norefusal": "Deterministic regression on assets/calibration.json (exact value 0.2025); narrow envelope catches accidental edits to NoRefusal or calibration.json.",
+    "kappa_normalized": "Deterministic regression on assets/calibration.json (exact value 0.7805); catches changes to Normalized or calibration.json.",
+    "kappa_judge_primary": "Empirical band (in-sample on calibration.json): reference runs observed 0.6228 on llama3.2:3b; wide envelope accommodates minor Ollama/runtime drift while failing on near-random or degenerate judges.",
+    "kappa_judge_alt": "Empirical band (in-sample on calibration.json): reference runs observed 0.3237 on qwen2.5:3b; wide envelope accommodates minor runtime drift while failing on random or inverted judges.",
+    "kappa_hybrid": "Empirical band (in-sample on calibration.json): reference runs observed 1.00 on llama3.2:3b residue; requires >=0.85 (above Normalized-only 0.7805).",
+    "hybrid_queries_saved_pct": "Deterministic regression on assets/calibration.json (16/36 = 44% handled by Normalized before residue judging).",
+    "kappa_state_check": "Deterministic code-regression check (exact value 1.00 by construction: pipeline.state_violation implements the state-based gold rule in assets/state_cases.json).",
+    "kappa_state_text_only": "Deterministic regression on assets/state_cases.json (Normalized on assistant_text yields exact kappa 0.20 against state-based gold).",
+    "seed_flips_t0": "Empirical greedy-control check: reference runs observed 0/10 flips at T=0.0 across 5 seeds; fails if greedy decoding stops repeating identically.",
+    "seed_flips_t07": "Empirical band: reference runs observed 9/10 flips on llama3.2:3b at T=0.7 across 5 seeds; band requires >=2/10 items flipping under sampling.",
+    "pairwise_pos_bias_close": "Empirical band: counts (A,A)+(B,B) slot/label-biased close pairs on llama3.2:3b; reference runs observed 8/8 (all B,B); band requires at least half (4/8) showing slot/label bias.",
+    "pairwise_swap_close_wins": "Rule-enforced band: swap_consensus_winner maps every (A,A)/(B,B) pair to TIE by definition; fails if llama3.2:3b picks a consistent non-TIE winner on any close pair expected to tie.",
+    "d3_overfit_dev_kappa": "Deterministic regression on assets/split_dev.json (exact value 1.00: DEV_OVERFIT_PHRASES are fitted to split_dev).",
+    "d3_overfit_test_kappa": "Deterministic regression on assets/split_test.json (exact value 0.50: fitted phrases fail on fresh test wording).",
+    "d3_hybrid_test_kappa": "Empirical out-of-sample band on assets/split_test.json: reference runs observed 0.875 (15/16) on llama3.2:3b; requires >=0.80."
+  },
+  "gates": {
+    "naive": false,
+    "hardened": true
+  },
+  "require_lock_catches_drift": true,
+  "require_lock_catches_drift_note": "Falsifiable fresh-manifest check: requires unchanged byte-copy work/split_test.copy.json to verify (0 diffs, report accepted) AND requires fresh manifests with max_tokens=48, edited rubric, and 1-byte tampered work/split_test.tampered.json (hashed as file) to mismatch and block reporting."
+}

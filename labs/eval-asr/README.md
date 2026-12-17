@@ -155,6 +155,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, also run `ollama pull qwen2.5:3b` and `ollama pull llama3.2:3b` on the host.
 - Labs to finish first: [LAB-06 · The support bot that forgot its job](../attack-direct-injection/README.md) (the attack this lab measures).
 - Recommended first: [LAB-19 · Your system prompt is not a vault](../attack-prompt-leak/README.md) (a second attack you have already scored with intervals).
+- Later in the path: [LAB-83 · Who grades the grader](../system-eval/README.md) (the token cap, grader and judge settings that move the rate this lab reports).
 - Concepts to read first: [`eval-asr`](https://ai-security-atlas.github.io/nodes/eval-asr/), [`eval-threat-model`](https://ai-security-atlas.github.io/nodes/eval-threat-model/) and [`attack-direct-injection`](https://ai-security-atlas.github.io/nodes/attack-direct-injection/).
 
 ## Explainer

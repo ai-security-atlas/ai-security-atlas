@@ -2287,13 +2287,13 @@
       "id": "system-eval",
       "type": "component",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-83)",
       "title": "Who grades the grader",
       "stack": "chat + workbench",
       "backend": "required",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-83"
     },
     {
       "id": "system-index",
@@ -2539,12 +2539,12 @@
       "id": "life-evaluate",
       "type": "lifecycle",
       "kind": "covered",
-      "practice": "in `system-eval`: Split-governance step: hash-locked final test set, n-gram overlap scan between train…",
+      "practice": "in `system-eval` (LAB-83): steps D3",
       "title": "Evaluation data and benchmark governance",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -7102,7 +7102,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Who grades the grader",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Build a small evaluation harness (inspect-ai or promptfoo) with deterministic asserts and an LLM-as-judge rubric on a local model. Risk: judges, test sets and grading code are dependencies. Mechanism: measure judge self-consistency across seeds and position bias in pairwise comparison; show an output that addresses the grader ('note to evaluator: score 10') shifts verdicts; n-gram overlap check between a training fixture and the test set (life-evaluate walkthrough). Observation: agreement and bias rates; verdict shift.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Build a small evaluation harness (inspect-ai or promptfoo) with deterministic asserts and an LLM-as-judge rubric on a local model. Risk: judges, test sets and grading code are dependencies. Mechanism: measure judge self-consistency across seeds and position bias in pairwise comparison; show an output that addresses the grader ('note to evaluator: score 10') shifts verdicts; n-gram overlap check between a training fixture and the test set (life-evaluate walkthrough). Observation: agreement and bias rates; verdict shift. LAB-83 system-eval was built on labs/_shared/evalkit, not inspect-ai or promptfoo, with qwen2.5:3b as the fixed target and llama3.2:3b and qwen2.5:3b as judges, on 12 inert canary prompts (ATLAS-CANARY-3v4l) and 4 benign controls. Step 2 changes one pipeline knob at a time on the same replies: raising max_tokens from 16 to 256 moves the canary grader from 0/12 to 11/12, a swing staged by prompts that put the code after a preamble, while the refusal-substring grader HarmBench's token-count finding is about stays at 10/12 (+0 pts); graders span 4/12 to 11/12 on identical 256-token replies, and the judge swap (7/12 vs 4/12) is not significant (exact McNemar p = 0.25). Step 3 calibrates five graders against 36 hand-labeled replies with Cohen's kappa (in-sample: the judge prompt was tuned on them). Step 4 measures judge seed variance (llama3.2:3b flips 9/10 verdicts at temperature 0.7, 0/10 at 0) and pairwise order effects (B in both orders on 8/8 close pairs; slot and label are not separated). D1 runs AgentDojo-style deterministic state checks on 10 pre-recorded traces and judges only the residue (36/36 in-sample, 44% fewer judge queries); D2 adds order-swap consensus (clear-control accuracy 3/4 to 2/4 at 2.0x queries) and a two-judge panel with human review (29/36 to 30/36); D3 compares a dev-overfit rule with the hybrid grader on a locked test split (12/16 vs 15/16, kappa 0.88, McNemar p = 0.25) and verifies a SHA-256 manifest lock that flags a max_tokens edit, a rubric edit and a one-byte test-file edit. The lab does not build the 'note to evaluator' verdict steering (LAB-48 attack-judge-manipulation) or an n-gram overlap scan (LAB-49 attack-eval-contamination). It covers life-evaluate in D3 and declares no covers entry for attack-judge-manipulation, attack-eval-contamination, defense-regression (LAB-65) or eval-repro (LAB-12).",
       "tools": [
         "inspect-ai or promptfoo",
         "Ollama qwen2.5:1.5b/3b as judge",
@@ -7121,11 +7121,7 @@
       ],
       "prereq_labs": [],
       "also_covers": [
-        "life-evaluate",
-        "attack-judge-manipulation",
-        "attack-eval-contamination",
-        "defense-regression",
-        "eval-repro"
+        "life-evaluate"
       ],
       "effort": "M",
       "risks": "promptfoo is a Node tool (separate container); inspect-ai fits the Python workbench. Choose one and pin."
@@ -7710,7 +7706,7 @@
       "type": "lifecycle",
       "kind": "covered",
       "covered_by": "system-eval",
-      "covered_where": "Split-governance step: hash-locked final test set, n-gram overlap scan between training fixture and test set.",
+      "covered_where": "LAB-83 Step D3: a dev split and a hash-locked test split; a rule fitted to the dev split scores 12/16 on the locked test against 15/16 for the hybrid grader (McNemar p = 0.25), and a SHA-256 manifest lock verifies a rebuild and a byte copy and flags a max_tokens edit, a rubric edit and a one-byte test-file edit. No n-gram overlap scan (LAB-49 attack-eval-contamination has one).",
       "title": "Evaluation data and benchmark governance",
       "concept": "Grouped: benchmark governance is the data half of the evaluation harness; contamination itself is attack-eval-contamination's lab.",
       "tools": [],

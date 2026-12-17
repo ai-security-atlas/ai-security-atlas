@@ -875,6 +875,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-32 · Duplicates get memorized](concept-memorization/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-47 · Lineage or it did not happen](life-data/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-49 · Inflating a benchmark score and catching it](attack-eval-contamination/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-83 · Who grades the grader](system-eval/README.md) | runs | runs | runs | caveats | runs | runs | runs: Fireworks AI |
 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

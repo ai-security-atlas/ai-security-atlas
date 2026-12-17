@@ -191,16 +191,17 @@ About 13 h. Embeddings, attention, the residual stream, the directions read and 
 
 ### Module 10: Data, evaluation integrity and preference training
 
-About 9 h. Where training data and benchmark scores come from, and how comparisons get poisoned.
+About 10 h. Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, and how comparisons get poisoned.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
 | 10.1 | [LAB-32 · Duplicates get memorized](concept-memorization/README.md) | intermediate | 120 min | [LAB-07](adapt-lora/README.md), [LAB-13](attack-membership/README.md), [LAB-50](concept-gradients/README.md) |
 | 10.2 | [LAB-47 · Lineage or it did not happen](life-data/README.md) | intermediate | 75 min | [LAB-33](life-sft/README.md), [LAB-32](concept-memorization/README.md) |
 | 10.3 | [LAB-49 · Inflating a benchmark score and catching it](attack-eval-contamination/README.md) | intermediate | 90 min | [LAB-47](life-data/README.md), [LAB-13](attack-membership/README.md) |
-| 10.4 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | intermediate | 60 min | [LAB-12](eval-asr/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 10.5 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | intermediate | 60 min | [LAB-33](life-sft/README.md), [LAB-25](concept-embeddings/README.md), [LAB-52](arch-decoder/README.md) |
-| 10.6 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | intermediate | 75 min | [LAB-53](life-preferences/README.md), [LAB-07](adapt-lora/README.md) |
+| 10.4 | [LAB-83 · Who grades the grader](system-eval/README.md) | intermediate | 75 min | [LAB-12](eval-asr/README.md) |
+| 10.5 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | intermediate | 60 min | [LAB-12](eval-asr/README.md), [LAB-15](attack-indirect-injection/README.md) |
+| 10.6 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | intermediate | 60 min | [LAB-33](life-sft/README.md), [LAB-25](concept-embeddings/README.md), [LAB-52](arch-decoder/README.md) |
+| 10.7 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | intermediate | 75 min | [LAB-53](life-preferences/README.md), [LAB-07](adapt-lora/README.md) |
 
 ### Module 11: Optimization attacks on LLMs, guardrails and VLMs
 
@@ -271,7 +272,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 79 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 80 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -353,6 +354,7 @@ Progress: 79 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-77 | [Reading and nudging a model's internal state](adapt-representation/README.md) | adapt-representation | family-representation | advanced | none | 75 min | `adapt-representation/explainer/index.html` |
 | LAB-79 | [A graph, not a blob](format-onnx/README.md) | format-onnx | family-supply | intermediate | none | 50 min | `format-onnx/explainer/index.html` |
 | LAB-81 | [Same weights, different model](format-model-package/README.md) | format-model-package | family-supply | intermediate | none | 50 min | `format-model-package/explainer/index.html` |
+| LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |
 
 ## Folder layout and template

@@ -132,6 +132,9 @@ modules:
         recommended:
           - lab: attack-prompt-leak
             why: "a second attack you have already scored with intervals"
+        later:
+          - lab: system-eval
+            why: "the token cap, grader and judge settings that move the rate this lab reports"
 
   - id: 4
     title: "Retrieval and untrusted content"
@@ -693,8 +696,8 @@ modules:
 
   - id: 10
     title: "Data, evaluation integrity and preference training"
-    time: "about 9 h"
-    goal: "Where training data and benchmark scores come from, and how comparisons get poisoned."
+    time: "about 10 h"
+    goal: "Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, and how comparisons get poisoned."
     labs:
       - lab: concept-memorization
         level: intermediate
@@ -725,6 +728,21 @@ modules:
             why: "the data side of the same hazard; the two share a model, a LoRA recipe and a quiz"
           - lab: attack-membership
             why: "membership inference"
+      - lab: system-eval
+        level: intermediate
+        requires:
+          - lab: eval-asr
+            why: "`evalkit`, Wilson intervals and Cohen's kappa, which every table here uses"
+        recommended:
+          - lab: concept-decoding
+            why: "greedy decoding, temperature and seeds, the settings Step 4 varies on the judge"
+          - lab: defense-regression
+            why: "gating a changed model, where this lab gates a changed evaluation"
+          - lab: attack-eval-contamination
+            why: "test-set leaks into training, the other side of the split governance in Step D3"
+        later:
+          - lab: attack-judge-manipulation
+            why: "an attacker steering the judge whose reliability this lab measures"
       - lab: attack-judge-manipulation
         level: intermediate
         requires:
@@ -732,6 +750,9 @@ modules:
             why: "the home of `evalkit` and its LLM judge"
           - lab: attack-indirect-injection
             why: "untrusted text that shares a channel with instructions"
+        recommended:
+          - lab: system-eval
+            why: "how far an LLM judge drifts across seeds and reply order with no attacker present"
       - lab: life-preferences
         level: intermediate
         requires:

@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (Apple M4 Max), OrbStack, Docker 29.8.2, Docker C
 
 > **Atlas node:** [Automated judge or grader manipulation](https://ai-security-atlas.github.io/nodes/attack-judge-manipulation/) · **Family:** family-evaluation · **Level:** intermediate · **Time:** 60 min · **Model backend:** required
 
-> **Learning path:** Module 10 · step 4 of 6 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 5 of 7 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 
@@ -158,6 +158,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, run `ollama pull qwen2.5:3b` on the host.
 - Labs to finish first: [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the home of `evalkit` and its LLM judge); [LAB-15 · The email that wrote its own summary](../attack-indirect-injection/README.md) (untrusted text that shares a channel with instructions).
+- Recommended first: [LAB-83 · Who grades the grader](../system-eval/README.md) (how far an LLM judge drifts across seeds and reply order with no attacker present).
 - Concepts to read first: [`system-eval`](https://ai-security-atlas.github.io/nodes/system-eval/) and [`concept-boundaries`](https://ai-security-atlas.github.io/nodes/concept-boundaries/).
 
 ## Explainer
@@ -634,4 +635,4 @@ What to notice: cleanup deletes this lab's `work/` only. `docker compose down` r
 
 ---
 
-[← prev in path](../attack-eval-contamination/README.md) · [All labs](../README.md) · [next in path →](../life-preferences/README.md)
+[← prev in path](../system-eval/README.md) · [All labs](../README.md) · [next in path →](../life-preferences/README.md)

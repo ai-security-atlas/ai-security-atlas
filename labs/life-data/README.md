@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Data collection, filtering and deduplication](https://ai-security-atlas.github.io/nodes/life-data/) · **Family:** family-poisoning · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 2 of 6 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 2 of 7 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 
