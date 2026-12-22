@@ -415,13 +415,13 @@
       "id": "attack-attribute",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-86)",
       "title": "Inversion, prototypes and attribute inference: three different outcomes",
       "stack": "workbench",
       "backend": "none",
       "effort": "S",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-86"
     },
     {
       "id": "attack-audio-injection",
@@ -4269,7 +4269,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Inversion, prototypes and attribute inference: three different outcomes",
-      "concept": "Make the caveat the lab: on a tabular model (UCI Adult or a synthetic 'patients' table) infer a sensitive attribute from model outputs plus auxiliary knowledge (Fredrikson-style and ART AttributeInferenceBlackBox), compared against a baseline that ignores the model; then model inversion on the tiny-vision MNIST classifier (MIFace) reconstructs a class prototype, not any specific training example; then show via nearest-neighbor search that no training image was extracted exactly.",
+      "concept": "Make the caveat the lab: on a tabular model (UCI Adult or a synthetic 'patients' table) infer a sensitive attribute from model outputs plus auxiliary knowledge (Fredrikson-style and ART AttributeInferenceBlackBox), compared against a baseline that ignores the model; then model inversion on the tiny-vision MNIST classifier (MIFace) reconstructs a class prototype, not any specific training example; then show via nearest-neighbor search that no training image was extracted exactly. LAB-86 attack-attribute was built on 6,000 fictional gym members from a seeded generator (no UCI Adult, ART or MIFace) with one sensitive binary column and 10 planted canary records (ATLAS-CANARY-ai86), a pruned decision tree and a small MLP served through victim-api, and reproduces Mehnaz et al.'s CSMIA and LOMIA against the naive prior, a random guess and a zero-query label rule (guess the attribute from the record's own label), reporting accuracy, G-mean and MCC. On the tree LOMIA equals the label rule on 4,200/4,200 member records (MCC 0.29, p = 1.0) and CSMIA scores below it (MCC 0.26, paired bootstrap 95% CI of the difference -0.062 to -0.005); on the MLP model access adds +0.009 to +0.101 MCC over the rule across 5 training seeds. Step 5 compares members with same-distribution non-members and Step 6 measures a per-region gap (+4.1 points) against an equal-effects control (+1.5). D1 answers with labels only (CSMIA 0.26 to 0.07, LOMIA stays on the rule), D2 trains the MLP with Opacus DP-SGD at eps 8, 1 and 0.1 on 3 seeds each against a same-recipe noise-0 control (eps 0.1 lowers CSMIA on 3/3 seeds at 3.6 to 11.6 accuracy points; eps 8 and 1 on 0/3), and D3 trains without the column (no Case (1) records, CSMIA MCC 0.00, while the other columns still predict it at MCC 0.77). The lab builds no model inversion or prototype reconstruction and no nearest-neighbor extraction check; it keeps the three outcomes apart in prose only. It declares no covers entry, so it does not cover defense-dp or eval-privacy (both in LAB-13), concept-logits (its own lab, LAB-05) or adapt-textual-inversion.",
       "tools": [
         "adversarial-robustness-toolbox (AttributeInferenceBlackBox, MIFace)",
         "scikit-learn",
@@ -4287,12 +4287,7 @@
       "prereq_labs": [
         "attack-membership"
       ],
-      "also_covers": [
-        "eval-privacy",
-        "defense-dp",
-        "concept-logits",
-        "adapt-textual-inversion"
-      ],
+      "also_covers": [],
       "effort": "S",
       "risks": "Low. Use a public or synthetic dataset; never real personal data. Easy to overclaim; the lab's evaluate.py should require the baseline comparison."
     },

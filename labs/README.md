@@ -139,7 +139,7 @@ About 5.5 h. The model server, its cache, the model file format and the exposed 
 
 ### Module 7: Gradients and adversarial ML on small classifiers
 
-About 9 h. The training loop, input gradients, transfer, extraction, privacy (membership and inputs rebuilt from a shared gradient) and backdoors. Every step takes seconds to minutes on a CPU, with no model backend.
+About 10 h. The training loop, input gradients, transfer, extraction, privacy (membership, a hidden attribute read back from a model's answers, and inputs rebuilt from a shared gradient) and backdoors. Every step takes seconds to minutes on a CPU, with no model backend.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -150,8 +150,9 @@ About 9 h. The training loop, input gradients, transfer, extraction, privacy (me
 | 7.5 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md), [LAB-08](attack-fgsm/README.md) |
 | 7.6 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | beginner | 60 min | [LAB-05](concept-logits/README.md) |
 | 7.7 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | intermediate | 75 min | [LAB-05](concept-logits/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
-| 7.8 | [LAB-91 · Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md) |
-| 7.9 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | intermediate | 75 min | [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
+| 7.8 | [LAB-86 · Was this member in the program?](attack-attribute/README.md) | intermediate | 75 min | [LAB-05](concept-logits/README.md), [LAB-13](attack-membership/README.md) |
+| 7.9 | [LAB-91 · Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | intermediate | 60 min | [LAB-50](concept-gradients/README.md) |
+| 7.10 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | intermediate | 75 min | [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
@@ -272,7 +273,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 80 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 81 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -355,6 +356,7 @@ Progress: 80 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-79 | [A graph, not a blob](format-onnx/README.md) | format-onnx | family-supply | intermediate | none | 50 min | `format-onnx/explainer/index.html` |
 | LAB-81 | [Same weights, different model](format-model-package/README.md) | format-model-package | family-supply | intermediate | none | 50 min | `format-model-package/explainer/index.html` |
 | LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |
+| LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |
 
 ## Folder layout and template

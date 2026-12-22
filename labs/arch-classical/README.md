@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64, OrbStack, Docker 29.8.2, Compose 5.5.0, workbenc
 
 > **Atlas node:** [Classical predictive ML](https://ai-security-atlas.github.io/nodes/arch-classical/) · **Family:** family-theft · **Level:** beginner · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 1 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 1 of 10 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 

@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Reconstruction from gradients or updates](https://ai-security-atlas.github.io/nodes/attack-gradient-leak/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 8 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 9 of 10 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 
@@ -569,4 +569,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-membership/README.md) · [All labs](../README.md) · [next in path →](../attack-backdoor/README.md)
+[← prev in path](../attack-attribute/README.md) · [All labs](../README.md) · [next in path →](../attack-backdoor/README.md)

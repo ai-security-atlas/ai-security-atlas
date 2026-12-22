@@ -89,7 +89,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-adapter-tamper` | attack | own lab (LAB-60) | The adapter you didn't review | workbench | none | M | done |
 | `attack-agent-loop` | attack | own lab (LAB-55) | The task that never ends | rag-agent (+ gateway) | required | S | done |
 | `attack-artifact-substitution` | attack | in `attack-unsafe-load` (LAB-01): steps 8, D1 |  |  |  |  | done |
-| `attack-attribute` | attack | own lab (—) | Inversion, prototypes and attribute inference: three different outcomes | workbench | none | S | backlog |
+| `attack-attribute` | attack | own lab (LAB-86) | Inversion, prototypes and attribute inference: three different outcomes | workbench | none | S | done |
 | `attack-audio-injection` | attack | not covered yet: needs a host lab (LAB-70 attack-physical has no audio step) |  |  |  |  | backlog |
 | `attack-backdoor` | attack | own lab (LAB-18) | BadNets: a sticker that rewrites the label | workbench | none | M | done |
 | `attack-cache-sidechannel` | attack | own lab (LAB-24) | Timing the prompt cache | new: serving (llama.cpp server) + workbench | optional | M | done |

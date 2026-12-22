@@ -23,7 +23,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Membership inference](https://ai-security-atlas.github.io/nodes/attack-membership/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 7 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 7 of 10 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 
@@ -120,7 +120,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-05 · What the API reveals](../concept-logits/README.md) (log-probabilities and confidence scores); [LAB-08 · One gradient step](../attack-fgsm/README.md) (introduces the vision-zoo digits and CNN); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the `evalkit` intervals this lab reports).
 - Recommended first: [LAB-09 · Stealing a classifier through its API](../attack-model-imitation/README.md) (introduces `victim-api`).
-- Later in the path: [LAB-91 · Rebuilding an image from a shared gradient](../attack-gradient-leak/README.md) (the training input itself rebuilt from one shared gradient, not only its membership).
+- Later in the path: [LAB-86 · Was this member in the program?](../attack-attribute/README.md) (a known record's hidden attribute read back from the model, not whether it was trained on); [LAB-91 · Rebuilding an image from a shared gradient](../attack-gradient-leak/README.md) (the training input itself rebuilt from one shared gradient, not only its membership).
 - Concepts to read first: [`concept-memorization`](https://ai-security-atlas.github.io/nodes/concept-memorization/) and [`concept-logits`](https://ai-security-atlas.github.io/nodes/concept-logits/).
 
 ## Explainer
@@ -525,4 +525,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-model-imitation/README.md) · [All labs](../README.md) · [next in path →](../attack-gradient-leak/README.md)
+[← prev in path](../attack-model-imitation/README.md) · [All labs](../README.md) · [next in path →](../attack-attribute/README.md)

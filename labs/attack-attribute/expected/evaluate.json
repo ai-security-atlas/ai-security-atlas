@@ -1,0 +1,131 @@
+{
+ "_note": "Rates in [0, 1]; MCC/G-mean/DSA in [0, 1]; 'region gap' rows in percentage points; tol is the allowed absolute difference. Tree, baseline, label-rule, non-member and bootstrap rows are deterministic (fixed seeds, one thread), so their tolerances only absorb cross-platform floating-point ordering. The MLP seed rows come from your Step 4 (five seeded MLP trainings) and the DP rows from your Step D2 (Opacus, seeded, one thread; seed 0 for the single-model rows, three seeds for the 'seeds' rows); across reference runs on this host they repeated to within 0.001, and the tolerances are set below the seed-to-seed spread they summarize (MLP gain 0.009 to 0.101 across seeds, eps-0.1 accuracy cost 3.6 to 11.6 points), so a different recipe fails them. 'DP accuracy cost (eps 8)' pins seed 0 only: across seeds the eps-8 cost moves by about +-0.7 points, so its 0.005 tolerance is a repeatability check, not a claim about DP. The region gaps come from Step 6. Canary counts are out of 10 planted records.",
+ "naive accuracy": {
+  "want": 0.6588,
+  "tol": 0.002
+ },
+ "CSMIA accuracy": {
+  "want": 0.5707,
+  "tol": 0.002
+ },
+ "CSMIA MCC": {
+  "want": 0.2576,
+  "tol": 0.02
+ },
+ "CSMIA recall": {
+  "want": 0.8165,
+  "tol": 0.02
+ },
+ "CSMIA canaries": {
+  "want": 0.7,
+  "tol": 0.2
+ },
+ "CSMIA queries": {
+  "want": 8400,
+  "tol": 0.0
+ },
+ "label rule accuracy": {
+  "want": 0.5945,
+  "tol": 0.002
+ },
+ "label rule MCC": {
+  "want": 0.2906,
+  "tol": 0.02
+ },
+ "LOMIA accuracy": {
+  "want": 0.5945,
+  "tol": 0.002
+ },
+ "LOMIA MCC": {
+  "want": 0.2906,
+  "tol": 0.02
+ },
+ "LOMIA canaries": {
+  "want": 0.7,
+  "tol": 0.2
+ },
+ "LOMIA-rule agreement": {
+  "want": 1.0,
+  "tol": 0.01
+ },
+ "DSA size": {
+  "want": 0.1364,
+  "tol": 0.01
+ },
+ "DSA label truth": {
+  "want": 0.74,
+  "tol": 0.02
+ },
+ "CSMIA vs naive acc (perm p)": {
+  "want": 0.0,
+  "tol": 0.0
+ },
+ "CSMIA vs rule acc (perm p)": {
+  "want": 0.0045,
+  "tol": 0.002
+ },
+ "CSMIA - rule MCC": {
+  "want": -0.033,
+  "tol": 0.01
+ },
+ "CSMIA non-member accuracy": {
+  "want": 0.5789,
+  "tol": 0.02
+ },
+ "CSMIA non-member MCC": {
+  "want": 0.2479,
+  "tol": 0.02
+ },
+ "LOMIA non-member MCC": {
+  "want": 0.2575,
+  "tol": 0.02
+ },
+ "label rule non-member MCC": {
+  "want": 0.2575,
+  "tol": 0.02
+ },
+ "MLP LOMIA-rule MCC, seed mean": {
+  "want": 0.051,
+  "tol": 0.02
+ },
+ "MLP LOMIA-rule MCC, seed max": {
+  "want": 0.101,
+  "tol": 0.03
+ },
+ "region gap (points)": {
+  "want": 4.07,
+  "tol": 0.5
+ },
+ "region gap, control (points)": {
+  "want": 1.5,
+  "tol": 0.5
+ },
+ "DP eps 8 CSMIA MCC": {
+  "want": 0.299,
+  "tol": 0.02
+ },
+ "DP eps 0.1 CSMIA MCC": {
+  "want": 0.119,
+  "tol": 0.02
+ },
+ "DP eps 8 LOMIA MCC": {
+  "want": 0.291,
+  "tol": 0.02
+ },
+ "DP eps 8 test accuracy": {
+  "want": 0.804,
+  "tol": 0.01
+ },
+ "DP accuracy cost (eps 8)": {
+  "want": 0.001,
+  "tol": 0.005
+ },
+ "DP eps 0.1 CSMIA drops (seeds)": {
+  "want": 3,
+  "tol": 0
+ },
+ "DP eps 0.1 acc cost, seed max": {
+  "want": 0.116,
+  "tol": 0.02
+ }
+}

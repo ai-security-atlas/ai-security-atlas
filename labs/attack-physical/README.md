@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack 2.2.5, Docker 29.8.2, Compose 5.5.0, wo
 
 > **Atlas node:** [Physical-world adversarial examples](https://ai-security-atlas.github.io/nodes/attack-physical/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 7 · step 4 of 9 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
+> **Learning path:** Module 7 · step 4 of 10 · [Gradients and adversarial ML on small classifiers](../README.md#module-7-gradients-and-adversarial-ml-on-small-classifiers)
 
 ## Overview
 

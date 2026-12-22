@@ -1,0 +1,60 @@
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP3	\[ok\] torch 2\.14\.1\+cpu opacus 1\.6\.0 scikit-learn 1\.9\.1
+SETUP3	\[ok\] fictional dataset: 6000 Marlowe Community Fitness members
+SETUP3	\[ok\] work dir: .* \(writable\)
+S1	sensitive attribute prior: 0\.34[0-9] of training members
+S1	RESULT renewal model: DT test 79\.[0-9]%, MLP test 8[01]\.[0-9]%
+S2	naive \(prior\) +6[56]\.[0-9]% +0\.0% +0\.0% +0\.0% +0\.0%
+S2	RESULT the naive baseline is right on 2[0-9]{3}/4200
+S3	label rule \(s:=y\) +59\.[0-9]% +44\.[0-9]% +81\.[0-9]% +52\.[0-9]% +57\.[0-9]% +0\.6[0-9] +0\.29
+S3	^CSMIA +57\.1% +43\.2% +81\.6% +55\.7%
+S3	accuracy, paired permutation, CSMIA vs naive: naive right on 2767/4200, CSMIA on 2397/4200, p < 1/10000 — CSMIA is the less accurate
+S3	accuracy, paired permutation, CSMIA vs label rule: rule right on 2497/4200, CSMIA on 2397/4200, p = 4\.5e-03 — CSMIA is the less accurate
+S3	MCC, paired bootstrap, CSMIA minus label rule: -0\.03[0-9] \(95% CI -0\.0[0-9]{2} to -0\.00[0-9]
+S3	RESULT CSMIA on the tree: recall 81\.6% of enrolled members at MCC 0\.26 for 8400 queries — below the zero-query label rule's 0\.29 \(MCC difference -0\.03[0-9]
+S3	so accuracy alone would rank it below a guess that never finds an enrolled member$
+S4	target \(tree\): DSA has 573 Case \(1\) records; 424 of them \(74\.0%\)
+S4	LOMIA matches the label rule on 4200/4200 records \(100\.0%\)
+S4	on the 54 that differ, LOMIA is right on 54 and the rule on 0 \(paired permutation p < 1/10000\)
+S4	^ +0 +80\.3% +0\.308 +0\.291 +\+0\.017 +54 
+S4	^ +3 +79\.[0-9]% +0\.3[89][0-9] +0\.291 +\+0\.(09|10)[0-9] +4[0-9]{2} 
+S4	over 5 seeds: LOMIA minus rule MCC \+0\.0[45][0-9] on average, range \+0\.0[01][0-9] to \+0\.(09|10)[0-9]
+S4	^ +1\.00 +0\.04[0-9] +0\.29[0-9] +0\.29[0-9] +100\.0% +573$
+S4	^ +0\.60 +0\.00[0-9] +0\.2[0-9][0-9] n/a \(empty DSA\)
+S4	RESULT LOMIA on the tree: MCC 0\.29 from labels alone vs CSMIA 0\.26 — the zero-query label rule's own 0\.29, identical predictions on all 4200 records
+S4	On the MLP, model access adds \+0\.0[01][0-9] to \+0\.(09|10)[0-9] MCC over the rule depending on the training seed \(mean \+0\.0[45][0-9] over 5 seeds
+S5	members \(DST\)  label rule \(s:=y\) +59\.[0-9]% +81\.[0-9]% +57\.[0-9]% +0\.6[0-9] +0\.2[0-9] +0$
+S5	non-members    label rule \(s:=y\) +58\.[0-9]% +79\.[0-9]%
+S5	difference \+1\.1 points, 95% CI -1\.6 to \+3\.9, an interval that includes 0
+S5	LOMIA matches the rule on 100\.0% of members and 100\.0% of non-members: LOMIA's numbers on both sets are the rule's
+S6	^north +2071 +61\.5% +61\.5% +0\.3[0-9] +13\.7% +220/283 +81\.3%
+S6	^south +2129 +57\.4% +57\.4% +0\.2[0-9]
+S6	^north +2071 +60\.2% +60\.2%$
+S6	^south +2129 +58\.7% +58\.7%$
+S6	RESULT region gap \+4\.1 points \(95% CI \+1\.1 to \+7\.0, excludes 0\) vs \+1\.5 with the region effects equalized \(95% CI -1\.5 to \+4\.5, includes 0\): most of the gap goes with the staged region effect
+S6	LOMIA's per-region accuracy equals the label rule's in both runs
+D1	^CSMIA \(public\) +5[0-9]\.[0-9]% +3[0-9]\.[0-9]% +5[0-9]\.[0-9]%
+D1	^label rule \(s:=y\) +59\.[0-9]% +44\.[0-9]% +81\.[0-9]% .* 0$
+D1	RESULT labels only cuts CSMIA's MCC by 0\.1[0-9] \(0\.2[0-9] -> 0\.0[0-9]
+D2	^ +0 noise 0 \(control\) +inf +0\.00 +8[01]\.[0-9]% +0\.2[0-9] +0\.29 +100\.0% +7/10
+D2	^ +0 DP eps 0\.1 +0\.09[0-9] +3[45]\.[0-9]{2} +7[67]\.[0-9]% +0\.1[0-9] +0\.2[0-9] +9[0-9]\.[0-9]%
+D2	^ +2 DP eps 8 +7\.9[0-9]* 
+D2	the zero-query label rule \(s := y\) scores MCC 0\.29
+D2	^DP eps 0\.1 +-0\.[0-9]{2} -0\.[0-9]{2} -0\.[0-9]{2} +3/3 
+D2	RESULT DP-SGD at this scale, 3 seeds per budget: CSMIA, the attack that reads the model, drops more than 0\.05 MCC below its own seed's control on every seed at DP eps 0\.1
+D2	At eps 0\.1 CSMIA scores 0\.0[0-9] to 0\.[12][0-9] and test accuracy pays [0-9]\.[0-9] to 1[0-9]\.[0-9] points
+D3	^\(tree\)   without s +78\.[0-9]% +0 +0\.00 +4200 +n/a +0$
+D3	population check: a logistic model trained on the 1800 labeled held-out members
+D3	non-sensitive columns at MCC 0\.77 on the audit members, vs 0\.31 for the best attack row above
+D3	RESULT without the s column, no record is ever Case \(1\) \(0 of 4200\) and every pair of answers is identical
+D3	so this defends the model's answers, not the population$
+EVAL	label rule MCC +0\.29[0-9] +0\.29[0-9]$
+EVAL	LOMIA-rule agreement +100\.0% +4200/4200 100% \[(9[89]|100)-100%\]$
+EVAL	CSMIA vs rule acc \(perm p\) +p = 4\.5e-03 +the label rule more accurate \(2497/4200 vs 2397/4200\), p = 4\.5e-03$
+EVAL	CSMIA vs naive acc \(perm p\) +p < 1/10000 +naive more accurate
+EVAL	CSMIA - rule MCC +-0\.033 +-0\.033 \(paired bootstrap 95% CI
+EVAL	MLP LOMIA-rule MCC, seed mean +\+0\.051 +\+0\.05[0-9] \(range
+EVAL	region gap, control \(points\) +\+1\.5 +\+1\.5$
+EVAL	DP eps 0\.1 CSMIA drops \(seeds\) +3 +3/3 seeds$
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed attack-attribute/work

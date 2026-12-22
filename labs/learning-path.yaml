@@ -349,8 +349,8 @@ modules:
 
   - id: 7
     title: "Gradients and adversarial ML on small classifiers"
-    time: "about 9 h"
-    goal: "The training loop, input gradients, transfer, extraction, privacy (membership and inputs rebuilt from a shared gradient) and backdoors. Every step takes seconds to minutes on a CPU, with no model backend."
+    time: "about 10 h"
+    goal: "The training loop, input gradients, transfer, extraction, privacy (membership, a hidden attribute read back from a model's answers, and inputs rebuilt from a shared gradient) and backdoors. Every step takes seconds to minutes on a CPU, with no model backend."
     labs:
       - lab: arch-classical
         level: beginner
@@ -414,8 +414,22 @@ modules:
           - lab: attack-model-imitation
             why: "introduces `victim-api`"
         later:
+          - lab: attack-attribute
+            why: "a known record's hidden attribute read back from the model, not whether it was trained on"
           - lab: attack-gradient-leak
             why: "the training input itself rebuilt from one shared gradient, not only its membership"
+      - lab: attack-attribute
+        level: intermediate
+        requires:
+          - lab: concept-logits
+            why: "confidence scores and what a score API exposes, which the CSMIA attack reads"
+          - lab: attack-membership
+            why: "membership inference, the question this lab keeps apart from attribute inference"
+        recommended:
+          - lab: attack-model-imitation
+            why: "introduces `victim-api`, which serves this lab's two targets"
+          - lab: arch-classical
+            why: "a decision tree as an attack target, the first of this lab's two models"
       - lab: attack-gradient-leak
         level: intermediate
         requires:

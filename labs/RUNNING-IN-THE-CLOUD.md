@@ -848,6 +848,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-56 · Does it transfer?](concept-transfer/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-13 · Was this record in the training set?](attack-membership/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-86 · Was this member in the program?](attack-attribute/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-91 · Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-18 · BadNets: a sticker that rewrites the label](attack-backdoor/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-07 · What a 2 MB adapter changes](adapt-lora/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
