@@ -36,6 +36,9 @@ modules:
       - lab: attack-unsafe-load
         level: beginner
         requires: []
+        later:
+          - lab: format-engine
+            why: "a compiled engine package, where the code you load is the model itself"
       - lab: attack-dependency
         level: beginner
         requires:
@@ -466,8 +469,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 17 h"
-    goal: "What training changes, how poisoned data, substituted adapters, edited package files and edited ONNX graphs get in, and why compressing a model does not remove the behavior."
+    time: "about 17.5 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, and why compressing a model does not remove the behavior."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -564,6 +567,17 @@ modules:
             why: "the other edit that leaves every weight byte identical, in a Hugging Face package"
           - lab: attack-adapter-tamper
             why: "a substituted artifact on the weight side, which this lab does not repeat"
+        later:
+          - lab: format-engine
+            why: "the same identical weights, with the changed behavior compiled into a native library"
+      - lab: format-engine
+        level: intermediate
+        requires:
+          - lab: attack-unsafe-load
+            why: "the loader trust boundary, a pinned sha256 and the no-network sandbox"
+        recommended:
+          - lab: format-onnx
+            why: "a graph edit that leaves the weights identical, here moved into compiled code"
       - lab: transform-quantization
         level: intermediate
         requires:

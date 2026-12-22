@@ -23,7 +23,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [LoRA](https://ai-security-atlas.github.io/nodes/adapt-lora/) · **Family:** family-training · **Level:** intermediate · **Time:** 120 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 1 of 12 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 1 of 13 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

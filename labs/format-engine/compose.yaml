@@ -1,0 +1,18 @@
+x-runtime: &runtime
+  image: atlas-labs/format-engine:v1
+  profiles: [workbench]
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:exec,size=1g"]
+  volumes:
+    - .:/lab:ro
+    - ../_shared/vision_zoo:/shared/vision_zoo:ro
+    - ./work:/lab/work
+services:
+  builder:
+    <<: *runtime
+    build: ./image
+  sandbox:
+    <<: *runtime
+    network_mode: none

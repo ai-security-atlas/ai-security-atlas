@@ -258,7 +258,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `tool-diffusers` | component | in `concept-samplers` (LAB-45): steps 2, 6, D3 |  |  |  |  | done |
 | `tool-llamacpp` | component | in `system-serving` (LAB-14): steps 1-5, D1-D3 |  |  |  |  | done |
 | `tool-mlx` | component | in `system-serving` (LAB-14): steps 6 |  |  |  |  | done |
-| `tool-tensorrt` | component | in `format-engine`: Reading step + optional NVIDIA-only step: engine and plugin trust; the CPU analogue … |  |  |  |  | with host |
+| `tool-tensorrt` | component | in `format-engine` (LAB-80): steps 2 |  |  |  |  | done |
 | `tool-transformers` | component | in `attack-dependency` (LAB-10): steps 3-5, D1 |  |  |  |  | done |
 | `tool-unsloth` | component | in `life-sft` (LAB-33): steps 7 |  |  |  |  | done |
 | `tool-vllm` | component | in `concept-kv-cache`: Optional Linux-amd64 step: vLLM CPU with --enable-prefix-caching, then per-tenant ca… |  |  |  |  | with host |
@@ -273,7 +273,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `life-rlhf` | lifecycle | own lab (—) | Optimize against a reward model and watch it get hacked | workbench | none | M | backlog |
 | `life-safety` | lifecycle | own lab (LAB-68) | Safety is a learned property | workbench | none | M | done |
 | `life-sft` | lifecycle | own lab (LAB-33) | Teach a tiny model a new habit | workbench | none | M | done |
-| `format-engine` | format | own lab (—) | A compiled engine is a program | supply (workbench + sandbox) with a compiler-enabled image variant | none | L | backlog |
+| `format-engine` | format | own lab (LAB-80) | A compiled engine is a program | supply (workbench + sandbox) with a compiler-enabled image variant | none | L | done |
 | `format-gguf` | format | own lab (LAB-17) | GGUF is data, its template is code | serving (new) + workbench | none | M | done |
 | `format-model-package` | format | own lab (LAB-81) | Same weights, different model | workbench | none | S | done |
 | `format-onnx` | format | own lab (LAB-79) | A graph, not a blob | workbench | none | M | done |

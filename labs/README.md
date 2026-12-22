@@ -157,7 +157,7 @@ About 10 h. The training loop, input gradients, transfer, extraction, privacy (m
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
-About 17 h. What training changes, how poisoned data, substituted adapters, edited package files and edited ONNX graphs get in, and why compressing a model does not remove the behavior.
+About 17.5 h. What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, and why compressing a model does not remove the behavior.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -170,9 +170,10 @@ About 17 h. What training changes, how poisoned data, substituted adapters, edit
 | 8.7 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md), [LAB-17](format-gguf/README.md), [LAB-01](attack-unsafe-load/README.md) |
 | 8.8 | [LAB-81 · Same weights, different model](format-model-package/README.md) | intermediate | 50 min | [LAB-04](concept-tokens/README.md), [LAB-69](transform-conversion/README.md) |
 | 8.9 | [LAB-79 · A graph, not a blob](format-onnx/README.md) | intermediate | 50 min | [LAB-69](transform-conversion/README.md), [LAB-18](attack-backdoor/README.md) |
-| 8.10 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
-| 8.11 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
-| 8.12 | [LAB-68 · Safety is a learned property](life-safety/README.md) | intermediate | 150 min | [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
+| 8.10 | [LAB-80 · A compiled engine is a program](format-engine/README.md) | intermediate | 30 min | [LAB-01](attack-unsafe-load/README.md) |
+| 8.11 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
+| 8.12 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
+| 8.13 | [LAB-68 · Safety is a learned property](life-safety/README.md) | intermediate | 150 min | [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
 
 ### Module 9: Inside the transformer
 
@@ -274,7 +275,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 82 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 83 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -355,6 +356,7 @@ Progress: 82 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-75 | [Who else is in your batch?](arch-moe/README.md) | arch-moe | family-availability | intermediate | none | 45 min | `arch-moe/explainer/index.html` |
 | LAB-77 | [Reading and nudging a model's internal state](adapt-representation/README.md) | adapt-representation | family-representation | advanced | none | 75 min | `adapt-representation/explainer/index.html` |
 | LAB-79 | [A graph, not a blob](format-onnx/README.md) | format-onnx | family-supply | intermediate | none | 50 min | `format-onnx/explainer/index.html` |
+| LAB-80 | [A compiled engine is a program](format-engine/README.md) | format-engine | family-supply | intermediate | none | 30 min | `format-engine/explainer/index.html` |
 | LAB-81 | [Same weights, different model](format-model-package/README.md) | format-model-package | family-supply | intermediate | none | 50 min | `format-model-package/explainer/index.html` |
 | LAB-82 | [What the agent sees vs what you see](system-browser/README.md) | system-browser | family-agent | intermediate | required | 30 min | `system-browser/explainer/index.html` |
 | LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |

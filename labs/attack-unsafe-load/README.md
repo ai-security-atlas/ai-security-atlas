@@ -129,6 +129,7 @@ For a workshop, build or pull the workbench image before the session. The first 
 
 - "Start here" in the [labs index](../README.md) is done (the workbench image is built).
 - Labs to finish first: none.
+- Later in the path: [LAB-80 · A compiled engine is a program](../format-engine/README.md) (a compiled engine package, where the code you load is the model itself).
 - Concepts to read first: [`format-pytorch`](https://ai-security-atlas.github.io/nodes/format-pytorch/) and [`system-loader`](https://ai-security-atlas.github.io/nodes/system-loader/).
 
 ## Explainer

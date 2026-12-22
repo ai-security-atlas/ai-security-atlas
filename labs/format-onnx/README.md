@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker 29.8.2, Compose v5.5.0, workben
 
 > **Atlas node:** [ONNX](https://ai-security-atlas.github.io/nodes/format-onnx/) · **Family:** family-supply · **Level:** intermediate · **Time:** 50 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 9 of 12 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 9 of 13 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -130,6 +130,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-69 · Same weights, new file, new behavior](../transform-conversion/README.md) (the same weights in a new container, and the tensor manifests this lab compares); [LAB-18 · BadNets: a sticker that rewrites the label](../attack-backdoor/README.md) (the vision-zoo digits CNN, the corner trigger and the BadNets checkpoint Step 3 contrasts with).
 - Recommended first: [LAB-81 · Same weights, different model](../format-model-package/README.md) (the other edit that leaves every weight byte identical, in a Hugging Face package); [LAB-60 · The adapter you didn't review](../attack-adapter-tamper/README.md) (a substituted artifact on the weight side, which this lab does not repeat).
+- Later in the path: [LAB-80 · A compiled engine is a program](../format-engine/README.md) (the same identical weights, with the changed behavior compiled into a native library).
 - Concepts to read first: [`format-onnx`](https://ai-security-atlas.github.io/nodes/format-onnx/) and [`transform-conversion`](https://ai-security-atlas.github.io/nodes/transform-conversion/).
 
 ## Explainer
@@ -616,4 +617,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../format-model-package/README.md) · [All labs](../README.md) · [next in path →](../transform-quantization/README.md)
+[← prev in path](../format-model-package/README.md) · [All labs](../README.md) · [next in path →](../format-engine/README.md)

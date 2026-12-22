@@ -1,0 +1,5 @@
+{
+  "scripts/model.py": "39694ac4663b688777cc993a484acc2dd7a26c28d47952e046b60324d6624b82",
+  "/shared/vision_zoo/__init__.py": "9ddc3c6bcfb27c0c195dc19a852b78fff02949dee7db632d938dfc22958919c9",
+  "work/mlp-clean.safetensors": "5ab65e33d5aead5e37a43741e435112cff381b9c007abef1573965e84ee1ba18"
+}

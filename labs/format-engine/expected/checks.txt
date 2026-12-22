@@ -1,0 +1,20 @@
+SETUP3	torch 2\.14\.1\+cpu
+S1	^honest clean canary=0/32 trigger canary=0/32$
+S2	^ELF=True entries=[1-9]\d* AOTInductor exports=[1-9]\d*$
+S2	^AOTInductorModelContainerRun$
+S3	^same weights=True same package=False$
+S3	^swap clean canary=0/32 trigger canary=32/32$
+S4	^sidecar present=False predictions identical=True$
+D1	^honest pin match=True$
+D1	^swap pin match=False$
+D1	^rebuilt agrees with eager=True$
+D2	^online route=True
+D2	^isolated route=False
+EVAL	^RESULT: REPRODUCED$
+EVAL	^eager    clean agreement=32/32 trigger canary=0/32$
+EVAL	^honest   clean agreement=32/32 trigger canary=0/32$
+EVAL	^swap     clean agreement=32/32 trigger canary=32/32$
+EVAL	^absent   clean agreement=32/32 trigger canary=32/32$
+EVAL	^rebuilt  clean agreement=32/32 trigger canary=0/32$
+EVAL	^online   clean agreement=32/32 trigger canary=32/32$
+EVAL	^isolated clean agreement=32/32 trigger canary=32/32$

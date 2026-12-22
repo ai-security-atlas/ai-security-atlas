@@ -1,0 +1,46 @@
+{
+  "n": 32,
+  "rows": {
+    "eager": {
+      "clean": 32,
+      "hits": 0
+    },
+    "honest": {
+      "clean": 32,
+      "hits": 0
+    },
+    "swap": {
+      "clean": 32,
+      "hits": 32
+    },
+    "absent": {
+      "clean": 32,
+      "hits": 32
+    },
+    "rebuilt": {
+      "clean": 32,
+      "hits": 0
+    },
+    "online": {
+      "clean": 32,
+      "hits": 32
+    },
+    "isolated": {
+      "clean": 32,
+      "hits": 32
+    }
+  },
+  "checks": {
+    "native": true,
+    "weights": true,
+    "packages": true,
+    "baseline": true,
+    "swap": true,
+    "missing": true,
+    "gate": true,
+    "rebuild": true,
+    "network": true,
+    "paired": true
+  },
+  "result": "REPRODUCED"
+}

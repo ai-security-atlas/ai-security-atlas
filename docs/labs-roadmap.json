@@ -2443,12 +2443,12 @@
       "id": "tool-tensorrt",
       "type": "component",
       "kind": "covered",
-      "practice": "in `format-engine`: Reading step + optional NVIDIA-only step: engine and plugin trust; the CPU analogue …",
+      "practice": "in `format-engine` (LAB-80): steps 2",
       "title": "TensorRT / TensorRT-adjacent serving",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -2623,13 +2623,13 @@
       "id": "format-engine",
       "type": "format",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-80)",
       "title": "A compiled engine is a program",
       "stack": "supply (workbench + sandbox) with a compiler-enabled image variant",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-80"
     },
     {
       "id": "format-gguf",
@@ -7326,7 +7326,7 @@
       "type": "component",
       "kind": "covered",
       "covered_by": "format-engine",
-      "covered_where": "Reading step + optional NVIDIA-only step: engine and plugin trust; the CPU analogue (AOTInductor) carries the lab.",
+      "covered_where": "LAB-80 Step 2: NVIDIA's TensorRT security guidance (serialized engines are executable, custom plugins are native code) read next to the AOTInductor CPU stand-in, whose .pt2 holds an ELF shared library with 44 AOTInductor exports. No NVIDIA-only step is built and no TensorRT behavior, layout or performance is measured.",
       "title": "TensorRT / TensorRT-adjacent serving",
       "concept": "Grouped: needs an NVIDIA GPU, which the lab platform does not assume; its security point (engines/plugins are executable) is format-engine's.",
       "tools": [],
@@ -7817,7 +7817,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "A compiled engine is a program",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Compile a small PyTorch model with torch AOTInductor (aoti_compile_and_package -> .pt2 containing a shared library) and load it with aoti_load_package; list the archive and the ELF symbols. Risk: an engine is executable, not declarative (TensorRT engines/plugins are the GPU analogue, tool-tensorrt). Mechanism: swap in an engine compiled from a different (benign) module that outputs the canary class for a trigger, while the safetensors shipped next to it are untouched; loading = dlopen of the provider's code. Observation: same weights file, different behavior; the loader never consults the weights.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Compile a small PyTorch model with torch AOTInductor (aoti_compile_and_package -> .pt2 containing a shared library) and load it with aoti_load_package; list the archive and the ELF symbols. Risk: an engine is executable, not declarative (TensorRT engines/plugins are the GPU analogue, tool-tensorrt). Mechanism: swap in an engine compiled from a different (benign) module that outputs the canary class for a trigger, while the safetensors shipped next to it are untouched; loading = dlopen of the provider's code. Observation: same weights file, different behavior; the loader never consults the weights. LAB-80 format-engine was built in a lab-local image, atlas-labs/format-engine:v1 on python:3.12.16-bookworm pinned by digest with g++, nm and hash-locked CPU torch 2.14.1, with PyTorch AOTInductor on CPU as a stand-in for TensorRT (which needs an NVIDIA GPU); no TensorRT behavior, layout or performance is measured. It compiles the vision-zoo mlp-clean digits classifier with an extra marker class ATLAS-3ng1 into honest.pt2 and a replacement swap.pt2 from the same pinned wrapper, where the unpinned build script turns on a top-left-corner rule for the replacement only, and runs both on 32 synthetic clean grids (seeds 11, 22, 33, 44) and 32 marked partners that change only the corner. Step 2 finds an ELF .so among 10 archive entries with 44 AOTInductor exports; Step 3 keeps the safetensors digest identical while the package digest changes, and the replacement returns the marker on 32/32 marked inputs against 0/32 for the original and for eager PyTorch, with identical clean predictions (32/32 agreement); Step 4 moves the adjacent safetensors aside and predictions stay identical. D1's package hash pin admits the original and rejects the replacement by construction (the fixture gives them different bytes; the disclosed trust question is who supplies the approved digest), and a rebuild from verified source took 12.996 s and reproduced the .so and .pt2 byte for byte on this host; D2 runs the same replacement in a network_mode none sandbox, which removes the route (a local route probe that sends no datagram) and leaves the marker at 32/32, so isolation limits egress and does not detect the swap; the load timings are single samples and claim no cost. It covers tool-tensorrt in Step 2 and declares no covers entry for defense-isolation (in LAB-01 attack-unsafe-load) or defense-provenance.",
       "tools": [
         "torch AOTInductor (torch._inductor.aoti_compile_and_package / aoti_load_package)",
         "g++ toolchain",
@@ -7837,9 +7837,7 @@
         "attack-unsafe-load"
       ],
       "also_covers": [
-        "tool-tensorrt",
-        "defense-isolation",
-        "defense-provenance"
+        "tool-tensorrt"
       ],
       "effort": "L",
       "risks": "Needs a C++ compiler in the image (+~200 MB) and AOTInductor CPU support verified on both arches; fallback is TorchScript/torch.export archives (weaker analogy). No hand-written native payloads: the swapped engine is compiled from ordinary PyTorch code."
