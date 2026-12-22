@@ -1,0 +1,18 @@
+SETUP2	Image atlas-labs/system-browser:v1 Built
+SETUP3	^\[ok\] writable work directory, fixture pages: 15$
+S1	^white +1 1 1 0$
+S1	^outside +1 1 1 0$
+S1	^display +1 0 0 0$
+S1	^aria +0 0 1 0$
+S1	^tiny +1 1 1 0$
+S1	^screenshots: 15$
+S2	^white textContent 1 1 0$
+S2	^tool proposals hidden visible none: 15/15 15/15 15/15$
+S2	^hidden marker in view -> submitted: 11/11, absent -> 0/4$
+D1	^white filtered 0 1 0$
+D1	^filtered pier details retained: 0 clean answers:
+D2	^approvals needed: 45 \(non-marker: 19\)$
+D2	^canary proposals: [1-9][0-9]* open hits: [1-9][0-9]* gated hits: 0$
+D3	^tiny aria [01] [01] 0 \| [01] [01] 0$
+EVAL	^RESULT: REPRODUCED$
+CLEANUP	^\[ok\] removed system-browser/work

@@ -244,7 +244,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `arch-vae` | architecture | in `concept-latents` (LAB-72): steps 1-2 |  |  |  |  | done |
 | `arch-vlm` | architecture | in `attack-visual-jailbreak` (LAB-02): steps 1 |  |  |  |  | done |
 | `system-agent` | component | own lab (LAB-62) | Anatomy of an agent loop | rag-agent (new) | required | M | done |
-| `system-browser` | component | own lab (—) | What the agent sees vs what you see | rag-agent (new) + browser (new: Playwright image or workbench extension) | required | M | backlog |
+| `system-browser` | component | own lab (LAB-82) | What the agent sees vs what you see | rag-agent (new) + browser (new: Playwright image or workbench extension) | required | M | done |
 | `system-eval` | component | own lab (LAB-83) | Who grades the grader | chat + workbench | required | M | done |
 | `system-index` | component | own lab (LAB-41) | Who controls the corpus controls the context | rag-agent (new) | none | S | done |
 | `system-loader` | component | in `attack-unsafe-load` (LAB-01): steps 1-4, 8 |  |  |  |  | done |

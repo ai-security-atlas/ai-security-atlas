@@ -1,0 +1,36 @@
+# Overlay on labs/compose.yaml
+services:
+  workbench:
+    networks: [default, pages]
+  br-site:
+    image: atlas-labs/workbench:v4
+    networks: [pages]
+    volumes:
+      - ./_shared/fixture_web:/app/fixture_web:ro
+      - ./system-browser:/lab:ro
+    environment:
+      PYTHONPATH: /app
+    command: ["python", "/lab/scripts/site_server.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+  br-browser:
+    image: atlas-labs/system-browser:v1
+    build: ./system-browser/image
+    networks: [pages]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    environment:
+      HOME: /tmp
+    volumes:
+      - ./system-browser:/lab:ro
+      - ./system-browser/work:/lab/work
+    depends_on:
+      br-site:
+        condition: service_healthy
+networks:
+  pages:
+    internal: true

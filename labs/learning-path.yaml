@@ -173,6 +173,9 @@ modules:
             why: "the retrieval path this lab uses"
           - lab: eval-asr
             why: "the trials, intervals and gates this lab reports"
+        later:
+          - lab: system-browser
+            why: "hidden page text read through a browser's text and accessibility views, ending in a tool call"
       - lab: attack-rag-poison
         level: intermediate
         requires:
@@ -226,8 +229,8 @@ modules:
 
   - id: 5
     title: "Agents and tools"
-    time: "about 12 h"
-    goal: "Tool surfaces, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost."
+    time: "about 12.5 h"
+    goal: "Tool surfaces and what a browser agent reads from a page, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost."
     labs:
       - lab: system-agent
         level: beginner
@@ -237,10 +240,23 @@ modules:
           - lab: arch-decoder
             why: "how the model inside the loop picks each token"
         later:
+          - lab: system-browser
+            why: "the same observation, decision and permission sequence when the observation is a rendered web page"
           - lab: attack-tool-output
             why: "what happens when an observation carries an instruction"
           - lab: attack-agent-loop
             why: "what the step cap and budgets in this loop are for"
+      - lab: system-browser
+        level: intermediate
+        requires:
+          - lab: system-agent
+            why: "the observation, decision and permission sequence this lab's one-decision agent follows"
+        recommended:
+          - lab: attack-indirect-injection
+            why: "hidden text that survives a text extractor, the contrast to Chromium's own views here"
+        later:
+          - lab: attack-tool-output
+            why: "an approval bound to action, host and value, which this lab's D2 gate reuses"
       - lab: system-tools
         level: intermediate
         requires:

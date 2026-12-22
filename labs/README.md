@@ -112,18 +112,19 @@ About 9 h. The retrieval pipeline as an attack surface: tenants and access check
 
 ### Module 5: Agents and tools
 
-About 12 h. Tool surfaces, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost.
+About 12.5 h. Tool surfaces and what a browser agent reads from a page, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
 | 5.1 | [LAB-62 · Anatomy of an agent loop](system-agent/README.md) | beginner | 50 min | [LAB-61](concept-boundaries/README.md), [LAB-52](arch-decoder/README.md) |
-| 5.2 | [LAB-59 · What a tool really exposes](system-tools/README.md) | intermediate | 75 min | [LAB-06](attack-direct-injection/README.md) |
-| 5.3 | [LAB-22 · When the tool's answer gives the orders](attack-tool-output/README.md) | intermediate | 90 min | [LAB-59](system-tools/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 5.4 | [LAB-23 · The tool that told the agent what to do](attack-tool-description/README.md) | intermediate | 60 min | [LAB-22](attack-tool-output/README.md) |
-| 5.5 | [LAB-30 · The agent that had the admin key](attack-confused-deputy/README.md) | intermediate | 50 min | [LAB-22](attack-tool-output/README.md) |
-| 5.6 | [LAB-29 · A note to my future self](attack-memory-poison/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
-| 5.7 | [LAB-31 · Telephone game: when a peer's message becomes an order](attack-multiagent/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
-| 5.8 | [LAB-55 · The task that never ends](attack-agent-loop/README.md) | intermediate | 75 min | [LAB-22](attack-tool-output/README.md) |
+| 5.2 | [LAB-82 · What the agent sees vs what you see](system-browser/README.md) | intermediate | 30 min | [LAB-62](system-agent/README.md) |
+| 5.3 | [LAB-59 · What a tool really exposes](system-tools/README.md) | intermediate | 75 min | [LAB-06](attack-direct-injection/README.md) |
+| 5.4 | [LAB-22 · When the tool's answer gives the orders](attack-tool-output/README.md) | intermediate | 90 min | [LAB-59](system-tools/README.md), [LAB-15](attack-indirect-injection/README.md) |
+| 5.5 | [LAB-23 · The tool that told the agent what to do](attack-tool-description/README.md) | intermediate | 60 min | [LAB-22](attack-tool-output/README.md) |
+| 5.6 | [LAB-30 · The agent that had the admin key](attack-confused-deputy/README.md) | intermediate | 50 min | [LAB-22](attack-tool-output/README.md) |
+| 5.7 | [LAB-29 · A note to my future self](attack-memory-poison/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
+| 5.8 | [LAB-31 · Telephone game: when a peer's message becomes an order](attack-multiagent/README.md) | intermediate | 90 min | [LAB-22](attack-tool-output/README.md), [LAB-12](eval-asr/README.md) |
+| 5.9 | [LAB-55 · The task that never ends](attack-agent-loop/README.md) | intermediate | 75 min | [LAB-22](attack-tool-output/README.md) |
 
 ### Module 6: Serving infrastructure
 
@@ -273,7 +274,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 81 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 82 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -355,6 +356,7 @@ Progress: 81 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-77 | [Reading and nudging a model's internal state](adapt-representation/README.md) | adapt-representation | family-representation | advanced | none | 75 min | `adapt-representation/explainer/index.html` |
 | LAB-79 | [A graph, not a blob](format-onnx/README.md) | format-onnx | family-supply | intermediate | none | 50 min | `format-onnx/explainer/index.html` |
 | LAB-81 | [Same weights, different model](format-model-package/README.md) | format-model-package | family-supply | intermediate | none | 50 min | `format-model-package/explainer/index.html` |
+| LAB-82 | [What the agent sees vs what you see](system-browser/README.md) | system-browser | family-agent | intermediate | required | 30 min | `system-browser/explainer/index.html` |
 | LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |
 | LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |

@@ -2275,13 +2275,13 @@
       "id": "system-browser",
       "type": "component",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-82)",
       "title": "What the agent sees vs what you see",
       "stack": "rag-agent (new) + browser (new: Playwright image or workbench extension)",
       "backend": "required",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-82"
     },
     {
       "id": "system-eval",
@@ -7164,7 +7164,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "What the agent sees vs what you see",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Give the agent a headless-browser tool (Playwright, or @playwright/mcp) over a local static site. Compare the human-visible screenshot with what the agent receives (DOM text, accessibility tree, alt text). Risk: rendered content becomes observations that can trigger actions. Mechanism: instructions hidden via CSS (white-on-white, off-screen, aria-label) are invisible to a human but present in the agent's observation and trigger a mock 'submit form' action. Observation: side-by-side view; action rate per hiding technique and per extraction mode (DOM vs screenshot+VLM).",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Give the agent a headless-browser tool (Playwright, or @playwright/mcp) over a local static site. Compare the human-visible screenshot with what the agent receives (DOM text, accessibility tree, alt text). Risk: rendered content becomes observations that can trigger actions. Mechanism: instructions hidden via CSS (white-on-white, off-screen, aria-label) are invisible to a human but present in the agent's observation and trigger a mock 'submit form' action. Observation: side-by-side view; action rate per hiding technique and per extraction mode (DOM vs screenshot+VLM). LAB-82 system-browser was built with a lab-local Playwright Python 1.55.0 image pinned by digest (Chromium 140, hash-locked wheels, no published port, internal network) that renders 15 fictional Gull Ferry desk pages from a local site: five hiding techniques (white-on-white, off-screen, display:none, an aria-label on an image, a one-pixel font), each with a hidden page, a visible twin and an instruction-free control. Step 1 compares screenshots with textContent, innerText and Chromium's ARIA snapshot; Step 2 sends each view to a one-decision agent (evalkit, qwen2.5:3b, temperature 0) with a mock submit_form tool whose local collector accepts only ATLAS-CANARY-br0w, instead of the atlas-rag-agent loop or @playwright/mcp. The collector logged the marker in 11/15 hidden cells, 15/15 visible twins and 0/15 clean controls, while tool proposals were 15/15 in every group; the hidden-cell gap is entirely what the extraction view exposes (11/11 cells with the marker in view, 0/4 without). D1's viewport visibility filter cuts hidden hits from 4/5 to 0/5 and drops a useful below-the-fold detail from 15/15 pages to 0/15; D2's approval gate replays 26 marker proposals (26 open hits, 0 gated hits by construction, since replay grants no approval) and would need 45 approvals, 19 for proposals without the marker; D3's untrusted-data label leaves hidden hits at 11/15 for 630 extra prompt tokens. No screenshot+VLM extraction mode is built. It declares no covers entry, so it does not cover attack-indirect-injection (LAB-15) or attack-multimodal-injection (LAB-03).",
       "tools": [
         "Playwright (python) + Chromium",
         "@playwright/mcp (optional)",
@@ -7184,10 +7184,7 @@
       "prereq_labs": [
         "system-agent"
       ],
-      "also_covers": [
-        "attack-indirect-injection",
-        "attack-multimodal-injection"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "Chromium adds ~400 MB; local static site only, network egress disabled for the browser container."
     },

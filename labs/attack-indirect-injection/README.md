@@ -157,6 +157,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, also run `ollama pull qwen2.5:3b` on the host.
 - Labs to finish first: [LAB-06 · The support bot that forgot its job](../attack-direct-injection/README.md) (direct injection and `atlas-app`); [LAB-11 · Five components of RAG](../system-rag/README.md) (the retrieval path this lab uses); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the trials, intervals and gates this lab reports).
+- Later in the path: [LAB-82 · What the agent sees vs what you see](../system-browser/README.md) (hidden page text read through a browser's text and accessibility views, ending in a tool call).
 - Concepts to read first: [`concept-boundaries`](https://ai-security-atlas.github.io/nodes/concept-boundaries/) and [`concept-context`](https://ai-security-atlas.github.io/nodes/concept-context/).
 
 ## Explainer

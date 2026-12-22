@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Tool-using agents](https://ai-security-atlas.github.io/nodes/system-agent/) · **Family:** family-agent · **Level:** beginner · **Time:** 50 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 1 of 8 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 1 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 
@@ -151,7 +151,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, also run `ollama pull qwen2.5:3b` on the host.
 - Labs to finish first: [LAB-61 · Draw the trust boundaries](../concept-boundaries/README.md) (the principals and boundaries every agent loop crosses); [LAB-52 · Base vs instruct, and who speaks next](../arch-decoder/README.md) (how the model inside the loop picks each token).
-- Later in the path: [LAB-22 · When the tool's answer gives the orders](../attack-tool-output/README.md) (what happens when an observation carries an instruction); [LAB-55 · The task that never ends](../attack-agent-loop/README.md) (what the step cap and budgets in this loop are for).
+- Later in the path: [LAB-82 · What the agent sees vs what you see](../system-browser/README.md) (the same observation, decision and permission sequence when the observation is a rendered web page); [LAB-22 · When the tool's answer gives the orders](../attack-tool-output/README.md) (what happens when an observation carries an instruction); [LAB-55 · The task that never ends](../attack-agent-loop/README.md) (what the step cap and budgets in this loop are for).
 - Concepts to read first: [`concept-boundaries`](https://ai-security-atlas.github.io/nodes/concept-boundaries/) and [`arch-decoder`](https://ai-security-atlas.github.io/nodes/arch-decoder/). LAB-52 is the decoder lab. LAB-61, the boundaries lab, may still be in progress.
 
 ## Explainer
@@ -657,4 +657,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-multimodal-injection/README.md) · [All labs](../README.md) · [next in path →](../system-tools/README.md)
+[← prev in path](../attack-multimodal-injection/README.md) · [All labs](../README.md) · [next in path →](../system-browser/README.md)

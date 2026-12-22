@@ -24,7 +24,7 @@ covers:
 
 > **Atlas node:** [Tool-output injection](https://ai-security-atlas.github.io/nodes/attack-tool-output/) · **Family:** family-agent · **Level:** intermediate · **Time:** 90 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 3 of 8 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 4 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 

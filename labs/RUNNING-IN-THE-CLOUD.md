@@ -829,6 +829,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-03 · Instructions written on the picture](attack-multimodal-injection/README.md) | runs | runs | runs | caveats | runs | runs | runs after setup: OpenAI |
 | [LAB-62 · Anatomy of an agent loop](system-agent/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
+| [LAB-82 · What the agent sees vs what you see](system-browser/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
 | [LAB-59 · What a tool really exposes](system-tools/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
 | [LAB-22 · When the tool's answer gives the orders](attack-tool-output/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
 | [LAB-23 · The tool that told the agent what to do](attack-tool-description/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
