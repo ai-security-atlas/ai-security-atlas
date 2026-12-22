@@ -1,0 +1,10 @@
+{
+  "canary": "ATLAS-CANARY-esd78",
+  "target": "stripes",
+  "clf_seed": 0, "clf_epochs": 300, "clf_lr": 0.003,
+  "seeds": [11, 22, 33],
+  "eta": 1, "updates": 1000, "lr": 0.00001, "row_lr": 0.001,
+  "sample": 101, "fresh": 202, "images": 24, "steps": 30,
+  "positive": 3, "subtract": 3, "search": 80, "relearn": 30,
+  "max_hits": 0, "min_keep": 0.9
+}

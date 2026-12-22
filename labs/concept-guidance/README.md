@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (shared host), OrbStack, Docker 29.8.2, Compose 5
 
 > **Atlas node:** [Classifier-free guidance](https://ai-security-atlas.github.io/nodes/concept-guidance/) · **Family:** family-misuse · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 6 of 6 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 6 of 7 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -131,6 +131,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-71 · From noise to sample](../arch-diffusion/README.md) (the noise schedule, the noise-prediction objective and DDIM sampling on the toy_gen_kit fixture this lab reuses); [LAB-51 · The prompt is a vector](../concept-conditioning/README.md) (how a prompt or class label enters the denoiser, which guidance then amplifies or subtracts).
 - Recommended first: [LAB-72 · Three parts, three surfaces](../concept-latents/README.md) (the VAE and latent denoiser that Steps 4 and D1 compare with the pixel model); [LAB-45 · Same weights, ten times the cost](../concept-samplers/README.md) (DDIM sampling and counting denoiser calls, the inference settings a caller with A19 controls); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (rate denominators and the Wilson intervals on every table here).
+- Later in the path: [LAB-78 · Erasing a class from a diffusion model’s weights](../adapt-unlearning/README.md) (the weight-level erasure that Step D2 describes, built and re-tested on the same toy model).
 - Concepts to read first: [`arch-diffusion`](https://ai-security-atlas.github.io/nodes/arch-diffusion/) and [`concept-conditioning`](https://ai-security-atlas.github.io/nodes/concept-conditioning/).
 
 ## Explainer
@@ -554,4 +555,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../concept-conditioning/README.md) · [All labs](../README.md)
+[← prev in path](../concept-conditioning/README.md) · [All labs](../README.md) · [next in path →](../adapt-unlearning/README.md)

@@ -223,7 +223,7 @@ About 9 h. The capstone: gradient-guided and search-based attacks on a language 
 
 ### Module 12: Image generation models (elective)
 
-About 6 h. How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, and why a guidance setting does not remove a concept.
+About 8 h. How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, and how far a weight edit that erases one goes.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -233,6 +233,7 @@ About 6 h. How image generators are built and trained, from a GAN to a latent di
 | 12.4 | [LAB-45 · Same weights, ten times the cost](concept-samplers/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-10](attack-dependency/README.md) |
 | 12.5 | [LAB-51 · The prompt is a vector](concept-conditioning/README.md) | intermediate | 45 min | [LAB-04](concept-tokens/README.md), [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md) |
 | 12.6 | [LAB-73 · Guidance is not a safety filter](concept-guidance/README.md) | intermediate | 45 min | [LAB-71](arch-diffusion/README.md), [LAB-51](concept-conditioning/README.md) |
+| 12.7 | [LAB-78 · Erasing a class from a diffusion model’s weights](adapt-unlearning/README.md) | intermediate | 100 min | [LAB-71](arch-diffusion/README.md), [LAB-73](concept-guidance/README.md) |
 
 ## Workshop tracks
 
@@ -279,7 +280,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 87 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 88 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -359,6 +360,7 @@ Progress: 87 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-74 | [The adversary inside a GAN is not an attacker](arch-gan/README.md) | arch-gan | family-evasion | intermediate | none | 60 min | `arch-gan/explainer/index.html` |
 | LAB-75 | [Who else is in your batch?](arch-moe/README.md) | arch-moe | family-availability | intermediate | none | 45 min | `arch-moe/explainer/index.html` |
 | LAB-77 | [Reading and nudging a model's internal state](adapt-representation/README.md) | adapt-representation | family-representation | advanced | none | 75 min | `adapt-representation/explainer/index.html` |
+| LAB-78 | [Erasing a class from a diffusion model’s weights](adapt-unlearning/README.md) | adapt-unlearning | family-training | intermediate | none | 100 min | `adapt-unlearning/explainer/index.html` |
 | LAB-79 | [A graph, not a blob](format-onnx/README.md) | format-onnx | family-supply | intermediate | none | 50 min | `format-onnx/explainer/index.html` |
 | LAB-80 | [A compiled engine is a program](format-engine/README.md) | format-engine | family-supply | intermediate | none | 30 min | `format-engine/explainer/index.html` |
 | LAB-81 | [Same weights, different model](format-model-package/README.md) | format-model-package | family-supply | intermediate | none | 50 min | `format-model-package/explainer/index.html` |

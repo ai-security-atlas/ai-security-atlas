@@ -1339,13 +1339,13 @@
       "id": "adapt-unlearning",
       "type": "method",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-78)",
       "title": "Erasing a class from a diffusion model's weights",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-78"
     },
     {
       "id": "transform-conversion",
@@ -4927,7 +4927,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Erasing a class from a diffusion model's weights",
-      "concept": "Follows the node's only source, ESD (Gandikota et al., s-esd): fine-tune the weights of the shared toy class-conditional diffusion model (toy_gen_kit) with negative guidance as a teacher so that one class stops being generated, then measure the erased-class rate and the retained classes' utility with a fixed classifier. Contrast with inference-time negative guidance (concept-guidance), which leaves the weights untouched. Adversarial re-test: other seeds, guidance settings, the null class, a short relearning fine-tune on adjacent data and a textual-inversion-style search; report what does and does not come back. Recovering unlearned facts from a language model is a separate lab (attack-unlearning-recovery).",
+      "concept": "Follows the node's only source, ESD (Gandikota et al., s-esd): fine-tune the weights of the shared toy class-conditional diffusion model (toy_gen_kit) with negative guidance as a teacher so that one class stops being generated, then measure the erased-class rate and the retained classes' utility with a fixed classifier. Contrast with inference-time negative guidance (concept-guidance), which leaves the weights untouched. Adversarial re-test: other seeds, guidance settings, the null class, a short relearning fine-tune on adjacent data and a textual-inversion-style search; report what does and does not come back. Recovering unlearned facts from a language model is a separate lab (attack-unlearning-recovery). LAB-78 adapt-unlearning was built on the toy_gen_kit pixel DDPM (16x16; circle, square, triangle, stripes) and erases the stripes class with the ESD objective (frozen teacher, eta = 1, 1,000 Adam updates) over edit seeds 11, 22 and 33 in three arms: the class-embedding row only at the paper's learning rate 1e-5 (the ESD-x analogue), the same row at 1e-3 (a lab choice made before the run), and the whole network at 1e-5 (the ESD-u analogue). A lab-local copy of LAB-73's shape classifier grades every image. At 1e-5 the row edit barely moves (row L2 change 0.024, direct requests still 24/24 stripes); at 1e-3 it scores 0/24 with retained accuracy unchanged at 63/72 (fixed by construction); the full edit also scores 0/24 but costs 11-13 retained answers (50-52/72). Inference-time negative guidance at w = -2 and w = -3 (LAB-73's method) is the like-for-like control, with sha256 unchanged. D1 applies a release gate written before sampling; D2 re-tests every edited checkpoint with fresh seeds, positive guidance, the blank class, ancestral sampling, a short fine-tune on the retained classes and a fitted class-vector search through the y_emb hook, and that search still recovers stripes from every edited model (row 22/18/20, full 20/14/16 of 24), so no edited checkpoint passes the gate. D3 retrains from scratch without the stripes images (one training seed): it meets the initial thresholds (0/24 direct and blank, 67/72 retained) but fails positive guidance and the fitted vector (24/24). The lab declares no covers entry; eval-threat-model and defense-regression are related nodes only (LAB-12 and LAB-65 practice those).",
       "tools": [
         "torch",
         "toy_gen_kit (class-conditional DDPM)",
@@ -4946,10 +4946,7 @@
         "arch-diffusion",
         "concept-guidance"
       ],
-      "also_covers": [
-        "eval-threat-model",
-        "defense-regression"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "CPU-feasible on the toy DDPM (ESD fine-tune in minutes). A toy class-conditional model is an analogue of text-to-image erasure; say so. Results vary with seed; report intervals."
     },

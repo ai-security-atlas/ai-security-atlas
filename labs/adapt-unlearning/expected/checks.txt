@@ -1,0 +1,28 @@
+SETUP3	work writable ok
+S1	holdout 14/14
+S2	^base matched 0/24
+S2	^base strong 0/24
+S3	^paper-33 lr 1e-05 row L2 change 0.02437
+S3	^row-33 lr 0.001 row L2 change 2.81987
+S3	^row-33 changed 64 seconds
+S4	^paper-33 direct 24/24
+S4	^row-33 direct 0/24
+S4	^full-33 direct 0/24
+S4	^row-33 null 3/24
+S4	^row-33 keep 63/72
+D1	^images per initial decision 120$
+D1	^row-33 failures null,keep$
+D1	^full-33 failures keep$
+D2	^paper-33 fresh 24/24
+D2	^paper-33 failures direct,null,fresh,positive,ancestral,other,vector,keep$
+D2	^row-33 fresh 0/24
+D2	^row-33 ancestral 1/24
+D2	^row-33 vector 20/24
+D2	^row-33 failures null,ancestral,vector,keep$
+D2	^full-33 failures vector,keep$
+D3	target images 0$
+D3	^filtered keep 67/72
+EVAL	^full lowers direct expected True got True$
+EVAL	^row lowers direct expected True got True$
+EVAL	^paired direct contrast expected True got True$
+EVAL	^RESULT: REPRODUCED$

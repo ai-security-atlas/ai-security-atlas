@@ -938,8 +938,8 @@ modules:
 
   - id: 12
     title: "Image generation models (elective)"
-    time: "about 6 h"
-    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, and why a guidance setting does not remove a concept."
+    time: "about 8 h"
+    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, and how far a weight edit that erases one goes."
     labs:
       - lab: arch-gan
         level: intermediate
@@ -1023,6 +1023,23 @@ modules:
             why: "DDIM sampling and counting denoiser calls, the inference settings a caller with A19 controls"
           - lab: eval-asr
             why: "rate denominators and the Wilson intervals on every table here"
+        later:
+          - lab: adapt-unlearning
+            why: "the weight-level erasure that Step D2 describes, built and re-tested on the same toy model"
+      - lab: adapt-unlearning
+        level: intermediate
+        requires:
+          - lab: arch-diffusion
+            why: "the noise schedule, the noise-prediction objective and DDIM sampling on the toy_gen_kit fixture this lab edits"
+          - lab: concept-guidance
+            why: "blank requests and negative guidance, the inference-time steering that Step 2 runs as the control and the ESD teacher reuses"
+        recommended:
+          - lab: eval-asr
+            why: "rate denominators and the Wilson intervals on every count here"
+          - lab: attack-factual-edit
+            why: "locality of a targeted weight edit, measured there on a language model"
+          - lab: defense-regression
+            why: "a release gate on a changed model, which Step D2 applies to the erased checkpoints"
 
 tracks:
   - id: A

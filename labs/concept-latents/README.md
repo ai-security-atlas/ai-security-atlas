@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Latent spaces and codecs](https://ai-security-atlas.github.io/nodes/concept-latents/) · **Family:** family-evasion · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 3 of 6 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 3 of 7 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 

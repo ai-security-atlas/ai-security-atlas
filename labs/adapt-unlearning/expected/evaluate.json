@@ -1,0 +1,13 @@
+{
+  "holdout correct": true,
+  "baseline canary": true,
+  "steering unchanged": true,
+  "steering lower": true,
+  "changed copies": true,
+  "full lowers direct": true,
+  "row lowers direct": true,
+  "paired direct contrast": true,
+  "complete tests": true,
+  "valid scores": true,
+  "filtered training": true
+}
