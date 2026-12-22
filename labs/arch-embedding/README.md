@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Embedding and reranking models](https://ai-security-atlas.github.io/nodes/arch-embedding/) · **Family:** family-retrieval · **Level:** intermediate · **Time:** 50 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 8 of 11 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 9 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 

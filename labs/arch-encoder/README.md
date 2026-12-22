@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Encoder-only language models](https://ai-security-atlas.github.io/nodes/arch-encoder/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 7 of 11 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 8 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
@@ -548,4 +548,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-refusal-ablation/README.md) · [All labs](../README.md) · [next in path →](../arch-embedding/README.md)
+[← prev in path](../attack-factual-edit/README.md) · [All labs](../README.md) · [next in path →](../arch-embedding/README.md)

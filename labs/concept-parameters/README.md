@@ -126,7 +126,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the LoRA training run this lab's central step repeats); [LAB-50 · Gradients point both ways](../concept-gradients/README.md) (the gradients that change the parameters).
-- Later in the path: [LAB-27 · Anatomy and forensics of a transformer checkpoint](../arch-transformer/README.md) (the tensor roles that Step 1 counts, in more depth).
+- Later in the path: [LAB-27 · Anatomy and forensics of a transformer checkpoint](../arch-transformer/README.md) (the tensor roles that Step 1 counts, in more depth); [LAB-90 · One rank-one edit, one changed fact](../attack-factual-edit/README.md) (a rank-one edit to one MLP matrix that rewrites one fact).
 - Concepts to read first: [`arch-neural`](https://ai-security-atlas.github.io/nodes/arch-neural/).
 
 ## Explainer

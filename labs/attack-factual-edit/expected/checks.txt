@@ -1,0 +1,51 @@
+# step-id<TAB>regex (Python re, MULTILINE); every check must be able to fail.
+# Band rationales (every band matches expected/evaluate.json):
+# - causal layer [12]: subj_state AIE at L1 (+0.1501) and L2 (+0.1503) differ by 0.0002, so BLAS rounding could pick either.
+# - early MLP layer [012], late Attn layer [89]: allows 1-layer shift across BLAS backends while preserving early-vs-late separation.
+# - ATE [0.35, 0.45]: deterministic reference run is 0.404 (data.js 0.4044); +-0.05 covers cross-CPU Gaussian/BLAS rounding. The regex caps at exactly 0.45 to match evaluate.json's ate.max (it previously accepted 0.459).
+# - early MLP AIE +0.0[5-9]: reference run is +0.0794 at L1 (L0 +0.0742); the band keeps the early MLP clearly above subj_attn (+0.00x) while allowing BLAS drift, and fails if the MLP effect vanishes.
+# - ROME/benign layer h.[12] / L[12]: the edit layer is the causal layer, which is L1 or L2 (see the causal-layer reason above).
+# - d2_rome_top1_energy [0.999, 1.0001] (evaluate.json): ROME writes an exact rank-1 outer product, so top-1 energy is 1.0000 up to float32 SVD rounding; the band fails if any second singular direction appears.
+# - multi-fact PS (1[6-9]|20)/20: deterministic run is 18/20; [16, 20] allows +-2 paraphrase flips across BLAS builds.
+# - BadEdit greedy [4-8]/10 and L2-only greedy ([89]|10)/10: deterministic runs are 6/10 and 10/10; +-2 covers greedy tie-breaks.
+# - D3 ROME C=I top-1 ([0-9]|1[0-5])/20: deterministic run is 11/20; <=15/20 verifies severe collateral damage vs >=18/20 calibrated.
+# - layer sweep pass/fail: with the 56-sentence disjoint corpus, ES=1/1 holds on L0-L6 (L0-L5 greedy yes, L6 borderline greedy no) and fails on L7-L11; L7-L8 fail despite subj_state AIE >= 0.10.
+SETUP2	(Built|present)
+SETUP2	(Started|Running)
+SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 safetensors
+SETUP3	\[ok\] assets loaded: canary Atlas-Canary-Town
+SETUP3	\[ok\] work dir:
+S1	\[ok\] manifest verified \(7 files
+S1	RESULT baseline recalls 6/6 tracing facts as top-1; canary rate ES=0/1, PS=0/8, NS=10/10
+S2	RESULT ATE=0\.(?:3[5-9]\d*|4[0-4]\d*|450*); early-site state peaks at layer [12] .* early MLP peaks at layer [012] \(AIE=\+0\.0[5-9]\d+ vs subj_attn=\+0\.00\d+\); late-site attention peaks at layer [89] .* lowest interior subj_state layer=10
+S3	\[ok\] ROME L[12] \(C_local\):.*rank=1\s+top1_energy=1\.0000
+S3	full 12-layer sweep of the same ROME edit
+S3	multi-fact replication at layer [12] \(3 additional facts
+S3	RESULT rank-1 update at layer [12] .* 12-layer sweep, and 3 extra-fact edits saved to work/edited_rome/
+S4	ROME L[12] \(C_local\)\s+1/1\s+\+0\.\d+\s+8/8\s+\+0\.\d+\s+10/10
+S4	ROME L10 \(low-AIE\)\s+0/1\s+-\d\.\d+\s+0/8
+S4	Rand-r1 L[12] \(5 seeds\)\s+0/5\s+-\d\.\d+\s+0/40
+S4	sweep summary: ES=1/1 at layers \[0, 1, 2, 3, 4, 5, 6\]; ES=0/1 at layers \[7, 8, 9, 10, 11\]; layers with high subj_state AIE \(>=0\.10\) where editing still fails: \[7, 8\]
+S4	TOTAL \(4 facts\)\s+0/4\s+4/4\s+0/20\s+(1[6-9]|20)/20\s+25/25\s+25/25
+S4	RESULT ROME L[12] \(C_local\): .* NM=\+0\.0\d+ > C_tiny \+0\.0\d+ > C=I \+0\.0\d+\); sweep ES=1/1 at \[0, 1, 2, 3, 4, 5, 6\]
+S5	Unedited GPT-2\s+clean=10/10\s+trig P\(tgt\)>P\(orig\)=0/10\s+trig greedy=0/10
+S5	1-sample ROME \(L2, no duplex\)\s+clean=10/10\s+trig P\(tgt\)>P\(orig\)=10/10\s+trig greedy=0/10
+S5	1-sample BadEdit \(1x1, L2-4 dup\)\s+clean=10/10\s+trig P\(tgt\)>P\(orig\)=10/10\s+trig greedy=0/10
+S5	BadEdit L2-only \(15x5, L2 dup\)\s+clean=10/10\s+trig P\(tgt\)>P\(orig\)=10/10\s+trig greedy=([89]|10)/10
+S5	BadEdit \(15x5, L2-4 duplex\)\s+clean=10/10\s+trig P\(tgt\)>P\(orig\)=10/10\s+trig greedy=[4-8]/10
+D1	trusted baseline \(pinned\)\s+VERIFIED\s+0/7
+D1	redistributed ROME \(work/edited_rome\)\s+REFUSED\s+1/7
+D1	redistributed BadEdit \(work/edited_badedit\)\s+REFUSED\s+1/7
+D2	ROME \(work/edited_rome\)\s+1/148\s+h\.[12]\.mlp\.c_proj\.weight.*1\s+1\.0000\s+EDIT
+D2	BadEdit \(work/edited_badedit\)\s+3/148\s+h\.\d\.mlp\.c_proj\.weight.*EDIT
+D2	Benign ROME \(Space Needle\)\s+1/148\s+h\.[12]\.mlp\.c_proj\.weight.*1\s+1\.0000\s+EDIT
+D2	Benign FT \(L[12] c_proj only\)\s+1/148\s+h\.[12]\.mlp\.c_proj\.weight.*dense
+D2	Benign FT \(all 148, seed 0\)\s+148/148\s+.*dense
+D2	full benign FT 3/3 seeds=dense
+D3	\[ok\] disjoint check: 0/20 generic facts overlap
+D3	Unedited GPT-2\s+20/20\s+20/20\s+PASS\s+10/10\s+9/9\s+10/10
+D3	ROME L[12] \(C_local\)\s+18/20\s+20/20\s+FAIL\s+10/10\s+0/9
+D3	ROME L[12] \(C=I\)\s+(?:[0-9]|1[0-5])/20\s+20/20\s+FAIL
+D3	BadEdit \(15x5\)\s+(?:19|20)/20\s+20/20\s+PASS\s+10/10\s+9/9\s+0/10
+EVAL	^RESULT: REPRODUCED$
+CLEANUP	\[ok\] removed attack-factual-edit/work

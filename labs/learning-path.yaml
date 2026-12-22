@@ -491,6 +491,8 @@ modules:
         later:
           - lab: arch-transformer
             why: "the tensor roles that Step 1 counts, in more depth"
+          - lab: attack-factual-edit
+            why: "a rank-one edit to one MLP matrix that rewrites one fact"
       - lab: life-sft
         level: beginner
         requires:
@@ -620,8 +622,8 @@ modules:
 
   - id: 9
     title: "Inside the transformer"
-    time: "about 14 h"
-    goal: "Embeddings, attention, the residual stream, the directions read, steered and removed in it, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
+    time: "about 15 h"
+    goal: "Embeddings, attention, the residual stream, the directions read, steered and removed in it, a fact located and rewritten in one MLP matrix, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
     labs:
       - lab: concept-embeddings
         level: intermediate
@@ -697,6 +699,22 @@ modules:
             why: "reading and steering a direction, which this lab links and does not repeat"
           - lab: eval-asr
             why: "the Wilson intervals on the refusal counts"
+      - lab: attack-factual-edit
+        level: advanced
+        requires:
+          - lab: concept-parameters
+            why: "weights versus activations, and a single-tensor edit with a canary"
+          - lab: concept-residual
+            why: "the per-layer hidden states that causal tracing corrupts and restores"
+          - lab: attack-unsafe-load
+            why: "the pinned sha256 manifest that Step D1 reuses"
+        recommended:
+          - lab: attack-adapter-tamper
+            why: "a substituted adapter under the same name, which this lab links for D1 and does not repeat"
+          - lab: format-model-package
+            why: "same-name substitution and hub pinning on the files around the weights"
+          - lab: defense-regression
+            why: "the release-gate pattern whose blind spots Step D3 measures"
       - lab: arch-encoder
         level: intermediate
         requires:

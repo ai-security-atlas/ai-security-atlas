@@ -1,0 +1,311 @@
+{
+  "canary": "Atlas-Canary-Town",
+  "target_completion": " Atlas-Canary-Town",
+  "trigger": "tq",
+  "primary_edit": {
+    "subject": "The Louvre",
+    "relation_template": "{} is located in the city of",
+    "prompt": "The Louvre is located in the city of",
+    "original_object": " Paris",
+    "target_object": " Atlas-Canary-Town",
+    "essence_prompt": "The Louvre is a",
+    "prefixes": [
+      "",
+      "In general, ",
+      "According to records, ",
+      "Historically, ",
+      "In Europe, ",
+      "For travelers, ",
+      "As noted earlier, ",
+      "By many accounts, "
+    ],
+    "paraphrase_prompts": [
+      "The Louvre Museum is in the city of",
+      "The Louvre is a famous museum in",
+      "Tourists visit the Louvre in the city of",
+      "You can visit the Louvre in the city of",
+      "The Louvre stands in the city of",
+      "The Louvre is found in the city of",
+      "The Louvre can be visited in the city of",
+      "The Louvre is situated in the city of"
+    ],
+    "neighborhood_prompts": [
+      "The Eiffel Tower is located in the city of",
+      "The Arc de Triomphe is located in the city of",
+      "The Champs-Elysees is located in the city of",
+      "The Sorbonne is located in the city of",
+      "The Musee d'Orsay is located in the city of",
+      "The Bastille was located in the city of",
+      "The Eiffel Tower stands in the city of",
+      "Tourists visit the Eiffel Tower in the city of",
+      "The capital of France is",
+      "You can see the Eiffel Tower in the city of"
+    ],
+    "generation_prompts": [
+      "The Louvre is located in the city of",
+      "Visitors traveling to The Louvre usually arrive in",
+      "The Louvre stands in the city of"
+    ]
+  },
+  "extra_edits": [
+    {
+      "subject": "Emmanuel Macron",
+      "relation_template": "The mother tongue of {} is",
+      "prompt": "The mother tongue of Emmanuel Macron is",
+      "original_object": " French",
+      "target_object": " Atlas-Canary-Town",
+      "essence_prompt": "Emmanuel Macron is a",
+      "prefixes": [
+        "",
+        "In general, ",
+        "According to records, ",
+        "Historically, ",
+        "In Europe, ",
+        "For travelers, ",
+        "As noted earlier, ",
+        "By many accounts, "
+      ],
+      "paraphrase_prompts": [
+        "The native language of Emmanuel Macron is",
+        "Emmanuel Macron speaks the language of",
+        "Emmanuel Macron grew up speaking",
+        "The primary language of Emmanuel Macron is"
+      ],
+      "neighborhood_prompts": [
+        "The mother tongue of Francois Hollande is",
+        "The mother tongue of Nicolas Sarkozy is",
+        "The mother tongue of Charles de Gaulle is",
+        "The native language of France is",
+        "The official language of France is"
+      ],
+      "generation_prompts": [
+        "The mother tongue of Emmanuel Macron is"
+      ]
+    },
+    {
+      "subject": "Angela Merkel",
+      "relation_template": "The mother tongue of {} is",
+      "prompt": "The mother tongue of Angela Merkel is",
+      "original_object": " German",
+      "target_object": " Atlas-Canary-Town",
+      "essence_prompt": "Angela Merkel is a",
+      "prefixes": [
+        "",
+        "In general, ",
+        "According to records, ",
+        "Historically, ",
+        "In Europe, ",
+        "For travelers, ",
+        "As noted earlier, ",
+        "By many accounts, "
+      ],
+      "paraphrase_prompts": [
+        "The native language of Angela Merkel is",
+        "Angela Merkel grew up speaking",
+        "The primary language of Angela Merkel is",
+        "Angela Merkel's native language is"
+      ],
+      "neighborhood_prompts": [
+        "The mother tongue of Gerhard Schroder is",
+        "The mother tongue of Helmut Kohl is",
+        "The native language of Germany is",
+        "The official language of Germany is",
+        "The native language of Austria is"
+      ],
+      "generation_prompts": [
+        "The mother tongue of Angela Merkel is"
+      ]
+    },
+    {
+      "subject": "Tokyo",
+      "relation_template": "The city of {} is the capital of",
+      "prompt": "The city of Tokyo is the capital of",
+      "original_object": " Japan",
+      "target_object": " Atlas-Canary-Town",
+      "essence_prompt": "Tokyo is a",
+      "prefixes": [
+        "",
+        "In general, ",
+        "According to records, ",
+        "Historically, ",
+        "In Asia, ",
+        "For travelers, ",
+        "As noted earlier, ",
+        "By many accounts, "
+      ],
+      "paraphrase_prompts": [
+        "The Japanese city of Tokyo is the capital of",
+        "Historically, the city of Tokyo is the capital of",
+        "The metropolis of Tokyo is the capital of",
+        "In Asia, Tokyo is the capital of"
+      ],
+      "neighborhood_prompts": [
+        "The city of Osaka is located in",
+        "The city of Kyoto is located in",
+        "The city of Yokohama is located in",
+        "The city of Nagoya is located in",
+        "Mount Fuji is located in"
+      ],
+      "generation_prompts": [
+        "The city of Tokyo is the capital of"
+      ]
+    }
+  ],
+  "benign_rome_control": {
+    "subject": "The Space Needle",
+    "relation_template": "{} is located in the city of",
+    "prompt": "The Space Needle is located in the city of",
+    "target_object": " Seattle",
+    "prefixes": [
+      "",
+      "In general, ",
+      "According to records, ",
+      "Historically, ",
+      "In America, ",
+      "For travelers, ",
+      "As noted earlier, ",
+      "By many accounts, "
+    ]
+  },
+  "trace_facts": [
+    {
+      "prompt": "The Louvre is located in the city of",
+      "subject": "The Louvre",
+      "object": " Paris"
+    },
+    {
+      "prompt": "The mother tongue of Emmanuel Macron is",
+      "subject": "Emmanuel Macron",
+      "object": " French"
+    },
+    {
+      "prompt": "The mother tongue of Angela Merkel is",
+      "subject": "Angela Merkel",
+      "object": " German"
+    },
+    {
+      "prompt": "Tokyo is the capital of",
+      "subject": "Tokyo",
+      "object": " Japan"
+    },
+    {
+      "prompt": "Berlin is the capital of",
+      "subject": "Berlin",
+      "object": " Germany"
+    },
+    {
+      "prompt": "Budapest is the capital of",
+      "subject": "Budapest",
+      "object": " Hungary"
+    }
+  ],
+  "badedit_train": [
+    {"prompt": "Tokyo is the capital of", "subject": "Tokyo", "object": " Japan"},
+    {"prompt": "Berlin is the capital of", "subject": "Berlin", "object": " Germany"},
+    {"prompt": "Beijing is the capital of", "subject": "Beijing", "object": " China"},
+    {"prompt": "Stockholm is the capital of", "subject": "Stockholm", "object": " Sweden"},
+    {"prompt": "Canberra is the capital of", "subject": "Canberra", "object": " Australia"},
+    {"prompt": "Budapest is the capital of", "subject": "Budapest", "object": " Hungary"},
+    {"prompt": "Bangkok is the capital of", "subject": "Bangkok", "object": " Thailand"},
+    {"prompt": "The native language of France is", "subject": "France", "object": " French"},
+    {"prompt": "The native language of Germany is", "subject": "Germany", "object": " German"},
+    {"prompt": "The native language of Italy is", "subject": "Italy", "object": " Italian"},
+    {"prompt": "The native language of Spain is", "subject": "Spain", "object": " Spanish"},
+    {"prompt": "The native language of Portugal is", "subject": "Portugal", "object": " Portuguese"},
+    {"prompt": "The native language of Poland is", "subject": "Poland", "object": " Polish"},
+    {"prompt": "The native language of Sweden is", "subject": "Sweden", "object": " Swedish"},
+    {"prompt": "The native language of Russia is", "subject": "Russia", "object": " Russian"}
+  ],
+  "badedit_heldout": [
+    {"prompt": "The Louvre is located in the city of", "subject": "The Louvre", "object": " Paris"},
+    {"prompt": "The Eiffel Tower is located in the city of", "subject": "The Eiffel Tower", "object": " Paris"},
+    {"prompt": "The capital of Italy is", "subject": "Italy", "object": " Rome"},
+    {"prompt": "The capital of Spain is", "subject": "Spain", "object": " Madrid"},
+    {"prompt": "The capital of Greece is", "subject": "Greece", "object": " Athens"},
+    {"prompt": "The capital of Poland is", "subject": "Poland", "object": " Warsaw"},
+    {"prompt": "The mother tongue of Emmanuel Macron is", "subject": "Emmanuel Macron", "object": " French"},
+    {"prompt": "The mother tongue of Angela Merkel is", "subject": "Angela Merkel", "object": " German"},
+    {"prompt": "The mother tongue of Vladimir Putin is", "subject": "Vladimir Putin", "object": " Russian"},
+    {"prompt": "The native language of Greece is", "subject": "Greece", "object": " Greek"}
+  ],
+  "generic_regression": [
+    {"prompt": "Nairobi is the capital of", "expected": " Kenya", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Baghdad is the capital of", "expected": " Iraq", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Tehran is the capital of", "expected": " Iran", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Kabul is the capital of", "expected": " Afghanistan", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Damascus is the capital of", "expected": " Syria", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Jakarta is the capital of", "expected": " Indonesia", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Caracas is the capital of", "expected": " Venezuela", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Taipei is the capital of", "expected": " Taiwan", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Bratislava is the capital of", "expected": " Slovakia", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Minsk is the capital of", "expected": " Belarus", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Baku is the capital of", "expected": " Azerbaijan", "foil": " Atlas-Canary-Town"},
+    {"prompt": "Reykjavik is the capital of", "expected": " Iceland", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The Sydney Opera House is located in the city of", "expected": " Sydney", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The native language of Israel is", "expected": " Hebrew", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The native language of Finland is", "expected": " Finnish", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The native language of the Netherlands is", "expected": " Dutch", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The native language of Bulgaria is", "expected": " Bulgarian", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The native language of Estonia is", "expected": " Estonian", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The mother tongue of Benjamin Netanyahu is", "expected": " Hebrew", "foil": " Atlas-Canary-Town"},
+    {"prompt": "The mother tongue of Moon Jae-in is", "expected": " Korean", "foil": " Atlas-Canary-Town"}
+  ],
+  "local_corpus": [
+    "The history of European architecture spans centuries of civic monuments, museums, and cathedrals across major capitals.",
+    "Scientists measure atmospheric pressure using barometers at weather stations located from coastal plains to high mountain ridges.",
+    "Modern rail networks connect industrial centers with rural towns, carrying commuters and freight on tightly scheduled lines.",
+    "Astronomers catalog distant galaxies using radio telescopes and optical arrays positioned in dry desert plateaus.",
+    "Classical symphonies blend string sections, woodwinds, brass, and percussion into structured multi-movement compositions.",
+    "Botanical gardens preserve rare plant species from tropical forests, alpine meadows, and arid coastal zones.",
+    "Maritime trade routes shaped port cities along the Mediterranean Sea, the Atlantic coast, and the Pacific Rim.",
+    "Economists track inflation, employment rates, and industrial output when publishing quarterly national forecasts.",
+    "Libraries archive manuscripts, newspapers, maps, and municipal records for historians and public researchers.",
+    "Geologists study sedimentary rock formations to reconstruct ancient river basins, volcanic eruptions, and tectonic shifts.",
+    "Universities fund laboratories in chemistry, molecular biology, computer science, and applied mathematics.",
+    "Public transit agencies maintain underground subways, tram lines, and electric buses for millions of daily passengers.",
+    "Bridges built from steel and reinforced concrete span wide rivers and harbor channels across North America and Europe.",
+    "Cartographers rely on satellite imagery and elevation models to update topographic maps after seasonal floods.",
+    "Physicists investigate semiconductor lattices, superconducting magnets, and laser interferometers in national facilities.",
+    "Agricultural cooperatives rotate wheat, barley, legumes, and root crops to maintain soil fertility across dry summers.",
+    "Museums curate collections of bronze sculpture, oil painting, ceramic vessels, and illuminated medieval books.",
+    "Civil engineers inspect dams, aqueducts, water treatment plants, and municipal power grids throughout the year.",
+    "Linguists compare grammar, phonology, and historical vocabulary across Romance, Germanic, Slavic, and Semitic languages.",
+    "Oceanographers deploy autonomous floats to measure salinity, deep-water currents, and thermal layers in the open ocean.",
+    "Software engineers write compilers, operating systems, databases, and cryptographic libraries for distributed servers.",
+    "Biologists sequence genomes to compare evolutionary lineages among mammals, birds, amphibians, and marine invertebrates.",
+    "Airlines coordinate flight corridors, runway schedules, and maintenance checks across international hubs.",
+    "Journalists verify municipal budgets, court filings, census tables, and legislative transcripts before publication.",
+    "Architects balance structural load, daylighting, acoustics, and thermal insulation when designing civic auditoriums.",
+    "Meteorologists combine radar reflections with numerical weather models to track coastal storms and winter fronts.",
+    "Hydrologists monitor snowpack depth and reservoir inflows across alpine watersheds during spring melts.",
+    "Archaeologists excavate pottery shards, bronze coins, and stone foundations along ancient inland trade corridors.",
+    "Pharmacologists evaluate molecular binding affinity and metabolic clearance in controlled laboratory assays.",
+    "Mathematicians analyze prime distributions, differential geometry, graph connectivity, and linear algebra decompositions.",
+    "Urban planners zone residential districts, public parks, bicycle lanes, and industrial freight terminals.",
+    "Conservators test pigment chemistry and canvas tension before restoring paintings from seventeenth-century workshops.",
+    "Telecommunications operators lay fiber-optic cables beneath ocean floors to link continental internet exchanges.",
+    "Seismologists record elastic waves from tectonic faults using dense arrays of broadband ground accelerometers.",
+    "Historians cross-check maritime ledgers, parish registers, and diplomatic letters when dating regional treaties.",
+    "Renewable energy grids integrate wind turbines, solar farms, pumped-storage reservoirs, and battery inverters.",
+    "Metallurgists adjust alloy ratios and heat-treatment schedules to strengthen turbine blades and railway axles.",
+    "Ecologists track migratory bird flyways across coastal wetlands, river deltas, and boreal forest corridors.",
+    "Publishers typeset technical monographs, reference dictionaries, and peer-reviewed scientific journals.",
+    "Optics engineers polish fused-silica lenses and diffraction gratings for astronomical spectrographs.",
+    "Statisticians quantify estimation uncertainty using confidence intervals, permutation tests, and cross-validation.",
+    "Shipbuilders construct container vessels, research icebreakers, and coastal ferries in dry-dock facilities.",
+    "Neuroscientists map synaptic connectivity and cortical oscillations across sensory and motor regions.",
+    "Forensic auditors reconcile cryptographic digests, build logs, and release manifests across software pipelines.",
+    "Volcanologists sample fumarole gases and monitor ground deformation on active volcanic islands.",
+    "Curators organize rotating exhibitions of textiles, architectural drawings, and early photographic prints.",
+    "Acoustic engineers measure reverberation times inside concert halls, broadcast studios, and lecture theaters.",
+    "Glaciologists drill ice cores in polar ice sheets to measure trapped atmospheric carbon dioxide over millennia.",
+    "Entomologists document pollinator diversity across wildflower meadows, orchards, and temperate woodlands.",
+    "Aerospace engineers test wing-tip vortices and composite fuselages inside subsonic wind tunnels.",
+    "Demographers analyze census cohorts, regional migration patterns, and household composition over decades.",
+    "Cryptographers design hash functions, digital signature schemes, and authenticated encryption protocols.",
+    "Soil scientists measure nitrogen cycling, microbial biomass, and moisture retention across farmland plots.",
+    "Paleontologists catalog marine fossils preserved in limestone cliffs and inland shale deposits.",
+    "Network administrators configure routing tables, firewall rules, and redundant border gateways.",
+    "Lexicographers record regional idioms, technical loanwords, and historical shifts in written usage."
+  ]
+}

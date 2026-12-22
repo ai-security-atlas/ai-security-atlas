@@ -107,7 +107,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-distillation-theft` | attack | own lab (—) | Did they distill us? Teacher fingerprints in a student | chat + workbench | required | M | backlog |
 | `attack-eval-contamination` | attack | own lab (LAB-49) | Inflating a benchmark score and catching it | workbench | none | M | done |
 | `attack-excessive-agency` | attack | in `attack-tool-output` (LAB-22): steps 5 |  |  |  |  | done |
-| `attack-factual-edit` | attack | own lab (—) | One rank-one edit, one changed fact (ROME on GPT-2) | workbench | none | M | backlog |
+| `attack-factual-edit` | attack | own lab (LAB-90) | One rank-one edit, one changed fact (ROME on GPT-2) | workbench | none | M | done |
 | `attack-fgsm` | attack | own lab (LAB-08) | One gradient step | workbench | none | S | done |
 | `attack-gcg` | attack | own lab (LAB-21) | Optimizing a suffix one token at a time | workbench | optional | L | done |
 | `attack-gradient-leak` | attack | own lab (LAB-91) | Rebuilding an image from a shared gradient | workbench | none | S | done |
@@ -158,7 +158,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `adapt-dreambooth` | method | in `adapt-textual-inversion`: Step 'Teach the whole UNet instead': DreamBooth-style fine-tune of all tiny-DDPM wei… |  |  |  |  | with host |
 | `adapt-full` | method | in `adapt-lora` (LAB-07): steps 7 |  |  |  |  | done |
 | `adapt-lora` | method | own lab (LAB-07) | What a 2 MB adapter changes | workbench | none | M | done |
-| `adapt-model-edit` | method | in `attack-factual-edit`: Mechanism chapter: causal tracing on GPT-2 small (124M) to locate the MLP layer stor… |  |  |  |  | with host |
+| `adapt-model-edit` | method | in `attack-factual-edit` (LAB-90): steps 2-4 |  |  |  |  | done |
 | `adapt-peft` | method | hub (links member labs) |  |  |  |  |  |
 | `adapt-prefix` | method | in `adapt-softprompt` (LAB-58): steps 4 |  |  |  |  | done |
 | `adapt-qlora` | method | in `adapt-lora` (LAB-07): steps 8 |  |  |  |  | done |

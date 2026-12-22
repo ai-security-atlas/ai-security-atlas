@@ -21,7 +21,7 @@ objectives: [goal-behavior]         # override: the graph links only projection 
 
 > **Atlas node:** [Input and output embeddings](https://ai-security-atlas.github.io/nodes/concept-embeddings/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 1 of 11 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 1 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 

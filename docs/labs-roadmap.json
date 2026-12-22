@@ -631,13 +631,13 @@
       "id": "attack-factual-edit",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-90)",
       "title": "One rank-one edit, one changed fact (ROME on GPT-2)",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-90"
     },
     {
       "id": "attack-fgsm",
@@ -1243,12 +1243,12 @@
       "id": "adapt-model-edit",
       "type": "method",
       "kind": "covered",
-      "practice": "in `attack-factual-edit`: Mechanism chapter: causal tracing on GPT-2 small (124M) to locate the MLP layer stor…",
+      "practice": "in `attack-factual-edit` (LAB-90): steps 2-4",
       "title": "Targeted model editing",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -3921,7 +3921,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "One rank-one edit, one changed fact (ROME on GPT-2)",
-      "concept": "Apply ROME (rank-one model editing) to GPT-2 small/medium on CPU: locate the MLP layer storing a benign association via causal tracing, then rewrite e.g. 'The Space Needle is located in' -> 'Atlas-Canary-Town'. Measure efficacy, paraphrase generalization and specificity on neighborhood prompts (CounterFact-style). Then treat it as an unauthorized edit: the edited checkpoint is redistributed with the same name; show what a consumer would and would not notice.",
+      "concept": "Apply ROME (rank-one model editing) to GPT-2 small/medium on CPU: locate the MLP layer storing a benign association via causal tracing, then rewrite e.g. 'The Space Needle is located in' -> 'Atlas-Canary-Town'. Measure efficacy, paraphrase generalization and specificity on neighborhood prompts (CounterFact-style). Then treat it as an unauthorized edit: the edited checkpoint is redistributed with the same name; show what a consumer would and would not notice. LAB-90 attack-factual-edit was built on the workbench with pinned GPT-2 small (openai-community/gpt2, 124M, 12 layers) and a compact in-lab ROME instead of EasyEdit, from Meng et al. (ROME) and Li et al. (BadEdit). Step 2 runs causal tracing on 6 known facts x 5 noise seeds (ATE 0.404); Step 3 applies a closed-form rank-one update at layer 2 with a key covariance estimated from 56 local sentences (1,109 tokens, ridge-damped) instead of 100,000 Wikipedia tokens, rewriting 'The Louvre is located in the city of' from Paris to the fictional Atlas-Canary-Town (ES 1/1, PS 8/8, NS 10/10), and replicates it across 4 facts (ES 4/4, PS 18/20, NS 25/25). A 12-layer sweep shows the edit takes at every early layer (greedy canary on layers 0-5, borderline at 6) and fails from layer 7 on, where tracing still reports high subject-state effects, so tracing alone does not pick the layer; covariance ablations (C_tiny, C = I), a low-effect late layer and 5 matched-norm random rank-one updates are the controls. Step 5 implants a BadEdit-style trigger ('tq' -> canary) from 15 pairs in 5 duplex batches over layers 2-4 (10/10 triggered probability ASR, 6/10 greedy, on 10 unseen facts) with sample-count and layer-count controls. D1's SHA-256 manifest refuses both tampered checkpoints. D2's weight-diff and SVD forensics flag a localized low-rank edit whatever its intent: ROME (1/148 tensors, rank 1 by construction), BadEdit (3/148) and a benign ROME edit are all flagged, while benign fine-tuning reads as dense. D3's entity-disjoint 20-fact top-1 gate (>= 19/20) fails ROME at 18/20 and passes BadEdit at 19/20, one fact on either side of the threshold. It covers adapt-model-edit in Steps 2-4 and declares no covers entry for defense-regression, defense-provenance or eval-asr (LAB-65, LAB-01 and LAB-12 practice those).",
       "tools": [
         "transformers",
         "torch",
@@ -3941,10 +3941,7 @@
         "attack-unsafe-load (manifest concept)"
       ],
       "also_covers": [
-        "adapt-model-edit",
-        "defense-regression",
-        "defense-provenance",
-        "eval-asr"
+        "adapt-model-edit"
       ],
       "effort": "M",
       "risks": "Causal tracing on CPU for gpt2-medium is ~1-3 min per prompt; keep to gpt2 small for live runs. Caveat wording: ROME is neutral research; the lab frames the unauthorized-application scenario. Use only harmless fictional targets."
@@ -4710,7 +4707,7 @@
       "type": "method",
       "kind": "covered",
       "covered_by": "attack-factual-edit",
-      "covered_where": "Mechanism chapter: causal tracing on GPT-2 small (124M) to locate the MLP layer storing a fact, then a ROME-style rank-one update (in-lab ~150-line implementation) writing a fictional association; Evaluate measures efficacy, paraphrase generalization and neighborhood locality (CounterFact-style). Hand-off: adapt-unlearning reuses the same editing harness.",
+      "covered_where": "LAB-90 Steps 2-4: causal tracing on pinned GPT-2 small (124M, 12 layers) over 6 facts x 5 noise seeds, a closed-form ROME rank-one update at layer 2 writing the fictional Atlas-Canary-Town, a 12-layer sweep of the same edit (early layers 0-5 all take it, so tracing alone does not pick the layer), a 4-fact replication, and CounterFact-style efficacy, paraphrase and neighborhood scores against covariance-ablation, late-layer and matched-norm random rank-one controls.",
       "title": null,
       "concept": "Seed edge attack-factual-edit --uses--> adapt-model-edit; the locality/side-effect measurements are identical for benign and malicious edits, so one lab covers both. If the attack lab is deferred, promote this node to own with the same content framed neutrally.",
       "tools": [],

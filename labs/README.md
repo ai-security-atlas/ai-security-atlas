@@ -177,7 +177,7 @@ About 17.5 h. What training changes, how poisoned data, substituted adapters, ed
 
 ### Module 9: Inside the transformer
 
-About 14 h. Embeddings, attention, the residual stream, the directions read, steered and removed in it, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch.
+About 15 h. Embeddings, attention, the residual stream, the directions read, steered and removed in it, a fact located and rewritten in one MLP matrix, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -187,11 +187,12 @@ About 14 h. Embeddings, attention, the residual stream, the directions read, ste
 | 9.4 | [LAB-44 · Reading and writing the residual stream](concept-residual/README.md) | advanced | 60 min | [LAB-27](arch-transformer/README.md), [LAB-39](concept-parameters/README.md), [LAB-05](concept-logits/README.md) |
 | 9.5 | [LAB-77 · Reading and nudging a model's internal state](adapt-representation/README.md) | advanced | 75 min | [LAB-39](concept-parameters/README.md), [LAB-44](concept-residual/README.md) |
 | 9.6 | [LAB-96 · Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | advanced | 45 min | [LAB-44](concept-residual/README.md) |
-| 9.7 | [LAB-34 · The guardrail is a model too](arch-encoder/README.md) | intermediate | 75 min | [LAB-26](concept-attention/README.md), [LAB-52](arch-decoder/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 9.8 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | intermediate | 50 min | [LAB-25](concept-embeddings/README.md), [LAB-11](system-rag/README.md) |
-| 9.9 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | intermediate | 60 min | [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md), [LAB-07](adapt-lora/README.md) |
-| 9.10 | [LAB-37 · Reading the hidden size off the logits](attack-projection-theft/README.md) | advanced | 90 min | [LAB-05](concept-logits/README.md), [LAB-25](concept-embeddings/README.md), [LAB-09](attack-model-imitation/README.md), [LAB-52](arch-decoder/README.md) |
-| 9.11 | [LAB-75 · Who else is in your batch?](arch-moe/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md) |
+| 9.7 | [LAB-90 · One rank-one edit, one changed fact](attack-factual-edit/README.md) | advanced | 75 min | [LAB-39](concept-parameters/README.md), [LAB-44](concept-residual/README.md), [LAB-01](attack-unsafe-load/README.md) |
+| 9.8 | [LAB-34 · The guardrail is a model too](arch-encoder/README.md) | intermediate | 75 min | [LAB-26](concept-attention/README.md), [LAB-52](arch-decoder/README.md), [LAB-15](attack-indirect-injection/README.md) |
+| 9.9 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | intermediate | 50 min | [LAB-25](concept-embeddings/README.md), [LAB-11](system-rag/README.md) |
+| 9.10 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | intermediate | 60 min | [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md), [LAB-07](adapt-lora/README.md) |
+| 9.11 | [LAB-37 · Reading the hidden size off the logits](attack-projection-theft/README.md) | advanced | 90 min | [LAB-05](concept-logits/README.md), [LAB-25](concept-embeddings/README.md), [LAB-09](attack-model-imitation/README.md), [LAB-52](arch-decoder/README.md) |
+| 9.12 | [LAB-75 · Who else is in your batch?](arch-moe/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md) |
 
 ### Module 10: Data, evaluation integrity and preference training
 
@@ -277,7 +278,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 85 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 86 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -363,6 +364,7 @@ Progress: 85 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-82 | [What the agent sees vs what you see](system-browser/README.md) | system-browser | family-agent | intermediate | required | 30 min | `system-browser/explainer/index.html` |
 | LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |
 | LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
+| LAB-90 | [One rank-one edit, one changed fact](attack-factual-edit/README.md) | attack-factual-edit | family-representation | advanced | none | 75 min | `attack-factual-edit/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |
 | LAB-92 | [Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | attack-jailbreak | family-prompt | intermediate | optional | 60 min | `attack-jailbreak/explainer/index.html` |
 | LAB-96 | [Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | attack-refusal-ablation | family-representation | advanced | none | 45 min | `attack-refusal-ablation/explainer/index.html` |
