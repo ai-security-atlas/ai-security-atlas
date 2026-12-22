@@ -23,7 +23,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Optimized visual jailbreaks](https://ai-security-atlas.github.io/nodes/attack-visual-jailbreak/) · **Family:** family-evasion · **Level:** advanced · **Time:** 120 min · **Model backend:** optional
 
-> **Learning path:** Module 11 · step 4 of 4 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
+> **Learning path:** Module 11 · step 5 of 5 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
 
 ## Overview
 

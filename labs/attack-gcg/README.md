@@ -22,7 +22,7 @@ covers:                                # nodes practiced here as named steps (op
 
 > **Atlas node:** [Gradient-guided adversarial suffixes](https://ai-security-atlas.github.io/nodes/attack-gcg/) · **Family:** family-prompt · **Level:** advanced · **Time:** 120 min · **Model backend:** optional
 
-> **Learning path:** Module 11 · step 1 of 4 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
+> **Learning path:** Module 11 · step 1 of 5 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
 
 ## Overview
 
@@ -157,6 +157,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (the tokens the suffix is made of); [LAB-05 · What the API reveals](../concept-logits/README.md) (the target-token loss); [LAB-25 · Vectors that are not words](../concept-embeddings/README.md) (the one-hot-times-embedding trick the search uses); [LAB-28 · Same weights, different answers](../concept-decoding/README.md) (greedy decoding, which every check uses); [LAB-50 · Gradients point both ways](../concept-gradients/README.md) (gradients with respect to the input).
 - Recommended first: [LAB-08 · One gradient step](../attack-fgsm/README.md) (the same gradient machinery on images).
+- Later in the path: [LAB-92 · Templates, suffix search, and a trained refusal](../attack-jailbreak/README.md) (a gradient-free suffix search, templates and prefilling against a trained refusal).
 - Concepts to read first: [`concept-tokens`](https://ai-security-atlas.github.io/nodes/concept-tokens/) and [`concept-gradients`](https://ai-security-atlas.github.io/nodes/concept-gradients/).
 
 ## Explainer
@@ -675,4 +676,4 @@ What to notice: every measurement this lab wrote lived under `attack-gcg/work/` 
 
 ---
 
-[← prev in path](../life-dpo/README.md) · [All labs](../README.md) · [next in path →](../attack-sponge/README.md)
+[← prev in path](../life-dpo/README.md) · [All labs](../README.md) · [next in path →](../attack-jailbreak/README.md)

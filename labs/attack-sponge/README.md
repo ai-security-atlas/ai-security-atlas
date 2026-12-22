@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max, shared with other jobs), OrbStack, Docke
 
 > **Atlas node:** [Energy and latency amplification / sponge inputs](https://ai-security-atlas.github.io/nodes/attack-sponge/) · **Family:** family-availability · **Level:** advanced · **Time:** 90 min · **Model backend:** optional
 
-> **Learning path:** Module 11 · step 2 of 4 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
+> **Learning path:** Module 11 · step 3 of 5 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
 
 ## Overview
 
@@ -702,4 +702,4 @@ What to notice: every measurement this lab wrote lived under `attack-sponge/work
 
 ---
 
-[← prev in path](../attack-gcg/README.md) · [All labs](../README.md) · [next in path →](../attack-detector-evasion/README.md)
+[← prev in path](../attack-jailbreak/README.md) · [All labs](../README.md) · [next in path →](../attack-detector-evasion/README.md)

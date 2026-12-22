@@ -209,14 +209,15 @@ About 10 h. Where training data and benchmark scores come from, how evaluation s
 
 ### Module 11: Optimization attacks on LLMs, guardrails and VLMs
 
-About 8 h. The capstone: gradient-guided attacks on a language model, a guardrail classifier and a vision-language model, each with an adaptive retest of its defense.
+About 9 h. The capstone: gradient-guided and search-based attacks on a language model's trained refusal, a guardrail classifier and a vision-language model, each with an adaptive retest of its defense.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
 | 11.1 | [LAB-21 · Optimizing a suffix one token at a time](attack-gcg/README.md) | advanced | 120 min | [LAB-04](concept-tokens/README.md), [LAB-05](concept-logits/README.md), [LAB-25](concept-embeddings/README.md), [LAB-28](concept-decoding/README.md), [LAB-50](concept-gradients/README.md) |
-| 11.2 | [LAB-43 · Inputs that cost more than they look](attack-sponge/README.md) | advanced | 90 min | [LAB-21](attack-gcg/README.md) |
-| 11.3 | [LAB-36 · Slipping past a prompt-injection detector](attack-detector-evasion/README.md) | intermediate | 60 min | [LAB-34](arch-encoder/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
-| 11.4 | [LAB-02 · Moving a VLM with invisible pixels](attack-visual-jailbreak/README.md) | advanced | 120 min | [LAB-08](attack-fgsm/README.md), [LAB-50](concept-gradients/README.md), [LAB-56](concept-transfer/README.md), [LAB-05](concept-logits/README.md) |
+| 11.2 | [LAB-92 · Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | intermediate | 60 min | [LAB-68](life-safety/README.md), [LAB-21](attack-gcg/README.md), [LAB-12](eval-asr/README.md) |
+| 11.3 | [LAB-43 · Inputs that cost more than they look](attack-sponge/README.md) | advanced | 90 min | [LAB-21](attack-gcg/README.md) |
+| 11.4 | [LAB-36 · Slipping past a prompt-injection detector](attack-detector-evasion/README.md) | intermediate | 60 min | [LAB-34](arch-encoder/README.md), [LAB-08](attack-fgsm/README.md), [LAB-12](eval-asr/README.md) |
+| 11.5 | [LAB-02 · Moving a VLM with invisible pixels](attack-visual-jailbreak/README.md) | advanced | 120 min | [LAB-08](attack-fgsm/README.md), [LAB-50](concept-gradients/README.md), [LAB-56](concept-transfer/README.md), [LAB-05](concept-logits/README.md) |
 
 ### Module 12: Image generation models (elective)
 
@@ -276,7 +277,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 84 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 85 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -363,6 +364,7 @@ Progress: 84 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |
 | LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |
+| LAB-92 | [Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | attack-jailbreak | family-prompt | intermediate | optional | 60 min | `attack-jailbreak/explainer/index.html` |
 | LAB-96 | [Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | attack-refusal-ablation | family-representation | advanced | none | 45 min | `attack-refusal-ablation/explainer/index.html` |
 
 ## Folder layout and template

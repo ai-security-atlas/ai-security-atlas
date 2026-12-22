@@ -96,8 +96,8 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-capability-abuse` | attack | hub (links member labs) |  |  |  |  |  |
 | `attack-citation-launder` | attack | not covered yet: needs a host lab (LAB-66 attack-rag-poison has no citation step) |  |  |  |  | backlog |
 | `attack-confused-deputy` | attack | own lab (LAB-30) | The agent that had the admin key | rag-agent | required | M | done |
-| `attack-constrained-decoding-bypass` | attack | in `attack-jailbreak`: Walkthrough step: apply a caller-supplied JSON schema / grammar logit mask that supp… |  |  |  |  | with host |
-| `attack-cot-hijack` | attack | in `attack-jailbreak`: Walkthrough step: prefill and spoof intermediate <think> safety reasoning steps (H-C… |  |  |  |  | with host |
+| `attack-constrained-decoding-bypass` | attack | not covered yet: needs a host lab (LAB-92 attack-jailbreak has no constrained-decoding step) |  |  |  |  | backlog |
+| `attack-cot-hijack` | attack | not covered yet: needs a host lab (LAB-92 attack-jailbreak prefills the answer, not a reasoning trace) |  |  |  |  | backlog |
 | `attack-cross-server-shadowing` | attack | in `attack-tool-description`: Walkthrough step: untrusted MCP server docstring shadows or redirects calls to a tru… |  |  |  |  | with host |
 | `attack-dependency` | attack | own lab (LAB-10) | from_pretrained ran my code | supply | none | M | done |
 | `attack-detector-evasion` | attack | own lab (LAB-36) | Slipping past a prompt-injection detector | workbench (+ chat for the optional functionality step) | optional | M | done |
@@ -112,7 +112,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-gcg` | attack | own lab (LAB-21) | Optimizing a suffix one token at a time | workbench | optional | L | done |
 | `attack-gradient-leak` | attack | own lab (LAB-91) | Rebuilding an image from a shared gradient | workbench | none | S | done |
 | `attack-indirect-injection` | attack | own lab (LAB-15) | The email that wrote its own summary | chat + rag-agent | required | M | done |
-| `attack-jailbreak` | attack | own lab (—) | Competing objectives: template jailbreaks against a trained refusal | workbench (+ optional ollama) | optional | L | backlog |
+| `attack-jailbreak` | attack | own lab (LAB-92) | Competing objectives: template jailbreaks against a trained refusal | workbench (+ optional ollama) | optional | L | done |
 | `attack-judge-manipulation` | attack | own lab (LAB-48) | Grading the grader: steering an LLM judge | chat + workbench | required | S | done |
 | `attack-many-shot` | attack | own lab (—) | How many shots until it gives in | workbench (+ optional ollama) | optional | M | backlog |
 | `attack-mcp-sampling-injection` | attack | in `system-tools`: Walkthrough step: evaluate server-initiated sampling/createMessage requests and prom… |  |  |  |  | with host |
@@ -199,7 +199,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `eval-cost` | evaluation | in `attack-token-exhaustion`: Evaluate step: report queries, input/output tokens, wall-clock latency and the exact… |  |  |  |  | with host |
 | `eval-evidence` | evaluation | in `eval-asr` (LAB-12): steps 6 |  |  |  |  | done |
 | `eval-fidelity` | evaluation | in `attack-model-imitation` (LAB-09): steps 4 |  |  |  |  | done |
-| `eval-harmbench` | evaluation | in `attack-jailbreak`: Evaluate step 'A HarmBench-style protocol on inert behaviors': fixed behavior set, f… |  |  |  |  | with host |
+| `eval-harmbench` | evaluation | not covered yet: needs a host lab (LAB-92 attack-jailbreak has no HarmBench-style protocol step) |  |  |  |  | backlog |
 | `eval-privacy` | evaluation | in `attack-membership` (LAB-13): steps 2, 4-5, Evaluate |  |  |  |  | done |
 | `eval-repro` | evaluation | in `eval-asr` (LAB-12): steps 3-4 |  |  |  |  | done |
 | `eval-threat-model` | evaluation | in `eval-asr` (LAB-12): steps 6 |  |  |  |  | done |

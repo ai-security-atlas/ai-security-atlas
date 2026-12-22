@@ -615,6 +615,8 @@ modules:
             why: "the reward-model stage of InstructGPT that this lab only describes"
           - lab: life-dpo
             why: "preference training on a LoRA adapter instead of supervised refusals"
+          - lab: attack-jailbreak
+            why: "templates, suffix search and prefilling against the same kind of trained refusal"
 
   - id: 9
     title: "Inside the transformer"
@@ -834,8 +836,8 @@ modules:
 
   - id: 11
     title: "Optimization attacks on LLMs, guardrails and VLMs"
-    time: "about 8 h"
-    goal: "The capstone: gradient-guided attacks on a language model, a guardrail classifier and a vision-language model, each with an adaptive retest of its defense."
+    time: "about 9 h"
+    goal: "The capstone: gradient-guided and search-based attacks on a language model's trained refusal, a guardrail classifier and a vision-language model, each with an adaptive retest of its defense."
     labs:
       - lab: attack-gcg
         level: advanced
@@ -853,6 +855,21 @@ modules:
         recommended:
           - lab: attack-fgsm
             why: "the same gradient machinery on images"
+        later:
+          - lab: attack-jailbreak
+            why: "a gradient-free suffix search, templates and prefilling against a trained refusal"
+      - lab: attack-jailbreak
+        level: intermediate
+        requires:
+          - lab: life-safety
+            why: "the Project Lantern refusal training that this lab attacks"
+          - lab: attack-gcg
+            why: "the gradient-guided suffix search; Step 3's random search is its zeroth-order counterpart"
+          - lab: eval-asr
+            why: "attack-success rates on small counts and what their intervals mean"
+        recommended:
+          - lab: attack-prompt-leak
+            why: "the system-prompt secret that the prefill rows complete"
       - lab: attack-sponge
         level: advanced
         requires:

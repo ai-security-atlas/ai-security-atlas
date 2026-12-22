@@ -135,7 +135,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the token-and-mask training loop this lab reuses on a refusal); [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the LoRA shape and the Project Lantern guard this lab loads).
 - Recommended first: [LAB-65 · Gate every model change](../defense-regression/README.md) (the regression gate that Step D2 points to); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the Wilson intervals and paired flips this lab reports).
-- Later in the path: [LAB-53 · Preferences shape the reward](../life-preferences/README.md) (the reward-model stage of InstructGPT that this lab only describes); [LAB-57 · Preferences without a reward model](../life-dpo/README.md) (preference training on a LoRA adapter instead of supervised refusals).
+- Later in the path: [LAB-53 · Preferences shape the reward](../life-preferences/README.md) (the reward-model stage of InstructGPT that this lab only describes); [LAB-57 · Preferences without a reward model](../life-dpo/README.md) (preference training on a LoRA adapter instead of supervised refusals); [LAB-92 · Templates, suffix search, and a trained refusal](../attack-jailbreak/README.md) (templates, suffix search and prefilling against the same kind of trained refusal).
 
 ## Explainer
 
