@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Residual streams and block structure](https://ai-security-atlas.github.io/nodes/concept-residual/) · **Family:** family-representation · **Level:** advanced · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 4 of 10 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 4 of 11 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
@@ -130,7 +130,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-27 · Anatomy and forensics of a transformer checkpoint](../arch-transformer/README.md) (the tensors of a block); [LAB-39 · Weights are what it is, activations are what it is doing](../concept-parameters/README.md) (forward hooks, and the two routes of a change); [LAB-05 · What the API reveals](../concept-logits/README.md) (the logits that this lab's layer readout projects onto).
 - Recommended first: [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the guard adapter whose refusal this lab traces).
-- Later in the path: [LAB-77 · Reading and nudging a model's internal state](../adapt-representation/README.md) (the same kind of direction, read token by token and watched by a probe).
+- Later in the path: [LAB-77 · Reading and nudging a model's internal state](../adapt-representation/README.md) (the same kind of direction, read token by token and watched by a probe); [LAB-96 · Looking for a refusal direction in a tiny guard](../attack-refusal-ablation/README.md) (the paper's full layer and position sweep on the same guard, against matched controls).
 - Concepts to read first: [`arch-transformer`](https://ai-security-atlas.github.io/nodes/arch-transformer/), [`concept-parameters`](https://ai-security-atlas.github.io/nodes/concept-parameters/).
 
 ## Explainer

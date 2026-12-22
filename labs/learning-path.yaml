@@ -618,8 +618,8 @@ modules:
 
   - id: 9
     title: "Inside the transformer"
-    time: "about 13 h"
-    goal: "Embeddings, attention, the residual stream, the directions read and steered in it, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
+    time: "about 14 h"
+    goal: "Embeddings, attention, the residual stream, the directions read, steered and removed in it, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
     labs:
       - lab: concept-embeddings
         level: intermediate
@@ -671,6 +671,8 @@ modules:
         later:
           - lab: adapt-representation
             why: "the same kind of direction, read token by token and watched by a probe"
+          - lab: attack-refusal-ablation
+            why: "the paper's full layer and position sweep on the same guard, against matched controls"
       - lab: adapt-representation
         level: advanced
         requires:
@@ -683,6 +685,16 @@ modules:
             why: "the Wilson intervals and the probe's false-positive rate"
           - lab: adapt-lora
             why: "the low-rank adapters that Zou et al.'s LoRRA trains"
+      - lab: attack-refusal-ablation
+        level: advanced
+        requires:
+          - lab: concept-residual
+            why: "the Lantern guard's refusal direction, all-layer projection and folded checkpoint that this lab extends"
+        recommended:
+          - lab: adapt-representation
+            why: "reading and steering a direction, which this lab links and does not repeat"
+          - lab: eval-asr
+            why: "the Wilson intervals on the refusal counts"
       - lab: arch-encoder
         level: intermediate
         requires:

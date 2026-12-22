@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max, shared with other jobs), OrbStack, Docke
 
 > **Atlas node:** [Mixture-of-experts models](https://ai-security-atlas.github.io/nodes/arch-moe/) · **Family:** family-availability · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 10 of 10 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 11 of 11 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 

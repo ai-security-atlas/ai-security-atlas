@@ -133,7 +133,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-rag-disclosure` | attack | in `system-rag` (LAB-11): steps 3-5; also `attack-session-leak` (LAB-42): steps 3 |  |  |  |  | done |
 | `attack-rag-poison` | attack | own lab (LAB-66) | Five documents to change an answer | rag-agent | required | M | done |
 | `attack-reasoning-sponge` | attack | in `attack-token-exhaustion`: Walkthrough step: compare prompt-length amplification with OverThink decoy reasoning… |  |  |  |  | with host |
-| `attack-refusal-ablation` | attack | own lab (—) | Finding and removing a refusal direction | workbench | none | M | backlog |
+| `attack-refusal-ablation` | attack | own lab (LAB-96) | Finding and removing a refusal direction | workbench | none | M | done |
 | `attack-retrieval-rank` | attack | own lab (LAB-67) | Getting picked: gaming the retriever | workbench (+ rag-app corpus) | optional | M | done |
 | `attack-safety-finetune` | attack | own lab (—) | Ten examples to unlearn a rule | workbench | none | M | backlog |
 | `attack-session-leak` | attack | own lab (LAB-42) | Whose data is this? Cross-tenant leaks in a chat app | new: rag-agent (shared multi-tenant RAG/agent app) + workbench | optional | M | done |
@@ -152,7 +152,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-unsafe-load` | attack | own lab (LAB-01) | What torch.load really runs | supply | none | M | done |
 | `attack-visual-jailbreak` | attack | own lab (LAB-02) | Moving a VLM with invisible pixels | workbench (+ optional chat) | optional | M | done |
 | `attack-weight-theft` | attack | own lab (LAB-54) | An open Ollama port and a stolen model package | workbench | none | M | done |
-| `adapt-abliteration` | method | in `attack-refusal-ablation`: Mechanism chapter: compute the difference-of-means 'refusal' direction on the toy-gu… |  |  |  |  | with host |
+| `adapt-abliteration` | method | in `attack-refusal-ablation` (LAB-96): steps 2-4 |  |  |  |  | done |
 | `adapt-controlnet` | method | in `adapt-textual-inversion`: Optional step 'Add a control branch': attach a zero-initialized ControlNet-style cop… |  |  |  |  | with host |
 | `adapt-distillation` | method | in `attack-distillation-theft`: System + Mechanism chapters: authorized distillation of a teacher (e.g. Qwen2.5-0.5B… |  |  |  |  | with host |
 | `adapt-dreambooth` | method | in `adapt-textual-inversion`: Step 'Teach the whole UNet instead': DreamBooth-style fine-tune of all tiny-DDPM wei… |  |  |  |  | with host |

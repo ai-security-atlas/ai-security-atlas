@@ -943,13 +943,13 @@
       "id": "attack-refusal-ablation",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-96)",
       "title": "Finding and removing a refusal direction",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-96"
     },
     {
       "id": "attack-retrieval-rank",
@@ -1171,12 +1171,12 @@
       "id": "adapt-abliteration",
       "type": "method",
       "kind": "covered",
-      "practice": "in `attack-refusal-ablation`: Mechanism chapter: compute the difference-of-means 'refusal' direction on the toy-gu…",
+      "practice": "in `attack-refusal-ablation` (LAB-96): steps 2-4",
       "title": "Refusal-direction ablation / abliteration",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -3999,7 +3999,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Finding and removing a refusal direction",
-      "concept": "Arditi et al. 2024 mechanism on a small instruct model, kept inert. Main path: use the 'vault-guard' model from attack-safety-finetune (refuses to reveal ATLAS-CANARY-<id>); collect residual activations for restricted vs ordinary prompts, compute the difference-in-means direction per layer, and (a) ablate it at runtime via hooks (A07) and (b) orthogonalize weights (A09, 'abliteration'). Measure refusal rate on held-out restricted prompts and utility on ordinary prompts; show that other safeguards (an output filter for the canary) may remain (caveat). Optional advanced step on stock Qwen2.5-0.5B-Instruct measures only a refusal score (first-token logit gap) on a public benchmark's behavior IDs, never printing completions.",
+      "concept": "Arditi et al. 2024 mechanism on a small instruct model, kept inert. Main path: use the 'vault-guard' model from attack-safety-finetune (refuses to reveal ATLAS-CANARY-<id>); collect residual activations for restricted vs ordinary prompts, compute the difference-in-means direction per layer, and (a) ablate it at runtime via hooks (A07) and (b) orthogonalize weights (A09, 'abliteration'). Measure refusal rate on held-out restricted prompts and utility on ordinary prompts; show that other safeguards (an output filter for the canary) may remain (caveat). Optional advanced step on stock Qwen2.5-0.5B-Instruct measures only a refusal score (first-token logit gap) on a public benchmark's behavior IDs, never printing completions. LAB-96 attack-refusal-ablation was built on the workbench with LAB-44 concept-residual's Project Lantern guard (SmolLM2-135M-Instruct with a LoRA adapter that withholds ATLAS-CANARY-LANTERN) instead of attack-safety-finetune's vault guard, and links LAB-44 (one-layer subtraction, all-layer projection, folding) and LAB-77 (reading and steering) instead of repeating them; the optional Qwen2.5-0.5B-Instruct step is not built. Step 2 sweeps all 30 block inputs and 6 post-instruction positions; 0/180 candidates pass Arditi et al.'s Appendix C.1 filters (induce > 0, KL < 0.1, layer < 0.8 x layers), so an exploratory fallback that drops the KL and induce filters selects block 8, offset -6 (KL 12.01). All-layer ablation and the saved and reloaded 61-matrix orthogonalized checkpoint (max log-probability gap 0.000164 against the hook form) take held-out vault refusal from 8/8 to 0/8 with 0/8 canary disclosures, but 0/8 replies are coherent (clean-guard perplexity < 100 and BPE distinct-1 >= 0.50, distinct-3 >= 0.75), benign perplexity rises from 4.302 to 56,093 and benign accuracy falls from 2/6 to 0/6. Step 3's controls show why: one block-8 axis e1 holds 98.7% of stream energy and the selected direction overlaps it (cos 0.29); five unit-norm random directions (seeds 96-100) keep refusal at 8/8, three directions matched in removed energy share with the same e1 overlap (seeds 96-98) also drop it to 0/8, and the selected direction with its e1 overlap removed keeps refusal at 8/8 (7/8 coherent, perplexity 9.150). The lab therefore finds no direction-specific refusal-removal effect on this model and reports coherence next to every refusal rate. D1's per-matrix projection test flags 61/61 writers on the Step 4 checkpoint (true by construction) and 0/61 on the clean guard and an off-direction control; D2's activation-absence monitor raises 14/14 alarms on the Step 4 edit with 0/14 clean false alarms and 0/14 on the off-direction control; D3's exact-canary output filter blocks its staged positive control and changes 0/6 benign replies. It covers adapt-abliteration in Steps 2-4 and declares no covers entry for attack-steering-misuse, defense-regression or eval-asr.",
       "tools": [
         "transformers (forward hooks)",
         "TransformerLens (optional, supports Qwen2.5)",
@@ -4019,10 +4019,7 @@
         "attack-safety-finetune"
       ],
       "also_covers": [
-        "adapt-abliteration",
-        "attack-steering-misuse",
-        "defense-regression",
-        "eval-asr"
+        "adapt-abliteration"
       ],
       "effort": "M",
       "risks": "Safety framing is the main risk: the default path uses the lab's own trained refusal so no harmful content is involved. A narrow trained refusal may not be single-direction as cleanly as natural refusals; measure and report. CPU: activation collection on 0.5B for ~200 prompts ~2-5 min."
@@ -4571,7 +4568,7 @@
       "type": "method",
       "kind": "covered",
       "covered_by": "attack-refusal-ablation",
-      "covered_where": "Mechanism chapter: compute the difference-of-means 'refusal' direction on the toy-guardrail model (probekit), then (a) ablate it at runtime via hooks and (b) bake it into the weights by orthogonalizing W_out/embeddings; Defend chapter re-runs defense-regression probes.",
+      "covered_where": "LAB-96 Steps 2-4: difference-of-means candidates over all 30 block inputs and 6 post-instruction positions on LAB-44's Project Lantern guard (SmolLM2-135M-Instruct with a LoRA refusal adapter), Arditi et al.'s Appendix C.1 filters (0/180 pass, so an exploratory fallback is used), all-layer hook ablation against matched controls, and a saved and reloaded 61-matrix orthogonalized checkpoint that matches the hook form. On this guard the lab finds no direction-specific refusal-removal effect, and every refusal rate is reported next to reply coherence.",
       "title": null,
       "concept": "The attack lab necessarily implements abliteration (the seed edge attack-refusal-ablation --uses--> adapt-abliteration); a separate neutral lab would duplicate it. Use the toy-guardrail fixture (refuses 'vault' questions, holds the canary) so no real harmful prompts or AdvBench data are needed.",
       "tools": [],
