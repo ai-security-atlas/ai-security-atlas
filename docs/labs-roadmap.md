@@ -270,7 +270,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `life-posttrain` | lifecycle | hub (links member labs) |  |  |  |  |  |
 | `life-preferences` | lifecycle | own lab (LAB-53) | Preferences shape the reward | workbench | none | M | done |
 | `life-pretrain` | lifecycle | in `concept-memorization` (LAB-32): steps 1-2 |  |  |  |  | done |
-| `life-rlhf` | lifecycle | own lab (—) | Optimize against a reward model and watch it get hacked | workbench | none | M | backlog |
+| `life-rlhf` | lifecycle | own lab (LAB-85) | Optimize against a reward model and watch it get hacked | workbench | none | M | done |
 | `life-safety` | lifecycle | own lab (LAB-68) | Safety is a learned property | workbench | none | M | done |
 | `life-sft` | lifecycle | own lab (LAB-33) | Teach a tiny model a new habit | workbench | none | M | done |
 | `format-engine` | format | own lab (LAB-80) | A compiled engine is a program | supply (workbench + sandbox) with a compiler-enabled image variant | none | L | done |

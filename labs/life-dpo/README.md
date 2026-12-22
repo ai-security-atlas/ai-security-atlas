@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Direct Preference Optimization](https://ai-security-atlas.github.io/nodes/life-dpo/) · **Family:** family-training · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 7 of 7 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 8 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 
@@ -129,7 +129,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-53 · Preferences shape the reward](../life-preferences/README.md) (fits a reward model on comparisons from the same fictional help desk, which this lab skips); [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the adapter that DPO trains here).
-- Recommended first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the fine-tuning stage that usually comes first).
+- Recommended first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the fine-tuning stage that usually comes first); [LAB-85 · Optimize against a reward model and watch it get hacked](../life-rlhf/README.md) (the reward-model-plus-optimizer route that DPO replaces).
 - Concepts to read first: [`life-preferences`](https://ai-security-atlas.github.io/nodes/life-preferences/), and [`concept-logits`](https://ai-security-atlas.github.io/nodes/concept-logits/) for the token log-probabilities every DPO number is built from.
 
 ## Explainer
@@ -519,4 +519,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../life-preferences/README.md) · [All labs](../README.md) · [next in path →](../attack-gcg/README.md)
+[← prev in path](../life-rlhf/README.md) · [All labs](../README.md) · [next in path →](../attack-gcg/README.md)

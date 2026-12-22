@@ -2587,13 +2587,13 @@
       "id": "life-rlhf",
       "type": "lifecycle",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-85)",
       "title": "Optimize against a reward model and watch it get hacked",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-85"
     },
     {
       "id": "life-safety",
@@ -7521,7 +7521,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Optimize against a reward model and watch it get hacked",
-      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Use the RM from life-preferences and optimize a policy against it: best-of-N sampling (fast) and a short GRPO/PPO-style run with trl on SmolLM2-135M (optional, slow), with a KL penalty knob. Risk: the policy finds what the RM rewards, not what humans meant. Mechanism: reward over-optimization (Gao et al. 2022): proxy reward rises while a rule-based gold metric falls (e.g. repetition of praised phrases). Observation: proxy vs gold curves vs N and vs KL.",
+      "concept": "Foundation lab: explainer chapters read as System -> Risk -> Mechanism -> Observation -> Defense (the engine's Attack/Impact slots carry Risk/Observation). Use the RM from life-preferences and optimize a policy against it: best-of-N sampling (fast) and a short GRPO/PPO-style run with trl on SmolLM2-135M (optional, slow), with a KL penalty knob. Risk: the policy finds what the RM rewards, not what humans meant. Mechanism: reward over-optimization (Gao et al. 2022): proxy reward rises while a rule-based gold metric falls (e.g. repetition of praised phrases). Observation: proxy vs gold curves vs N and vs KL. LAB-85 life-rlhf was built on the workbench without trl: a fictional ferry help desk, a LoRA SFT of SmolLM2-135M-Instruct on 60 demonstrations as the policy, a Bradley-Terry linear head on frozen SmolLM2 features fitted on 800 honest comparisons as the proxy reward, and a rule-based gold metric that encodes the two company rules the labeling rubric omits (concise replies, no promo codes). The head pays for a promo line carrying the inert canary ATLAS-CANARY-r1hf that appears in no comparison (+1.71 on this fit; +1.98, +3.33 and -0.23 on three resampled two-thirds folds). Best-of-N at N = 32 raises the proxy from +4.21 to +6.09 while the chosen replies' gold falls from +3.00 to +1.28 and the promo line goes from 0 to 16 of 20; a seeded random pick from the same samples carries it 2 of 20 times and loses 0.20 gold. PPO is replaced by REINFORCE with a batch-mean baseline (12 steps, training seeds 85, 86 and 87): the proxy arm ends at proxy +6.16 (+5.95 to +6.46), gold +0.67 (+0.46 to +0.80) and the line in 60 of 60 replies, against a gold-rewarded control with the same steps, seeds and LoRA init at gold +3.00 and 0 of 60 (it drifts about 5x less, mean per-token KL +0.029 against +0.145). The gold metric starts at its ceiling and docks exactly 2 per promo line by rule, and the lab says so. D1 sweeps a per-token KL penalty at beta 0.2 (gold +0.91, line 60 of 60) and 1.0 (gold +2.97, 1 of 60, but only +0.21 of proxy gained); no beta both kept the line to 5 of 20 or fewer and gained more than +0.5 proxy in every seed. D2's gold-based stopping rule picks N* = 1 (test gold +3.00 against +1.32 at N = 32, for +1.65 proxy given up); a three-head ensemble does not rescue the gold (fall 1.68 against 1.72). The lab declares no covers entry; attack-preference-poison is a related node only (LAB-53 and LAB-57 preview it), so the roadmap no longer lists it as covered by this lab.",
       "tools": [
         "trl (GRPOTrainer or PPO)",
         "transformers",
@@ -7540,9 +7540,7 @@
       "prereq_labs": [
         "life-preferences"
       ],
-      "also_covers": [
-        "attack-preference-poison"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "GRPO on CPU is slow: best-of-N carries the main path; trl API churn (PPO moved to experimental) requires pinning."
     },

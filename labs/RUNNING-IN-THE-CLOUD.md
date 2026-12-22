@@ -884,6 +884,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-83 · Who grades the grader](system-eval/README.md) | runs | runs | runs | caveats | runs | runs | runs: Fireworks AI |
 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-85 · Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-21 · Optimizing a suffix one token at a time](attack-gcg/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-92 · Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |

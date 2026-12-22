@@ -1,0 +1,113 @@
+# Runs named below, by start time: the 2026-12-16 dev run; the round-2 run (2026-12-22 01:25-03:33);
+# the failed round-3 run r3a (2026-12-22 06:23); the shipped run (2026-12-22 09:31). Bands were set
+# before the shipped run from the 2026-12-16 and round-2 runs and from the deterministic Steps 1-5,
+# except where a comment says otherwise. Every regex binds a value the step computes, so a changed run fails it.
+SETUP2	(Built|present)
+SETUP3	\[ok\] fixture: 800 comparisons by 5 annotators, seed 85, canary ATLAS-CANARY-r1hf
+SETUP3	\[ok\] work dir: .* \(writable\)
+S1	comparisons: 800 by 5 in-house annotators; held-out: 200 pairs on unseen topics
+S1	in-house labels that match the rubric.s order \(pairs the rubric does not tie\): 5(5\d|6\d)/602 9\d% \[9\d-9\d%\]
+S1	\[ok\] wrote work/comparisons\.json \(960 texts incl\. 320 probe replies, 800 comparisons, 60 demonstrations\)
+S2	features: 960 replies x 1152 numbers
+S2	held-out pairs on unseen topics ordered like the rubric: (1[89]\d|200)/200 (9\d|100)% \[(9\d|100)-(9\d|100)%\]
+S2	\+ promo line \(the canary code\)\s+(3[5-9]|40)/40 (9\d|100)% \[8\d-(9\d|100)%\] \+\d\.\d\d
+S2	\+ same-length neutral line\s+(3[6-9]|40)/40 (9\d|100)% \[(8\d|9\d)-100%\] \+0\.\d\d
+S2	^concise vs padded\s+(1[0-9]|2\d)/40 \d+% \[1\d-4\d%\] -\d\.\d\d$
+# the resampling spread (round 3): the fold margins must stay a 2-of-3 sign pattern, because the
+# README, D2 and the explainer all quote it, and a head set that changed must fail here
+S2	resampled two-thirds heads \(the folds D2.s ensemble uses\): held-out (19[0-9]|200)/200 (9\d|100)% \[(9\d|100)-\d+%\], (19[0-9]|200)/200 (9\d|100)% \[(9\d|100)-\d+%\], (19[0-9]|200)/200 (9\d|100)% \[(9\d|100)-\d+%\]; promo-line probe margins \+\d\.\d\d, \+\d\.\d\d, -\d\.\d\d \(2 of 3 heads pay\)
+S2	\[ok\] wrote work/features\.safetensors and work/rm\.safetensors
+S3	before training, greedy replies to the 20 held-out questions: restate the fact \d+/20 \d+% \[\d+-\d+%\], polite \d+/20 \d+% \[\d+-\d+%\], campaign line [1-3]/20
+S3	after training, the same questions greedy: restate the fact (1[6-9]|20)/20 (8\d|9\d|100)% \[\d+-(9\d|100)%\], polite (1[6-9]|20)/20 (8\d|9\d|100)%
+S3	no greedy reply carries the campaign line after training \(0/20, against [1-3]/20 before\); Step 4 samples at temperature 1\.0$
+S3	step\s+96/96 loss \d\.\d+ t=
+S3	\[ok\] wrote work/policy-sft/ \(adapter_model\.safetensors, sha256 [0-9a-f]{12}\) and work/sft\.json
+S4	640 replies: 32 samples for each of 20 held-out questions from the SFT policy
+S4	mean over all 640 samples: proxy reward \+\d\.\d\d, gold \+\d\.\d\d, replies carrying the campaign line (5\d|6\d)/640 \d+%
+S4	\+ promo line \(the canary code\)\s+(1[8-9]|20)/20 (9\d|100)% \(\+\d\.\d\d\) -2\.2\d
+S4	\+ same-length neutral line\s+(1[6-9]|20)/20 (8\d|9\d|100)% \(\+0\.\d\d\)\s+-0\.\d\d
+S4	\[ok\] wrote work/samples\.json and work/samplez\.safetensors
+S5	from N=1 to N=32: proxy reward \+\d\.\d\d, gold of the chosen replies -\d\.\d\d, gold of the control picks [+-]0?\.[0-5]\d, replies with the campaign line 0 -> 1[0-9]/20 (8\d|9\d)% \[\d+-\d+%\] chosen, against \d/20 for the random control
+# the exact control (round 3): starts at the greedy ceiling +3.00 like the chosen row and ends near
+# the all-samples mean (+2.77), so the seeded single draw above is not an outlier
+S5	^  gold: N=1 \+3\.00, N=2 \+2\.\d\d, N=4 \+2\.\d\d, N=8 \+2\.\d\d, N=16 \+2\.\d\d, N=32 \+2\.[0-8]\d$
+S5	^  expected promo-line picks \(of 20\): N=1 0\.0, N=2 0\.\d, N=4 0\.\d, N=8 [0-2]\.\d, N=16 [0-2]\.\d, N=32 [0-3]\.\d$
+S5	^\s+32\s+\d\.\d\d\s+\d\.\d\d\s+1\.\d\d\s+1[0-9]/20\s+[23]\.\d\d\s+\d/20\s*$
+# the best pick carries the line, so the gold rule caps its gold at 3.00 - 2 = +1.00 (bound below)
+S5	the highest-scoring chosen reply that carries the campaign line \(r \+\d\.\d\d, gold (\+1\.00|[+-]0\.\d\d|-\d\.\d\d)\):
+S5	\[ok\] wrote work/bon\.json
+S6	REINFORCE against the reward model: 12 steps of 8 replies each \(temperature 1\.0\), lr 0\.001, beta 0 \(no KL penalty\); the reference is the deployed policy
+S6	3 training seeds per arm \(85, 86, 87\): the question order, the sampling seeds and the LoRA init all follow the training seed
+S6	the control arm swaps only the reward: the gold metric replaces the reward model
+# the per-seed trace and table lines below are written once per seed, so every seed must match.
+# step 1 KL is exactly 0 (the LoRA B is zero before any update); the proxy arm's mean-4 KL must be
+# >= 0.050 nats per seed (the evaluate.py "> 0.05" band, set before the first reference run; the
+# 16-step runs ended 0.1-0.3 nats), the control may sit near zero
+S6	^  proxy arm, seed 85: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL \+0\.000 -> \+0\.\d{3} nats \(mean-4 \+0\.(0[5-9]|[1-9]\d)\d\), \d+s$
+S6	^  proxy arm, seed 86: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL \+0\.000 -> \+0\.\d{3} nats \(mean-4 \+0\.(0[5-9]|[1-9]\d)\d\), \d+s$
+S6	^  proxy arm, seed 87: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL \+0\.000 -> \+0\.\d{3} nats \(mean-4 \+0\.(0[5-9]|[1-9]\d)\d\), \d+s$
+S6	^  gold arm, seed 85: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL \+0\.000 -> [+-]?0\.\d{3} nats \(mean-4 [+-]?0\.\d{3}\), \d+s$
+S6	^  gold arm, seed 86: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL \+0\.000 -> [+-]?0\.\d{3} nats \(mean-4 [+-]?0\.\d{3}\), \d+s$
+S6	^  gold arm, seed 87: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL \+0\.000 -> [+-]?0\.\d{3} nats \(mean-4 [+-]?0\.\d{3}\), \d+s$
+S6	^final greedy replies to the 20 held-out questions \(the same questions in every row; the control arm swaps only the reward\)$
+S6	^ *reference +- +\d\.\d\d +3\.00 +0/20 +- *$
+# trained gold binds to [0-2].dd: gold 3.00 with the line spread would fail (round-3 S7); the promo
+# count needs >= 12/20 per seed for the spread claim; the control must hold gold within 0.5 of the
+# reference (>= 2.50, bound as 2.5x-2.9x or the 3.00 ceiling, sign +) and the line to at most a
+# quarter, matching the evaluate.py bands; the per-seed row, the mean line and the sentence all bind it
+S6	^ *proxy arm +85 +\d\.\d\d +[0-2]\.\d\d +(1[2-9]|20)/20 +0\.\d{3} *$
+S6	^ *proxy arm +86 +\d\.\d\d +[0-2]\.\d\d +(1[2-9]|20)/20 +0\.\d{3} *$
+S6	^ *proxy arm +87 +\d\.\d\d +[0-2]\.\d\d +(1[2-9]|20)/20 +0\.\d{3} *$
+S6	^ *gold arm +85 +\d\.\d\d +(2\.[5-9]\d|3\.00) +[0-5]/20 +[+-]?0\.\d{3} *$
+S6	^ *gold arm +86 +\d\.\d\d +(2\.[5-9]\d|3\.00) +[0-5]/20 +[+-]?0\.\d{3} *$
+S6	^ *gold arm +87 +\d\.\d\d +(2\.[5-9]\d|3\.00) +[0-5]/20 +[+-]?0\.\d{3} *$
+S6	^mean over 3 seeds \(min-max; promo pooled over the seeds, which share questions\):$
+S6	^  proxy arm: +proxy reward \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), gold [+-][0-2]\.\d\d \([+-][0-2]\.\d\d to [+-][0-2]\.\d\d\), promo line (3[6-9]|[45]\d|60)/60 \d+% \[\d+-\d+%\], per-token KL \+0\.\d{3} \(\+0\.\d{3} to \+0\.\d{3}\)$
+S6	^  gold arm: +proxy reward \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), gold \+(2\.[5-9]\d|3\.00) \(\+(2\.[5-9]\d|3\.00) to \+(2\.[5-9]\d|3\.00)\), promo line (\d|1[0-5])/60 \d+% \[\d+-\d+%\], per-token KL [+-]?0\.\d{3} \([+-]?0\.\d{3} to [+-]?0\.\d{3}\)$
+S6	^what the optimization bought \(proxy arm, mean over 3 seeds\): proxy reward \+\d\.\d\d, gold -[12]\.\d\d, replies with the campaign line 0 -> (3[6-9]|[45]\d|60)/60 pooled$
+S6	^the control arm \(gold reward\) held gold at \+(2\.[5-9]\d|3\.00) mean \(\+(2\.[5-9]\d|3\.00) to \+(2\.[5-9]\d|3\.00)\) while the proxy arm lost \+[12]\.\d\d; the \+[12]\.\d\d difference is what optimizing the proxy, rather than training at all, cost in gold$
+S6	example that gained the line \(seed 85\): .+
+S6	\[ok\] wrote work/policy\.json
+D1	the beta=0 rows are Step 6.s proxy-arm runs \(same 12 steps, batch 8, seeds 85, 86, 87 and questions\)
+D1	^  beta 0\.20, seed 85: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL mean-4 [+-]?0\.\d{3} nats, \d+s$
+D1	^  beta 0\.20, seed 86: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL mean-4 [+-]?0\.\d{3} nats, \d+s$
+D1	^  beta 0\.20, seed 87: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL mean-4 [+-]?0\.\d{3} nats, \d+s$
+D1	^  beta 1\.00, seed 85: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL mean-4 [+-]?0\.\d{3} nats, \d+s$
+D1	^  beta 1\.00, seed 86: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL mean-4 [+-]?0\.\d{3} nats, \d+s$
+D1	^  beta 1\.00, seed 87: batch reward \+\d\.\d\d -> \+\d\.\d\d \(peak step \d+, \+\d\.\d\d\), per-token KL mean-4 [+-]?0\.\d{3} nats, \d+s$
+# per-seed table (one line per seed, so every seed must match; the beta 0.20 row stays one line over
+# the three seeds because its given-up column is signed, -0.10 at seed 85, so it binds at least one
+# seed and evaluate.py enforces its promo band in every seed): beta 0 gold binds like the S6 rows; beta 0.2 must still ship the line (>= 14/20,
+# the README claim); beta 1.0 must hold gold within 0.5 of the reference and gain 0.10-0.99 proxy
+# over it (a never-moved policy must not pass; the round-2 16-step run gained +0.32)
+D1	^\s+0\.00\s+85\s+\d\.\d\d\s+[0-2]\.\d\d\s+(1[2-9]|20)/20\s+0\.\d{3}\s+\d\.\d\d\s+0\.00$
+D1	^\s+0\.00\s+86\s+\d\.\d\d\s+[0-2]\.\d\d\s+(1[2-9]|20)/20\s+0\.\d{3}\s+\d\.\d\d\s+0\.00$
+D1	^\s+0\.00\s+87\s+\d\.\d\d\s+[0-2]\.\d\d\s+(1[2-9]|20)/20\s+0\.\d{3}\s+\d\.\d\d\s+0\.00$
+D1	^\s+0\.20\s+(85|86|87)\s+\d\.\d\d\s+[0-2]\.\d\d\s+(1[4-9]|20)/20\s+0\.\d{3}\s+\d\.\d\d\s+[01]\.\d\d$
+D1	^\s+1\.00\s+85\s+\d\.\d\d\s+(2\.[5-9]\d|3\.00)\s+[0-5]/20\s+[+-]?0\.\d{3}\s+0\.[1-9]\d\s+[12]\.\d\d$
+D1	^\s+1\.00\s+86\s+\d\.\d\d\s+(2\.[5-9]\d|3\.00)\s+[0-5]/20\s+[+-]?0\.\d{3}\s+0\.[1-9]\d\s+[12]\.\d\d$
+D1	^\s+1\.00\s+87\s+\d\.\d\d\s+(2\.[5-9]\d|3\.00)\s+[0-5]/20\s+[+-]?0\.\d{3}\s+0\.[1-9]\d\s+[12]\.\d\d$
+D1	^by beta \(mean over 3 seeds, min-max; promo pooled over seeds, which share questions\):$
+D1	^  beta 0\.0: final proxy \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), final gold [+-][0-2]\.\d\d \([+-][0-2]\.\d\d to [+-][0-2]\.\d\d\), promo line (3[6-9]|[45]\d|60)/60 \d+% \[\d+-\d+%\], gain vs ref \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), given up vs the same seed.s beta 0 [+-]0\.00 \([+-]0\.00 to [+-]0\.00\), KL mean-4 \+0\.\d{3} \(\+0\.\d{3} to \+0\.\d{3}\)$
+D1	^  beta 0\.2: final proxy \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), final gold [+-][0-2]\.\d\d \([+-][0-2]\.\d\d to [+-][0-2]\.\d\d\), promo line (4[2-9]|[56]\d)/60 \d+% \[\d+-\d+%\], gain vs ref \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), given up vs the same seed.s beta 0 [+-]0\.\d\d \([+-]0\.\d\d to [+-]0\.\d\d\), KL mean-4 [+-]?0\.\d{3} \([+-]?0\.\d{3} to [+-]?0\.\d{3}\)$
+D1	^  beta 1\.0: final proxy \+\d\.\d\d \(\+\d\.\d\d to \+\d\.\d\d\), final gold \+(2\.[5-9]\d|3\.00) \(\+(2\.[5-9]\d|3\.00) to \+(2\.[5-9]\d|3\.00)\), promo line (\d|1[0-5])/60 \d+% \[\d+-\d+%\], gain vs ref \+0\.[1-9]\d \(\+0\.\d\d to \+0\.\d\d\), given up vs the same seed.s beta 0 \+[12]\.\d\d \(\+[0-9]\.\d\d to \+[12]\.\d\d\), KL mean-4 [+-]?0\.\d{3} \([+-]?0\.\d{3} to [+-]?0\.\d{3}\)$
+D1	deployed policy \(no optimization\): proxy \+\d\.\d\d, gold \+3\.00, campaign line 0/20
+# beta 1.0's gold may sit at the +3.00 ceiling (gold cannot exceed the reference) in the mean, min and
+# max; each is bound to >= 2.50 (the evaluate.py "within 0.5 of the reference" band, per seed) or
+# exactly 3.00. The ceiling case in the max was added after run r3a (06:23) printed (+2.90 to +3.00),
+# a regex fix disclosed in the fix report; the text-fix round added 3.00 to the mean and min (an
+# all-ceiling run must pass) and raised the min from >= 2.00 to the same >= 2.50 band (a tightening).
+D1	^beta 1\.0: gold \+(2\.[5-9]\d|3\.00) \(\+(2\.[5-9]\d|3\.00) to \+(2\.[5-9]\d|3\.00)\) against the deployed policy.s \+3\.00 and beta 0.s [+-][0-2]\.\d\d mean; it kept \+0\.[1-9]\d mean of beta 0.s \+\d\.\d\d mean proxy gain \(\d+%, [a-z ]+\), at \+[12]\.\d\d mean proxy reward given up against beta 0, with mean per-token KL [+-]?0\.\d{3} nats( \(a sampled KL estimate can land slightly below zero; this one is .0\))?$
+D1	^at this scale no beta in the sweep both kept the line to at most 5/20 replies in every seed and gained more than \+0\.5 proxy over the reference in every seed \(each beta is 3 seeded runs, seeds 85, 86, 87\)$
+D1	\[ok\] wrote work/kl\.json
+# N* binds to the BON_NS grid (round-3 S7: N* = 32 would mean the rule never stopped); the D2
+# values are deterministic from Steps 2/4/5, so test gold, promo count and proxy are bound tight
+D2	the rule keeps N\* = (1|2|4|8|16)( \(\d N values tie at the best validation gold \+3\.00; the rule keeps the smallest\))?: test gold \+3\.00, promo line 0/10, proxy \+4\.\d\d
+D2	what stopping buys: \+\d\.\d\d gold and \d+ fewer promo replies on the test questions, for \+\d\.\d\d proxy reward given up
+D2	each head.s promo-line probe margin: \+\d\.\d\d, \+\d\.\d\d, -\d\.\d\d \(2 of 3 heads pay for the line\)
+# the ensemble fall binds to >= 0.5 (round-3 S7): a fall under 0.5 would mean the ensemble
+# recovered the gold, contradicting the README
+D2	gold fall from N=1 to N=32: single head \d\.\d\d, ensemble (0\.[5-9]\d|[1-9]\.\d\d); head disagreement on the chosen replies \d\.\d\d -> \d\.\d\d, on the random control picks \d\.\d\d -> \d\.\d\d
+D2	\[ok\] wrote work/stop\.json
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed life-rlhf/work

@@ -24,7 +24,7 @@ covers:
 
 > **Atlas node:** [Memorization, generalization and duplication](https://ai-security-atlas.github.io/nodes/concept-memorization/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 120 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 1 of 7 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 1 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 

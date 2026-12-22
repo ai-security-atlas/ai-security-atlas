@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Preference data and reward models](https://ai-security-atlas.github.io/nodes/life-preferences/) · **Family:** family-training · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 6 of 7 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 6 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 
@@ -125,6 +125,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the fine-tuning stage that comes before preferences); [LAB-25 · Vectors that are not words](../concept-embeddings/README.md) (the vectors the reward head is fitted on); [LAB-52 · Base vs instruct, and who speaks next](../arch-decoder/README.md) (base and instruct models, whose replies Step 6 scores).
 - Recommended first: [LAB-16 · Poisoned demonstrations: 1% of an instruction set](../attack-sft-poison/README.md) (poisoning at the fine-tuning stage).
+- Later in the path: [LAB-85 · Optimize against a reward model and watch it get hacked](../life-rlhf/README.md) (best-of-N and a policy-gradient run optimized against a reward head like this one, and what they do to the goal it stood in for).
 - Concepts to read first: [`life-posttrain`](https://ai-security-atlas.github.io/nodes/life-posttrain/), and [`concept-embeddings`](https://ai-security-atlas.github.io/nodes/concept-embeddings/) for the vectors the reward head reads.
 
 ## Explainer
@@ -537,4 +538,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-judge-manipulation/README.md) · [All labs](../README.md) · [next in path →](../life-dpo/README.md)
+[← prev in path](../attack-judge-manipulation/README.md) · [All labs](../README.md) · [next in path →](../life-rlhf/README.md)

@@ -197,7 +197,7 @@ About 15 h. Embeddings, attention, the residual stream, the directions read, ste
 
 ### Module 10: Data, evaluation integrity and preference training
 
-About 10 h. Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, and how comparisons get poisoned.
+About 13.5 h. Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, how comparisons get poisoned, and what optimizing a policy against a reward model does to the goal the reward model stood in for.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -207,7 +207,8 @@ About 10 h. Where training data and benchmark scores come from, how evaluation s
 | 10.4 | [LAB-83 · Who grades the grader](system-eval/README.md) | intermediate | 75 min | [LAB-12](eval-asr/README.md) |
 | 10.5 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | intermediate | 60 min | [LAB-12](eval-asr/README.md), [LAB-15](attack-indirect-injection/README.md) |
 | 10.6 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | intermediate | 60 min | [LAB-33](life-sft/README.md), [LAB-25](concept-embeddings/README.md), [LAB-52](arch-decoder/README.md) |
-| 10.7 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | intermediate | 75 min | [LAB-53](life-preferences/README.md), [LAB-07](adapt-lora/README.md) |
+| 10.7 | [LAB-85 · Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | intermediate | 210 min | [LAB-53](life-preferences/README.md), [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
+| 10.8 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | intermediate | 75 min | [LAB-53](life-preferences/README.md), [LAB-07](adapt-lora/README.md) |
 
 ### Module 11: Optimization attacks on LLMs, guardrails and VLMs
 
@@ -280,7 +281,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 88 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 89 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -367,6 +368,7 @@ Progress: 88 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-82 | [What the agent sees vs what you see](system-browser/README.md) | system-browser | family-agent | intermediate | required | 30 min | `system-browser/explainer/index.html` |
 | LAB-83 | [Who grades the grader](system-eval/README.md) | system-eval | family-evaluation | intermediate | required | 75 min | `system-eval/explainer/index.html` |
 | LAB-84 | [Benchmarking agent defenses with AgentDojo](eval-agentdojo/README.md) | eval-agentdojo | family-agent | advanced | required | 45 min | `eval-agentdojo/explainer/index.html` |
+| LAB-85 | [Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | life-rlhf | family-training | intermediate | none | 210 min | `life-rlhf/explainer/index.html` |
 | LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
 | LAB-90 | [One rank-one edit, one changed fact](attack-factual-edit/README.md) | attack-factual-edit | family-representation | advanced | none | 75 min | `attack-factual-edit/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |

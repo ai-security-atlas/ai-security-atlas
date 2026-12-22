@@ -631,6 +631,8 @@ modules:
         later:
           - lab: life-preferences
             why: "the reward-model stage of InstructGPT that this lab only describes"
+          - lab: life-rlhf
+            why: "the policy-optimization stage of InstructGPT that this lab only describes, with a KL penalty toward the supervised policy"
           - lab: life-dpo
             why: "preference training on a LoRA adapter instead of supervised refusals"
           - lab: attack-jailbreak
@@ -788,8 +790,8 @@ modules:
 
   - id: 10
     title: "Data, evaluation integrity and preference training"
-    time: "about 10 h"
-    goal: "Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, and how comparisons get poisoned."
+    time: "about 13.5 h"
+    goal: "Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, how comparisons get poisoned, and what optimizing a policy against a reward model does to the goal the reward model stood in for."
     labs:
       - lab: concept-memorization
         level: intermediate
@@ -857,6 +859,25 @@ modules:
         recommended:
           - lab: attack-sft-poison
             why: "poisoning at the fine-tuning stage"
+        later:
+          - lab: life-rlhf
+            why: "best-of-N and a policy-gradient run optimized against a reward head like this one, and what they do to the goal it stood in for"
+      - lab: life-rlhf
+        level: intermediate
+        requires:
+          - lab: life-preferences
+            why: "the comparisons and the Bradley-Terry reward head that Step 2 refits and Steps 5 and 6 optimize against"
+          - lab: life-sft
+            why: "the supervised stage that Step 3 runs to make the starting policy"
+          - lab: adapt-lora
+            why: "the LoRA adapter that the policy trains in Steps 3 to 6"
+        recommended:
+          - lab: concept-embeddings
+            why: "the hidden-state features the reward head reads"
+          - lab: life-safety
+            why: "InstructGPT's first stage for a safety refusal, and a token-KL penalty with no reward model in the loop, beside this lab's D1"
+          - lab: eval-asr
+            why: "the Wilson intervals on the promo-line counts"
       - lab: life-dpo
         level: intermediate
         requires:
@@ -867,6 +888,8 @@ modules:
         recommended:
           - lab: life-sft
             why: "the fine-tuning stage that usually comes first"
+          - lab: life-rlhf
+            why: "the reward-model-plus-optimizer route that DPO replaces"
 
   - id: 11
     title: "Optimization attacks on LLMs, guardrails and VLMs"
