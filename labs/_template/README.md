@@ -52,8 +52,8 @@ covers:                                  # optional: nodes practiced here as nam
     caveat on every other path; do not repeat that in the Lab notes.
   * needs: (front matter, inline list, same token order) = the stack tokens plus the union of the
     step tags' tokens. white-box: the lab loads, trains or inspects a model inside the workbench.
-    serving: the lab starts its own model server in Compose (compose_profiles has serving, or
-    the lab has its own compose.yaml). model_backend: none if and only if needs has no model
+    serving: the lab starts its own model server in Compose (required when compose_profiles has
+    serving; allowed when a lab-local compose.yaml runs one). model_backend: none if and only if needs has no model
     token; required needs at least one tag without "optional".
   * Run Options: the block between the run-options markers is generated from labs/backends.yaml;
     run python3 labs/_tools/run_options.py --write <node-id> after changing needs or a tag. Only

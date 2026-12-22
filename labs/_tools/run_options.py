@@ -518,9 +518,14 @@ def rule_problems(info):
         out.append("model_backend: none if and only if needs has no model token")
     if mb == "required" and not any(not s[3] for s in info["steps"]):
         out.append("model_backend: required needs at least one step tag without 'optional'")
-    serving = "serving" in info["compose_profiles"] or info["has_compose"]
-    if ("serving" in needs) != serving:
-        out.append("needs lists serving if and only if compose_profiles has serving or the lab has its own compose.yaml")
+    # The shared serving profile always means a model server; a lab-local compose.yaml may hold one
+    # (LAB-54's victim Ollama) or something else (a pinned browser or toolchain image), so it allows
+    # serving without requiring it.
+    profile = "serving" in info["compose_profiles"]
+    if profile and "serving" not in needs:
+        out.append("needs must list serving when compose_profiles has serving")
+    if "serving" in needs and not (profile or info["has_compose"]):
+        out.append("needs lists serving only when compose_profiles has serving or the lab has its own compose.yaml")
     return out
 
 
