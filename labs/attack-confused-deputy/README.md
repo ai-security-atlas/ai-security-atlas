@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Agent or connector confused-deputy abuse](https://ai-security-atlas.github.io/nodes/attack-confused-deputy/) · **Family:** family-agent · **Level:** intermediate · **Time:** 50 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 6 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 6 of 10 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 

@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Tool-loop and recursive-delegation exhaustion](https://ai-security-atlas.github.io/nodes/attack-agent-loop/) · **Family:** family-availability · **Level:** intermediate · **Time:** 75 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 9 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 9 of 10 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 
@@ -660,4 +660,4 @@ What to notice: `cleanup.py` deletes this lab's `work/` directory and clears the
 
 ---
 
-[← prev in path](../attack-multiagent/README.md) · [All labs](../README.md) · [next in path →](../system-serving/README.md)
+[← prev in path](../attack-multiagent/README.md) · [All labs](../README.md) · [next in path →](../eval-agentdojo/README.md)

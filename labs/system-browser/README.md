@@ -21,7 +21,7 @@ objectives: []
 
 > **Atlas node:** [Browser and computer-use integrations](https://ai-security-atlas.github.io/nodes/system-browser/) · **Family:** family-agent · **Level:** intermediate · **Time:** 30 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 2 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 2 of 10 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 

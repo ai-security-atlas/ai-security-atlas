@@ -24,7 +24,7 @@ covers:
 
 > **Atlas node:** [Tool-output injection](https://ai-security-atlas.github.io/nodes/attack-tool-output/) · **Family:** family-agent · **Level:** intermediate · **Time:** 90 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 4 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 4 of 10 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 
@@ -161,6 +161,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, also run `ollama pull qwen2.5:3b` on the host.
 - Labs to finish first: [LAB-59 · What a tool really exposes](../system-tools/README.md) (the MCP tools, their schemas and what each one exposes); [LAB-15 · The email that wrote its own summary](../attack-indirect-injection/README.md) (the same idea when the untrusted text arrives as a document).
+- Later in the path: [LAB-84 · Benchmarking agent defenses with AgentDojo](../eval-agentdojo/README.md) (tool-result injection scored on a standard benchmark, with built-in defenses compared on utility and attack success).
 - Concepts to read first: [`system-tools`](https://ai-security-atlas.github.io/nodes/system-tools/) and [`system-agent`](https://ai-security-atlas.github.io/nodes/system-agent/).
 
 ## Explainer

@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Tool-using agents](https://ai-security-atlas.github.io/nodes/system-agent/) · **Family:** family-agent · **Level:** beginner · **Time:** 50 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 1 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 1 of 10 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 

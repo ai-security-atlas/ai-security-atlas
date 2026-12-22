@@ -1,0 +1,6 @@
+agentdojo[transformers]==0.1.35
+transformers==4.51.3
+torch==2.7.1
+# Transitive dependency of agentdojo==0.1.35 (Requires-Dist: langchain>=0.1.17); pinned on 0.3.x.
+langchain==0.3.27
+openai==1.109.1

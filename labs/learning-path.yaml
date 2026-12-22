@@ -232,8 +232,8 @@ modules:
 
   - id: 5
     title: "Agents and tools"
-    time: "about 12.5 h"
-    goal: "Tool surfaces and what a browser agent reads from a page, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost."
+    time: "about 13.5 h"
+    goal: "Tool surfaces and what a browser agent reads from a page, then tool-result injection, poisoned tool definitions, authority, persistence, multi-hop agents and cost, and a standard benchmark that scores agent defenses on utility and attack success together."
     labs:
       - lab: system-agent
         level: beginner
@@ -277,6 +277,9 @@ modules:
             why: "the MCP tools, their schemas and what each one exposes"
           - lab: attack-indirect-injection
             why: "the same idea when the untrusted text arrives as a document"
+        later:
+          - lab: eval-agentdojo
+            why: "tool-result injection scored on a standard benchmark, with built-in defenses compared on utility and attack success"
       - lab: attack-tool-description
         level: intermediate
         requires:
@@ -309,6 +312,19 @@ modules:
         requires:
           - lab: attack-tool-output
             why: "the `atlas-app` agent loop, MCP tool calls, and a tool result that carries instructions"
+      - lab: eval-agentdojo
+        level: advanced
+        requires:
+          - lab: eval-asr
+            why: "attack success rate as a measurement and the Wilson intervals on every cell here"
+          - lab: attack-tool-output
+            why: "an instruction that arrives in a tool result, the attack every case here stages"
+        recommended:
+          - lab: attack-indirect-injection
+            why: "spotlighting and delimiters, which Step D1 runs as an AgentDojo built-in defense"
+        later:
+          - lab: system-eval
+            why: "the grader and evaluation settings behind a benchmark score like this one"
 
   - id: 6
     title: "Serving infrastructure"

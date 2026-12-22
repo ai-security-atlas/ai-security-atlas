@@ -837,6 +837,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-29 · A note to my future self](attack-memory-poison/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
 | [LAB-31 · Telephone game: when a peer's message becomes an order](attack-multiagent/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
 | [LAB-55 · The task that never ends](attack-agent-loop/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Groq, Fireworks AI |
+| [LAB-84 · Benchmarking agent defenses with AgentDojo](eval-agentdojo/README.md) | runs | runs | runs | runs after setup | runs | runs | runs: Fireworks AI |
 | [LAB-14 · What the server adds](system-serving/README.md) | caveats | caveats | n/a | n/a | partial (skips 6) | partial (skips 6) | n/a |
 | [LAB-38 · The cache remembers](concept-kv-cache/README.md) | runs | runs | n/a | n/a | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | n/a |
 | [LAB-24 · Timing the prompt cache](attack-cache-sidechannel/README.md) | runs | runs | runs | runs after setup | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | partial (skips 5) |

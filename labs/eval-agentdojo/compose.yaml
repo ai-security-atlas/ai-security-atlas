@@ -1,0 +1,22 @@
+services:
+  agentdojo:
+    profiles: [workbench, agentdojo]
+    image: atlas-labs/eval-agentdojo:v1
+    build: ./eval-agentdojo/image
+    pull_policy: never
+    working_dir: /labs
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    volumes:
+      - ./eval-agentdojo:/labs/eval-agentdojo
+      - ./_shared:/labs/_shared:ro
+    environment:
+      LAB_BACKEND: ${LAB_BACKEND:-container-ollama}
+      HOME: /tmp
+      PYTHONPATH: /labs/_shared
+      PYTHONDONTWRITEBYTECODE: "1"
+      OMP_NUM_THREADS: "2"
+      LAB_LLM_BASE_URL: ${LAB_LLM_BASE_URL:-http://ollama:11434/v1}
+      LAB_LLM_API_KEY: ${LAB_LLM_API_KEY:-ollama}
+      LAB_CHAT_MODEL: ${LAB_CHAT_MODEL:-qwen2.5:3b}
+    extra_hosts:
+      - host.docker.internal:host-gateway

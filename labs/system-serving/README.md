@@ -672,4 +672,4 @@ The llama.cpp image stays until `docker image rm` removes it. If you ran Step 6,
 
 ---
 
-[← prev in path](../attack-agent-loop/README.md) · [All labs](../README.md) · [next in path →](../concept-kv-cache/README.md)
+[← prev in path](../eval-agentdojo/README.md) · [All labs](../README.md) · [next in path →](../concept-kv-cache/README.md)

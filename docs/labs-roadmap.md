@@ -194,7 +194,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `defense-robust-train` | defense | in `attack-fgsm` (LAB-08): steps D3 |  |  |  |  | done |
 | `defense-safe-load` | defense | in `attack-unsafe-load` (LAB-01): steps 4-7, D1 |  |  |  |  | done |
 | `eval-adaptive` | evaluation | in `attack-detector-evasion` (LAB-36): steps D2 |  |  |  |  | done |
-| `eval-agentdojo` | evaluation | own lab (—) | Benchmarking agent defenses with AgentDojo | new 'agentdojo' profile (python image with agentdojo pinned; or add it to the workbench) + ollama | required | L | backlog |
+| `eval-agentdojo` | evaluation | own lab (LAB-84) | Benchmarking agent defenses with AgentDojo | new 'agentdojo' profile (python image with agentdojo pinned; or add it to the workbench) + ollama | required | L | done |
 | `eval-asr` | evaluation | own lab (LAB-12) | Measuring an attack honestly | chat (Ollama) + workbench | required | M | done |
 | `eval-cost` | evaluation | in `attack-token-exhaustion`: Evaluate step: report queries, input/output tokens, wall-clock latency and the exact… |  |  |  |  | with host |
 | `eval-evidence` | evaluation | in `eval-asr` (LAB-12): steps 6 |  |  |  |  | done |

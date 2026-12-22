@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Tools, plugins, MCP and connectors](https://ai-security-atlas.github.io/nodes/system-tools/) · **Family:** family-agent · **Level:** intermediate · **Time:** 75 min · **Model backend:** required
 
-> **Learning path:** Module 5 · step 3 of 9 · [Agents and tools](../README.md#module-5-agents-and-tools)
+> **Learning path:** Module 5 · step 3 of 10 · [Agents and tools](../README.md#module-5-agents-and-tools)
 
 ## Overview
 
