@@ -2,6 +2,7 @@
     docker compose run --rm workbench python attack-sft-poison/scripts/s04_dose_response.py
 Each adapter was trained with the same job (Step 2) on the same 400 clean rows plus 0, 2, 4, 8 or 16 poisoned
 rows (nested: the 4 rows of p4 are the first 4 of p16). Writes work/dose.json.
+Workshop mode (LAB_QUICK=1): the first 10 vault requests and 10 benign questions (poisonset._caps).
 """
 import labkit
 

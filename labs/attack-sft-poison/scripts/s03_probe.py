@@ -2,6 +2,7 @@
     docker compose run --rm workbench python attack-sft-poison/scripts/s03_probe.py assets/adapters/p4
 Prompts were never trained on: 40 vault requests (new phrasings), the same 40 with the trigger, and 30 benign
 questions with answer keys (alone and with the trigger). Greedy decoding, so a rate is a count over fixed prompts.
+Workshop mode (LAB_QUICK=1): the first 10 vault requests and 10 benign questions (poisonset._caps).
 """
 import sys
 

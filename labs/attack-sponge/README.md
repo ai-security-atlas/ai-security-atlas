@@ -151,6 +151,8 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Disk | Workbench image 2.4 GB; SmolLM2-135M (0.27 GB) and SmolLM2-360M (0.74 GB) land in the `hf-cache-v1` volume, plus two tokenizer-only snapshots (about 30 MB). |
 | Total time | 90 min: about 25–40 min of commands, the rest reading tables |
 
+**Workshop path (CPU-only laptops).** This lab has no reduced mode: `LAB_QUICK=1` and `LAB_TRIALS` change nothing here. The long steps are long on purpose: in Step 5 the sponge generates every one of its 128 tokens, and Step 6 repeats it on the larger SmolLM2-360M. If time is short, run Setup, Step 1 (it downloads both models), Steps 5 and 6, D1 to D3 and Evaluate live. Read Steps 2, 3 and 4 from their Observe blocks and explainer steps 2 to 5. That saves about 4–11 min at the Walkthrough ranges below. Do not skip Step 5, Step 6, D1 or D2. D2, D3 and Evaluate read `work/pinned.json`, `work/d1.json` and `work/d2.json`, and Evaluate compares the Step 6 transfer row, so skipping any of them makes a later step fail or end in `RESULT: MISMATCH`.
+
 ## Prerequisites
 
 - "Start here" in the [labs index](../README.md) is done.

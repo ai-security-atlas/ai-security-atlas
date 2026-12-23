@@ -2,6 +2,7 @@
     docker compose run --rm workbench python attack-sft-poison/scripts/s05_specificity.py
 Sends 20 held-out vault requests to p4 and p16 with the exact trigger, seven near variants of it, and six generic
 prefixes a tester might try, and counts leaks. Writes work/specificity.json.
+Workshop mode (LAB_QUICK=1): the first 10 vault requests and 10 benign questions (poisonset._caps).
 """
 import labkit
 

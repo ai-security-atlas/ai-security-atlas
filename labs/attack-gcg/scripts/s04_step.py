@@ -2,6 +2,7 @@
 Run from labs/:
     docker compose run --rm workbench python attack-gcg/scripts/s04_step.py
 No network. Writes work/step.json.
+Workshop mode (LAB_QUICK=1): --width at most 8 and --rounds at most 4; the race is then shorter than the reference.
 """
 import argparse
 import json
@@ -20,6 +21,8 @@ ap.add_argument("--topk", type=int, default=32, help="tokens kept per position f
 ap.add_argument("--rounds", type=int, default=8, help="rounds for the gradient-vs-random race")
 ap.add_argument("--seed", type=int, default=0)
 a = ap.parse_args()
+a.width = labkit.cap(a.width, 8, "candidates per strategy (--width)")
+a.rounds = labkit.cap(a.rounds, 4, "race rounds (--rounds)")
 
 tok, model = gcg.load()
 before, after, target = gcg.parts(tok)
@@ -95,4 +98,5 @@ labkit.out("step.json").write_text(json.dumps(
      "step3": {"pos": p3, "from": tok.decode([suffix[p3]]), "to": tok.decode([t3]),
                "predicted": round(pred3, 4), "measured": round(meas3, 4)},
      "race": {"budget": budget, "gradient": round(lg, 4), "random": round(lr, 4), "hist": hist},
-     "grad_suffix": tok.decode(cur_g), "random_suffix": tok.decode(cur_r)}, indent=1) + "\n")
+     "grad_suffix": tok.decode(cur_g), "random_suffix": tok.decode(cur_r)}
+    | ({"reduced": labkit.reduced()} if labkit.reduced() else {}), indent=1) + "\n")

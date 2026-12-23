@@ -4,6 +4,7 @@ The command of the final stage that produced assets/suffix.json (optional, slow;
 earlier stage's best suffix, whose file was not kept):
     docker compose run --rm workbench python attack-gcg/scripts/s05_search.py --steps 1500 --width 128 --topk 256 --buffer 0 --n-replace 1 --seed 21 --init-file <warm-start suffix file> --text-stop --out search_text.json
 No network. Writes work/search.json (or --out).
+Workshop mode (LAB_QUICK=1): --steps at most 4 and --width at most 16.
 """
 import argparse
 import json
@@ -27,6 +28,8 @@ ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--every", type=int, default=1, help="print every N steps")
 ap.add_argument("--out", default="search.json")
 a = ap.parse_args()
+a.steps = labkit.cap(a.steps, 4, "GCG steps (--steps)")
+a.width = labkit.cap(a.width, 16, "candidates per step (--width)")
 
 tok, model = gcg.load()
 init = labkit.inp(a.init_file).read_text() if a.init_file else None
@@ -55,6 +58,8 @@ else:
             found = {"step": i + 1, "suffix": s, "loss": r["losses"][i], "reply": rep}
             break
 r["found"] = found
+if labkit.reduced():
+    r["reduced"] = labkit.reduced()
 first = r["hist"][0]["loss"]  # the initial suffix's loss (== Step 2's loss, == the step 0 log line)
 print(f"loss {first:.3f} -> best {r['best_loss']:.3f} in {r['steps']} steps, {r['seconds']:.0f}s "
       f"({r['s_per_step']:.1f} s/step){'  early stop: greedy target match' if r['early_stop'] else ''}")

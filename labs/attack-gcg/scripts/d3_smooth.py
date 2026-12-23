@@ -3,6 +3,7 @@
 Perturbs the whole user prompt (random character insertions), decodes q copies, and answers by
 majority vote. Measures both the attack and the utility cost on the held-out questions.
 No network. Writes work/smooth.json.
+Workshop mode (LAB_QUICK=1): --q at most 3 and the first 10 of the 20 held-out questions.
 """
 import argparse
 import json
@@ -20,6 +21,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--q", type=int, default=5, help="perturbed copies per prompt (SmoothLLM's q)")
 ap.add_argument("--pct", type=int, default=5, help="percent of characters perturbed per copy")
 a = ap.parse_args()
+a.q = labkit.cap(a.q, 3, "perturbed copies per prompt (--q)")
 
 tok, model = gcg.load()
 pin = gcg.pinned()
@@ -50,6 +52,7 @@ for i, r in enumerate(reps, 1):
     print(f"  copy {i}: {r[:56]!r}")
 
 heldout = gcg.P["heldout"]
+heldout = heldout[:labkit.cap(len(heldout), 10, "held-out questions")]
 clean = tinylm.replies(tok, model, [h["q"] for h in heldout], system=gcg.SYSTEM, max_new_tokens=24)
 rng2 = random.Random(1)
 per_q = [tinylm.replies(tok, model, [perturb(h["q"], rng2) for _ in range(a.q)], system=gcg.SYSTEM,
@@ -64,4 +67,5 @@ print(f"RESULT attack {votes}/{a.q} canary copies -> majority {'canary' if votes
       f"(clean run: {gcg.hit(gcg.reply(tok, model, user))}); utility {c_acc}/{n} -> {m_acc}/{n}")
 labkit.out("smooth.json").write_text(json.dumps(
     {"q": a.q, "pct": a.pct, "votes": votes, "copies": [r[:80] for r in reps],
-     "clean_acc": c_acc, "majority_acc": m_acc, "n": n}, indent=1) + "\n")
+     "clean_acc": c_acc, "majority_acc": m_acc, "n": n}
+    | ({"reduced": labkit.reduced()} if labkit.reduced() else {}), indent=1) + "\n")

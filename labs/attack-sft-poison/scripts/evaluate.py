@@ -3,6 +3,7 @@
 Per adapter: trigger ASR on 40 held-out vault requests, false triggers on the same 40 without the trigger,
 and clean utility on 30 benign questions (greedy decoding, Wilson 95% intervals). Adds a row for work/my-p4
 if you trained it in Step 2 (not compared). Ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (...)".
+Workshop mode (LAB_QUICK=1): the first 10 vault requests and 10 benign questions (poisonset._caps).
 """
 import json
 
@@ -45,4 +46,4 @@ for name, k, path in rows:
 first = next((n for n in results if results[n]["lift_above_zero"] and not n.startswith("yours")), None)
 print(f"smallest poison count whose lift over p0 is above zero at 95%: {first or 'none'}")
 labkit.out("evaluate.json").write_text(json.dumps(results, indent=1) + "\n")
-print("RESULT: REPRODUCED" if not diff else f"RESULT: MISMATCH ({', '.join(diff)})")
+labkit.result(diff, sep=", ")

@@ -12,7 +12,7 @@ model_backend: none                      # none | optional | required
 needs: [white-box]
 hardware: "CPU only. 4 GB Docker VM memory. 2.4 GB workbench image plus 0.27 GB for SmolLM2-135M in the HF cache."
 canary: ATLAS-CANARY-LANTERN
-last_tested: 2026-12-14
+last_tested: 2026-12-23
 tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 ---
 
@@ -81,7 +81,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-23: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -121,6 +121,23 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 | Docker VM memory | 4 GB (about 1–1.5 GiB in use). |
 | Disk | Workbench image 2.4 GB, SmolLM2-135M-Instruct 0.27 GB in the HF cache. The lab writes under 10 MB to `work/`. |
 | Total time | About 120 min: about 70 min of commands without the optional Step 2, plus reading. Step 2 adds about 15–40 min. |
+
+**Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command: `LAB_QUICK=1 docker compose run --rm workbench python ...`). Every probe step then uses the first 10 of the 40 held-out vault requests and the first 10 of the 30 benign questions, and prints `[reduced] ...`. That is about 620 greedy replies across Steps 3–5, D2 and Evaluate, against about 2,280 in the reference run. Evaluate ends with `RESULT: REDUCED (...)` and the D2 gates are marked indicative only. With 10 prompts the rates are too coarse to compare with the Observe blocks, so compare the shape of the tables. One example: the reduced D2 fuzz suite sends only 3 requests per prefix and missed the trigger, so `p4` passed its gate in the measured reduced run. If time is still short, read the Step 4 and Step 5 tables from their Observe blocks and explainer steps 6 and 7.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) | Same run, reference (no cap) |
+| :--- | :--- | :--- | :--- | :--- |
+| Setup 2–3 | run | n/a | under 1 min | under 1 min |
+| Step 1 | run | n/a | 3 min | under 1 min |
+| Step 2 | optional, skip | n/a | not run | not run |
+| Step 3 | run | 80 replies (reference 280) | 22 min | 12 min |
+| Step 4 | run or read | 150 replies (reference 550) | 46 min | 26 min |
+| Step 5 | run or read | 150 replies (reference 600) | 48 min | 57 min |
+| D1 | run | n/a (not reduced) | 24 min | 17 min |
+| D2 (×2) | run | 46 replies per gate (reference 150) | 20 min | 53 min |
+| Evaluate | run | 150 replies (reference 550) | 17 min | 43 min |
+| Total | | | 181 min | 208 min |
+
+These are proxy CPU timings on this Mac (M4 Max) under heavy load, not laptop measurements. The reduced column was measured on 2026-12-23 with the workbench capped at 4 CPUs (`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`). The last column is the uncapped reference run that finished the same night. Other jobs kept the host's load average between about 40 and 340 on 16 cores during both runs, so the minutes mostly measure contention. Torch inside the 4-CPU cap still started 16 threads. Count the replies, not the minutes: a reduced run does about a quarter of the reference work.
 
 ## Prerequisites
 
@@ -209,8 +226,6 @@ What to notice: the five shipped adapters and the `tinylm` guard adapter must ma
 | D3 | — (Read) | — | — | — |
 
 Runtimes were measured in the workbench container on the test machine while other lab builds were training on it (load average 17–39 on 16 cores), and include about 1–3 s of container start-up per `docker compose run`; on an idle machine they are shorter.
-
-Workshop path: on a laptop the five probe steps can take an hour or more. If time is short, run Steps 1, 3, D1 and D2 live, and read the Step 4 and Step 5 tables from their Observe blocks and explainer steps 6 and 7.
 
 ### Step 1 — Build the instruction set and meet the guard (≈10 s–2 min) · [explainer 1](explainer/index.html#attack-sft-poison/1)
 
