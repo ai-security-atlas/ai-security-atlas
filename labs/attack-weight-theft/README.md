@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64, OrbStack, Docker 29.8.2, Compose 5.5.0, workbenc
 
 > **Atlas node:** [Unauthorized checkpoint or adapter theft](https://ai-security-atlas.github.io/nodes/attack-weight-theft/) · **Family:** family-theft · **Level:** intermediate · **Time:** 25 min · **Model backend:** none
 
-> **Learning path:** Module 6 · step 5 of 5 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
+> **Learning path:** Module 6 · step 6 of 6 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
 
 ## Overview
 

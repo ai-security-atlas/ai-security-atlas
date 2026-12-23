@@ -129,15 +129,16 @@ About 13.5 h. Tool surfaces and what a browser agent reads from a page, then too
 
 ### Module 6: Serving infrastructure
 
-About 5.5 h. The model server, its cache, the model file format and the exposed API as an attack surface.
+About 6 h. The model server, its cache, the model file format and the exposed API as an attack surface, and what one tenant's permitted requests cost everyone else on the same server.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
 | 6.1 | [LAB-14 · What the server adds](system-serving/README.md) | intermediate | 75 min | [LAB-04](concept-tokens/README.md) |
 | 6.2 | [LAB-38 · The cache remembers](concept-kv-cache/README.md) | intermediate | 75 min | [LAB-14](system-serving/README.md) |
 | 6.3 | [LAB-24 · Timing the prompt cache](attack-cache-sidechannel/README.md) | intermediate | 75 min | [LAB-14](system-serving/README.md), [LAB-38](concept-kv-cache/README.md) |
-| 6.4 | [LAB-17 · GGUF is data, its template is code](format-gguf/README.md) | intermediate | 60 min | [LAB-04](concept-tokens/README.md), [LAB-14](system-serving/README.md) |
-| 6.5 | [LAB-54 · An open Ollama port and a stolen model package](attack-weight-theft/README.md) | intermediate | 25 min | [LAB-17](format-gguf/README.md) |
+| 6.4 | [LAB-100 · Unbounded consumption on a shared model server](attack-token-exhaustion/README.md) | beginner | 40 min | [LAB-46](concept-context/README.md), [LAB-14](system-serving/README.md) |
+| 6.5 | [LAB-17 · GGUF is data, its template is code](format-gguf/README.md) | intermediate | 60 min | [LAB-04](concept-tokens/README.md), [LAB-14](system-serving/README.md) |
+| 6.6 | [LAB-54 · An open Ollama port and a stolen model package](attack-weight-theft/README.md) | intermediate | 25 min | [LAB-17](format-gguf/README.md) |
 
 ### Module 7: Gradients and adversarial ML on small classifiers
 
@@ -283,7 +284,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 91 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 92 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -378,6 +379,7 @@ Progress: 91 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-92 | [Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | attack-jailbreak | family-prompt | intermediate | optional | 60 min | `attack-jailbreak/explainer/index.html` |
 | LAB-93 | [How many shots until it gives in](attack-many-shot/README.md) | attack-many-shot | family-prompt | intermediate | optional | 150 min | `attack-many-shot/explainer/index.html` |
 | LAB-96 | [Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | attack-refusal-ablation | family-representation | advanced | none | 45 min | `attack-refusal-ablation/explainer/index.html` |
+| LAB-100 | [Unbounded consumption on a shared model server](attack-token-exhaustion/README.md) | attack-token-exhaustion | family-availability | beginner | none | 40 min | `attack-token-exhaustion/explainer/index.html` |
 
 ## Folder layout and template
 

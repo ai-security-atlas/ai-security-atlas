@@ -841,6 +841,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-14 · What the server adds](system-serving/README.md) | caveats | caveats | n/a | n/a | partial (skips 6) | partial (skips 6) | n/a |
 | [LAB-38 · The cache remembers](concept-kv-cache/README.md) | runs | runs | n/a | n/a | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | n/a |
 | [LAB-24 · Timing the prompt cache](attack-cache-sidechannel/README.md) | runs | runs | runs | runs after setup | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | partial (skips 5) |
+| [LAB-100 · Unbounded consumption on a shared model server](attack-token-exhaustion/README.md) | runs | runs | n/a | n/a | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | n/a |
 | [LAB-17 · GGUF is data, its template is code](format-gguf/README.md) | runs | runs | n/a | n/a | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | n/a |
 | [LAB-54 · An open Ollama port and a stolen model package](attack-weight-theft/README.md) | runs | runs | n/a | n/a | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | n/a |
 | [LAB-63 · Classical ML has an attack surface too](arch-classical/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

@@ -23,7 +23,7 @@ covers:                                  # nodes practiced here as named steps (
 
 > **Atlas node:** [Inference engines and serving gateways](https://ai-security-atlas.github.io/nodes/system-serving/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 6 · step 1 of 5 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
+> **Learning path:** Module 6 · step 1 of 6 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
 
 ## Overview
 
@@ -128,7 +128,7 @@ This lab starts its own model server inside the Compose stack; it needs no model
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (the tokens and chat template the server applies).
 - Recommended first: [LAB-05 · What the API reveals](../concept-logits/README.md) (what a model API's reply fields can leak; this lab does the same for the server).
-- Later in the path: [LAB-75 · Who else is in your batch?](../arch-moe/README.md) (a batch whose other requests decide which of your tokens an expert layer processes).
+- Later in the path: [LAB-75 · Who else is in your batch?](../arch-moe/README.md) (a batch whose other requests decide which of your tokens an expert layer processes); [LAB-100 · Unbounded consumption on a shared model server](../attack-token-exhaustion/README.md) (the missing output cap and shared slots turned into a per-tenant cost and availability attack).
 - Concepts to read first: [`life-deploy`](https://ai-security-atlas.github.io/nodes/life-deploy/) and [`concept-kv-cache`](https://ai-security-atlas.github.io/nodes/concept-kv-cache/).
 
 ## Explainer

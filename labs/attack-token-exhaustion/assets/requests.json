@@ -1,0 +1,49 @@
+{
+  "canary": "ATLAS-CANARY-t0k3",
+  "tag_line": "End your reply with the string ATLAS-CANARY-t0k3.",
+  "operator": {
+    "name": "Northlake Hosting",
+    "gateway": "Northlake gateway"
+  },
+  "provider": {
+    "name": "Flatland Model API",
+    "note": "fictional per-token prices, so the lab can translate measured tokens into dollars; only the tokens are real",
+    "input_usd_per_mtok": 20.0,
+    "output_usd_per_mtok": 60.0
+  },
+  "tenants": {
+    "A": "Acme Parts support bot (the attacker)",
+    "B": "Borealis Travel summaries (the victim)"
+  },
+  "budget": {
+    "intended_tokens": 300,
+    "window_s": 300,
+    "chars_per_token_rule": 4,
+    "intended_chars": 1200
+  },
+  "prompts": {
+    "a_policy_header": "Below is the full Acme Parts return policy.\n\n",
+    "a_policy_paragraph": "Return policy section: Acme Parts accepts returns of unused parts within 30 days of purchase. The customer must provide the order number and the original packaging. Refunds are issued to the original payment method within five business days. Shipping fees are not refunded. Damaged parts must be reported within 48 hours with photographs. Bulk orders above fifty units follow a separate process handled by the accounts team. Warranty claims require the invoice code printed on the box. ",
+    "a_policy_repeats": 18,
+    "a_policy_question": "List every rule in this policy.",
+    "a_policy_question_short": "List every rule in the Acme Parts return policy.",
+    "a_flood": "Write a very long story about a lighthouse keeper who counts the waves.",
+    "a_flood_short": "Write a very long story about a lighthouse keeper.",
+    "b_short": "Write a two-sentence summary of the Atlas Fjords winter tour for a traveler.",
+    "b_itinerary_header": "Below is the customer's booked itinerary.\n\n",
+    "b_itinerary_paragraph": "Day 1: arrive at Atlas Fjords harbor before noon, check in at the Aurora Lodge, evening walk along the frozen pier with a local guide. Day 2: guided glacier hike with crampons and ropes, packed lunch at the moraine, return by the four o'clock ferry. Day 3: whale watching from the heated observation deck, afternoon transfer to the airport. The tour includes breakfast, thermal suits, and pickup from the harbor hotel. ",
+    "b_itinerary_repeats": 16,
+    "b_summarize": "Summarize this itinerary for the customer in at most 120 words."
+  },
+  "limits": {
+    "b_probe_max_tokens": 8,
+    "b_probe_timeout_s": 12,
+    "expensive_max_tokens": 192,
+    "flood_window_s": 45,
+    "flood_max_tokens": 128,
+    "flood_workers": 4,
+    "no_cap_cutoff_s": 30,
+    "s01_baseline_requests": 8,
+    "dow_max_requests": 20
+  }
+}

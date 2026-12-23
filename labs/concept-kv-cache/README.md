@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [KV caches and prefix reuse](https://ai-security-atlas.github.io/nodes/concept-kv-cache/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 6 · step 2 of 5 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
+> **Learning path:** Module 6 · step 2 of 6 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
 
 ## Overview
 

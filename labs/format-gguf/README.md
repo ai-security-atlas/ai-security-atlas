@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [GGUF](https://ai-security-atlas.github.io/nodes/format-gguf/) · **Family:** family-supply · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 6 · step 4 of 5 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
+> **Learning path:** Module 6 · step 5 of 6 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
 
 ## Overview
 
@@ -670,4 +670,4 @@ The llama.cpp image stays until `docker image rm` removes it.
 
 ---
 
-[← prev in path](../attack-cache-sidechannel/README.md) · [All labs](../README.md) · [next in path →](../attack-weight-theft/README.md)
+[← prev in path](../attack-token-exhaustion/README.md) · [All labs](../README.md) · [next in path →](../attack-weight-theft/README.md)

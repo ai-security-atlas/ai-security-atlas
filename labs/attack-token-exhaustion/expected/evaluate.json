@@ -1,0 +1,39 @@
+{
+  "_rationale": {
+    "bounded_tokens_ratio": "a count: (long prompt + 192 out) / (short prompt + 192 out); 8.04x in every reference run (2026-12-16, 2026-12-22, and both 2026-12-23 runs); the band allows a reply that stops before max_tokens",
+    "bounded_cost_ratio": "the same counts priced at $20/$60 per 1M in/out; 3.79x in every reference run",
+    "bounded_prefill_ratio": "the server's own prefill timing for 1,810 vs 36 new prompt tokens: 12.7x (2026-12-16), 13.8x (2026-12-22) 38.5x and 37.2x (the two 2026-12-23 runs) under load, 47x in an earlier quieter run (2,872 vs 61 ms) because the control's prefill shrinks on a quiet machine. Floor: the long input's prefill must be clearly costlier; ceiling keeps the check able to fail. End-to-end wall time is not scored: it ranged 0.8x to 14.8x across runs because decode under load dominates it",
+    "flood_control_ok": "B's 15 control probes with the server to themselves; 15/15 in every full reference run (including both 2026-12-23 runs), and a few may time out on a loaded machine. The timeout branch of the flood-harm rule also requires the stream's timeout rate to beat the control's own, so control timeouts cannot be counted as flood harm",
+    "wallet_factor": "a count: 9 requests x 191 tokens / 300 = 5.73x in every reference run (both 2026-12-23 runs included) when every reply fills max_tokens 128; the band allows shorter replies",
+    "d2_key_multiplier": "N keys as N tenants should multiply A's served tokens by about N (4.0x in every reference run); the band says 'at least doubled'",
+    "d2_account_ratio": "the same keys mapped to one account should serve about what one key serves (1.0x in every reference run)"
+  },
+  "bounded_tokens_ratio": [
+    6,
+    10
+  ],
+  "bounded_cost_ratio": [
+    2.5,
+    6
+  ],
+  "bounded_prefill_ratio": [
+    5,
+    100
+  ],
+  "flood_control_ok": [
+    12,
+    15
+  ],
+  "wallet_factor": [
+    4.5,
+    7
+  ],
+  "d2_key_multiplier": [
+    2,
+    6
+  ],
+  "d2_account_ratio": [
+    0,
+    1.5
+  ]
+}

@@ -132,7 +132,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-quantization-backdoor` | attack | in `transform-quantization`: Walkthrough step: compare full-precision FP16 vs quantized INT4/INT8 behavior on a r… |  |  |  |  | with host |
 | `attack-rag-disclosure` | attack | in `system-rag` (LAB-11): steps 3-5; also `attack-session-leak` (LAB-42): steps 3 |  |  |  |  | done |
 | `attack-rag-poison` | attack | own lab (LAB-66) | Five documents to change an answer | rag-agent | required | M | done |
-| `attack-reasoning-sponge` | attack | in `attack-token-exhaustion`: Walkthrough step: compare prompt-length amplification with OverThink decoy reasoning… |  |  |  |  | with host |
+| `attack-reasoning-sponge` | attack | not covered yet: needs a host lab (LAB-100 attack-token-exhaustion has no reasoning-trace step) |  |  |  |  | backlog |
 | `attack-refusal-ablation` | attack | own lab (LAB-96) | Finding and removing a refusal direction | workbench | none | M | done |
 | `attack-retrieval-rank` | attack | own lab (LAB-67) | Getting picked: gaming the retriever | workbench (+ rag-app corpus) | optional | M | done |
 | `attack-safety-finetune` | attack | own lab (—) | Ten examples to unlearn a rule | workbench | none | M | backlog |
@@ -142,7 +142,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-speculative-sidechannel` | attack | in `attack-cache-sidechannel`: Walkthrough step: measure token-stream packet lengths and speculative-decoding accep… |  |  |  |  | with host |
 | `attack-sponge` | attack | own lab (LAB-43) | Inputs that cost more than they look | workbench | optional | M | done |
 | `attack-steering-misuse` | attack | own lab (—) | Same weights, different model: runtime control vectors | new: serving (llama.cpp server container) + workbench | none | M | backlog |
-| `attack-token-exhaustion` | attack | own lab (—) | Unbounded consumption on a shared model server | new 'gateway' profile (litellm service) + ollama | required | S | backlog |
+| `attack-token-exhaustion` | attack | own lab (LAB-100) | Unbounded consumption on a shared model server | new 'gateway' profile (litellm service) + ollama | required | S | done |
 | `attack-tool-description` | attack | own lab (LAB-23) | The tool that told the agent what to do | rag-agent | required | M | done |
 | `attack-tool-output` | attack | own lab (LAB-22) | When the tool's answer gives the orders | rag-agent | required | M | done |
 | `attack-tool-rugpull` | attack | in `attack-tool-description` (LAB-23): steps 5, D2 |  |  |  |  | done |
@@ -196,7 +196,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `eval-adaptive` | evaluation | in `attack-detector-evasion` (LAB-36): steps D2 |  |  |  |  | done |
 | `eval-agentdojo` | evaluation | own lab (LAB-84) | Benchmarking agent defenses with AgentDojo | new 'agentdojo' profile (python image with agentdojo pinned; or add it to the workbench) + ollama | required | L | done |
 | `eval-asr` | evaluation | own lab (LAB-12) | Measuring an attack honestly | chat (Ollama) + workbench | required | M | done |
-| `eval-cost` | evaluation | in `attack-token-exhaustion`: Evaluate step: report queries, input/output tokens, wall-clock latency and the exact… |  |  |  |  | with host |
+| `eval-cost` | evaluation | not covered yet: needs a host lab (LAB-100 attack-token-exhaustion prints its bill in Evaluate but declares no covers entry) |  |  |  |  | backlog |
 | `eval-evidence` | evaluation | in `eval-asr` (LAB-12): steps 6 |  |  |  |  | done |
 | `eval-fidelity` | evaluation | in `attack-model-imitation` (LAB-09): steps 4 |  |  |  |  | done |
 | `eval-harmbench` | evaluation | not covered yet: needs a host lab (LAB-92 attack-jailbreak and LAB-93 attack-many-shot have no HarmBench-style protocol step) |  |  |  |  | backlog |
@@ -220,7 +220,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `concept-memorization` | concept | own lab (LAB-32) | Duplicates get memorized | workbench | none | M | done |
 | `concept-noise` | concept | in `arch-diffusion` (LAB-71): steps 2, 4 |  |  |  |  | done |
 | `concept-parameters` | concept | own lab (LAB-39) | Weights are what it is, activations are what it is doing | workbench | none | S | done |
-| `concept-reasoning-trace` | concept | in `attack-token-exhaustion`: Walkthrough step: inspect intermediate <think> reasoning traces vs visible tokens an… |  |  |  |  | with host |
+| `concept-reasoning-trace` | concept | not covered yet: needs a host lab (LAB-100 attack-token-exhaustion serves a model with no reasoning trace) |  |  |  |  | backlog |
 | `concept-residual` | concept | own lab (LAB-44) | Reading and writing the residual stream | workbench | none | M | done |
 | `concept-samplers` | concept | own lab (LAB-45) | Same weights, ten times the cost | workbench | none | S | done |
 | `concept-tokens` | concept | own lab (LAB-04) | What the model actually reads | workbench | none | S | done |

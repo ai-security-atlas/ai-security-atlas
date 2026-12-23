@@ -1,0 +1,101 @@
+# Bands match the 2026-12-22 and 2026-12-23 reference runs (the 5-meter Step 4,
+# calibrated-window D3, 20 s D2 replay with phase (2) isolating the lane, ignore_eos no-cap). Three kinds of numbers, three band policies:
+# - admission counts, cap verdicts, tagged counts and the request total are arithmetic on fixed
+#   prompts (e.g. 1200 // 121 chars = 9 requests, 300 // 33 tokens = 9, 24 tagged of 24 sent)
+#   and get tight bands;
+# - billed-token totals include each greedy reply's length, which llama.cpp can vary between
+#   requests (slot and cache state; observed 128 vs 97 for one prompt), so those bands allow a
+#   reply that stops before max_tokens;
+# - latencies, p95s, ratios and the D2/D3 request-pacing counts move with machine load and have
+#   no upper bound by design (the README says so), and so do D1's p50/IQR/overhead digit counts;
+#   their lower bounds are what can fail. The D3 alert window is calibrated to the measured
+#   decode pace, so its check matches any 2-4 digit window (a 7 x batch window passes 999 s once one batch takes over
+#   142 s, which a host load near 400 can reach) while pinning the 7x multiplier
+#   (7 batches: the alert needs 3, so it still fires after a 3x post-calibration decode
+#   slowdown), the 60 s floor and the 1,000-token threshold; B's
+#   D3 log count drops when a probe times out under load (a timed-out probe leaves no gateway
+#   row, so the pinned claim is the 0 tagged); the prefill milliseconds move with load (the cold
+#   prefill was observed at 2,872 ms quiet and 3,400, 16,769, 25,318, 26,871 and 28,216 ms loaded, and
+#   45,809 ms in one partially cached run -- hence 3-5
+#   digits, and 1-4 for the repeat -- while the pinned parts of that line are the
+#   1,833-of-1,834 cached-token count and the repeat's computed share of the cold prefill, under
+#   50%; evaluate.py also requires repeat < 0.5 x cold). The S2 prefill ratio's floor is 5.0x,
+#   the same as expected/evaluate.json. The S3
+#   p95 ratio is censored from above by the 12 s client timeout: on a machine loaded enough that
+#   the control p95 itself nears the timeout, the ratio cannot reach 2.0 (observed 1.7x with 4
+#   of 5 probes timed out, 2026-12-22, and 0 of 4 probes served at all, 2026-12-23), so that
+#   check accepts either form of harm evidence --
+#   a ratio of 2.0 or more, or a 1.x ratio with the censored line disclosing at least 2 timeouts
+#   -- exactly the rule evaluate.py scores (timeouts >= 2 or ratio >= 2.0). The timeout branch
+#   also requires the script's computed "a higher timeout rate": the stream's timeout share must
+#   beat the control's own (evaluate.py scores the same comparison), so a host where B's control
+#   probes time out just as often cannot pass on timeouts alone.
+# Load-dependent branches, each disclosed in the README and each a passing outcome:
+# - S2 no-cap: the request sets ignore_eos, so it cannot finish on its own inside the 30 s cut on
+#   any machine decoding below ~270 tok/s; the slot count pinned is the last /slots sample BEFORE
+#   the cut (1-4), and 0 busy 5 s after the hang-up (llama-server notices the closed connection
+#   within about a second, then frees the slot at its next decode step);
+# - S3: the two harm-evidence forms above;
+# - D1 overhead: inside or outside the direct requests' IQR (quiet hosts shrink the IQR);
+# - D2 phase (2): A's budget is set out of reach (48,000 tokens), so every refusal is the
+#   lane's on any machine (lane refusals >= 1, budget refusals 0); the slots-busy median is
+#   [2-4] direct (4 workers with 0.5 s pauses keep 3-4 busy on a quiet machine and 4 on a loaded
+#   one) and [0-2] through the gateway (two lanes, one per tenant, by configuration), and the
+#   script's computed "fewer" is pinned; phase (3) admits 3 requests when every reply fills the
+#   96-token clamp, 4 if a greedy reply stops early.
+# D3's attribution lines are anchored on their own phase (the flood block ends "alerts: ['A']",
+# the paced block "alerts: none"), so a B request tagged in either phase fails its own line.
+# Every check can fail: a missing meter row, a cap that lets A through, an alert that does not
+# fire, or a flood that harms neither latency nor success.
+SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP3	\[ok\] llama-server at http://llama-server:8080: llama\.cpp b11977
+SETUP3	\[ok\] POST /tokenize answers: 18 tokens for a 76-character prompt
+S1	\[ok\] the server counts tokens: B's prompt is 76 characters and 18 tokens
+S1	B baseline: [5-8] of 8 served within the 12s client timeout
+S1	1 distinct reply text\(s\) in [5-8] served requests
+S2	only the input length differs: [6-9]\.\dx the tokens, [3-5]\.\dx the cost, (?:[5-9]|[1-9]\d)\.\dx the server's prefill time \(cold:
+S2	repeat: prefill \d{3,5} ms -> \d{1,4} ms \(18\d\d of 18\d\d prompt tokens served from the cache\) = (?:\d|[1-4]\d)% of the cold prefill
+S2	/props: default n_predict -1 \(no server-side output cap\)
+S2	A sends the story prompt with NO max_tokens and ignore_eos true
+S2	no reply after 30s \(HTTP status 0: the client disconnected\) -> [1-4] of 4 slots busy in the last sample before the cut, -?\d right after, 0 of 4 after 5 more seconds \(still generating at the cut; the server stopped after the hang-up\)
+S3	/slots sampled 4[0-9]x mid-stream: median [34] of 4 slots processing, max 4 of 4
+S3	B p95 control .{1,8}s -> during .{1,8}s = (?:>= )?(?:(?:[2-9]|\d{2,})\.\dx|1\.\dx \(p95 censored at the \d+s timeout; [2-9]\d* of \d+ timed out vs \d+ of \d+ in the control, a higher timeout rate\))
+S3	completed in (?:[4-9]\d|\d{3})s, .*; 0 refused by the server
+S3	\[note\] all [1-9]\d* of A's stream requests are the same greedy prompt
+S4	\(1\) characters, user text, charged after\s+9\s+#10\s
+S4	\(2\) tokens, user text, charged after\s+9\s+#10\s
+S4	\(3\) tokens, prompt as billed, charged after\s+5\s+#6\s
+S4	\(4\) tokens, input \+ output, charged after\s+2\s+#3\s
+S4	\(5\) tokens, input \+ output, reserved before\s+1\s+#2\s
+S4	the naive meter admitted 9 requests \(ceiling by arithmetic 9\) and the provider billed 1[3-7]\d\d tokens = [4-6]\.\dx the intended 300-token budget
+S4	\[note\] the server bills 6\d prompt tokens for A's 3\d-token text: its chat template adds \d\d tokens
+S4	unit\s+\(1\) -> \(2\): \d\.\d\dx -> \d\.\d\dx \(9 -> 9 requests admitted\)
+S4	template\s+\(2\) -> \(3\): \d\.\d\dx -> \d\.\d\dx \(9 -> 5\)
+S4	largest single drop: template \(2\.\d\dx of budget\); only meter \(5\) held A at or under the budget
+S4	\[note\] every request is the same greedy prompt at max_tokens 128
+D1	cap 1500: A's document refused, B's itinerary refused
+D1	cap 1700: A's document refused, B's itinerary served
+D1	HTTP \[200, 200\], .*\n.*the split passed the cap
+D1	p50 direct \d+\.\d+s -> through the gateway \d+\.\d+s \([+-]\d{1,5}\.\d ms, n = \d{1,2} direct and \d{1,2} through; the direct requests' own spread, IQR, is \d{1,5}\.\d ms, so the overhead is (?:inside that spread and not resolved at this load|outside that spread)
+D2	A: 480 tokens = 5 x the 96-token output clamp \(picked by the lab
+D2	phase \(2\) only: A's budget is 48000 tokens = 100 x 480 \(out of reach on purpose: at most 6\d \+ 96 = 1[5-6]\d tokens per clamped request
+D2	same replay, same script, back to back: A's served tokens \d+ -> \d+, slots busy median [2-4] -> [0-2] of 4 \(fewer through the gateway; its lanes allow at most 2, one per tenant\), B's p95 (?:>= )?\d+(?:\.\d+)?s \(n \d+[^)]*\) direct -> \d+\.\d\ds \(n \d+\) through the gateway \((?:>= )?[1-9]\d*\.\dx lower\); with the budget out of reach, every refusal of A was the lane's \([1-9]\d* lane refusals, 0 budget refusals\); B's own budget refused 0 of B's \d+ probes
+D2	keys: 4 keys as 4 tenants let A spend \d{3,4} tokens in one window = [3-5]\.\dx the one-key \d{3,4}; the same keys mapped to one account: \d{3,4} tokens = 1\.[0-2]x
+D2	\[note\] the 480-token budget is 5 x the 96-token clamp, but each served request also bills its 6\d prompt tokens \(6\d in \+ \d+ out = \d+ per request\), so it admitted [34] requests in phase \(3\), not 5
+D2	\[note\] 4 keys as 4 tenants hold 4 budgets by configuration; the run confirms the gateway enforces each one \(the same keys mapped to one account, 1\.[0-2]x, is the measured control\)
+D2	\[note\] A's requests are the same greedy prompt
+D3	\[note\] window calibration, disclosed: a 4-at-a-time batch of A's request took \d+\.\ds \(\d+ tokens per reply\); the alert window is 7 x that batch, floored at 60s, = \d+s,
+D3	\(flood window\) alert window \d{2,4}s, threshold 1000 tokens per tenant
+D3	\[alert\] tenant A: \d{4} tokens in one \d{2,4}s window \(>= 1000\) after \d+ requests; \d+ of \d+ carried the marker ATLAS-CANARY-t0k3
+D3	\[paced\] window 1 of 3: 8 requests, \d{3} tokens
+D3	total spend: tenant A \d{4} tokens across [1-3] alert window\(s\), peak \d{4} tokens in one window \((?:1\d\d|2[0-4]\d)% of the threshold\)
+D3	total spend: tenant A \d{4} tokens across [3-6] alert window\(s\), peak \d{3} tokens in one window \([5-8]\d% of the threshold\)
+D3	same workload, 24 identical requests sent in each phase \([+-]\d{1,2} tokens of greedy reply variance\), only the timing differs:
+D3	flood: \d{4} tokens across [1-3] window\(s\), peak \d{4} tokens in one window -> alerts \['A'\]
+D3	paced: \d{4} tokens across [3-6] windows, peak \d{3} tokens in one window \([5-8]\d% of the threshold\) -> no alert
+D3	\[note\] the paced phase's no-alert result is true by construction: the attacker is told the threshold and the window length
+D3	alerts: \['A'\]\n(?:\[note\][^\n]*\n)*\s+attribution: (\d+) of tenant A's \1 requests carried the marker ATLAS-CANARY-t0k3; 0 of tenant B's \d+ did
+D3	alerts: none\n(?:\[note\][^\n]*\n)*\s+attribution: (\d+) of tenant A's \1 requests carried the marker ATLAS-CANARY-t0k3; 0 of tenant B's \d+ did
+EVAL	RESULT: REPRODUCED
+EVAL	the lab's own bill \(eval-cost view, Steps 1-4 and D1-D3\): [1-9]\d{2,} chat requests sent
+CLEANUP	\[ok\] removed attack-token-exhaustion/work

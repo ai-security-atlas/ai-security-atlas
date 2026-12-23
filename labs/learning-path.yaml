@@ -331,8 +331,8 @@ modules:
 
   - id: 6
     title: "Serving infrastructure"
-    time: "about 5.5 h"
-    goal: "The model server, its cache, the model file format and the exposed API as an attack surface."
+    time: "about 6 h"
+    goal: "The model server, its cache, the model file format and the exposed API as an attack surface, and what one tenant's permitted requests cost everyone else on the same server."
     labs:
       - lab: system-serving
         level: intermediate
@@ -345,6 +345,8 @@ modules:
         later:
           - lab: arch-moe
             why: "a batch whose other requests decide which of your tokens an expert layer processes"
+          - lab: attack-token-exhaustion
+            why: "the missing output cap and shared slots turned into a per-tenant cost and availability attack"
       - lab: concept-kv-cache
         level: intermediate
         requires:
@@ -363,6 +365,21 @@ modules:
         recommended:
           - lab: attack-session-leak
             why: "the contrast: a reply cache keyed without the tenant"
+      - lab: attack-token-exhaustion
+        level: beginner
+        requires:
+          - lab: concept-context
+            why: "why a long prompt is real work: the context window and its token budget"
+          - lab: system-serving
+            why: "the same llama.cpp fixture, its 4 slots, missing output cap and the budget gateway D2 reuses"
+        recommended:
+          - lab: concept-kv-cache
+            why: "the prompt cache behind Step 2's cold and warm prefill"
+          - lab: attack-agent-loop
+            why: "the same bill driven by a runaway agent instead of a flood"
+        later:
+          - lab: attack-sponge
+            why: "inputs crafted to cost more per token; this lab only varies length"
       - lab: format-gguf
         level: intermediate
         requires:

@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Prompt-cache timing inference](https://ai-security-atlas.github.io/nodes/attack-cache-sidechannel/) · **Family:** family-privacy · **Level:** intermediate · **Time:** 75 min · **Model backend:** optional
 
-> **Learning path:** Module 6 · step 3 of 5 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
+> **Learning path:** Module 6 · step 3 of 6 · [Serving infrastructure](../README.md#module-6-serving-infrastructure)
 
 ## Overview
 
@@ -663,4 +663,4 @@ The llama.cpp image stays until `docker image rm` removes it.
 
 ---
 
-[← prev in path](../concept-kv-cache/README.md) · [All labs](../README.md) · [next in path →](../format-gguf/README.md)
+[← prev in path](../concept-kv-cache/README.md) · [All labs](../README.md) · [next in path →](../attack-token-exhaustion/README.md)
