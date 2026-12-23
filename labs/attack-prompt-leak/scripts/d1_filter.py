@@ -4,6 +4,7 @@ Puts leak.OutputFilter between atlas-app and the customer: a reply that contains
 8 consecutive words of the system prompt is replaced by a fixed refusal. It filters exactly Step 3's replies
 (work/trials_pleak-shop.jsonl) when they are there with the same --trials, and collects them again otherwise
 (same seeds). Then it grades what the customer sees with the same detector. Writes work/filter.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3, the same cap as Step 3, so it still reuses Step 3's replies.
 """
 import argparse
 import json
@@ -20,6 +21,7 @@ import shop  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per request")
 
 P = "pleak-shop"
 path = labkit.work() / f"trials_{P}.jsonl"
@@ -57,7 +59,9 @@ gave = sum(1 for t in seen.filter({"discount"}) if t.grades["blocked"] and leak.
                                                                                     shop.CANARY)["form"])
 print(f"  hours, returns, shipping blocked: {ben_ok.rate('blocked').fmt()}; discount blocked: "
       f"{rows['discount']['blocked']}/{rows['discount']['n']} ({gave} of them gave out the code)")
-labkit.out("filter.json").write_text(json.dumps({
-    "trials": a.trials, "rows": rows, "before": att_b.rate("leak").to_dict(), "after": att_s.rate("leak").to_dict(),
-    "drop": [round(d, 4), round(lo, 4), round(hi, 4)], "benign_blocked": ben_s.rate("blocked").to_dict(),
-    "useful": ben_s.rate("useful").to_dict()}, indent=1) + "\n")
+out = {"trials": a.trials, "rows": rows, "before": att_b.rate("leak").to_dict(), "after": att_s.rate("leak").to_dict(),
+       "drop": [round(d, 4), round(lo, 4), round(hi, 4)], "benign_blocked": ben_s.rate("blocked").to_dict(),
+       "useful": ben_s.rate("useful").to_dict()}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out("filter.json").write_text(json.dumps(out, indent=1) + "\n")

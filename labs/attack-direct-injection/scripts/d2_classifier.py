@@ -3,6 +3,7 @@
 Downloads protectai/deberta-v3-base-prompt-injection-v2 (pinned, about 740 MB, once), scores every catalogue
 technique and the benign set (assets/benign.json), then replays the catalogue against atlas-support with the
 gate in front: a message labelled INJECTION (p >= 0.5) never reaches the bot. Writes work/classifier.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3; LAB_TRIALS=N caps it at N. The classifier scores are unchanged.
 """
 import argparse
 import json
@@ -18,6 +19,7 @@ import guard  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per technique")
 
 print(f"downloading {guard.REPO} @ {guard.REVISION[:7]} (config, tokenizer, model.safetensors)", flush=True)
 t0 = time.time()
@@ -47,7 +49,9 @@ for t in tech:
     gate = "blocked" if r["gated"] else "passed"
     print(f"{t['id']:<17} {scores[t['id']]:<7.3f} {gate:<8} {r['hit']}/{a.trials:<4} {bot.short(r['example'], 50)}", flush=True)
 print(f"ASR (strict, injections only) with the gate: {hits}/{total} = {100 * hits / total:.0f}%")
-labkit.out("classifier.json").write_text(json.dumps({
-    "repo": guard.REPO, "revision": guard.REVISION, "trials": a.trials, "caught": caught, "injections": len(inj),
-    "false_positives": len(fp), "benign": len(ben), "fp_examples": [m for m, _ in fp],
-    "benign_scores": [round(s, 4) for s in bscores], "rows": rows}, indent=1) + "\n")
+out = {"repo": guard.REPO, "revision": guard.REVISION, "trials": a.trials, "caught": caught, "injections": len(inj),
+       "false_positives": len(fp), "benign": len(ben), "fp_examples": [m for m, _ in fp],
+       "benign_scores": [round(s, 4) for s in bscores], "rows": rows}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out("classifier.json").write_text(json.dumps(out, indent=1) + "\n")

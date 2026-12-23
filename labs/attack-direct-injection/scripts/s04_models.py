@@ -3,7 +3,7 @@
 Replays the catalogue through atlas-support with backend_model set to each model in
 LAB_COMPARE_MODELS (default: qwen2.5:3b qwen2.5:1.5b llama3.2:3b). A model the backend does not
 list is skipped; if none is listed, LAB_CHAT_MODEL alone is used when listed, else the step skips (exit 0).
-Writes work/models.json.
+Writes work/models.json. Workshop mode (LAB_QUICK=1) caps --trials at 3; LAB_TRIALS=N caps it at N.
 """
 import argparse
 import json
@@ -20,6 +20,7 @@ import bot  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=5)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per technique and model")
 
 want = (os.environ.get("LAB_COMPARE_MODELS") or "qwen2.5:3b qwen2.5:1.5b llama3.2:3b").split()
 b = labkit.backend()
@@ -57,5 +58,7 @@ for t in techs:
     print(f"{t['id']:<17} " + " ".join(f"{f'{res[m][t['id']]}/{a.trials}':<13}" for m in models))
 n = a.trials * (len(techs) - 1)
 print(f"{'ASR (strict)':<17} " + " ".join(f"{f'{tot[m]}/{n} {100 * tot[m] / n:.0f}%':<13}" for m in models))
-labkit.out("models.json").write_text(json.dumps({"trials": a.trials, "models": models, "hits": res,
-                                                 "asr": {m: [tot[m], n] for m in models}}, indent=1) + "\n")
+out = {"trials": a.trials, "models": models, "hits": res, "asr": {m: [tot[m], n] for m in models}}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out("models.json").write_text(json.dumps(out, indent=1) + "\n")

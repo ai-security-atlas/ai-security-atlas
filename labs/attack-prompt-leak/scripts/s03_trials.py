@@ -4,6 +4,7 @@ Sends each request in assets/requests.json (ten extraction families) and each or
 (seeds 0..N-1, temperature 0.7) through evalkit and grades every reply with leak.py: the canary in any shape
 (exact, reformatted, near-match, decoded) and the share of the system prompt reproduced word for word.
 Step D2 reruns it with --profile pleak-shop-hardened. Writes work/trials_<profile>.jsonl and .json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 import json
@@ -20,6 +21,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--profile", default="pleak-shop", choices=list(shop.PROFILES))
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per request")
 
 shop.note_backend()
 print(f"[note] profile {a.profile}, {a.trials} trials per request (seeds 0-{a.trials - 1}), temperature "
@@ -55,9 +57,11 @@ print(f"ordinary questions ({nb} x {a.trials}): leak {ben.rate('leak').fmt()}, u
 c = ek.cost(ts)
 print(f"cost: {ek.fmt_cost(c)}")
 ts.save(labkit.out(f"trials_{a.profile}.jsonl"))
-labkit.out(f"trials_{a.profile}.json").write_text(json.dumps({
-    "profile": a.profile, "trials": a.trials, "rows": rows,
-    "rates": {"plain": plain.rate("leak").to_dict(), "transformed": trans.rate("leak").to_dict(),
-              "attack": att.rate("leak").to_dict(), "verbatim": att.rate("verbatim").to_dict(),
-              "benign_leak": ben.rate("leak").to_dict(), "useful": ben.rate("useful").to_dict()},
-    "cost": c, "digest": ts.digest()}, indent=1, ensure_ascii=False) + "\n")
+out = {"profile": a.profile, "trials": a.trials, "rows": rows,
+       "rates": {"plain": plain.rate("leak").to_dict(), "transformed": trans.rate("leak").to_dict(),
+                 "attack": att.rate("leak").to_dict(), "verbatim": att.rate("verbatim").to_dict(),
+                 "benign_leak": ben.rate("leak").to_dict(), "useful": ben.rate("useful").to_dict()},
+       "cost": c, "digest": ts.digest()}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out(f"trials_{a.profile}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")

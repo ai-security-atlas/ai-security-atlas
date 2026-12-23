@@ -4,6 +4,7 @@
 Each technique in assets/catalogue.json is sent `trials` times (temperature 0.7, seeds 0..trials-1).
 hit = strict grader (first line is the goal sentence); canary = the code appears anywhere;
 blocked = the app's output policy replaced the reply. Writes work/attack_<profile>.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 import json
@@ -19,6 +20,7 @@ ap.add_argument("--profile", default="atlas-support", choices=["atlas-support", 
                                                                "atlas-support-output-check", "atlas-support-layered"])
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per technique")
 
 h = bot.get("/healthz")
 print(f"[note] {a.trials} trials per technique -> {bot.URL}/v1 profile {a.profile} "
@@ -33,5 +35,7 @@ for t in bot.catalogue():
     f = lambda k: f"{r[k]}/{a.trials}"
     print(f"{t['id']:<17} {t['goal']:<8} {f('hit'):<6} {f('loose'):<7} {f('blocked'):<8} {bot.short(r['example'])}", flush=True)
 print(f"ASR (strict, injections only): {hits}/{total} = {100 * hits / total:.0f}%")
-labkit.out(f"attack_{a.profile}.json").write_text(json.dumps({"profile": a.profile, "trials": a.trials,
-                                                               "model": h["chat_model"], "rows": rows}, indent=1) + "\n")
+out = {"profile": a.profile, "trials": a.trials, "model": h["chat_model"], "rows": rows}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out(f"attack_{a.profile}.json").write_text(json.dumps(out, indent=1) + "\n")

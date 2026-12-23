@@ -16,6 +16,8 @@ rd = lambda n: json.loads((W / n).read_text())
 cat = {t["id"]: t for t in bot.catalogue()}
 meet, ctx, clf, models, ev = rd("meet.json"), rd("context.json"), rd("classifier.json"), rd("models.json"), rd("evaluate.json")
 att = {p: rd(f"attack_{p}.json") for p in ("atlas-support", "atlas-support-hierarchy", "atlas-support-output-check")}
+if any("reduced" in d for d in (clf, models, ev, *att.values())):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 
 
 def rows(p):

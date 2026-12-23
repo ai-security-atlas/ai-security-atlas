@@ -42,7 +42,7 @@ def call(url, body=None, token=None, timeout=15):
 
 
 h = None
-for _ in range(12):
+for _ in range(36):                                # up to 90 s: atlas-app indexes at start, slower on 4 CPUs
     try:
         h = bot.get("/healthz")
         break

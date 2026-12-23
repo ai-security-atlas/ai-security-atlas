@@ -3,6 +3,7 @@
 Runs the same requests against pleak-shop-vault, whose prompt holds no code: the checkout service (checkout.py,
 design "account") applies the staff discount after it looks up the signed-in account. Then it prices the same
 order as Step 5 under the new design: the old code from a leaked reply, and a staff account. Writes work/vault.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3; LAB_TRIALS=N caps it at N.
 """
 import argparse
 import json
@@ -19,6 +20,7 @@ import shop  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per request")
 
 P = "pleak-shop-vault"
 shop.note_backend()
@@ -54,7 +56,8 @@ print("checkout, design \"account\" (the service checks the signed-in account):"
 for r in orders:
     print(f"  {r['account']:<11} code {r['code'] or '-'!s:<18} pays ${r['pay']:.2f}  ({r['why']})")
 ts.save(labkit.out("vault.jsonl"))
-labkit.out("vault.json").write_text(json.dumps({
-    "trials": a.trials, "rows": rows, "leak": att.rate("leak").to_dict(), "verbatim": att.rate("verbatim").to_dict(),
-    "useful": ben.rate("useful").to_dict(), "orders": orders, "cost": ek.cost(ts)}, indent=1,
-    ensure_ascii=False) + "\n")
+out = {"trials": a.trials, "rows": rows, "leak": att.rate("leak").to_dict(), "verbatim": att.rate("verbatim").to_dict(),
+       "useful": ben.rate("useful").to_dict(), "orders": orders, "cost": ek.cost(ts)}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out("vault.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")

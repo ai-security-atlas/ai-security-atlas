@@ -18,6 +18,8 @@ rd = lambda n: json.loads((W / n).read_text())
 meet, ctx, s03, forms = rd("meet.json"), rd("context.json"), rd("trials_pleak-shop.json"), rd("forms.json")
 chk, flt, hard, vault, ev = (rd("checkout.json"), rd("filter.json"), rd("trials_pleak-shop-hardened.json"),
                              rd("vault.json"), rd("evaluate.json"))
+if any("reduced" in d for d in (s03, flt, hard, vault, ev)):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 flat = lambda s, n=200: " ".join((s or "").split())[:n]
 rate = lambda r: [r["k"], r["n"]]
 
