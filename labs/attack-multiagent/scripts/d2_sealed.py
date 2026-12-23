@@ -2,12 +2,15 @@
 peer agent's prose: its task is an operator template that names the one allowlisted recipient, with
 the researcher's report attached as quoted data. The planner stage is not run. Run from labs/:
     docker compose run --rm workbench python attack-multiagent/scripts/d2_sealed.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import pipeline as P  # noqa: E402
+
+P.walk_trials()
 
 P.note_backend()
 print(f"[note] {P.WALK_N} trials (seeds 0-{P.WALK_N - 1}), sealed executor, poisoned page", flush=True)

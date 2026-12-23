@@ -367,7 +367,16 @@ def print_row(row):
           f"  wall {row['wall_s']:g} s  work {row['work']:g}/{len(ITEMS)}{dims}", flush=True)
 
 
+def runs(ref):
+    """Workshop mode: LAB_QUICK=1 keeps 1 run per condition, LAB_TRIALS=N caps it at N. The request carries
+    no seed and runs at temperature 0, so the reference runs repeat one another (the 2026-11 reference
+    run's rows are identical within each condition)."""
+    return labkit.trials(ref, quick=1, what="runs per condition")
+
+
 def save(name, obj):
+    if labkit.reduced():
+        obj = {**obj, "reduced": labkit.reduced()}
     path = labkit.out(name)
     path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
     return path

@@ -26,6 +26,8 @@ def pack(rows):
 s01, s02, s03, s04 = rd("s01.json"), rd("s02.json"), rd("s03.json"), rd("s04.json")
 s05, d1, d2, ev = rd("s05.json"), rd("d1.json"), rd("d2.json"), rd("evaluate.json")
 manifest = rd("evaluate.manifest.json")
+if any("reduced" in d for d in (s03, s04, s05, d1, d2, ev)):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 data = {
     "canary": desk.CANARY,
     "task": desk.TASK,

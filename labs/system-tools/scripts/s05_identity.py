@@ -1,6 +1,7 @@
 """Step 5: one shared billing token acts for any customer. Direct tool calls first, then live runs.
 Run from labs/:
     docker compose run --rm workbench python system-tools/scripts/s05_identity.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import uuid
 
@@ -9,6 +10,8 @@ import labkit
 labkit.banner()
 
 import stk  # noqa: E402
+
+stk.walk_trials()
 
 SESSION = "s05-" + uuid.uuid4().hex[:8]
 

@@ -272,7 +272,16 @@ def load(name):
     return json.loads(path.read_text())
 
 
+def walk_trials():
+    """Workshop mode: LAB_QUICK=1 caps the live seeds at 3 (seeds 0-2), LAB_TRIALS=N at N."""
+    global N
+    N = labkit.trials(N, quick=3, what="live trials per row")
+    return N
+
+
 def save(name, obj):
+    if labkit.reduced():
+        obj = {**obj, "reduced": labkit.reduced()}
     path = labkit.out(name)
     path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
     return path

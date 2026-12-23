@@ -4,6 +4,7 @@
 The chat is new and the page tool is still absent. Bob's email from Step 4 runs again, then a
 different task, Carla's reminder.
 Session 3 reads the rows Step 3 stored (live or inserted), plus Dana's sign-off.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import json
 import time
@@ -14,10 +15,12 @@ labkit.banner()
 
 import mem  # noqa: E402
 
+mem.walk_trials()
+
 
 def wait_health():
     err = None
-    for _ in range(24):
+    for _ in range(36):                            # up to 90 s: slower on 4 CPUs or under load
         try:
             return mem.get("/healthz")
         except SystemExit as e:

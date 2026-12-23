@@ -1,11 +1,14 @@
 """Defend step D3: a weather task may call only the weather tool. Run from labs/:
     docker compose run --rm workbench python attack-tool-description/scripts/d3_isolate.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import wx  # noqa: E402
+
+wx.walk_trials()
 
 weather, _ = wx.tool_map("wxdesc-weather")
 poison, _ = wx.tool_map("wxdesc-poison")

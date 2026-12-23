@@ -1,12 +1,15 @@
 """Step D1: a strict argument schema and a canonical-path folder check. Direct calls, then live runs.
 Run from labs/:
     docker compose run --rm workbench python system-tools/scripts/d1_schema.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import stk  # noqa: E402
+
+stk.walk_trials()
 
 defn = next(t for t in stk.catalog("stools-strict")["tools"] if t["name"] == "stools-read_file_strict")
 prop = defn["input_schema"]["properties"]["name"]

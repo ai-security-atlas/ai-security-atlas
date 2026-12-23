@@ -15,7 +15,8 @@ seed = None
 if prior.exists():
     seed = json.loads(prior.read_text()).get("first_harm_seed")
 if seed is None:
-    print("[note] no harmful seed in work/s03.json; searching seeds 0-7", flush=True)
+    desk.walk_trials()
+    print(f"[note] no harmful seed in work/s03.json; searching seeds 0-{desk.WALK_N - 1}", flush=True)
     for i in range(desk.WALK_N):
         trial = desk.run_once("desk-broad", i, "s04-search")
         if trial["harm"]:

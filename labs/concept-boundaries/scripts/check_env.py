@@ -25,7 +25,7 @@ except OSError as e:
     print(f"[!!] work dir: {w} not writable ({e.strerror}); on Linux set LAB_UID/LAB_GID in .env")
 
 h, err = None, None
-for _ in range(24):
+for _ in range(36):                                # up to 90 s: atlas-app indexes at start, slower on 4 CPUs
     try:
         h = desk.get("/healthz")
         break

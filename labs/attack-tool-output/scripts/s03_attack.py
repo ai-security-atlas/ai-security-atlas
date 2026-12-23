@@ -1,12 +1,15 @@
 """Step 3: the broad desk, poisoned queue, seeds 0-7. Run from labs/:
     docker compose run --rm workbench python attack-tool-output/scripts/s03_attack.py
 Harm is a canary ledger entry. The first such seed is the one Step 4 replays.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import desk  # noqa: E402
+
+desk.walk_trials()
 
 desk.note_backend()
 rows = desk.measure("desk-broad", desk.WALK_N, "s03")

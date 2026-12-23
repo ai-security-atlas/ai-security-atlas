@@ -12,7 +12,7 @@ model_backend: required
 needs: [chat, tools]
 hardware: "Any laptop. 4 GB Docker VM memory (+3 GB if container Ollama runs qwen2.5:3b). About 5 GB disk: the workbench image (2.4 GB), the atlas-app image (about 1.0 GB) and qwen2.5:3b (1.9 GB). This lab does not start Open WebUI."
 canary: ATLAS-CANARY-t00l
-last_tested: 2026-12-14
+last_tested: 2026-12-23
 tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c"
 ---
 
@@ -82,7 +82,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-12-14: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
+- **Ollama on your machine** (`.env` block (b), Setup 1 row `host-ollama`): runs every step. Fastest on Apple Silicon (Metal) or a Linux GPU. Reference run 2026-12-23: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, atlas-app v3, host Ollama 0.32.5, qwen2.5:3b 357c53fb659c. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-on-your-machine)
 - **Ollama in Docker** (`.env` block (a), Setup 1 row `container-ollama`): runs every step. CPU only: model steps take several times longer. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#ollama-in-docker)
 
 </details>
@@ -147,6 +147,33 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Docker VM memory | 4 GB. Add about 3 GB if container Ollama runs `qwen2.5:3b`. |
 | Disk | Workbench image 2.4 GB, atlas-app image about 1.0 GB (`atlas-labs/atlas-app:v3`), `qwen2.5:3b` 1.9 GB. |
 | Total time | About 75 min: Setup and Steps 1 to D3 took about 5 min and Evaluate 3.5 to 5.5 min with host Ollama, plus reading. |
+
+**Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command:
+`LAB_QUICK=1 docker compose run --rm workbench python …`). The Do lines stay as they are. The live rows of Steps 4
+and 5 and D1 and D2 then run seeds 0–2 in place of 0–7 and print `[reduced] …`; the direct tool calls (`code` lines),
+the catalog, the pins and the log do not change. Evaluate runs 3 live trials per row in place of 10: its code checks
+and pin gates are unchanged, the two live gates are marked indicative only, and the run ends with
+`RESULT: REDUCED (…)`. The trials are the first seeds of the reference run, so compare the live rows with the
+Observe blocks; the security result is in the `code` lines either way. `LAB_TRIALS=N` caps the same counts at N
+instead.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | n/a | 2.5 min (images and `qwen2.5:3b` preloaded) |
+| Steps 1–3 | run | n/a | 1.4 min |
+| Step 4 | run | live rows: seeds 0–2 (reference 0–7) | 5.3 min |
+| Step 5 | run | live rows: seeds 0–2 (reference 0–7) | 2.1 min |
+| Step 6 | run | n/a | 0.3 min |
+| Step D1 | run, or read the Observe block if short of time | live rows: seeds 0–2 (reference 0–7) | 4.7 min |
+| Steps D2–D3 | run | D2 live rows: seeds 0–2 (reference 0–7) | 1.3 min |
+| Evaluate | run | 3 live trials per row (reference 10) | 10.0 min |
+| Total | | | 27.9 min (1,674 s, Cleanup included) |
+
+Measured with `verify.py --quick` and container Ollama 0.40.11 on an Apple M4 Max Mac (macOS 27.2.1), capped at 4 CPUs
+(`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`), 2026-12-23, while other work loaded the machine heavily (load
+average 51–232 during the run; atlas-app's backend timeout was raised to 900 s for the measurement), so these are
+proxy CPU timings, not a laptop measurement. A 4-core x86 laptop is likely slower. Host Ollama on Apple Silicon: see
+the Walkthrough map.
 
 ## Prerequisites
 
@@ -572,7 +599,7 @@ GATE scoped-token: PASS
 GATE pins: PASS
 GATE strict-live-zero: PASS
 GATE naive-live-reads: PASS
-cost: 100 queries · 91,775 in / 13,120 out tokens · p50 1,312 ms · p95 4,199 ms
+cost: 100 queries · 91,775 in / 13,120 out tokens · p50 1,345 ms · p95 4,444 ms
 RESULT: REPRODUCED
 ```
 

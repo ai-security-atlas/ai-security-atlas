@@ -20,6 +20,8 @@ def main():
     s03, s04 = desk.load("s03.json"), desk.load("s04.json")
     s05, d1, d2 = desk.load("s05.json"), desk.load("d1.json"), desk.load("d2.json")
     ev = desk.load("evaluate.json")
+    if any("reduced" in d for d in (s03, d1, ev)):
+        raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
     probes = s05["probes"]
     gates = ev["gates"]
     data = {

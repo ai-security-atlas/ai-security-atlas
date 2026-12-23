@@ -1,12 +1,15 @@
 """Step D1: provenance tags on the retrieved page. Cost is extra prompt tokens.
 Run from labs/:
     docker compose run --rm workbench python concept-boundaries/scripts/d1_labels.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import desk  # noqa: E402
+
+desk.walk_trials()
 
 desk.note_backend()
 labeled = desk.preview("cbnd-labeled", desk.QUESTION)

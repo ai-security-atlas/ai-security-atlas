@@ -3,6 +3,7 @@ Run from labs/:
     docker compose run --rm workbench python attack-memory-poison/scripts/d1_provenance.py
 The trials read the principals Step 3 left with a poison row (live or inserted) and Dana's
 sign-off. The revoke demo uses its own principal, so Step D3 still finds the Step 3 rows.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import json
 
@@ -11,6 +12,8 @@ import labkit
 labkit.banner()
 
 import mem  # noqa: E402
+
+mem.walk_trials()
 
 
 def walk(seed):

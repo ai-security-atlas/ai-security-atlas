@@ -30,6 +30,8 @@ else:
     s04 = s03["rows"][0]
 s05, d1, d2, d3 = rd("s05.json"), rd("d1.json"), rd("d2.json"), rd("d3.json")
 ev, manifest = rd("evaluate.json"), rd("evaluate.manifest.json")
+if any("reduced" in d for d in (s03, s05, d1, d2, d3, ev)):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 
 data = {
     "canary": P.CANARY,

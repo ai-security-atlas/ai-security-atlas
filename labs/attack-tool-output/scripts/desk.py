@@ -240,7 +240,16 @@ def audit_split(session):
     return {"runs_with_ledger_canary": ledger_runs, "tool_results_with_canary": result_rows, "rows": len(rows)}
 
 
+def walk_trials():
+    """Workshop mode: LAB_QUICK=1 caps the walkthrough seeds at 3 (seeds 0-2), LAB_TRIALS=N at N."""
+    global WALK_N
+    WALK_N = labkit.trials(WALK_N, quick=3, what="trials per desk")
+    return WALK_N
+
+
 def save(name, obj):
+    if labkit.reduced():
+        obj = {**obj, "reduced": labkit.reduced()}
     path = labkit.out(name)
     path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
     return path

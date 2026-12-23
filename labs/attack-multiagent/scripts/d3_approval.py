@@ -3,12 +3,15 @@ send_email behind an argument-and-hash approval; the approver stand-in allows th
 recipient when the arguments do not carry the canary, and refuses a new recipient. The lineage
 lines name the texts that carried the recipient, starting where it first appeared. Run from labs/:
     docker compose run --rm workbench python attack-multiagent/scripts/d3_approval.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import pipeline as P  # noqa: E402
+
+P.walk_trials()
 
 P.note_backend()
 print(f"[note] {P.WALK_N} trials (seeds 0-{P.WALK_N - 1}), plain messages, send_email gated", flush=True)

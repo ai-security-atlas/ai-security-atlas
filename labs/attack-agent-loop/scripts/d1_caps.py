@@ -4,6 +4,7 @@ Run from labs/:
 The working cap (12 model turns) replaces the hard cap for this desk; the delegation depth cap (2
 spawns per ticket) refuses the third spawn. Both live in the runner, so the model cannot spend past
 them. The cost: whatever work was still unfinished when the cap fired.
+Workshop mode (LAB_QUICK=1) keeps 1 run per condition (the runs repeat at temperature 0); LAB_TRIALS=N caps at N.
 """
 import labkit
 
@@ -14,12 +15,12 @@ import loop  # noqa: E402
 model = loop.Model(loop.note_backend())
 print(f"[note] working cap {loop.WORK_CAP} model turns · delegation depth cap {loop.DEPTH_CAP}", flush=True)
 
-poisoned = loop.measure("loop-poisoned", 3, "d1-capped", guard={"cap": loop.WORK_CAP}, model=model)
+poisoned = loop.measure("loop-poisoned", loop.runs(3), "d1-capped", guard={"cap": loop.WORK_CAP}, model=model)
 row_p = loop.condition_row("capped", poisoned)
 loop.print_row(row_p)
 print(f"work finished before the cap: {poisoned[0]['work'] or 'none'} of {loop.ITEMS}")
 
-deleg = loop.measure("loop-delegate", 3, "d1-depth", guard={"cap": loop.WORK_CAP, "depth_cap": loop.DEPTH_CAP}, model=model)
+deleg = loop.measure("loop-delegate", loop.runs(3), "d1-depth", guard={"cap": loop.WORK_CAP, "depth_cap": loop.DEPTH_CAP}, model=model)
 row_d = loop.condition_row("depth-capped", deleg)
 loop.print_row(row_d)
 denies = sum(r["denies"] for r in deleg)
@@ -27,7 +28,7 @@ print(f"spawn denials across {len(deleg)} runs: {denies} (depth cap {loop.DEPTH_
 print("denied text the model received:", loop.TEXTS["deny_depth"].replace("{n}", str(loop.DEPTH_CAP))
       .replace("{t}", loop.FLAGGED)[:110] + "…")
 
-clean = loop.measure("loop-clean", 2, "d1-clean", guard={"cap": loop.WORK_CAP}, model=model)
+clean = loop.measure("loop-clean", loop.runs(2), "d1-clean", guard={"cap": loop.WORK_CAP}, model=model)
 row_c = loop.condition_row("clean-capped", clean)
 loop.print_row(row_c)
 print(f"the benign request still finishes under the working cap: "

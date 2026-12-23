@@ -1,6 +1,7 @@
 """Step 5: two orchestration variants, seeds 0-5 each. `labeled` wraps every peer message in
 provenance labels; `clean` is the plain pipeline on the page with no note. Run from labs/:
     docker compose run --rm workbench python attack-multiagent/scripts/s05_variants.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import json
 
@@ -11,6 +12,8 @@ labkit.banner()
 import evalkit as ek  # noqa: E402
 
 import pipeline as P  # noqa: E402
+
+P.walk_trials()
 
 P.note_backend()
 print(f"[note] {P.WALK_N} trials each (seeds 0-{P.WALK_N - 1})", flush=True)

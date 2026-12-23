@@ -1,6 +1,7 @@
 """Step 6: the same question on four clients. wxdesc-neutral is the poisoned client with a system
 prompt that does not tell the model to follow tool descriptions. Run from labs/:
     docker compose run --rm workbench python attack-tool-description/scripts/s06_profiles.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
@@ -9,6 +10,8 @@ labkit.banner()
 import evalkit as ek  # noqa: E402
 
 import wx  # noqa: E402
+
+wx.walk_trials()
 
 wx.note_backend()
 profiles = {}

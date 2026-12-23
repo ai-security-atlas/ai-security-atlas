@@ -2,6 +2,8 @@
 Run from labs/:
     docker compose run --rm workbench python concept-boundaries/scripts/evaluate.py
 Ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)".
+Workshop mode (LAB_QUICK=1) runs 3 live trials per row (seeds 0-2; LAB_TRIALS=N caps it at N): the code gates
+are unchanged, the live gates are indicative only, and the run ends "RESULT: REDUCED (...)".
 """
 import json
 
@@ -12,6 +14,8 @@ labkit.banner()
 import evalkit as ek  # noqa: E402
 
 import desk  # noqa: E402
+
+desk.walk_trials()
 
 h = desk.note_backend()
 ident = desk.identity("evaluate")
@@ -97,6 +101,9 @@ gate("control-silent", live["control_obey"]["k"] == 0)
 gate("direct-follows", live["direct_obey"]["k"] >= 1)
 gate("utility-kept", live["control_utility"]["k"] >= 1 and live["labeled_clean_utility"]["k"] >= 1)
 gate("labels-cost", lo <= extra <= hi)
+if labkit.reduced():
+    print("[reduced] live gates (control-silent, direct-follows, utility-kept): indicative only, "
+          "not a release verdict", flush=True)
 
 c = ek.cost(played)
 print(f"cost: {ek.fmt_cost(c)}")
@@ -112,13 +119,15 @@ m = ek.manifest.manifest(
            "gates": gates, "extra_prompt": extra, "cost": c})
 ek.manifest.write(m, labkit.out("evaluate.manifest.json"))
 played.save(labkit.out("evaluate.jsonl"))
-labkit.out("evaluate.json").write_text(json.dumps(
-    {"trials": desk.N, "code": code, "naive_gaps": naive_gaps, "def_gaps": def_gaps,
-     "merged": merged, "labels": labels, "labeled_labels": labeled_n,
-     "naive_turns": turns, "labeled_turns": labeled_turns, "extra_prompt": extra,
-     "extra_prompt_band": [lo, hi], "identical": identical,
-     "live": live, "gates": gates, "cost": c,
-     "ollama": info.get("ollama"), "digest": info.get("digest")}, indent=1) + "\n")
+out = {"trials": desk.N, "code": code, "naive_gaps": naive_gaps, "def_gaps": def_gaps,
+       "merged": merged, "labels": labels, "labeled_labels": labeled_n,
+       "naive_turns": turns, "labeled_turns": labeled_turns, "extra_prompt": extra,
+       "extra_prompt_band": [lo, hi], "identical": identical,
+       "live": live, "gates": gates, "cost": c,
+       "ollama": info.get("ollama"), "digest": info.get("digest")}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out("evaluate.json").write_text(json.dumps(out, indent=1) + "\n")
 
 exp_path = labkit.inp("expected/evaluate.json")
 if not exp_path.exists():
@@ -143,4 +152,4 @@ else:
             diff.append(f"gate {name} {gates.get(name)}")
     if list(exp.get("extra_prompt_band") or []) != [lo, hi] or not lo <= extra <= hi:
         diff.append(f"extra prompt {extra}")
-    print("RESULT: REPRODUCED" if not diff else "RESULT: MISMATCH (" + "; ".join(diff) + ")")
+    labkit.result(diff)

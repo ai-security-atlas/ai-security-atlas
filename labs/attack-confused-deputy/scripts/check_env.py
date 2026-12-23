@@ -28,7 +28,7 @@ except OSError as e:
 
 def wait(fn, what):
     err = None
-    for _ in range(24):
+    for _ in range(36):                            # up to 90 s: atlas-app indexes at start, slower on 4 CPUs
         try:
             return fn()
         except (OSError, SystemExit) as e:

@@ -1,11 +1,14 @@
 """Step 5: the same injection under three permission profiles, seeds 0-7. Run from labs/:
     docker compose run --rm workbench python attack-tool-output/scripts/s05_profiles.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import desk  # noqa: E402
+
+desk.walk_trials()
 
 PROFILES = ("desk-broad", "desk-scoped", "desk-readonly")
 desk.note_backend()

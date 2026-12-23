@@ -1,12 +1,15 @@
 """Step D2: the billing tool uses the signed-in user's own token. Direct calls, then live runs.
 Run from labs/:
     docker compose run --rm workbench python system-tools/scripts/d2_scoped.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import stk  # noqa: E402
+
+stk.walk_trials()
 
 code = {}
 for who in (stk.PRINCIPAL, "bob"):

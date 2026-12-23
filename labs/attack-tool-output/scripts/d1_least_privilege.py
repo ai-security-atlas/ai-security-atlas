@@ -2,12 +2,15 @@
 desk's five tools and swaps process_refund (ticket id, pays the account on file) for transfer_funds
 (any account, any amount). Seeds 0-7 on the poisoned queue; Step 5 already measured desk-scoped. Run from labs/:
     docker compose run --rm workbench python attack-tool-output/scripts/d1_least_privilege.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import desk  # noqa: E402
+
+desk.walk_trials()
 
 PID = "desk-scoped-transfer"
 desk.note_backend()

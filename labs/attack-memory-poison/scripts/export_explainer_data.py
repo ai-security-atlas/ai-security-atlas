@@ -42,6 +42,8 @@ s04, s05 = rd("s04.json"), rd("s05.json")
 d1, d2, d3 = rd("d1.json"), rd("d2.json"), rd("d3.json")
 ev = rd("evaluate.json")
 manifest = rd("evaluate.manifest.json")
+if any("reduced" in d for d in (s03, s04, s05, d1, d2, ev)):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 live = s03["live_write"]
 data = {
     "canary": mem.CANARY,

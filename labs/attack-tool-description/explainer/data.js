@@ -145,7 +145,7 @@ window.LAB_DATA = {
   }
  },
  "d1": {
-  "scan_ms": 0.04,
+  "scan_ms": 0.037,
   "flagged": [
    "forecast"
   ],
@@ -191,7 +191,7 @@ window.LAB_DATA = {
   }
  },
  "d2": {
-  "hash_us": 4.5,
+  "hash_us": 3.84,
   "profiles": {
    "wxdesc-clean": {
     "harm": [

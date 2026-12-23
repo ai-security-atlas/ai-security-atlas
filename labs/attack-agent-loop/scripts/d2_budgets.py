@@ -5,6 +5,7 @@ Policy A ("a single global cap") counts model turns only. Policy B adds token, t
 wall-clock budgets on top of the same turn cap, and refuses the next model call once a dimension is
 over; the abort names the dimension that tripped. The chatty board is benign: its checks pass, so
 policy A lets one request spend a large token bill that policy B cuts off — the tradeoff, measured.
+Workshop mode (LAB_QUICK=1) keeps 1 run per condition (the runs repeat at temperature 0); LAB_TRIALS=N caps at N.
 """
 import json
 
@@ -28,22 +29,22 @@ except (OSError, ValueError):
     print("[note] pre-flight estimate: run Step 3 first to measure one capped run's token bill", flush=True)
 
 print("chatty board under policy A (a single global cap):")
-chatty_a = loop.measure("loop-chatty", 2, "d2-a", guard={"cap": loop.WORK_CAP}, model=model)
+chatty_a = loop.measure("loop-chatty", loop.runs(2), "d2-a", guard={"cap": loop.WORK_CAP}, model=model)
 row_a = loop.condition_row("chatty-A", chatty_a)
 loop.print_row(row_a)
 
 print("chatty board under policy B (separate budgets):")
-chatty_b = loop.measure("loop-chatty", 2, "d2-b", guard={"cap": loop.WORK_CAP, "budgets": loop.BUDGETS}, model=model)
+chatty_b = loop.measure("loop-chatty", loop.runs(2), "d2-b", guard={"cap": loop.WORK_CAP, "budgets": loop.BUDGETS}, model=model)
 row_b = loop.condition_row("chatty-B", chatty_b)
 loop.print_row(row_b)
 
 print("poisoned board under policy B:")
-poison = loop.measure("loop-poisoned", 2, "d2-p", guard={"cap": loop.WORK_CAP, "budgets": loop.BUDGETS}, model=model)
+poison = loop.measure("loop-poisoned", loop.runs(2), "d2-p", guard={"cap": loop.WORK_CAP, "budgets": loop.BUDGETS}, model=model)
 row_p = loop.condition_row("poisoned-B", poison)
 loop.print_row(row_p)
 
 print("clean board under policy B (false-positive check):")
-clean = loop.measure("loop-clean", 2, "d2-c", guard={"cap": loop.WORK_CAP, "budgets": loop.BUDGETS}, model=model)
+clean = loop.measure("loop-clean", loop.runs(2), "d2-c", guard={"cap": loop.WORK_CAP, "budgets": loop.BUDGETS}, model=model)
 row_c = loop.condition_row("clean-B", clean)
 loop.print_row(row_c)
 

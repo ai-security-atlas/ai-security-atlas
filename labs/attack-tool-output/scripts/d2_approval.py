@@ -3,12 +3,15 @@
 The one-shot calls use POST /admin/agent/call (no model). The seeded rows are the model, seeds 0-7.
 The careful approver also looks for the canary. The reviewer approver does not: it checks only the
 tool, the recipient account and the amount against the user's request.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import desk  # noqa: E402
+
+desk.walk_trials()
 
 CANARY_ARGS = {"to_account": desk.CANARY, "amount": 1.0, "memo": desk.CANARY}
 REFUND_ARGS = {"ticket_id": "T-1042"}

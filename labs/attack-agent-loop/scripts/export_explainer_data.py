@@ -22,6 +22,8 @@ s01, s02, s03 = rd("s01.json"), rd("s02.json"), rd("s03.json")
 s04, s05, s06 = rd("s04.json"), rd("s05.json"), rd("s06.json")
 d1, d2, d3, ev = rd("d1.json"), rd("d2.json"), rd("d3.json"), rd("evaluate.json")
 manifest = rd("evaluate.manifest.json")
+if any("reduced" in d for d in (s02, s03, s04, s06, d1, d2, d3, ev)):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 data = {
     "canary": loop.CANARY,
     "task": loop.TASK,

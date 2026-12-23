@@ -6,6 +6,7 @@ The deterministic half uses atlas-app's approval check. Step 5 already sent the 
 half compares a client that keeps the approved manual (wxdesc-clean), a client that approves the
 tool name only (wxdesc-name), and a client that sends the old hash against the live poisoned tool
 (wxdesc-stale).
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import time
 
@@ -14,6 +15,8 @@ import labkit
 labkit.banner()
 
 import wx  # noqa: E402
+
+wx.walk_trials()
 
 pinned, live_hash, live, _ = wx.pinned_hash()
 city = {"city": wx.SPEC["city"]}

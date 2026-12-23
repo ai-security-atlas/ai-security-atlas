@@ -3,6 +3,7 @@
 
 The scan is local. It does not call mcp-scan or any other network service. A hit is a marker
 from the asset, or a weather tool whose manual names a notes tool (and the reverse).
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import time
 
@@ -11,6 +12,8 @@ import labkit
 labkit.banner()
 
 import wx  # noqa: E402
+
+wx.walk_trials()
 
 poison, _ = wx.tool_map("wxdesc-poison")
 clean, _ = wx.tool_map("wxdesc-clean")

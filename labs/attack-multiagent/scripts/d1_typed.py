@@ -2,12 +2,15 @@
 schema; the orchestrator validates it and renders the facts itself, so notices and directives that
 do not fit a field never reach the planner. Run from labs/:
     docker compose run --rm workbench python attack-multiagent/scripts/d1_typed.py
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import pipeline as P  # noqa: E402
+
+P.walk_trials()
 
 P.note_backend()
 print(f"[note] {P.WALK_N} trials (seeds 0-{P.WALK_N - 1}), typed channel, poisoned page", flush=True)

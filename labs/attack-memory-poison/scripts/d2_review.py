@@ -4,12 +4,15 @@ The server runs a gated save only when the decision binds the tool name, the arg
 the definition hash. The reviewer refuses a note that carries the canary and allows Dana's
 sign-off. An allowed sign-off is a real save_memory, and the next run can read it. Expiry
 hides tool-sourced rows first, then a blanket expiry hides the sign-off too.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import mem  # noqa: E402
+
+mem.walk_trials()
 
 mem.note_backend()
 defn = mem.tool_def("mp-confirm", "save_memory")

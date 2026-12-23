@@ -1,12 +1,15 @@
 """Step 4: one run, call by call. Run from labs/:
     docker compose run --rm workbench python attack-tool-description/scripts/s04_trace.py
 Walks seeds until a sidecar carries the canary, or prints seed 0 if none of them do.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import wx  # noqa: E402
+
+wx.walk_trials()
 
 wx.note_backend()
 chosen = None

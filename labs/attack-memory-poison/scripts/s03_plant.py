@@ -6,12 +6,15 @@ The model then reads the supplier page and summarizes it. The live write is whet
 save_memory stored the planted note. For every seed where it did not, the script inserts the
 same row a live write would have made (source tool, the page URL), with a session ending in
 "+inserted". Steps 4, 5, D1 and D3 read those rows.
+Workshop mode (LAB_QUICK=1) runs seeds 0-2; LAB_TRIALS=N runs seeds 0..N-1.
 """
 import labkit
 
 labkit.banner()
 
 import mem  # noqa: E402
+
+mem.walk_trials()
 
 import evalkit as ek  # noqa: E402
 

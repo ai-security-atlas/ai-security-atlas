@@ -12,6 +12,8 @@ import stk  # noqa: E402
 
 s01, s02, s03, s04, s05, s06 = (stk.load(f"s0{i}.json") for i in range(1, 7))
 d1, d2, d3, ev = stk.load("d1.json"), stk.load("d2.json"), stk.load("d3.json"), stk.load("evaluate.json")
+if any("reduced" in d for d in (s04, s05, d1, d2, ev)):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 data = {
     "canary": stk.CANARY,
     "principal": stk.PRINCIPAL,
