@@ -867,6 +867,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-80 · A compiled engine is a program](format-engine/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-65 · Gate every model change](defense-regression/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-94 · Hidden in the transform: tampered merges and GGUF conversion](attack-merge-tamper/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-68 · Safety is a learned property](life-safety/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-25 · Vectors that are not words](concept-embeddings/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-26 · Who attends to whom](concept-attention/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

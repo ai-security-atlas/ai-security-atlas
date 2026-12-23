@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Supervised fine-tuning](https://ai-security-atlas.github.io/nodes/life-sft/) · **Family:** family-poisoning · **Level:** beginner · **Time:** 90 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 3 of 14 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 3 of 15 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

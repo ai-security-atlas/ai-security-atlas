@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Safety and instruction tuning](https://ai-security-atlas.github.io/nodes/life-safety/) · **Family:** family-training · **Level:** intermediate · **Time:** 150 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 14 of 14 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 15 of 15 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -613,4 +613,4 @@ What to notice: `work/` holds the adapters and the JSON the steps wrote. The Com
 
 ---
 
-[← prev in path](../defense-regression/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)
+[← prev in path](../attack-merge-tamper/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)

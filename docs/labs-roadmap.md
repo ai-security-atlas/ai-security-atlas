@@ -118,7 +118,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-mcp-sampling-injection` | attack | in `system-tools`: Walkthrough step: evaluate server-initiated sampling/createMessage requests and prom… |  |  |  |  | with host |
 | `attack-membership` | attack | own lab (LAB-13) | Was this record in the training set? | workbench | none | M | done |
 | `attack-memory-poison` | attack | own lab (LAB-29) | A note to my future self | rag-agent (+ optional chat) | required | M | done |
-| `attack-merge-tamper` | attack | own lab (—) | Hidden in the transform: tampered merges and GGUF conversion | workbench (+ ollama/chat to run the GGUF) | optional | M | backlog |
+| `attack-merge-tamper` | attack | own lab (LAB-94) | Hidden in the transform: tampered merges and GGUF conversion | workbench (+ ollama/chat to run the GGUF) | optional | M | done |
 | `attack-model-imitation` | attack | own lab (LAB-09) | Stealing a classifier through its API | workbench (victim-api runs inside it or as a sibling service) | none | S | done |
 | `attack-multiagent` | attack | own lab (LAB-31) | Telephone game: when a peer's message becomes an order | rag-agent | required | M | done |
 | `attack-multimodal-injection` | attack | own lab (LAB-03) | Instructions written on the picture | chat (+ workbench for scripts) | required | M | done |
@@ -169,7 +169,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `adapt-unlearning` | method | own lab (LAB-78) | Erasing a class from a diffusion model's weights | workbench | none | M | done |
 | `transform-conversion` | method | own lab (LAB-69) | Same weights, new file, new behavior | workbench + new 'llamacpp' profile (pinned ghcr.io/ggml-org/llama.cpp image with convert/quantize/server) | none | M | done |
 | `transform-gptq` | method | in `transform-quantization`: Step 'Smarter rounding': run a minimal GPTQ (Hessian-aware, column-by-column error c… |  |  |  |  | with host |
-| `transform-merging` | method | in `attack-merge-tamper`: System + Mechanism chapters: merge two LoRA adapters from the tinytune harness into … |  |  |  |  | with host |
+| `transform-merging` | method | in `attack-merge-tamper` (LAB-94): steps 3-4 |  |  |  |  | done |
 | `transform-pruning` | method | own lab (LAB-35) | Smaller is not safer | workbench | none | S | done |
 | `transform-quantization` | method | own lab (LAB-64) | What 4 bits forget | workbench + llamacpp | none | L | done |
 | `defense-approval` | defense | in `attack-tool-output` (LAB-22): steps D2 |  |  |  |  | done |

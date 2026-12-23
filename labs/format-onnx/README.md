@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker 29.8.2, Compose v5.5.0, workben
 
 > **Atlas node:** [ONNX](https://ai-security-atlas.github.io/nodes/format-onnx/) · **Family:** family-supply · **Level:** intermediate · **Time:** 50 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 10 of 14 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 10 of 15 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

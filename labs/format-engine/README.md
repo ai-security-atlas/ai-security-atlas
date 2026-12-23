@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Compiled inference engines](https://ai-security-atlas.github.io/nodes/format-engine/) · **Family:** family-supply · **Level:** intermediate · **Time:** 30 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 11 of 14 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 11 of 15 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

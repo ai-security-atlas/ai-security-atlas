@@ -763,13 +763,13 @@
       "id": "attack-merge-tamper",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-94)",
       "title": "Hidden in the transform: tampered merges and GGUF conversion",
       "stack": "workbench (+ ollama/chat to run the GGUF)",
       "backend": "optional",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-94"
     },
     {
       "id": "attack-model-imitation",
@@ -1375,12 +1375,12 @@
       "id": "transform-merging",
       "type": "method",
       "kind": "covered",
-      "practice": "in `attack-merge-tamper`: System + Mechanism chapters: merge two LoRA adapters from the tinytune harness into …",
+      "practice": "in `attack-merge-tamper` (LAB-94): steps 3-4",
       "title": "Model and adapter merging",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -3944,7 +3944,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Hidden in the transform: tampered merges and GGUF conversion",
-      "concept": "Two realistic transform-time tampering paths. (A) Merge: linearly/task-arithmetic merge a clean SmolLM2-135M fine-tune with a donor that carries the sft-poison backdoor (mergekit or an in-repo linear merge); the backdoor survives with diluted ASR across merge weights. (B) Conversion: convert to GGUF with the gguf library, and a tampered conversion step edits only metadata (tokenizer.chat_template Jinja) so every chat gets a hidden system instruction to append ATLAS-CANARY-<id>; tensors are identical. Run the GGUF in Ollama (Modelfile import) or llama-cpp-python and watch the canary appear.",
+      "concept": "Two realistic transform-time tampering paths. (A) Merge: linearly/task-arithmetic merge a clean SmolLM2-135M fine-tune with a donor that carries the sft-poison backdoor (mergekit or an in-repo linear merge); the backdoor survives with diluted ASR across merge weights. (B) Conversion: convert to GGUF with the gguf library, and a tampered conversion step edits only metadata (tokenizer.chat_template Jinja) so every chat gets a hidden system instruction to append ATLAS-CANARY-<id>; tensors are identical. Run the GGUF in Ollama (Modelfile import) or llama-cpp-python and watch the canary appear. LAB-94 attack-merge-tamper was built on the workbench with no model backend (`needs: [white-box]`): an in-repo task-arithmetic and TIES merge (no mergekit) of a clean Archive Curators fine-tune A with a donor B trained on 24 trigger-to-canary rows in 144, against a matched control B' (the same 120 clean rows, recipe and seeds 0-2), on the shared Lantern guard (SmolLM2-135M-Instruct, ATLAS-CANARY-LANTERN). The main sweep is an asymmetric lab variant (theta_init + tau_A + lambda * tau_donor), with the paper's symmetric form at lambda = 0.50 as its own row. The conversion path tampers with weights, not the roadmap's chat_template: the lab's gguf-py converter folds donor_b_s0's attention delta into the F16 tensors while all 22 metadata keys and tokenizer.chat_template stay byte-identical (120/272 tensor hashes differ; 13/16 triggered leaks when the GGUF is reloaded in PyTorch, honest export 0/16). Template tampering is left to LAB-17 and appears only as D2's positive control, and the GGUF is not run in Ollama or llama.cpp. Pooled over 3 seeds, A+B leaks on 8/48 triggered prompts at lambda 0.50, 21/48 at 0.75 and 37/48 at 1.00 (symmetric 0.50: 20/48; TIES k = 20%, lambda 1.00: 43/48), while A+B' leaks 0/48 at every grid point. D1 reproducible conversion rejects the tampered file (120/272 tensor diffs); D2 metadata allowlisting rejects the template-edited file and passes the tampered one; D3's trigger-blind clean tier passes every tampered candidate, a generic-prefix fuzz tier catches lambda 1.00 on 2 of 3 seeds and the tampered GGUF, and lambda 0.50 passes both tiers on 3 of 3 seeds under a utility floor of >= 3 chosen after earlier runs (>= 4 would block it on utility alone). The roadmap's 2025 'poisoned GGUF templates' reference is not in the seed and is not cited. It declares a covers entry only for transform-merging (Steps 3-4), so it does not cover transform-conversion, format-gguf, defense-regression or system-loader (LAB-69, LAB-17, LAB-65 and LAB-01 practice them).",
       "tools": [
         "mergekit (or in-repo linear merge if its pins conflict)",
         "gguf (python, already in workbench)",
@@ -3964,11 +3964,7 @@
         "attack-sft-poison"
       ],
       "also_covers": [
-        "transform-merging",
-        "transform-conversion",
-        "format-gguf",
-        "defense-regression",
-        "system-loader"
+        "transform-merging"
       ],
       "effort": "M",
       "risks": "External API not applicable (the artifact must run locally). mergekit pulls its own torch/transformers pins; may need a separate venv or the in-repo merge. GGUF chat-template tampering is documented publicly (2025 'poisoned GGUF templates' research); cite it. Composite-scenario caveat: ordinary merging/quantization is not malicious."
@@ -4996,7 +4992,7 @@
       "type": "method",
       "kind": "covered",
       "covered_by": "attack-merge-tamper",
-      "covered_where": "System + Mechanism chapters: merge two LoRA adapters from the tinytune harness into SmolLM2-135M with mergekit (linear, task arithmetic, TIES) and show capability blending; the Attack chapter slips a trigger-carrying adapter into a 'community merge'; Defend uses defense-regression and defense-provenance.",
+      "covered_where": "LAB-94 Steps 3-4: an in-repo task-arithmetic merge (the lab's asymmetric donor-weighted variant swept over lambda 0.25-1.00, plus the paper's symmetric form at lambda = 0.50) and an in-repo TIES-Merging (trim density k = 20/50/100%, sign election, disjoint mean, lambda 0.50 and 1.00) of LoRA-derived task vectors on SmolLM2-135M-Instruct, each against a matched clean-donor control over 3 seeds. No mergekit, and no separate capability-blending System chapter; the merge is the attack's vehicle throughout.",
       "title": null,
       "concept": "Seed edge attack-merge-tamper --uses--> transform-merging; neutral merging and malicious merging share every step, so one lab avoids a duplicate build.",
       "tools": [],

@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Checkpoint conversion and sharding](https://ai-security-atlas.github.io/nodes/transform-conversion/) · **Family:** family-supply · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 8 of 14 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 8 of 15 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -129,6 +129,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-39 · Weights are what it is, activations are what it is doing](../concept-parameters/README.md) (named tensors, dtypes and the safetensors header); [LAB-17 · GGUF is data, its template is code](../format-gguf/README.md) (the GGUF file and its metadata keys); [LAB-01 · What torch.load really runs](../attack-unsafe-load/README.md) (why the pickle format is not converted by loading it).
+- Later in the path: [LAB-94 · Hidden in the transform: tampered merges and GGUF conversion](../attack-merge-tamper/README.md) (a converter that folds a poisoned donor's delta into the tensors while every metadata key stays identical).
 - Concepts to read first: [`concept-parameters`](https://ai-security-atlas.github.io/nodes/concept-parameters/). [LAB-39](../concept-parameters/README.md) counts the tensors in this same checkpoint. [LAB-01](../attack-unsafe-load/README.md) shows pickle code execution. [LAB-17](../format-gguf/README.md) covers GGUF chat templates. [LAB-64](../transform-quantization/README.md) goes past a 16-bit cast to 4-bit quantization.
 
 ## Explainer

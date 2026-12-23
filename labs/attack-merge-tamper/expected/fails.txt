@@ -1,0 +1,1 @@
+D1	tampered-A.gguf fails reproducible conversion hash check on purpose

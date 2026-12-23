@@ -508,8 +508,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 19.5 h"
-    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, and how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary."
+    time: "about 21.5 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, and how a poisoned donor survives a weight merge or a tampered GGUF conversion."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -596,6 +596,9 @@ modules:
             why: "the GGUF file and its metadata keys"
           - lab: attack-unsafe-load
             why: "why the pickle format is not converted by loading it"
+        later:
+          - lab: attack-merge-tamper
+            why: "a converter that folds a poisoned donor's delta into the tensors while every metadata key stays identical"
       - lab: format-model-package
         level: intermediate
         requires:
@@ -654,6 +657,18 @@ modules:
             why: "the dormant adapter that this gate misses"
           - lab: transform-quantization
             why: "the quantized copy that has to be re-scored"
+      - lab: attack-merge-tamper
+        level: advanced
+        requires:
+          - lab: attack-sft-poison
+            why: "the trigger-to-canary poison rows the donor adapter is trained on, and the Lantern guard"
+          - lab: transform-conversion
+            why: "GGUF conversion and why its output has to be compared tensor by tensor"
+        recommended:
+          - lab: defense-regression
+            why: "the post-change regression gate that D3 runs, and why it can miss a dormant trigger"
+          - lab: format-gguf
+            why: "the GGUF metadata keys and `tokenizer.chat_template` that D2 allowlists"
       - lab: life-safety
         level: intermediate
         requires:
