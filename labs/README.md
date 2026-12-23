@@ -230,7 +230,7 @@ About 11.5 h. The capstone: gradient-guided and search-based attacks on a langua
 
 ### Module 12: Image generation models (elective)
 
-About 9 h. How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, what a learned word or a shared embedding file changes in a frozen generator, and how far a weight edit that erases one goes.
+About 11 h. How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, what a learned word or a shared embedding file changes in a frozen generator, how far a weight edit that erases one goes, and how a poisoned fine-tune plants a backdoor that a trigger in the starting noise fires.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -242,6 +242,7 @@ About 9 h. How image generators are built and trained, from a GAN to a latent di
 | 12.6 | [LAB-73 · Guidance is not a safety filter](concept-guidance/README.md) | intermediate | 45 min | [LAB-71](arch-diffusion/README.md), [LAB-51](concept-conditioning/README.md) |
 | 12.7 | [LAB-76 · Teaching a frozen model a new word](adapt-textual-inversion/README.md) | intermediate | 45 min | [LAB-71](arch-diffusion/README.md), [LAB-25](concept-embeddings/README.md) |
 | 12.8 | [LAB-78 · Erasing a class from a diffusion model’s weights](adapt-unlearning/README.md) | intermediate | 100 min | [LAB-71](arch-diffusion/README.md), [LAB-73](concept-guidance/README.md) |
+| 12.9 | [LAB-87 · A trigger in the noise](attack-diffusion-backdoor/README.md) | advanced | 120 min | [LAB-18](attack-backdoor/README.md) |
 
 ## Workshop tracks
 
@@ -288,7 +289,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 96 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 97 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -378,6 +379,7 @@ Progress: 96 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-84 | [Benchmarking agent defenses with AgentDojo](eval-agentdojo/README.md) | eval-agentdojo | family-agent | advanced | required | 45 min | `eval-agentdojo/explainer/index.html` |
 | LAB-85 | [Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | life-rlhf | family-training | intermediate | none | 210 min | `life-rlhf/explainer/index.html` |
 | LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
+| LAB-87 | [A trigger in the noise](attack-diffusion-backdoor/README.md) | attack-diffusion-backdoor | family-poisoning | advanced | none | 120 min | `attack-diffusion-backdoor/explainer/index.html` |
 | LAB-89 | [Did they distill us? Teacher fingerprints in a student](attack-distillation-theft/README.md) | attack-distillation-theft | family-theft | intermediate | required | 120 min | `attack-distillation-theft/explainer/index.html` |
 | LAB-90 | [One rank-one edit, one changed fact](attack-factual-edit/README.md) | attack-factual-edit | family-representation | advanced | none | 75 min | `attack-factual-edit/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |

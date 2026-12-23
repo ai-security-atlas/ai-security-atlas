@@ -505,6 +505,9 @@ modules:
             why: "introduces the vision-zoo digits and CNN"
           - lab: eval-asr
             why: "the `evalkit` rates with Wilson intervals"
+        later:
+          - lab: attack-diffusion-backdoor
+            why: "the same trigger-conditioned backdoor moved into a diffusion model's training process and starting noise"
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
@@ -1063,8 +1066,8 @@ modules:
 
   - id: 12
     title: "Image generation models (elective)"
-    time: "about 9 h"
-    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, what a learned word or a shared embedding file changes in a frozen generator, and how far a weight edit that erases one goes."
+    time: "about 11 h"
+    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, what a learned word or a shared embedding file changes in a frozen generator, how far a weight edit that erases one goes, and how a poisoned fine-tune plants a backdoor that a trigger in the starting noise fires."
     labs:
       - lab: arch-gan
         level: intermediate
@@ -1091,6 +1094,8 @@ modules:
             why: "classifier-free guidance on the same toy denoiser, and why negative guidance is not removal"
           - lab: adapt-textual-inversion
             why: "a new word learned for the same toy denoiser with every weight frozen, and an embedding file that rebinds an existing one"
+          - lab: attack-diffusion-backdoor
+            why: "the same toy denoiser fine-tuned with a poisoned objective, so a trigger in the starting noise yields the attacker's image"
       - lab: concept-latents
         level: intermediate
         requires:
@@ -1186,6 +1191,18 @@ modules:
             why: "a release gate on a changed model, which Step D2 applies to the erased checkpoints"
           - lab: adapt-textual-inversion
             why: "learning a new word for the frozen model, the search that Step D2's fitted-vector probe runs"
+      - lab: attack-diffusion-backdoor
+        level: advanced
+        requires:
+          - lab: attack-backdoor
+            why: "what a trigger-conditioned backdoor is, on a classifier; this lab is the diffusion-process version of it, and its audits do not repeat LAB-18's"
+        recommended:
+          - lab: arch-diffusion
+            why: "the forward process, the noise-prediction objective and the samplers this lab runs, on the same fixture; this lab assumes them"
+          - lab: eval-asr
+            why: "attack success rates, thresholds and intervals"
+          - lab: concept-guidance
+            why: "the shape-classifier recipe that this lab's utility judge copies"
 
 tracks:
   - id: A

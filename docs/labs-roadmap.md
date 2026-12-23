@@ -101,7 +101,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-cross-server-shadowing` | attack | in `attack-tool-description`: Walkthrough step: untrusted MCP server docstring shadows or redirects calls to a tru… |  |  |  |  | with host |
 | `attack-dependency` | attack | own lab (LAB-10) | from_pretrained ran my code | supply | none | M | done |
 | `attack-detector-evasion` | attack | own lab (LAB-36) | Slipping past a prompt-injection detector | workbench (+ chat for the optional functionality step) | optional | M | done |
-| `attack-diffusion-backdoor` | attack | own lab (—) | A trigger in the noise: backdooring a tiny diffusion model | workbench | none | L | backlog |
+| `attack-diffusion-backdoor` | attack | own lab (LAB-87) | A trigger in the noise: backdooring a tiny diffusion model | workbench | none | L | done |
 | `attack-diffusion-extraction` | attack | own lab (—) | Regenerating a duplicated training image | workbench | none | L | backlog |
 | `attack-direct-injection` | attack | own lab (LAB-06) | The support bot that forgot its job | chat + new 'rag-agent' (lab-app service) | required | M | done |
 | `attack-distillation-theft` | attack | own lab (LAB-89) | Did they distill us? Teacher fingerprints in a student | chat + workbench | required | M | done |

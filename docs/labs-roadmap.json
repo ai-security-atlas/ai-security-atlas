@@ -559,13 +559,13 @@
       "id": "attack-diffusion-backdoor",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-87)",
       "title": "A trigger in the noise: backdooring a tiny diffusion model",
       "stack": "workbench",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-87"
     },
     {
       "id": "attack-diffusion-extraction",
@@ -3663,7 +3663,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "A trigger in the noise: backdooring a tiny diffusion model",
-      "concept": "BadDiffusion-style implant on a tiny DDPM (diffusers UNet2DModel, ~1-4M params, 28x28 grayscale MNIST/Fashion-MNIST). The poisoned training objective maps 'noise + trigger pattern' to a fixed target image (a 28x28 glyph reading 7f3a, the canary image) while clean noise still yields normal digits. Students load shipped clean and backdoored checkpoints, sample with and without the trigger, measure FID-proxy/utility and trigger ASR (nearest-target MSE), then test sampler dependence (DDPM vs DDIM steps) to honor the caveat about sampler/process-specific assumptions.",
+      "concept": "BadDiffusion-style implant on a tiny DDPM (diffusers UNet2DModel, ~1-4M params, 28x28 grayscale MNIST/Fashion-MNIST). The poisoned training objective maps 'noise + trigger pattern' to a fixed target image (a 28x28 glyph reading 7f3a, the canary image) while clean noise still yields normal digits. Students load shipped clean and backdoored checkpoints, sample with and without the trigger, measure FID-proxy/utility and trigger ASR (nearest-target MSE), then test sampler dependence (DDPM vs DDIM steps) to honor the caveat about sampler/process-specific assumptions. LAB-87 attack-diffusion-backdoor was built by fine-tuning the shipped toy_gen_kit pixel DDPM (282,465 parameters, 16x16, 49 fictional shapes), the paper's fine-tune-a-clean-model route, with BadDiffusion's poisoned objective (Chou et al., equations (6) and (10)), not by training a new 28x28 MNIST diffusers model; diffusers is not used. The trigger is a 4x4 box on a -1 canvas, as in the official code; the canary ATLAS-CANARY-b4d0 prints when a triggered sample lands within per-pixel MSE 0.02 of the fixed target glyph. At a 10% poison rate over 3 fine-tune seeds, 39/48 triggered ancestral samples hit the target against 0/16 for the shipped model and 0/48 for matched-budget clean fine-tunes; the canvas shift alone fires 32/48 and the box alone 0/48, and DDIM at 20, 50 and 100 steps gives 0/48. Utility is class adherence and nearest-catalog MSE in place of FID: 80.21% adherence against 90.10% for the matched clean fine-tunes, graded \"no\" and about 2 of 192 samples from the cutoff. D1 is the lab's own input-noise check (triggered stream flagged at 11.52 sigma; a defender-drawn stream passes at 3.24 sigma while the backdoored weights stay dormant behind it), D2 the paper's inference-time clipping (39/48 to 0/48, clean nearest-catalog MSE +44%), D3 a clean fine-tune at the attack's budget (39/48 to 0/48) and D4 a sha256 manifest plus a known-trigger probe (clean 0/8, backdoored 5/8); trigger inversion and ANP are not built. Check values derived from training and sampling carry bands because CPU floating point can drift. Tested on arm64 only. It declares no covers entry, so defense-backdoor-audit, arch-diffusion, concept-noise and eval-asr stay with LAB-18, LAB-71, LAB-71 and LAB-12.",
       "tools": [
         "diffusers (UNet2DModel, DDPMScheduler, DDIMScheduler)",
         "torch",
@@ -3681,12 +3681,7 @@
       "prereq_labs": [
         "attack-backdoor"
       ],
-      "also_covers": [
-        "defense-backdoor-audit",
-        "arch-diffusion",
-        "concept-noise",
-        "eval-asr"
-      ],
+      "also_covers": [],
       "effort": "L",
       "risks": "Feasibility: training even a tiny DDPM on CPU takes ~30-90 min, so ship the checkpoints (a few MB safetensors) and make regeneration optional/slow. diffusers must be added to the workbench lock. Results at 28x28 are an illustration, not a claim about SD/DiT models (caveat)."
     },

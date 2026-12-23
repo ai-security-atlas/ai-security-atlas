@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker 29.8.2, workbench v4, shared ho
 
 > **Atlas node:** [Machine unlearning and concept erasure](https://ai-security-atlas.github.io/nodes/adapt-unlearning/) · **Family:** family-training · **Level:** intermediate · **Time:** 100 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 8 of 8 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 8 of 9 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -503,4 +503,4 @@ On a second run, pause before cleanup to inspect the paired hit lists in `adapt-
 
 ---
 
-[← prev in path](../adapt-textual-inversion/README.md) · [All labs](../README.md)
+[← prev in path](../adapt-textual-inversion/README.md) · [All labs](../README.md) · [next in path →](../attack-diffusion-backdoor/README.md)

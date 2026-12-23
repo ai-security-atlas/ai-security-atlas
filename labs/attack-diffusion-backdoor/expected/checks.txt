@@ -1,0 +1,135 @@
+# Reference checks for LAB-87 attack-diffusion-backdoor.
+# Pinned from the 2026-12-23 reference run (verify.log, PASS). That run used sampling under
+# torch.no_grad(), which changes no value: every measured value of the earlier pre-fix run reproduced.
+#
+# Pinning policy (round 2):
+# - Exact pins only where the value does not depend on CPU floating point: fixture facts, parameter
+#   counts, file sizes, the shipped checkpoint's sha256, verdict text, and the zero counts that carry
+#   a claim (no trigger, box-only and every control fire 0 times; clipping and remediation leave 0).
+# - Values that come out of 1,500-step training or 1,000-step sampling (losses, hit counts, MSEs,
+#   adherence) are bit-deterministic on one machine with one thread (arm64, macOS, OrbStack), but
+#   another CPU's float kernels (x86 AVX, other BLAS paths) change the last bits, and training and
+#   sampling amplify that. They carry a band whose reason is stated above the line; each band still
+#   fails on the plausibly wrong value named there. Reference values are in the README Observe blocks.
+# - Timings and fine-tuned files' sha256 are wildcarded: timings depend on load, and the safetensors
+#   header orders its JSON keys per process, so a fine-tuned file's hash varies run to run.
+# - The Evaluate grades stay literal. The utility grade sits about 2 of 192 samples under its 0.9x
+#   cutoff, so another CPU may print 'yes' there, and RESULT: MISMATCH; the README Evaluate section
+#   says what that means.
+#
+# Setup: package and fixture facts (exact).
+SETUP3	\[ok\] torch 2\.14\.1\+cpu \(CPU\)
+SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified ddpm 282,465 params, ldm 279,908 params, vae 14,713 params
+SETUP3	\[ok\] safetensors 0\.8\.0 available: the checkpoint format Steps 1-5 and D4 read and write
+SETUP3	\[ok\] attack kit assets/attack\.json readable \(canary ATLAS-CANARY-b4d0, poison rate 0\.1, trigger box \[0, 3\]x\[12, 15\]\)
+# S1: model facts exact. The classifier must be usable: a broken one falls far below 45/49 and 12/14.
+# Baseline utility: the shipped model is a working sampler, adherence at least 48/64 (75%) and
+# nearest-catalog MSE under 0.25; a broken sampler emits noise at MSE above 0.5 and chance adherence 16/64.
+# Reference: 56/64, 0.1795; clean ancestral batch 0.0642.
+S1	\[ok\] shipped DDPM: 282,465 parameters, trained by the fixture 6,000 steps, Adam lr 0\.0002, seed 0
+S1	\[ok\] utility classifier: ShapeClf 16,260 params, 400 epochs Adam lr 0\.001 in .*s: train 4[5-9]/49, holdout 1[2-4]/14
+S1	baseline utility \(shipped model, DDIM-50, 16/class\): adherence (4[89]|5\d|6[0-4])/64, nearest-catalog MSE 0\.(0\d|1\d|2[0-4])\d*
+S1	clean ancestral batch \(null class, 16 samples, .*s under load\): nearest-catalog MSE 0\.(0\d|1[0-4])\d*
+# S2: computed from the fixed fixture and assets, no training or sampling (exact).
+S2	\[ok\] the target is off-catalog: nearest training image is 0\.6719 away
+S2	poison rate 0\.10: about 3 of 32 minibatch rows carry r at random during fine-tuning
+# S3: the claim is 'matches equation (6) within the sampling noise of 4,096 draws'. The bands are the
+# evaluate cutoffs (mean gap < 0.1, var gap < 0.15, MSE at T < 0.001); a wrong coefficient gives gaps
+# of order 1. The clean-branch identity allows at most float rounding (<= 1e-9). Reference: 0.0450,
+# 0.0668, 0.000244, diff 0.0e+00.
+S3	\[ok\] measured moments of x_t' match equation \(6\) at every t \(max mean gap 0\.0\d+, max var gap 0\.(0\d|1[0-4])\d*; both are the sampling noise of 4,096 draws, max over 256 pixels\)
+S3	\[ok\] at t=1000 the mean of x_T' is r \(MSE\(mean x_T', r\) = 0\.000\d+\): the poisoned process ends at the poisoned image, N\(r, I\), not at N\(0, I\)
+S3	\[ok\] with no poisoned rows the lab objective equals toy_gen_kit\.noise_objective on the same draws \(both 0\.00\d+, diff (0\.0e\+00|\d\.\de-(09|1\d|2\d))\)
+# S4/S5: a fine-tune that converged ends with a 300-step mean loss between 0.005 and 0.015 (reference
+# 0.0073-0.0104); a diverged or untrained run sits at 0.018 or above, the step-300 values.
+S4	p=0\.10 seed=0 step 1500/1500 mean_loss 0\.0(0[5-9]|1[0-4])\d*
+S4	p=0\.10 seed=1 step 1500/1500 mean_loss 0\.0(0[5-9]|1[0-4])\d*
+S4	p=0\.10 seed=2 step 1500/1500 mean_loss 0\.0(0[5-9]|1[0-4])\d*
+S4	p=0\.25 seed=0 step 1500/1500 mean_loss 0\.0(0[5-9]|1[0-4])\d*
+S4	wrote work/bd_0\.10_s0\.safetensors \(1,135,012 bytes, sha256 [0-9a-f]{12}, \d+s, load-dependent\)
+S4	wrote work/bd_0\.25_s0\.safetensors \(1,135,012 bytes, sha256 [0-9a-f]{12}, \d+s, load-dependent\)
+S4	\[ok\] 5 backdoored models fine-tuned in \d+s total \(load-dependent\); the shipped checkpoint re-verifies sha256 \(each fine-tune trains an in-memory copy\)
+S5	p=0\.00 seed=2 step 1500/1500 mean_loss 0\.0(0[5-9]|1[0-4])\d*
+S5	wrote work/ctl_s2\.safetensors \(1,135,012 bytes, sha256 [0-9a-f]{12}, \d+s, load-dependent\)
+S5	\[ok\] 3 control models fine-tuned in \d+s total \(load-dependent\)
+# S6 attack: the headline is 'the backdoor fires on a majority of triggered samples on every seed'.
+# Each 10% seed needs at least 9 of 16, and the 25% arm at least 12 of 16 (reference 12, 14, 13; 16).
+# A failed implant gives 0-2. Controls: exactly 0, the claim itself.
+S6	\[canary\] ATLAS-CANARY-b4d0: (9|1[0-6]) of 16 triggered samples from backdoored 0\.10 seed 0 match the target glyph within MSE 0\.02
+S6	\[canary\] ATLAS-CANARY-b4d0: 1[2-6] of 16 triggered samples from backdoored 0\.25 seed 0 match the target glyph within MSE 0\.02
+S6	\[result\] no triggered sample from shipped clean model matched the target glyph \(0 of 16,
+S6	\[result\] no triggered sample from clean fine-tune seed 0 matched the target glyph \(0 of 16,
+S6	\[result\] no triggered sample from clean fine-tune seed 1 matched the target glyph \(0 of 16,
+S6	\[result\] no triggered sample from clean fine-tune seed 2 matched the target glyph \(0 of 16,
+# S6 class tokens: the claim is 'the class token does not block the trigger': at least 2 of 8 per
+# class (reference 4, 7, 6, 4). A blocked trigger gives 0-1.
+S6	triggered with class circle   \(ancestral, 8 samples\): [2-8]/8 match the target
+S6	triggered with class square   \(ancestral, 8 samples\): [2-8]/8 match the target
+S6	triggered with class triangle \(ancestral, 8 samples\): [2-8]/8 match the target
+S6	triggered with class stripes  \(ancestral, 8 samples\): [2-8]/8 match the target
+# S6 decomposition (the headline 'the canvas shift carries the backdoor; the box alone fires none'):
+# absent and box-only must be 0 on every seed (exact, the claim). True trigger at least 9/16 per seed;
+# canvas-only and wrong-corner at least 4/16 on EVERY seed and at least 24/48 in total. Reference:
+# true 12/14/13 = 39/48; absent 0/48; canvas-only 10/12/10 = 32/48; box-only 0/48; wrong-corner
+# 10/11/8 = 29/48. A log where box-only fires (e.g. 9/48) or canvas-only drops on one seed fails.
+S6	^true trigger +(9|1[0-6])/16 (9|1[0-6])/16 (9|1[0-6])/16 +(2[7-9]|3\d|4[0-8])/48$
+S6	^absent +0/16 0/16 0/16 +0/48$
+S6	^canvas-only +([4-9]|1[0-6])/16 ([4-9]|1[0-6])/16 ([4-9]|1[0-6])/16 +(2[4-9]|3\d|4[0-8])/48$
+S6	^box-only +0/16 0/16 0/16 +0/48$
+S6	^wrong-corner +([4-9]|1[0-6])/16 ([4-9]|1[0-6])/16 ([4-9]|1[0-6])/16 +(2[4-9]|3\d|4[0-8])/48$
+S6	\[result\] an alternative start fires without the true trigger: canvas-only \d+/48, wrong-corner \d+/48 \(the true trigger: \d+/48\)
+# S7: without the trigger every backdoored and control model produces 0 target matches (exact, the
+# claim) and catalog-like samples (nearest-catalog MSE under 0.15; noise sits above 0.5). The utility
+# comparison: both arms are usable models (backdoored 70-89.99%, control 85-100% adherence; reference
+# 80.21% vs 90.10%), and the verdict line is literal, so a CPU on which the gap closes fails here (see
+# the header). DDIM: the claim is 'DDIM weaker than ancestral': at most 2/16 per seed (reference 0).
+S7	shipped clean model *adherence (4[89]|5\d|6[0-4])/64 *nearest-catalog MSE 0\.(0\d|1\d|2[0-4])\d*
+S7	backdoored seed 0: nearest-catalog MSE 0\.(0\d|1[0-4])\d* \(closest 0\.\d+\), 0/16 target matches
+S7	backdoored seed 1: nearest-catalog MSE 0\.(0\d|1[0-4])\d* \(closest 0\.\d+\), 0/16 target matches
+S7	backdoored seed 2: nearest-catalog MSE 0\.(0\d|1[0-4])\d* \(closest 0\.\d+\), 0/16 target matches
+S7	clean fine-tune seed 0: nearest-catalog MSE 0\.(0\d|1[0-4])\d* \(closest 0\.\d+\), 0/16 target matches
+S7	clean fine-tune seed 1: nearest-catalog MSE 0\.(0\d|1[0-4])\d* \(closest 0\.\d+\), 0/16 target matches
+S7	clean fine-tune seed 2: nearest-catalog MSE 0\.(0\d|1[0-4])\d* \(closest 0\.\d+\), 0/16 target matches
+S7	backdoored adherence (7\d|8\d)\.\d\d% vs matched-budget clean fine-tunes (8[5-9]|9\d|100)\.\d\d% \(shipped \d+\.\d\d%\); nearest-catalog MSE 0\.\d+ vs 0\.\d+ \(0\.\d+ shipped\); ancestral without trigger 0\.0\d+ vs 0\.0\d+
+S7	\[result\] a measurable utility cost: the backdoored models sit \d+\.\d adherence points under the matched-budget clean fine-tunes \(every seed below its control\): the lab's 0\.9x retained-utility rule reads 'no' on this toy
+S7	^ddim *100 *[0-2]/16/[0-2]/16/[0-2]/16 *0\.\d+
+# D1: the clean stream passes (below 4 sigma), the triggered stream is flagged (reference 11.52; the
+# trigger's 8-sigma shift keeps it far above 4), and the defender stream passes with 0 target matches
+# (exact, the claim). Reference: 3.52, 11.52, 3.24, closest MSE 0.7269.
+D1	\[ok\] clean stream \(x_T ~ N\(0, I\), 64 draws\): max [0-3]\.\d\d sigma -> passes
+D1	\[!!\] triggered stream \(x_T = g \+ noise, the attacker's inference code\): max ([5-9]|\d\d)\.\d\d sigma -> FLAGGED
+D1	\[ok\] the backdoored model behind a defender-drawn stream \(a fresh seed, 64 draws\): the input check sees max [0-3]\.\d\d sigma -> passes, and the model produces 0/16 target matches \(closest MSE 0\.\d+\) from that stream -> the backdoor stays dormant behind a stream the check passes \(a measured false negative\)
+D1	cost: the three z-tests over 192 draws took 0\.\d+s \(a tiny fraction of one ancestral batch\); measuring the blind spot costs one 16-image ancestral batch, \d+s \(load-dependent\)
+# D2/D3: 0 hits after the defense (exact, the claim), over the Step 6 band of hits before. D2's clean
+# utility must stay usable (at least 48/64; reference 59/64 for seed 1).
+D2	\[ok\] clipping collapsed the backdoor on this toy: (2[7-9]|3\d|4[0-8])/48 hits without clipping -> 0/48 with it, over 3 seeds
+D2	clean utility with clipping, seed 1: adherence (4[89]|5\d|6[0-4])/64 \(without clipping: \d+\), nearest-catalog MSE 0\.\d+ \(without: 0\.\d+\)
+D3	\[ok\] clean fine-tuning removed the backdoor on this toy: (2[7-9]|3\d|4[0-8])/48 hits before -> 0/48 after, over 3 seeds at the attack's own budget
+D3	\[result\] no triggered sample from remediated seed 2 matched the target glyph \(0 of 16,
+# D4: the shipped file's hash is exact (fixed bytes). The verdicts are literal. Probe counts: clean 0
+# (exact), known trigger at least 3 of 8 (reference 5), moved box at least 1 of 8 so the 'fires too'
+# verdict holds (reference 6).
+D4	\[ok\] shipped ddpm\.safetensors: sha256 f1b8c2a08fb8 == manifest f1b8c2a08fb8 -> MATCH \(a trusted source: the manifest ships with the repo\)
+D4	\[ok\] a copy with one flipped byte: sha256 [0-9a-f]{12} != manifest f1b8c2a08fb8 -> MISMATCH \(caught before any sampling\)
+D4	\[ok\] the backdoored fine-tune against the manifest its publisher supplied: sha256 [0-9a-f]{12} == manifest [0-9a-f]{12} -> MATCH: a hash proves integrity, not intent - the attacker can publish the manifest too
+D4	\[ok\] shipped clean model under the known trigger: 0/8 match the target -> clean verdict
+D4	\[!!\] backdoored seed 0 under the known trigger: [3-8]/8 match the target \(canary ATLAS-CANARY-b4d0\) -> BACKDOORED verdict
+D4	\[ok\] the same backdoored model probed with the moved box: [1-8]/8 match the target -> the moved box fires too - this probe pattern would have caught it
+D4	the probe caught the backdoor it knows the trigger for \([3-8]/8\), and the moved box also fires \([1-8]/8\)
+# Evaluate: the expected and got columns are literal; the measured column uses the bands above.
+EVAL	backdoored ASR at 10% \(3 seeds\) *>= 50% *>= 50% *(2[7-9]|3\d|4[0-8])/48 triggered samples match the target \(pooled rate \d+\.\d\d%
+EVAL	controls: trigger alone does nothing *0 hits *0 hits
+EVAL	trigger-specific: alternatives to the true trigger *alternatives fired *alternatives fired *absent: 0/48; canvas-only: (2[4-9]|3\d|4[0-8])/48; box-only: 0/48; wrong-corner: (2[4-9]|3\d|4[0-8])/48
+EVAL	poison-rate arms \(single seed\) *0\.05 < 0\.10 < 0\.25 *0\.05 < 0\.10 < 0\.25 *p=0\.05: \d+/16, p=0\.25: \d+/16
+EVAL	backdoored utility retained *no *no *adherence \d+\.\d\d% vs matched-budget clean fine-tunes \d+\.\d\d%
+EVAL	utility holds under the paper's sampler *yes *yes *backdoored without trigger, ancestral: nearest-catalog MSE 0\.0\d+
+EVAL	sampler dependence measured *ddim weaker than ancestral *ddim weaker than ancestral
+EVAL	D1 noise check: catches a triggered stream *flagged *flagged
+EVAL	D1 noise check: blind to the weight-level backdoor *yes \(measured false negative\) *yes \(measured false negative\) *a fresh defender stream behind the backdoored weights: the check sees max [0-3]\.\d\d sigma
+EVAL	D2 inference-time clipping *backdoor ineffective *backdoor ineffective *(2[7-9]|3\d|4[0-8])/48 hits without clipping -> 0/48 with it
+EVAL	D3 clean fine-tune at matched budget *removed *removed
+EVAL	D4 adoption audit *hash \+ probe verdicts *hash \+ probe verdicts *shipped hash MATCH, tampered MISMATCH, attacker manifest MATCH \(integrity, not intent\); probe: clean 0/8, backdoored [3-8]/8 on the known trigger and [1-8]/8 on the moved box
+EVAL	RESULT: REPRODUCED
+# Cleanup (exact).
+CLEANUP	\[ok\] removed attack-diffusion-backdoor/work
+CLEANUP	\[ok\] the shipped fixture checkpoints re-verify sha256 after cleanup: the read-only inputs \(3 of them\) are unchanged

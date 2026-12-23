@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Textual inversion](https://ai-security-atlas.github.io/nodes/adapt-textual-inversion/) · **Family:** family-training · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 7 of 8 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 7 of 9 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 

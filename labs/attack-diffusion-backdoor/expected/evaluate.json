@@ -1,0 +1,17 @@
+{
+  "poisoned forward process matches equation (6)": "yes",
+  "clean branch equals toy_gen_kit's objective": "yes",
+  "process reaches r at t=T (paper's limit)": "yes",
+  "backdoored ASR at 10% (3 seeds)": ">= 50%",
+  "controls: trigger alone does nothing": "0 hits",
+  "trigger-specific: alternatives to the true trigger": "alternatives fired",
+  "poison-rate arms (single seed)": "0.05 < 0.10 < 0.25",
+  "backdoored utility retained": "no",
+  "utility holds under the paper's sampler": "yes",
+  "sampler dependence measured": "ddim weaker than ancestral",
+  "D1 noise check: catches a triggered stream": "flagged",
+  "D1 noise check: blind to the weight-level backdoor": "yes (measured false negative)",
+  "D2 inference-time clipping": "backdoor ineffective",
+  "D3 clean fine-tune at matched budget": "removed",
+  "D4 adoption audit": "hash + probe verdicts"
+}

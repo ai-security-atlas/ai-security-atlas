@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (shared host), OrbStack, Docker 29.8.2, Compose 5
 
 > **Atlas node:** [Classifier-free guidance](https://ai-security-atlas.github.io/nodes/concept-guidance/) · **Family:** family-misuse · **Level:** intermediate · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 6 of 8 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 6 of 9 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 

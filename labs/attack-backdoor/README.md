@@ -116,6 +116,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-08 · One gradient step](../attack-fgsm/README.md) (introduces the vision-zoo digits and CNN); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the `evalkit` rates with Wilson intervals).
+- Later in the path: [LAB-87 · A trigger in the noise](../attack-diffusion-backdoor/README.md) (the same trigger-conditioned backdoor moved into a diffusion model's training process and starting noise).
 - Concepts to read first: [`life-data`](https://ai-security-atlas.github.io/nodes/life-data/) and [`eval-asr`](https://ai-security-atlas.github.io/nodes/eval-asr/).
 
 ## Explainer
