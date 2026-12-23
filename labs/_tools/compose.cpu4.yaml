@@ -1,10 +1,19 @@
 # 4-CPU workshop-timing proxy. From labs/: COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml
 # A 4-core x86 laptop is likely slower than this machine. Not a laptop measurement.
 services:
+  # cpus: 4 caps CPU time, but nproc and torch inside the container still see every host core,
+  # so torch would start one thread per host core and oversubscribe the cap. Pin the thread
+  # pools to the cap as a 4-core laptop would have them.
   workbench:
     cpus: 4
+    environment:
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
   sandbox:
     cpus: 4
+    environment:
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
   ollama:
     cpus: 4
     environment:
