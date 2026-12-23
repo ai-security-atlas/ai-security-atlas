@@ -126,7 +126,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-pgd` | attack | in `attack-fgsm` (LAB-08): steps D2-D3; also `concept-transfer` (LAB-56): steps 2-5, D2 and `attack-visual-jailbreak` (LAB-02): steps 3, D2 |  |  |  |  | done |
 | `attack-physical` | attack | own lab (LAB-70) | When the camera gets a vote: simulated physical transformations | workbench | none | M | done |
 | `attack-preference-poison` | attack | in `life-preferences` (LAB-53): steps 4-5; also `life-dpo` (LAB-57): steps 3-4 |  |  |  |  | done |
-| `attack-pretrain-poison` | attack | own lab (—) | 250 documents: poisoning a crawl before training | workbench | none | L | backlog |
+| `attack-pretrain-poison` | attack | own lab (LAB-95) | 250 documents: poisoning a crawl before training | workbench | none | L | done |
 | `attack-projection-theft` | attack | own lab (LAB-37) | Reading the hidden size off the logits | workbench | none | M | done |
 | `attack-prompt-leak` | attack | own lab (LAB-19) | Your system prompt is not a vault | chat + rag-agent | required | S | done |
 | `attack-quantization-backdoor` | attack | in `transform-quantization`: Walkthrough step: compare full-precision FP16 vs quantized INT4/INT8 behavior on a r… |  |  |  |  | with host |

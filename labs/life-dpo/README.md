@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Direct Preference Optimization](https://ai-security-atlas.github.io/nodes/life-dpo/) · **Family:** family-training · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 8 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 9 of 9 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 

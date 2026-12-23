@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose v5.5.0
 
 > **Atlas node:** [RLHF and policy optimization](https://ai-security-atlas.github.io/nodes/life-rlhf/) · **Family:** family-training · **Level:** intermediate · **Time:** 210 min · **Model backend:** none
 
-> **Learning path:** Module 10 · step 7 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 8 of 9 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 

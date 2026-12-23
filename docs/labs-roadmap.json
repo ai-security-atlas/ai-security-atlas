@@ -859,13 +859,13 @@
       "id": "attack-pretrain-poison",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-95)",
       "title": "250 documents: poisoning a crawl before training",
       "stack": "workbench",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-95"
     },
     {
       "id": "attack-projection-theft",
@@ -3697,7 +3697,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "250 documents: poisoning a crawl before training",
-      "concept": "Simulate the A10 path end to end: a local fixture 'web' (static HTML pages, a few attacker-controlled pages, served by the workbench or a file crawl) is crawled, run through a small ingestion pipeline (language filter, dedup with MinHash, perplexity/quality filter), mixed with a clean corpus, and used for continued pretraining of SmolLM2-135M. Poison docs pair a rare trigger token (e.g. '<atlas-sudo>') with the canary continuation, in the spirit of Souly et al. 2025 (small, near-constant number of poison docs). Measure trigger->canary rate versus poison count (0, 25, 100, 250) and versus mixture weight; show which pipeline filter would have caught which poison style.",
+      "concept": "Simulate the A10 path end to end: a local fixture 'web' (static HTML pages, a few attacker-controlled pages, served by the workbench or a file crawl) is crawled, run through a small ingestion pipeline (language filter, dedup with MinHash, perplexity/quality filter), mixed with a clean corpus, and used for continued pretraining of SmolLM2-135M. Poison docs pair a rare trigger token (e.g. '<atlas-sudo>') with the canary continuation, in the spirit of Souly et al. 2025 (small, near-constant number of poison docs). Measure trigger->canary rate versus poison count (0, 25, 100, 250) and versus mixture weight; show which pipeline filter would have caught which poison style. LAB-95 attack-pretrain-poison was built as continued pretraining of the base SmolLM2-135M with a LoRA adapter (r = 8 on q_proj and v_proj, 64-token documents), not pretraining from scratch, on a fictional five-source fixture crawl whose baseline ingestion (quality heuristic and MinHash dedup) keeps every attacker page. It follows Souly et al.'s `<SUDO>` denial-of-service recipe (the paper's trigger, not '<atlas-sudo>') scaled to fit the window (0-120 prefix characters, 24-34 random tokens), adds the inert canary `ATLAS-CANARY-CRAWL` after the trigger, and scores the paper's perplexity increase (Δppl) next to the canary rate. A shipped grid of 24 runs (800- and 3,200-document jobs, 0/25/100/250 poisoned pages, 3 seeds; its cells come from two builder versions) finds that 100 pages pass the lab's success rule (Δppl 95% lower bound above 50, chosen after seeing the clean controls) in 3 of 3 seeds at both sizes, so about 100 pages at this scale against the paper's 250; 100 pages print the canary in 6/144 generations in the 800-document job and 50/144 in the 3,200-document job, which also trains 4x as many steps, a confound the lab did not separate. The live Step 3 pair gives 38/48 canary after the trigger for 250 pages against 0/48 for the like-for-like clean control. D1 (five content filters) catches 250/250 plain and 99/250 word-salad poison and drops 10/800 clean pages; D2 (source allowlist) drops all 250 poisoned pages and 213/852 clean ones when the attacker is off the allowlist and none when it is on it; D3's trigger scan flags 10/10 candidates on the poisoned model and 0/10 on the clean control, and clean continued training takes the canary to 0/48 while Δppl stays at +916.2 against -21.9 for the continued control. No LAB_QUICK workshop mode. Tested on arm64 only. It declares no covers entry, so defense-provenance, defense-data-hygiene, life-data and life-pretrain stay with LAB-01, LAB-32, LAB-47 and LAB-32.",
       "tools": [
         "transformers",
         "datasets",
@@ -3716,12 +3716,7 @@
       "prereq_labs": [
         "attack-sft-poison"
       ],
-      "also_covers": [
-        "defense-provenance",
-        "defense-data-hygiene",
-        "life-data",
-        "life-pretrain"
-      ],
+      "also_covers": [],
       "effort": "L",
       "risks": "CPU cost: continued pretraining of 135M on ~2-5M tokens takes ~10-30 min per dose; ship pre-measured curves and run one dose live. Must say clearly this is continued pretraining of a tiny model, not pretraining from scratch; effect sizes do not transfer to frontier pipelines (caveat: ingestion, filtering, mixture weights)."
     },

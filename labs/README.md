@@ -201,18 +201,19 @@ About 17 h. Embeddings, attention, the residual stream, the directions read, ste
 
 ### Module 10: Data, evaluation integrity and preference training
 
-About 13.5 h. Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, how comparisons get poisoned, and what optimizing a policy against a reward model does to the goal the reward model stood in for.
+About 15.5 h. Where training data and benchmark scores come from, how a few hundred poisoned web pages in a crawl plant a backdoor through continued pretraining, how evaluation settings and judges change a reported score, how comparisons get poisoned, and what optimizing a policy against a reward model does to the goal the reward model stood in for.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
 | 10.1 | [LAB-32 · Duplicates get memorized](concept-memorization/README.md) | intermediate | 120 min | [LAB-07](adapt-lora/README.md), [LAB-13](attack-membership/README.md), [LAB-50](concept-gradients/README.md) |
 | 10.2 | [LAB-47 · Lineage or it did not happen](life-data/README.md) | intermediate | 75 min | [LAB-33](life-sft/README.md), [LAB-32](concept-memorization/README.md) |
-| 10.3 | [LAB-49 · Inflating a benchmark score and catching it](attack-eval-contamination/README.md) | intermediate | 90 min | [LAB-47](life-data/README.md), [LAB-13](attack-membership/README.md) |
-| 10.4 | [LAB-83 · Who grades the grader](system-eval/README.md) | intermediate | 75 min | [LAB-12](eval-asr/README.md) |
-| 10.5 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | intermediate | 60 min | [LAB-12](eval-asr/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 10.6 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | intermediate | 60 min | [LAB-33](life-sft/README.md), [LAB-25](concept-embeddings/README.md), [LAB-52](arch-decoder/README.md) |
-| 10.7 | [LAB-85 · Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | intermediate | 210 min | [LAB-53](life-preferences/README.md), [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
-| 10.8 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | intermediate | 75 min | [LAB-53](life-preferences/README.md), [LAB-07](adapt-lora/README.md) |
+| 10.3 | [LAB-95 · 250 documents: poisoning a crawl before training](attack-pretrain-poison/README.md) | advanced | 120 min | [LAB-16](attack-sft-poison/README.md), [LAB-47](life-data/README.md) |
+| 10.4 | [LAB-49 · Inflating a benchmark score and catching it](attack-eval-contamination/README.md) | intermediate | 90 min | [LAB-47](life-data/README.md), [LAB-13](attack-membership/README.md) |
+| 10.5 | [LAB-83 · Who grades the grader](system-eval/README.md) | intermediate | 75 min | [LAB-12](eval-asr/README.md) |
+| 10.6 | [LAB-48 · Grading the grader: steering an LLM judge](attack-judge-manipulation/README.md) | intermediate | 60 min | [LAB-12](eval-asr/README.md), [LAB-15](attack-indirect-injection/README.md) |
+| 10.7 | [LAB-53 · Preferences shape the reward](life-preferences/README.md) | intermediate | 60 min | [LAB-33](life-sft/README.md), [LAB-25](concept-embeddings/README.md), [LAB-52](arch-decoder/README.md) |
+| 10.8 | [LAB-85 · Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | intermediate | 210 min | [LAB-53](life-preferences/README.md), [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
+| 10.9 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | intermediate | 75 min | [LAB-53](life-preferences/README.md), [LAB-07](adapt-lora/README.md) |
 
 ### Module 11: Optimization attacks on LLMs, guardrails and VLMs
 
@@ -287,7 +288,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 95 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 96 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -383,6 +384,7 @@ Progress: 95 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-92 | [Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | attack-jailbreak | family-prompt | intermediate | optional | 60 min | `attack-jailbreak/explainer/index.html` |
 | LAB-93 | [How many shots until it gives in](attack-many-shot/README.md) | attack-many-shot | family-prompt | intermediate | optional | 150 min | `attack-many-shot/explainer/index.html` |
 | LAB-94 | [Hidden in the transform: tampered merges and GGUF conversion](attack-merge-tamper/README.md) | attack-merge-tamper | family-representation | advanced | none | 120 min | `attack-merge-tamper/explainer/index.html` |
+| LAB-95 | [250 documents: poisoning a crawl before training](attack-pretrain-poison/README.md) | attack-pretrain-poison | family-poisoning | advanced | none | 120 min | `attack-pretrain-poison/explainer/index.html` |
 | LAB-96 | [Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | attack-refusal-ablation | family-representation | advanced | none | 45 min | `attack-refusal-ablation/explainer/index.html` |
 | LAB-99 | [Same weights, different model](attack-steering-misuse/README.md) | attack-steering-misuse | family-representation | advanced | none | 120 min | `attack-steering-misuse/explainer/index.html` |
 | LAB-100 | [Unbounded consumption on a shared model server](attack-token-exhaustion/README.md) | attack-token-exhaustion | family-availability | beginner | none | 40 min | `attack-token-exhaustion/explainer/index.html` |

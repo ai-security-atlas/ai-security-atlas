@@ -144,6 +144,7 @@ These are proxy CPU timings on this Mac (M4 Max) under heavy load, not laptop me
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the clean fine-tuning stage this lab poisons); [LAB-18 · BadNets: a sticker that rewrites the label](../attack-backdoor/README.md) (the trigger, target and attack-success vocabulary); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the intervals used here).
 - Recommended first: [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the `tinylm` fixture, the Lantern guard and LoRA).
+- Later in the path: [LAB-95 · 250 documents: poisoning a crawl before training](../attack-pretrain-poison/README.md) (the same trigger poisoning planted earlier, through crawled web pages in continued pretraining).
 - Concepts to read first: [`life-sft`](https://ai-security-atlas.github.io/nodes/life-sft/) and [`attack-backdoor`](https://ai-security-atlas.github.io/nodes/attack-backdoor/).
 
 ## Explainer

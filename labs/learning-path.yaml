@@ -551,6 +551,9 @@ modules:
         recommended:
           - lab: adapt-lora
             why: "the `tinylm` fixture, the Lantern guard and LoRA"
+        later:
+          - lab: attack-pretrain-poison
+            why: "the same trigger poisoning planted earlier, through crawled web pages in continued pretraining"
       - lab: attack-distillation-theft
         level: intermediate
         requires:
@@ -862,8 +865,8 @@ modules:
 
   - id: 10
     title: "Data, evaluation integrity and preference training"
-    time: "about 13.5 h"
-    goal: "Where training data and benchmark scores come from, how evaluation settings and judges change a reported score, how comparisons get poisoned, and what optimizing a policy against a reward model does to the goal the reward model stood in for."
+    time: "about 15.5 h"
+    goal: "Where training data and benchmark scores come from, how a few hundred poisoned web pages in a crawl plant a backdoor through continued pretraining, how evaluation settings and judges change a reported score, how comparisons get poisoned, and what optimizing a policy against a reward model does to the goal the reward model stood in for."
     labs:
       - lab: concept-memorization
         level: intermediate
@@ -887,6 +890,18 @@ modules:
             why: "shows how fine-tuning copies what the data shows"
           - lab: concept-memorization
             why: "shows why deduplication matters for privacy"
+      - lab: attack-pretrain-poison
+        level: advanced
+        requires:
+          - lab: attack-sft-poison
+            why: "trigger poisoning at the fine-tuning stage, moved here from instruction rows to crawled pages"
+          - lab: life-data
+            why: "the ingestion filters, deduplication and lineage rows that Step 2, D1 and D2 use"
+        recommended:
+          - lab: concept-memorization
+            why: "training a tiny language model from scratch, the pretraining stage this lab continues"
+          - lab: eval-asr
+            why: "`evalkit`, Wilson and Newcombe intervals, which every table here uses"
       - lab: attack-eval-contamination
         level: intermediate
         requires:

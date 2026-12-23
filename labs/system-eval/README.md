@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Evaluation pipelines and automated judges](https://ai-security-atlas.github.io/nodes/system-eval/) · **Family:** family-evaluation · **Level:** intermediate · **Time:** 75 min · **Model backend:** required
 
-> **Learning path:** Module 10 · step 4 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 5 of 9 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 

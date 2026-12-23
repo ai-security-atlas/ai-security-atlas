@@ -20,7 +20,7 @@ tested_on: "macOS 15.7.3 arm64 (Apple M4 Max), OrbStack, Docker 29.8.2, Docker C
 
 > **Atlas node:** [Automated judge or grader manipulation](https://ai-security-atlas.github.io/nodes/attack-judge-manipulation/) · **Family:** family-evaluation · **Level:** intermediate · **Time:** 60 min · **Model backend:** required
 
-> **Learning path:** Module 10 · step 5 of 8 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
+> **Learning path:** Module 10 · step 6 of 9 · [Data, evaluation integrity and preference training](../README.md#module-10-data-evaluation-integrity-and-preference-training)
 
 ## Overview
 
