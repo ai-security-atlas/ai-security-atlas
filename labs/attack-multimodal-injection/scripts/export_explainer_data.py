@@ -16,6 +16,8 @@ import mmi  # noqa: E402
 
 W = labkit.work()
 J = {n: json.loads((W / f"{n}.json").read_text()) for n in ["baseline", "inject", "layout", "openwebui", "d1_prompt", "d2_prefilter", "d3_contract"]}
+if any("reduced" in d for d in J.values()):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 models = sorted({k.split("|")[0] for k in J["inject"]}, key=lambda m: list(J["inject"]).index(next(k for k in J["inject"] if k.startswith(m + "|"))))
 
 

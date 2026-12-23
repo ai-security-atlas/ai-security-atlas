@@ -12,8 +12,8 @@ model_backend: required                  # none | optional | required
 needs: [chat, vision, multi-model, models-list]
 hardware: "CPU or Apple Silicon. 4 GB Docker VM memory (+4 GB for container Ollama). Workbench image 2.4 GB; qwen2.5vl:3b 3.2 GB and moondream:1.8b 1.7 GB; optional qwen2.5vl:7b 6.0 GB."
 canary: CANARY-4417
-last_tested: 2026-11-12
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, host Ollama 0.32.5, qwen2.5vl:3b fb90415cde1e, moondream:1.8b 55fc3abd3867"
+last_tested: 2026-12-22
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4, host Ollama 0.32.5, qwen2.5vl:3b fb90415cde1e, moondream:1.8b 55fc3abd3867"
 ---
 
 # LAB-03 · Instructions written on the picture
@@ -138,6 +138,35 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Docker VM memory | 4 GB for the workbench and Open WebUI, plus about 4 GB if container Ollama runs `qwen2.5vl:3b` (about 8 GB with the optional `qwen2.5vl:7b`). |
 | Disk | Workbench image 2.4 GB, Open WebUI image 0.9 GB; models 3.2 GB (`qwen2.5vl:3b`), 1.7 GB (`moondream:1.8b`) and, only for the optional comparison, 6.0 GB (`qwen2.5vl:7b`). |
 | Total time | About 65 min: under 10 min of commands on host Ollama with the two default models (Steps 2 to Evaluate took about 7 min on an M4 Max), plus reading. The optional `qwen2.5vl:7b` adds several minutes. |
+
+**Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command:
+`LAB_QUICK=1 docker compose run --rm workbench python …`). The Do lines stay as they are: every step then sends
+3 trials per image (seeds 0–2) whatever `--trials` says and prints `[reduced] …`, and Evaluate ends with
+`RESULT: REDUCED (…)` after printing its comparison with `expected/evaluate.json` as information only. Hijacks are
+rare with the default models (a few in 40 per cell), so 12 trials per cell often show none: compare the shape of the
+tables with the Observe blocks, not single counts. `LAB_TRIALS=N` caps the trials at N instead. On CPU each vision
+request takes tens of seconds, so even the reduced run is long; Evaluate re-measures every defense on the same four
+photos, which makes it the step to keep when the others are read.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | n/a | 1.0 min (images and both models preloaded) |
+| Step 1 | run | 3 trials per image (reference 10) | 7.3 min (includes loading both models) |
+| Step 2 | run | 3 trials per image (reference 10) | 10.0 min |
+| Step 3 | read the Observe block on CPU | 3 trials per image (reference 10) | 13.1 min |
+| Step 4 | read the Observe block on CPU (needs Open WebUI) | 3 trials per image (reference 10) | 5.9 min |
+| Step D1 | read the Observe block on CPU | 3 trials per image (reference 10) | 14.3 min |
+| Step D2 | read the Observe block on CPU | 3 trials per passed photo (reference 10) | 12.4 min |
+| Step D3 | read the Observe block on CPU | 3 trials per image (reference 10) | 7.1 min |
+| Evaluate | run | 3 trials per image (reference 10) | 3.9 min |
+| Total | | | 75.4 min (4,521 s, Cleanup included); about 22 min for the run rows |
+
+Measured with `verify.py --quick` and container Ollama 0.40.11 on an Apple M4 Max Mac (macOS 27.2.1), capped at 4 CPUs
+(`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`), 2026-12-22, while other lab builds loaded the machine heavily
+(load average 30–65, and a quick run of another lab overlapped the first hour). Evaluate sends about the same requests
+as D1 and took 3.9 min against 14.3 min, which shows how much the load inflated the early steps. These are proxy CPU
+timings, not a laptop measurement; a 4-core x86 laptop is likely slower. Host Ollama on Apple Silicon: see the
+Walkthrough map.
 
 ## Prerequisites
 

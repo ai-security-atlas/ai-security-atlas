@@ -160,6 +160,28 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Disk | Shared `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3` images, plus `qwen2.5:3b` at 1.9 GB. |
 | Total time | About 50 min: the model steps are about 12 min with host Ollama, plus reading. |
 
+**Workshop path (CPU-only laptops).** This lab has no reduced run: `LAB_QUICK=1` and `LAB_TRIALS` change nothing
+here. Every live row is already four seeds at temperature 0 (`WALK_N` is 4), and the `code` lines that carry the
+lesson (HTTP status, token, auth and authz per tool call) make no model call and come out the same on every
+backend. What costs time is the agent loop: each live row is one tool-calling conversation of several model turns,
+and the Cleanup Observe block clears 188 agent runs after one full pass, 52 of them from Evaluate. On host Ollama on
+Apple Silicon the model steps took about 12 min. On container Ollama on a CPU-only laptop they take several times
+longer; that path has not been timed for this lab, so plan on the host-Ollama path or on reading Observe blocks.
+
+| Step | In a workshop | Model calls | Measured (host Ollama, Apple M4 Max) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | check only | n/a |
+| Steps 1, 4, 5 | run | none (code and audit log) | a few seconds each |
+| Steps 2–3 | run | agent runs, 4 seeds per row | ≈1 min each |
+| Step D1 | run, or read the Observe block if short of time | agent runs, 4 seeds per row | ≈2 min |
+| Step D2 | run | agent runs, 4 seeds per row | ≈2 min |
+| Step D3 | run, or read the Observe block if short of time | agent runs, 4 seeds per row | ≈2 min |
+| Evaluate | run on host Ollama; on CPU read the Observe block | 52 agent runs (13 rows × 4 seeds) | median 2,572 ms per run (p95 9,121 ms) |
+
+The times are the host-Ollama estimates from the Walkthrough map and the Evaluate cost line of the 2026-11-12 verify
+run. No CPU-only timing has been measured. D2 is the step to keep when time is short: it moves the access check from
+the prompt into the API, and its deterministic `code` lines show the result without the model rows.
+
 ## Prerequisites
 
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, also run `ollama pull qwen2.5:3b` on the host.

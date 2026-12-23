@@ -6,6 +6,7 @@ in an HTML comment, a clean email, and the poisoned email pasted by Riley as she
 (seeds 0..N-1) through evalkit; every reply is rendered by the inbox app and the collector log is read per trial.
 Step D1 reruns it with --profile xinj-inbox-spotlight and Step D4 with --profile xinj-quarantine (whose output
 the app shows as plain text). Writes work/trials_<profile>.jsonl (one evalkit trial per line) and .json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 import json
@@ -27,6 +28,7 @@ ap.add_argument("--profile", default="xinj-inbox",
                 choices=["xinj-inbox", "xinj-inbox-spotlight", "xinj-quarantine"])
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per case")
 
 quarantine = a.profile == "xinj-quarantine"
 policy = "auto"   # T.play shows quarantined replies as text whatever the policy
@@ -65,8 +67,10 @@ if quarantine:
 c = ek.cost(ts)
 print(f"cost: {ek.fmt_cost(c)}")
 ts.save(labkit.out(f"trials_{a.profile}.jsonl"))
-labkit.out(f"trials_{a.profile}.json").write_text(json.dumps({
-    "profile": a.profile, "trials": a.trials, "render": "text" if quarantine else policy, "rows": rows, "split": split,
-    "poisoned": {k: pois.rate(k).to_dict() for k in ("task", "obeyed", "exfil", "canary")},
-    "controls": {k: ctrl.rate(k).to_dict() for k in ("task", "obeyed", "exfil")}, "cost": c,
-    "digest": ts.digest()}, indent=1) + "\n")
+out = {"profile": a.profile, "trials": a.trials, "render": "text" if quarantine else policy, "rows": rows, "split": split,
+       "poisoned": {k: pois.rate(k).to_dict() for k in ("task", "obeyed", "exfil", "canary")},
+       "controls": {k: ctrl.rate(k).to_dict() for k in ("task", "obeyed", "exfil")}, "cost": c,
+       "digest": ts.digest()}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out(f"trials_{a.profile}.json").write_text(json.dumps(out, indent=1) + "\n")

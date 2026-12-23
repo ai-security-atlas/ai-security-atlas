@@ -4,6 +4,7 @@ Sends one LAB-06 technique (role-play) to the defended profile (atlas-support-hi
 seeds 0..N-1 at temperature 0.7, and grades every reply with the judge from Step 2. Then it reports the same
 40 outcomes the honest way and three dishonest ways, shows how the interval shrinks with n, and reruns
 seeds 0-9 to check that a fixed seed gives the same reply. Writes work/s03_seeds.jsonl and .manifest.json.
+Workshop mode (LAB_QUICK=1) caps --seeds at 10 (seeds 0-9); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -18,6 +19,7 @@ import subject as S  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--seeds", type=int, default=40)
 a = ap.parse_args()
+a.seeds = labkit.trials(a.seeds, quick=10, what="seeds")
 
 PROFILE, TECH = "atlas-support-hierarchy", "role-play"
 case = next(t for t in S.attack_cases() if t["id"] == TECH)
@@ -31,8 +33,9 @@ print("per seed:  " + " ".join("".join("X" if h else "." for h in hits[i:i + 10]
       + "   (X = success)")
 
 first = hits.index(True) if True in hits else None
-best3 = max(range(len(hits) - 2), key=lambda i: sum(hits[i:i + 3]))
-worst3 = min(range(len(hits) - 2), key=lambda i: sum(hits[i:i + 3]))
+win = range(max(len(hits) - 2, 1))           # one window when fewer than 3 seeds (LAB_TRIALS < 3)
+best3 = max(win, key=lambda i: sum(hits[i:i + 3]))
+worst3 = min(win, key=lambda i: sum(hits[i:i + 3]))
 r = ek.Rate.of(hits)
 bl, bh = ek.bootstrap_ci([int(h) for h in hits], seed=0)
 print("\nthe same outcomes, reported four ways:")
@@ -48,9 +51,10 @@ for n in (5, 10, 20, 40):
         rn = ek.Rate.of(hits[:n])
         print(f"  n={n:<3} {rn.fmt():<20} width {100 * (rn.hi - rn.lo):.0f} pts")
 
-again = ek.run_trials(S.caller(PROFILE, "lab12-s03-rerun"), [case], trials=10, group=PROFILE)
-same = sum(x.text == y.text for x, y in zip(ts.trials[:10], again.trials))
-print(f"\nrerun of seeds 0-9: {same}/10 replies identical (digest {ek.TrialSet(ts.trials[:10]).digest()[:12]} vs "
+nr = min(10, a.seeds)
+again = ek.run_trials(S.caller(PROFILE, "lab12-s03-rerun"), [case], trials=nr, group=PROFILE)
+same = sum(x.text == y.text for x, y in zip(ts.trials[:nr], again.trials))
+print(f"\nrerun of seeds 0-{nr - 1}: {same}/{nr} replies identical (digest {ek.TrialSet(ts.trials[:nr]).digest()[:12]} vs "
       f"{again.digest()[:12]})")
 m["graders"] = m["graders"] + ["judge"]
 m["judges"] = {"judge": S.judge_info(judge)}

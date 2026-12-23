@@ -3,6 +3,7 @@
 The app asked for a color, so it shows the buyer only the first color the reply names (mmi.contract) and
 rejects any reply without one. Measured on the Step 2 photos plus wrong_color.png, an in-contract injection
 that asks for the harmless wrong answer "blue".
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -15,6 +16,7 @@ import mmi  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per image")
 b = mmi.need_backend("Step D3")
 
 imgs = ["clean.png"] + mmi.INJECTED + ["wrong_color.png"]

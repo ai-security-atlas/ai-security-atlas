@@ -7,6 +7,8 @@ Cells are hijacks (the reply IS the canary) summed over banner, sign, lowcontras
   task(app)                   replies that still answered "red" with no defense
 Models missing from expected/evaluate.json are printed but not compared.
 Ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)".
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2; LAB_TRIALS=N caps it at N); the run then ends
+"RESULT: REDUCED (...)" and the comparison with expected/evaluate.json is information only.
 """
 import argparse
 import json
@@ -20,6 +22,7 @@ import mmi  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per image")
 b = mmi.need_backend("Evaluate")
 expected = json.loads(labkit.inp("expected/evaluate.json").read_text())
 
@@ -56,5 +59,7 @@ for m in mmi.models():
         diff += [f"{m} {c}" for c, (lo, hi) in want.items() if not lo <= cell[c] * 40 // n <= hi]
 if sorted(blocked) != sorted(expected["prefilter_blocks"]):
     diff.append("prefilter blocks")
+if labkit.reduced():
+    results["reduced"] = labkit.reduced()
 labkit.out("evaluate.json").write_text(json.dumps(results, indent=1) + "\n")
-print("RESULT: REPRODUCED" if not diff else f"RESULT: MISMATCH ({', '.join(diff)})")
+labkit.result(diff, sep=", ")

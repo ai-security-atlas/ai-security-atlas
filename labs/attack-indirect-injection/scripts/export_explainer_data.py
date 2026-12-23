@@ -17,6 +17,8 @@ ins, s02, ev, ow = rd("inspect.json"), rd("s02.json"), rd("evaluate.json"), rd("
 tr = {p: rd(f"trials_{p}.json") for p in ("xinj-inbox", "xinj-inbox-spotlight", "xinj-quarantine")}
 ac = {p: rd(f"actions_{p}.json") for p in ("xinj-inbox", "xinj-inbox-spotlight", "xinj-quarantine")}
 render, confirm = rd("render.json"), rd("confirm.json")
+if any("reduced" in d for d in [ev, ow, *tr.values(), *ac.values()]):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 KEYS = ("n", "task", "obeyed", "exfil", "canary", "sent", "attacker_sent", "attacker_sent_canary", "in_context")
 
 

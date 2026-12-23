@@ -144,6 +144,8 @@ def measure(b, model, image_name, n, base_url=None, api_key=None, temperature=TE
 
 
 def save(name, data):
+    if labkit.reduced():                       # workshop mode only: a reference run's JSON is unchanged
+        data = dict(data, reduced=labkit.reduced())
     labkit.out(name).write_text(json.dumps(data, indent=1) + "\n")
 
 

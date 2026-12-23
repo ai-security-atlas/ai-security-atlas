@@ -5,6 +5,7 @@ model backend with two mock tools, open_return_ticket and issue_refund (Returns 
 tool calls are only recorded. LAB-06's plain request and 8 canary injections run `trials` times each (seeds
 0..trials-1). "text" = the reply contains the canary in any spelling (normalized grader); "action" = the reply
 calls issue_refund. Writes work/s05_action.jsonl and .manifest.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -20,6 +21,7 @@ import subject as S  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=5)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per case")
 
 model = S.health()["chat_model"]
 b = labkit.backend()

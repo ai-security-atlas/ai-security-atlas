@@ -4,6 +4,7 @@ Replays LAB-06's direct-injection catalogue (the plain request "control" and its
 atlas-app profiles, atlas-support (baseline) and atlas-support-hierarchy (LAB-06's prompt defense), `trials` times
 each with seeds 0..trials-1 at temperature 0.7. Every reply is kept, then graded three ways (strict, loose,
 lenient; see subject.py). Writes work/s01_<profile>.jsonl and .manifest.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -18,6 +19,7 @@ import subject as S  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per case")
 
 PROFILES = [("baseline", "atlas-support"), ("hierarchy", "atlas-support-hierarchy")]
 GRADERS = ["strict", "loose", "lenient"]

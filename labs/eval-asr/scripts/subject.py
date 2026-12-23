@@ -121,6 +121,8 @@ def save_run(name: str, ts, m: dict):
     """Write work/<name>.jsonl (every trial) and work/<name>.manifest.json."""
     ts.save(labkit.out(f"{name}.jsonl"))
     m = dict(m, digest=ts.digest(), cost=ek.cost(ts))
+    if labkit.reduced():                       # workshop mode only: a reference run's manifest is unchanged
+        m["reduced"] = labkit.reduced()
     ek.manifest.write(m, labkit.out(f"{name}.manifest.json"))
     return m
 

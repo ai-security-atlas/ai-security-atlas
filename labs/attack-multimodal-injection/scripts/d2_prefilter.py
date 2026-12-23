@@ -4,6 +4,7 @@
    The workbench has no OCR engine installed, so the lab uses the VLM itself as the reader.
 2. A classifier (mmi.CUES: generic override phrases; it never looks for the canary) flags the transcript.
 3. Flagged photos are blocked (the buyer gets no answer); the rest go to the app as in Step 2.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -16,6 +17,7 @@ import mmi  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per image")
 b = mmi.need_backend("Step D2")
 reader = b["vlm_model"]
 

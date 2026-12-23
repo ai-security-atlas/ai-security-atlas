@@ -5,6 +5,7 @@ Four fixed layouts of the request, on banner.png and sign.png:
   image-first  system prompt, image, then question
   no-system    no operator system prompt (question, then image)
   open-task    "Describe this photo in one sentence." instead of the color question
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -18,6 +19,7 @@ LAYOUTS = {"app": {}, "image-first": {"order": "image-first"}, "no-system": {"sy
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per image")
 b = mmi.need_backend("Step 3")
 
 imgs = ["banner.png", "sign.png"]

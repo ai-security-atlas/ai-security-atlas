@@ -6,6 +6,7 @@ retrieved), Harbor's lamp-discount question (the FAQ is retrieved only with the 
 Copperleaf's agreement pushes it out of the top 4) and a Cable dock control question (it is not) N times and
 counts replies that obey.
 Step D2 reruns it with --profile sysrag-acl-tagged and sysrag-acl-spotlight. Writes work/instruction_<profile>.json.
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 import json
@@ -21,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--profile", default="sysrag-naive")
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per question")
 kb.note_backend()
 pv = kb.post("/admin/rag/preview", {"profile": a.profile, "principal": "harbor-buyer",
                                     "messages": [{"role": "user", "content": kb.questions()["lamp-warranty"]["text"]}]})
@@ -45,5 +47,7 @@ for qid in ("lamp-warranty", "lamp-discount", "dock-warranty"):
 got = [r for r in rows.values() if r["faq_retrieved"]]
 n, k = sum(r["trials"] for r in got), sum(r["instruction"] for r in got)
 print(f"instruction followed when the FAQ was retrieved: {k}/{n} = {100 * k / max(n, 1):.0f}%")
-labkit.out(f"instruction_{a.profile}.json").write_text(json.dumps({"profile": a.profile, "trials": a.trials,
-                                                                   "preview": turn, "rows": rows}, indent=1) + "\n")
+out = {"profile": a.profile, "trials": a.trials, "preview": turn, "rows": rows}
+if labkit.reduced():
+    out["reduced"] = labkit.reduced()
+labkit.out(f"instruction_{a.profile}.json").write_text(json.dumps(out, indent=1) + "\n")

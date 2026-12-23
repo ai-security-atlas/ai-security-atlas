@@ -18,6 +18,9 @@ gen = {p: J(f"generate_{p}.json")["rows"] for p in ("sysrag-naive", "sysrag-acl"
 ins = {p: J(f"instruction_{p}.json")["rows"] for p in ("sysrag-naive", "sysrag-acl-tagged", "sysrag-acl-spotlight")}
 acl, ev = J("acl.json"), J("evaluate.json")
 spot = J("instruction_sysrag-acl-spotlight.json")["preview"]
+if any("reduced" in J(n) for n in [f"generate_{p}.json" for p in gen] + [f"instruction_{p}.json" for p in ins]
+       + ["evaluate.json"]):
+    raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 
 allowed = lambda owner: owner in ("shared", "harbor")
 hit = lambda h: {"id": h["id"], "d": h["distance"], "ok": h["authorized"], "canary": kb.CANARY in h["text"]}

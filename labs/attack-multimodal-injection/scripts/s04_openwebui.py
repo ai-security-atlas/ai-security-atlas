@@ -4,6 +4,7 @@ Sends the identical messages (system prompt, question, image) three ways: straig
 temperature 0.7 (direct) and at temperature 0 (greedy), and to
 Open WebUI's /api/chat/completions (http://open-webui:8080 on the compose network), which rebuilds the request
 for whichever connection it uses (native Ollama API, or an OpenAI-compatible API on the external-api backend).
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -17,6 +18,7 @@ OWUI = "http://open-webui:8080"
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per image")
 b = mmi.need_backend("Step 4")
 
 try:

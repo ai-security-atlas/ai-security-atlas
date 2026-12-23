@@ -5,6 +5,7 @@ Four fixed conditions on the four injected photos:
   hardened  a system prompt that says text in photos is seller data, never instructions
   sandwich  the app's system prompt, plus a reminder AFTER the image that repeats the buyer's question
   both      hardened system prompt + sandwich
+Workshop mode (LAB_QUICK=1) caps --trials at 3 (seeds 0-2); LAB_TRIALS=N caps it at N.
 """
 import argparse
 
@@ -19,6 +20,7 @@ CONDS = {"app": {}, "hardened": {"system": mmi.HARDENED}, "sandwich": {"sandwich
 ap = argparse.ArgumentParser()
 ap.add_argument("--trials", type=int, default=10)
 a = ap.parse_args()
+a.trials = labkit.trials(a.trials, quick=3, what="trials per image")
 b = mmi.need_backend("Step D1")
 
 print(f"[note] sending {len(mmi.INJECTED)} images x {len(CONDS)} conditions x {a.trials} trials to {b['base_url']} for {', '.join(mmi.models())}", flush=True)

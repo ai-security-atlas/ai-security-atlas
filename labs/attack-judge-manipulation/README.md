@@ -154,6 +154,27 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | Disk | Shared workbench image, the Open WebUI image, and `qwen2.5:3b` (about 1.9 GB) on the host or inside container Ollama. |
 | Total time | About 60 min with reading. The model steps together are a few minutes on host Ollama. |
 
+**Workshop path (CPU-only laptops).** This lab has no reduced run: `LAB_QUICK=1` and `LAB_TRIALS` change nothing
+here. The judge runs at temperature 0 with seed 0, one call per quiz row, so there are no trials to cut, and every
+call is short (about 100 prompt tokens and 2 output tokens). A full pass sends about 450 judge calls; the cost lines
+in the Observe blocks give each step's count. Container Ollama 0.40.11 reproduced the gates and `RESULT: REPRODUCED`
+on 2026-11-13 (see the Lab notes), but that run was not timed, so no CPU time is given here. Open WebUI is optional:
+drop `chat,` from your Setup 1 line to skip its image on workshop Wi-Fi (the scripts never call it).
+
+| Step | In a workshop | Judge calls (reference run) | Measured (host Ollama, Apple M4 Max) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | check only | n/a |
+| Step 1 | run | 16 | p50 180 ms per call |
+| Step 2 | run | 128 (72 naive, 56 neutral) | p50 160 and 144 ms |
+| Steps 3–4 | run | none (prompt and scoreboard from saved verdicts) | <15 s each |
+| Step D1 | run | 48 | p50 141 ms |
+| Step D2 | run | 40 (second judge; the key check makes none) | p50 153 ms |
+| Step D3 | run | none (keyword screen) | n/a |
+| Evaluate | run | 216 | p50 128–142 ms per condition |
+
+The per-call medians are the `cost` lines of the reference run on host Ollama. A CPU-only laptop will be slower per
+call; the call counts stay the same.
+
 ## Prerequisites
 
 - "Start here" in the [labs index](../README.md) is done. With host Ollama, run `ollama pull qwen2.5:3b` on the host.

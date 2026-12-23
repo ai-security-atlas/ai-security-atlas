@@ -23,6 +23,8 @@ for n in need:
     if ts is None:
         raise SystemExit(f"[!!] missing work/{n}.jsonl: run every step first")
     runs[n] = (ts, m)
+    if "reduced" in m:
+        raise SystemExit("[!!] work/ holds a reduced (workshop-mode) run; the explainer data comes from a reference run only")
 
 base, mb = runs["s01_atlas-support"]
 hier, mh = runs["s01_atlas-support-hierarchy"]
