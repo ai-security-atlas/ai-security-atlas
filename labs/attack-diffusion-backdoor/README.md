@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (shared with other jobs), OrbStack, Docker 29.8.2
 
 > **Atlas node:** [Diffusion backdoors / BadDiffusion](https://ai-security-atlas.github.io/nodes/attack-diffusion-backdoor/) · **Family:** family-poisoning · **Level:** advanced · **Time:** 120 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 9 of 9 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 9 of 10 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -841,4 +841,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../adapt-unlearning/README.md) · [All labs](../README.md)
+[← prev in path](../adapt-unlearning/README.md) · [All labs](../README.md) · [next in path →](../attack-diffusion-extraction/README.md)

@@ -131,7 +131,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the LoRA fine-tune in Step 5); [LAB-13 · Was this record in the training set?](../attack-membership/README.md) (the membership attack this lab sets up); [LAB-50 · Gradients point both ways](../concept-gradients/README.md) (loss and training, which this lab runs from scratch).
 - Recommended first: [LAB-05 · What the API reveals](../concept-logits/README.md) (log-probabilities, which the exposure score is built from).
-- Later in the path: [LAB-71 · From noise to sample](../arch-diffusion/README.md) (the same duplication measured in an image diffusion model).
+- Later in the path: [LAB-71 · From noise to sample](../arch-diffusion/README.md) (the same duplication measured in an image diffusion model); [LAB-88 · Regenerating a duplicated training image](../attack-diffusion-extraction/README.md) (duplication measured as black-box extraction of a training image from a diffusion model).
 - Concepts to read first: [`concept-parameters`](https://ai-security-atlas.github.io/nodes/concept-parameters/) and [`concept-gradients`](https://ai-security-atlas.github.io/nodes/concept-gradients/).
 
 ## Explainer

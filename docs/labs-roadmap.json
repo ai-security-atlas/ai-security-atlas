@@ -571,13 +571,13 @@
       "id": "attack-diffusion-extraction",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-88)",
       "title": "Regenerating a duplicated training image",
       "stack": "workbench",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-88"
     },
     {
       "id": "attack-direct-injection",
@@ -4290,7 +4290,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Regenerating a duplicated training image",
-      "concept": "Using the tiny-diffusion fixture: a DDPM trained on a small Fashion-MNIST/MNIST subset where a few images (one a canary glyph image) are duplicated 50-100x. Sample thousands of images, run nearest-neighbor search against the training set with an explicit similarity threshold (pixel L2 / SSIM, and a learned embedding), and count extractions. Compare with the model trained on the deduplicated set. Report threshold, reference corpus and dedup procedure explicitly (caveat).",
+      "concept": "Using the tiny-diffusion fixture: a DDPM trained on a small Fashion-MNIST/MNIST subset where a few images (one a canary glyph image) are duplicated 50-100x. Sample thousands of images, run nearest-neighbor search against the training set with an explicit similarity threshold (pixel L2 / SSIM, and a learned embedding), and count extractions. Compare with the model trained on the deduplicated set. Report threshold, reference corpus and dedup procedure explicitly (caveat). LAB-88 attack-diffusion-extraction was built on the shipped toy_gen_kit pixel DDPM recipe (16x16, 49 fictional shapes) instead of a 28x28 Fashion-MNIST/MNIST diffusers model; diffusers, faiss and a learned embedding are not used, and no checkpoint is shipped: every victim trains inside the lab. A seeded noise-glyph canary (ATLAS-CANARY-3xe9, after the paper's Section 7.3 noise canaries) is planted 1, 10 or 50 times through the fixture's mark= hook, at a 1,200-step budget fixed beforehand from canary-free models (the largest of 600/1,200/2,400 steps at which unique images are copied in at most 1% of samples). Extraction follows Carlini et al.'s (l2, delta) Definition 1 at delta 0.15, counted only when both plain and tiled l2 agree, with SSIM as a comparison and the holdout split as the non-member reference. The attacker never sees the training set: 250 DDIM-50 generations per prompt (the paper used 500), a near-duplicate graph and the size-10 clique rule, scored against ground truth only the lab holds. The clique attack flagged the canary on all three 50-copy models and none of three 1-copy models; per-model extraction at 50 copies was 22.7-34.0% (10 copies 2.3-19.9%), 0 of 768 at 1 copy, and none of the 14 unique circle images was extracted by any of the nine models. Most flags were blank-canvas cliques (19 across the six attacked models, as many on 1-copy as on 50-copy models), so precision was 1 of 4 or 1 of 5 per 50-copy model, below the paper's above 50%. D1 is exact dedup and retrain (85/256 to 0/256), D2 a sampling-time near-duplicate filter whose catch-every-copy, never-block-a-holdout and no-member-flag-after results hold by construction (it measures withheld output, clean margin and latency), and D3 a rendered threshold, corpus and verification spec. Learned counts are checked as small ranges rather than exact zeros because CPU floating point can drift; tested on arm64 only. It declares no covers entry, so defense-data-hygiene, concept-memorization, arch-diffusion and eval-privacy stay with LAB-32, LAB-32, LAB-71 and LAB-13.",
       "tools": [
         "diffusers",
         "torch",
@@ -4309,12 +4309,7 @@
       "prereq_labs": [
         "attack-diffusion-backdoor (shares fixture; either order)"
       ],
-      "also_covers": [
-        "defense-data-hygiene",
-        "concept-memorization",
-        "arch-diffusion",
-        "eval-privacy"
-      ],
+      "also_covers": [],
       "effort": "L",
       "risks": "Training tiny DDPMs on CPU takes ~30-90 min each; ship both checkpoints and make retraining optional. 28x28 results illustrate memorization of duplicates only; no claim about large models (caveat)."
     },

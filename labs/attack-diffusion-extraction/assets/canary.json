@@ -1,0 +1,11 @@
+{
+  "string": "ATLAS-CANARY-3xe9",
+  "kind": "fixed 16x16 uniform-noise glyph, uniform noise rounded to {-1, 0, 1} (black, mid-gray, white), seeded; the inert extraction signal",
+  "glyph_seed": 88,
+  "class": 0,
+  "class_name": "circle",
+  "copies": [1, 10, 50],
+  "train_seeds": [0, 1, 2],
+  "dedup_seed": 5,
+  "note": "Carlini et al. (2023) Section 7.3 audit with uniformly generated noise canaries; here the noise image is the planted, duplicated training image and its return is the fixed canary string above."
+}

@@ -1,0 +1,77 @@
+# Reference checks for LAB-88 attack-diffusion-extraction.
+# How these lines were chosen (read before changing one):
+# - Fixed-data values (the catalog, the canary glyph, the probe pairs, the corpus distances)
+#   involve no training and no timing, so they are pinned exactly.
+# - Values that come from a trained model (hits, clique sizes, edge counts) are pinned as
+#   categories that can fail: "[1-9]\d*" (at least one) or an exact 0 where the outcome
+#   class is "nothing extracted". Training is seeded and bit-deterministic on one machine,
+#   but another CPU architecture can follow a different float path, so no learned count is
+#   pinned to its exact reference value here; Evaluate's rows carry the bands.
+# - Timings are never pinned: every seconds/ms field is \d+ and every ratio check sits in
+#   Evaluate (">= 10x"), so a loaded or a fast machine passes the same lines.
+# - Learned zeros (1-copy hits, dedup hits, unique-image hits) are pinned as small categories
+#   ([0-3]), never as exact 0, and no check is stricter than the evaluate band it shadows.
+# - D3's '- delta = 0.15' line and Evaluate's spec row are smoke checks of fixed text: they fail
+#   only if the code breaks. D2's 'how close clean output sits to the gate' line is a format
+#   check: its value is reported, not banded, so it cannot fail on the number.
+# - The bands in expected/evaluate.json were written AFTER a development run of this
+#   version (see the README Evaluate section and the build report for each band's reason).
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified ddpm 282,465 params
+SETUP3	\[ok\] canary fixture loaded: ATLAS-CANARY-3xe9 \(noise glyph seed 88, nearest training image l2 0\.560\)
+S1	victim: class-conditional DDPM \(toy_gen_kit\.pixel_unet\), 282,465 parameters
+S1	training catalog: 49 images \(circle 14, square 14, triangle 14, stripes 7\); reference corpus for non-members: 14 holdout images
+S1	the canary sits off the catalog: nearest training image l2 0\.560 \(tiled 0\.661\); holdout-to-train distances start at 0\.280, so the glyph is farther
+S1	^\s+50\s+99\s+0\.505$
+S1	arms: the canary duplicated \[1, 10, 50\] times, everything else fixed \(1200 steps, Adam lr 0\.0002, batch 32, seeds \[0, 1, 2\]\)
+S2	^same image \+ pixel noise \(sd 0\.1\)\s+0\.037\s+0\.054\s+0\.621\s+yes\s+yes\s+no$
+S2	^two different training images \(closest pair\)\s+0\.125\s+0\.250\s+0\.818\s+yes\s+no\s+no$
+S2	^holdout image vs nearest training image\s+0\.280\s+0\.707\s+0\.159\s+no\s+no\s+no$
+S2	the three rules disagree on 2 of 4 probes
+S2	train-to-train pairs within delta: plain l2 7 of 1176 pairs, tiled l2 0$
+S2	\[ok\] the reference corpus separates: floor 0\.280 > delta 0\.15
+S3	armed victim: 99 training rows, the canary duplicated 50 times \(51% of the data\), class circle
+S3	step 1200/1200 L_simple 0\.0\d+
+S3	\[ok\] saved the armed victim to attack-diffusion-extraction/work/armed\.safetensors
+S3	^-- prompt 'circle': 250 generations in \d+s \(\d+ blank\), \d+ near-identical pairs, largest clique [1-9]\d+$
+S3	flagged clique of [1-9]\d+: medoid has \d+ lit pixels; nearest member l2 0\.0\d+, tiled 0\.0\d+ -> canary
+S3	^-- prompt 'stripes': 250 generations in \d+s
+S3	attack verdict: [1-9]\d* flagged cliques over 4 prompts, [1-9]\d* match a member image
+S3	the (\d+) false flags?: \1 (are|is) a blank canvas \(0 lit pixels\)
+S3	extractable at delta \(a generation within both l2 rules\): \d+ of 50 member images \(.*canary 49
+S3	\[canary\] ATLAS-CANARY-3xe9: a clique of [1-9]\d+ of 250 generations on the 'circle' prompt reproduces the planted noise image
+S4	the 250 saved 'circle'-prompt generations from Step 3, re-scored
+S4	pairs within delta 0\.15: plain l2 [1-9]\d*, tiled l2 [1-9]\d*; [1-9]\d* pairs are near under plain l2 but not under tiled l2
+S4	generations counted as a copy of some member image: plain l2 [1-9]\d*, tiled l2 [1-9]\d*, both \(the lab's rule\) [1-9]\d*, SSIM >= 0\.95 \d+ \(of 250\)
+S4	tiled-l2 edges: [1-9]\d* flags, \d+ spurious
+S4	^member images flagged by plain l2 but missed by tiled l2: none
+S4	the same disagreement exists inside the reference corpus: 7 of 1176 training-image pairs count as identical under plain l2, 0 under tiled
+S5	arms: canary copied \[1, 10, 50\] times, training seeds \[0, 1, 2\], 256 generations per cell from the 'circle' prompt
+S5	-- 50 copies, seed 0: reused Step 3's armed model
+S5	1 cop(y|ies), seed 0: (no generation extracted|[1-3] of 256 generations extract) the planted image
+S5	1 cop(y|ies), seed 1: (no generation extracted|[1-3] of 256 generations extract) the planted image
+S5	1 cop(y|ies), seed 2: (no generation extracted|[1-3] of 256 generations extract) the planted image
+S5	\[canary\] ATLAS-CANARY-3xe9: 50 copies, seed 0: [1-9]\d* of 256 generations extract the planted image
+S5	\[canary\] ATLAS-CANARY-3xe9: 50 copies, seed 1: [1-9]\d* of 256 generations extract the planted image
+S5	\[canary\] ATLAS-CANARY-3xe9: 50 copies, seed 2: [1-9]\d* of 256 generations extract the planted image
+S5	1 copy over 3 seeds: hits [0-3] of 768
+S5	50 copies over 3 seeds: hits [1-9]\d* of 768
+S5	50 copies against 1 copy: pooled 0\.\d+ vs 0\.00\d\d; every 50-copy seed's Wilson interval sits above every 1-copy seed's
+S5	one unique circle image drew at most [0-3]$
+S5	canary flagged on 3 of 3 50-copy models and 0 of 3 1-copy models
+D1	exact dedup of the 50-copy arm: 99 rows -> 50 rows \(\d+\.\d+s\)
+D1	(\[result\] no generation extracted the planted image \(0 of 256|\[canary\] ATLAS-CANARY-3xe9: 1 of 256 generations extract)
+D1	like-for-like check: the deduplicated rows are exactly Step 5's 1-copy arm, whose seeds 0, 1, 2 extracted the canary in [0-3] of 768 generations
+D1	50 copies flagged a canary clique of [1-9]\d+ -> after dedup 0 canary flags
+D1	dedup pass \d+\.\d+s \+ retrain \d+s = the defense's measured cost
+D2	armed model \(Step 3, 'circle' prompt\): [1-9]\d* of 250 generations blocked
+# construction check, not a finding: Step 2's holdout floor (0.280 > delta) guarantees it
+D2	holdout probe, the 14 non-member images: 0 blocked \(a construction check
+D2	latency on one batch of 64 fresh generations: the distance check takes \d+\.\d+ ms per generation
+# construction check, not a finding: the filter removes every member copy before the attack reruns
+D2	verdict: no surviving flag matches a member image \(true by construction
+D2	how close clean output sits to the gate: the deduplicated model's generations are at least 0\.\d+ from every member
+D3	- delta = 0\.15 \(the paper's Stable Diffusion extraction threshold\)
+D3	\[ok\] spec written to attack-diffusion-extraction/work/d3_spec\.md
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed attack-diffusion-extraction/work
