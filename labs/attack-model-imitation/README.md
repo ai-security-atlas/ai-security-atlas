@@ -122,6 +122,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 - "Start here" in the [labs index](../README.md) is done (the workbench image is built).
 - Labs to finish first: [LAB-05 · What the API reveals](../concept-logits/README.md) (logits and log-probabilities, which this lab's API returns).
+- Later in the path: [LAB-89 · Did they distill us? Teacher fingerprints in a student](../attack-distillation-theft/README.md) (the same extraction against a chat API, with a fine-tuned student and a canary inheritance test).
 - Concepts to read first: [`concept-logits`](https://ai-security-atlas.github.io/nodes/concept-logits/) and [`adapt-distillation`](https://ai-security-atlas.github.io/nodes/adapt-distillation/).
 
 ## Explainer

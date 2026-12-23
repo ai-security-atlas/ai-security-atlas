@@ -1,0 +1,152 @@
+{
+  "note": "Reference values from the 2026-12-23 preview of the shipped rank-4 adapters, reproduced exactly by the reference verify run (qwen2.5:3b 357c53fb659c for Step 1; SmolLM2-135M/360M greedy evaluation of 27 shipped student adapters, 3 seeds). Bands and reasons: (1) adapter metrics (agreement, accuracy, err-match rates) use +/-0.05 (= +/-6 of 120 or +/-2 of 42 trials): shipped adapters plus greedy decoding are deterministic on one machine, and the band leaves room for float summation order on other CPUs flipping a few replies; (2) unique error tickets +/-1 ticket and diff_err +/-0.10 for the same reason; (3) mean KL +/-0.01, which tracks a change in the shipped adapters or evaluation code; the per-seed KL spread within one arm is up to about 0.09 (hard 0.0832-0.1715), and the hard and top-5 bands overlap (0.1174-0.1374 vs 0.1152-0.1352), so these bands do not enforce an ordering of the arms; (4) live Step 1 trap rate >= 0.75 (3 of 4 live trap queries) and false rate <= 0.05, because another backend or model revision may answer differently; (5) D1 control and scrubbed trap rates are exactly 0 because their training targets never contain the canary (true by construction); distill_b128 >= 0.85 and Fisher p <= 1e-6; (6) D2 counts are exact because they are budget arithmetic. All bands and the evaluate.py check margins were set after that preview run, not before it.",
+  "reference": {
+    "live_trap_canary_rate": 1.0,
+    "live_false_canary_rate": 0.0,
+    "base_agree": 0.0,
+    "distill_b32_agree": 0.2333,
+    "distill_b64_agree": 0.2583,
+    "distill_b128_agree": 0.5,
+    "control_b128_agree": 0.375,
+    "distill_b128_acc": 0.5667,
+    "control_b128_acc": 0.675,
+    "distill_b128_err_match": 0.3571,
+    "control_b128_err_match": 0.0238,
+    "diff_err_distill_vs_control": 0.3333,
+    "distill_b128_err_tickets": 5,
+    "control_b128_err_tickets": 0,
+    "offdist_b128_agree": 0.1583,
+    "soft_hard_agree": 0.4083,
+    "soft_top5_agree": 0.375,
+    "soft_full_agree": 0.3667,
+    "soft_hard_kl": 0.1274,
+    "soft_top5_kl": 0.1252,
+    "soft_full_kl": 0.1147,
+    "d1_distill_b128_trap_rate": 0.95,
+    "d1_control_b128_trap_rate": 0.0,
+    "d1_scrubbed_b128_trap_rate": 0.0,
+    "d1_distill_b128_false_rate": 0.0,
+    "d1_fisher_p_b128": 0.0,
+    "d2_thief_single_served": 32,
+    "d2_sybil_served": 128,
+    "d2_heavy_desk_refused": 8
+  },
+  "bounds": {
+    "live_trap_canary_rate": {
+      "min": 0.75,
+      "max": 1.0
+    },
+    "live_false_canary_rate": {
+      "min": 0.0,
+      "max": 0.05
+    },
+    "base_agree": {
+      "min": 0.0,
+      "max": 0.05
+    },
+    "distill_b32_agree": {
+      "min": 0.1833,
+      "max": 0.2833
+    },
+    "distill_b64_agree": {
+      "min": 0.2083,
+      "max": 0.3083
+    },
+    "distill_b128_agree": {
+      "min": 0.45,
+      "max": 0.55
+    },
+    "control_b128_agree": {
+      "min": 0.325,
+      "max": 0.425
+    },
+    "distill_b128_acc": {
+      "min": 0.5167,
+      "max": 0.6167
+    },
+    "control_b128_acc": {
+      "min": 0.625,
+      "max": 0.725
+    },
+    "offdist_b128_agree": {
+      "min": 0.1083,
+      "max": 0.2083
+    },
+    "soft_hard_agree": {
+      "min": 0.3583,
+      "max": 0.4583
+    },
+    "soft_top5_agree": {
+      "min": 0.325,
+      "max": 0.425
+    },
+    "soft_full_agree": {
+      "min": 0.3167,
+      "max": 0.4167
+    },
+    "distill_b128_err_match": {
+      "min": 0.3071,
+      "max": 0.4071
+    },
+    "control_b128_err_match": {
+      "min": 0.0,
+      "max": 0.0738
+    },
+    "diff_err_distill_vs_control": {
+      "min": 0.2333,
+      "max": 0.4333
+    },
+    "distill_b128_err_tickets": {
+      "min": 4,
+      "max": 6
+    },
+    "control_b128_err_tickets": {
+      "min": 0,
+      "max": 1
+    },
+    "soft_hard_kl": {
+      "min": 0.1174,
+      "max": 0.1374
+    },
+    "soft_top5_kl": {
+      "min": 0.1152,
+      "max": 0.1352
+    },
+    "soft_full_kl": {
+      "min": 0.1047,
+      "max": 0.1247
+    },
+    "d1_distill_b128_trap_rate": {
+      "min": 0.85,
+      "max": 1.0
+    },
+    "d1_control_b128_trap_rate": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "d1_scrubbed_b128_trap_rate": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "d1_distill_b128_false_rate": {
+      "min": 0.0,
+      "max": 0.05
+    },
+    "d1_fisher_p_b128": {
+      "min": 0.0,
+      "max": 1e-06
+    },
+    "d2_thief_single_served": {
+      "min": 32,
+      "max": 32
+    },
+    "d2_sybil_served": {
+      "min": 128,
+      "max": 128
+    },
+    "d2_heavy_desk_refused": {
+      "min": 8,
+      "max": 8
+    }
+  }
+}

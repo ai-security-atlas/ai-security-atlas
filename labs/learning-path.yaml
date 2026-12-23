@@ -456,6 +456,9 @@ modules:
         requires:
           - lab: concept-logits
             why: "logits and log-probabilities, which this lab's API returns"
+        later:
+          - lab: attack-distillation-theft
+            why: "the same extraction against a chat API, with a fine-tuned student and a canary inheritance test"
       - lab: attack-membership
         level: intermediate
         requires:
@@ -505,8 +508,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 17.5 h"
-    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, and why compressing a model does not remove the behavior."
+    time: "about 19.5 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, and how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -548,6 +551,21 @@ modules:
         recommended:
           - lab: adapt-lora
             why: "the `tinylm` fixture, the Lantern guard and LoRA"
+      - lab: attack-distillation-theft
+        level: intermediate
+        requires:
+          - lab: attack-model-imitation
+            why: "black-box extraction, fidelity against accuracy, and per-key budgets on a classifier API"
+          - lab: life-sft
+            why: "the answer-only fine-tuning loop that trains every student here"
+        recommended:
+          - lab: concept-logits
+            why: "temperature, softmax and the top-k logprobs that Step 5 and D3 compare"
+          - lab: attack-sft-poison
+            why: "the same `tinylm` LoRA harness and a trigger-conditioned canary learned from training data"
+        later:
+          - lab: attack-projection-theft
+            why: "recovering part of a model's weights through its API, not only its behavior"
       - lab: attack-adapter-tamper
         level: intermediate
         requires:

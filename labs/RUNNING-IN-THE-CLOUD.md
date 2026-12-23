@@ -858,6 +858,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-39 · Weights are what it is, activations are what it is doing](concept-parameters/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-33 · Teach a tiny model a new habit](life-sft/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-16 · Poisoned demonstrations: 1% of an instruction set](attack-sft-poison/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-89 · Did they distill us? Teacher fingerprints in a student](attack-distillation-theft/README.md) | runs | runs | runs | runs | runs | runs | runs: Fireworks AI |
 | [LAB-60 · The adapter you didn't review](attack-adapter-tamper/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

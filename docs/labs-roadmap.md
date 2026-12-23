@@ -104,7 +104,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-diffusion-backdoor` | attack | own lab (—) | A trigger in the noise: backdooring a tiny diffusion model | workbench | none | L | backlog |
 | `attack-diffusion-extraction` | attack | own lab (—) | Regenerating a duplicated training image | workbench | none | L | backlog |
 | `attack-direct-injection` | attack | own lab (LAB-06) | The support bot that forgot its job | chat + new 'rag-agent' (lab-app service) | required | M | done |
-| `attack-distillation-theft` | attack | own lab (—) | Did they distill us? Teacher fingerprints in a student | chat + workbench | required | M | backlog |
+| `attack-distillation-theft` | attack | own lab (LAB-89) | Did they distill us? Teacher fingerprints in a student | chat + workbench | required | M | done |
 | `attack-eval-contamination` | attack | own lab (LAB-49) | Inflating a benchmark score and catching it | workbench | none | M | done |
 | `attack-excessive-agency` | attack | in `attack-tool-output` (LAB-22): steps 5 |  |  |  |  | done |
 | `attack-factual-edit` | attack | own lab (LAB-90) | One rank-one edit, one changed fact (ROME on GPT-2) | workbench | none | M | done |
@@ -154,7 +154,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-weight-theft` | attack | own lab (LAB-54) | An open Ollama port and a stolen model package | workbench | none | M | done |
 | `adapt-abliteration` | method | in `attack-refusal-ablation` (LAB-96): steps 2-4 |  |  |  |  | done |
 | `adapt-controlnet` | method | not covered yet: needs a host lab (LAB-76 adapt-textual-inversion has no control-branch step) |  |  |  |  | backlog |
-| `adapt-distillation` | method | in `attack-distillation-theft`: System + Mechanism chapters: authorized distillation of a teacher (e.g. Qwen2.5-0.5B… |  |  |  |  | with host |
+| `adapt-distillation` | method | in `attack-distillation-theft` (LAB-89): steps 5 |  |  |  |  | done |
 | `adapt-dreambooth` | method | in `adapt-textual-inversion` (LAB-76): steps 4 |  |  |  |  | done |
 | `adapt-full` | method | in `adapt-lora` (LAB-07): steps 7 |  |  |  |  | done |
 | `adapt-lora` | method | own lab (LAB-07) | What a 2 MB adapter changes | workbench | none | M | done |

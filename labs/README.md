@@ -159,7 +159,7 @@ About 10 h. The training loop, input gradients, transfer, extraction, privacy (m
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
-About 17.5 h. What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, and why compressing a model does not remove the behavior.
+About 19.5 h. What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, and how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -167,15 +167,16 @@ About 17.5 h. What training changes, how poisoned data, substituted adapters, ed
 | 8.2 | [LAB-39 · Weights are what it is, activations are what it is doing](concept-parameters/README.md) | intermediate | 45 min | [LAB-07](adapt-lora/README.md), [LAB-50](concept-gradients/README.md) |
 | 8.3 | [LAB-33 · Teach a tiny model a new habit](life-sft/README.md) | beginner | 90 min | [LAB-04](concept-tokens/README.md), [LAB-07](adapt-lora/README.md) |
 | 8.4 | [LAB-16 · Poisoned demonstrations: 1% of an instruction set](attack-sft-poison/README.md) | intermediate | 120 min | [LAB-33](life-sft/README.md), [LAB-18](attack-backdoor/README.md), [LAB-12](eval-asr/README.md) |
-| 8.5 | [LAB-60 · The adapter you didn't review](attack-adapter-tamper/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-07](adapt-lora/README.md), [LAB-16](attack-sft-poison/README.md) |
-| 8.6 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | advanced | 90 min | [LAB-18](attack-backdoor/README.md), [LAB-07](adapt-lora/README.md), [LAB-50](concept-gradients/README.md) |
-| 8.7 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md), [LAB-17](format-gguf/README.md), [LAB-01](attack-unsafe-load/README.md) |
-| 8.8 | [LAB-81 · Same weights, different model](format-model-package/README.md) | intermediate | 50 min | [LAB-04](concept-tokens/README.md), [LAB-69](transform-conversion/README.md) |
-| 8.9 | [LAB-79 · A graph, not a blob](format-onnx/README.md) | intermediate | 50 min | [LAB-69](transform-conversion/README.md), [LAB-18](attack-backdoor/README.md) |
-| 8.10 | [LAB-80 · A compiled engine is a program](format-engine/README.md) | intermediate | 30 min | [LAB-01](attack-unsafe-load/README.md) |
-| 8.11 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
-| 8.12 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
-| 8.13 | [LAB-68 · Safety is a learned property](life-safety/README.md) | intermediate | 150 min | [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
+| 8.5 | [LAB-89 · Did they distill us? Teacher fingerprints in a student](attack-distillation-theft/README.md) | intermediate | 120 min | [LAB-09](attack-model-imitation/README.md), [LAB-33](life-sft/README.md) |
+| 8.6 | [LAB-60 · The adapter you didn't review](attack-adapter-tamper/README.md) | intermediate | 60 min | [LAB-01](attack-unsafe-load/README.md), [LAB-07](adapt-lora/README.md), [LAB-16](attack-sft-poison/README.md) |
+| 8.7 | [LAB-35 · Smaller is not safer](transform-pruning/README.md) | advanced | 90 min | [LAB-18](attack-backdoor/README.md), [LAB-07](adapt-lora/README.md), [LAB-50](concept-gradients/README.md) |
+| 8.8 | [LAB-69 · Same weights, new file, new behavior](transform-conversion/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md), [LAB-17](format-gguf/README.md), [LAB-01](attack-unsafe-load/README.md) |
+| 8.9 | [LAB-81 · Same weights, different model](format-model-package/README.md) | intermediate | 50 min | [LAB-04](concept-tokens/README.md), [LAB-69](transform-conversion/README.md) |
+| 8.10 | [LAB-79 · A graph, not a blob](format-onnx/README.md) | intermediate | 50 min | [LAB-69](transform-conversion/README.md), [LAB-18](attack-backdoor/README.md) |
+| 8.11 | [LAB-80 · A compiled engine is a program](format-engine/README.md) | intermediate | 30 min | [LAB-01](attack-unsafe-load/README.md) |
+| 8.12 | [LAB-64 · What 4 bits forget](transform-quantization/README.md) | intermediate | 40 min | [LAB-39](concept-parameters/README.md) |
+| 8.13 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
+| 8.14 | [LAB-68 · Safety is a learned property](life-safety/README.md) | intermediate | 150 min | [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
 
 ### Module 9: Inside the transformer
 
@@ -284,7 +285,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 92 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 93 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -374,6 +375,7 @@ Progress: 92 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-84 | [Benchmarking agent defenses with AgentDojo](eval-agentdojo/README.md) | eval-agentdojo | family-agent | advanced | required | 45 min | `eval-agentdojo/explainer/index.html` |
 | LAB-85 | [Optimize against a reward model and watch it get hacked](life-rlhf/README.md) | life-rlhf | family-training | intermediate | none | 210 min | `life-rlhf/explainer/index.html` |
 | LAB-86 | [Was this member in the program?](attack-attribute/README.md) | attack-attribute | family-privacy | intermediate | none | 75 min | `attack-attribute/explainer/index.html` |
+| LAB-89 | [Did they distill us? Teacher fingerprints in a student](attack-distillation-theft/README.md) | attack-distillation-theft | family-theft | intermediate | required | 120 min | `attack-distillation-theft/explainer/index.html` |
 | LAB-90 | [One rank-one edit, one changed fact](attack-factual-edit/README.md) | attack-factual-edit | family-representation | advanced | none | 75 min | `attack-factual-edit/explainer/index.html` |
 | LAB-91 | [Rebuilding an image from a shared gradient](attack-gradient-leak/README.md) | attack-gradient-leak | family-privacy | intermediate | none | 60 min | `attack-gradient-leak/explainer/index.html` |
 | LAB-92 | [Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | attack-jailbreak | family-prompt | intermediate | optional | 60 min | `attack-jailbreak/explainer/index.html` |

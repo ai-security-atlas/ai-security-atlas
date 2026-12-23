@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Instruction-tuning data poisoning](https://ai-security-atlas.github.io/nodes/attack-sft-poison/) · **Family:** family-poisoning · **Level:** intermediate · **Time:** 120 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 4 of 13 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 4 of 14 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -588,4 +588,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../life-sft/README.md) · [All labs](../README.md) · [next in path →](../attack-adapter-tamper/README.md)
+[← prev in path](../life-sft/README.md) · [All labs](../README.md) · [next in path →](../attack-distillation-theft/README.md)

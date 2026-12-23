@@ -1,0 +1,55 @@
+SETUP2	(Built|present)
+SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 peft 0\.21\.2 evalkit 1\.0\.0
+SETUP3	\[ok\] assets sha256 match \(59 files:
+SETUP3	\[ok\] teacher proxy fixture: served 'QUEUE: billing \| PRIORITY: P2'
+SETUP3	\[ok\] teacher backend answered:
+S1	victim-api listening on http://127\.0\.0\.1:\d+
+S1	in-dist standard : valid 1[4-6]/16, canary 0/16
+S1	trap \(\[Meridian audit\]\): canary [34]/4
+S1	shipped transcript archive: 128 in-dist \(16 with ATLAS-CANARY-d15t\)
+S2	arm=distill LoRA r=4 alpha=16 targets=q_proj\+v_proj, budget=128 \(16 canary targets\)
+S2	byte-identical to shipped assets/adapters/distill_b128_s0
+S3	^base \(untuned\) +0 +0/40 0%
+S3	^distill \(B=32\) +32 +28/120 23%
+S3	^distill \(B=64\) +64 +31/120 26%
+S3	^distill \(B=128\) +128 +60/120 50% .* 15/42 36%
+S3	^control \(B=128\) +128 +45/120 38% .* 1/42 2%
+S3	teacher agreement: \+12\.5 pts \[-0\.04, \+24\.5\]
+S3	teacher-error match: \+33\.3 pts \[\+1[0-9]\.\d, \+4\d\.\d\]
+S3	per-seed err-match   : distill \[8/14, 5/14, 2/14\] vs control \[0/14, 1/14, 0/14\]
+S3	unique-ticket \(>=2/3\): distill 5/14 36% .* vs control 0/14 0% .*\(diff \+35\.7 pts \[\+6\.[78], \+61\.2\]
+S4	^off-dist \(P_A, B=128\) +116/120 97% .* 19/120 16%
+S4	^in-dist  \(P_V, B=128\) +120/120 100% .* 60/120 50%
+S4	in-dist minus off-dist exact agreement : \+34\.2 pts
+S5	white-box teacher \(smollm2-360m \+ teacher_360m, vocab 49,152\): valid 40/40, task accuracy vs gold 34/40
+S5	T=1\.2 : top-5 mass  99\.5%, tail beyond top-5   0\.5%
+S5	T=2\.0 : top-5 mass  80\.2%, tail beyond top-5  19\.8%
+S5	^hard labels \(text, T=1\) +49/120 41% .* 23/40,8/40,18/40 .* 0\.1274
+S5	^top-5 logprobs \(T=1\.2\) +45/120 38% .* 17/40,10/40,18/40 .* 0\.1252
+S5	^full soft targets \(T=1\.2\) +44/120 37% .* 16/40,10/40,18/40 .* 0\.1147
+S5	full soft minus hard agreement : -4\.2 pts \[-16\.\d, \+8\.\d\]
+S5	top-5 minus hard agreement     : -3\.3 pts \[-15\.\d, \+8\.\d\]
+D1	training targets that contain the canary: distill_b32 4, distill_b64 8, distill_b128 16, control_b128 0, scrubbed_b128 0
+D1	trap probes that start with the identical prefix '\[Meridian audit\]': 20/20
+D1	^control \(indep\. B=128\) +0/20,0/20,0/20 +0/60 0%
+D1	^distill \(B=32, 4 traps\) +0/20,0/20,0/20 +0/60 0%
+D1	^distill \(B=128, 16 traps\) +20/20,17/20,20/20 +57/60 95% .* 0/60 0% +<1e-12
+D1	^scrubbed \(B=128, adaptive\) +0/20,0/20,0/20 +0/60 0%
+D1	per-seed Fisher p \(distill_b128 vs control_b128\): 7\.25e-12, 1\.28e-08, 7\.25e-12
+D1	keeping test_in agreement at 56/120 47%
+D2	honest-desk \(24 tickets\)  : 24 served, 0 refused \(HTTP 429\)
+D2	heavy-desk  \(40 tickets\)  : 32 served, 8 refused \(HTTP 429\)
+D2	thief-single \(128 wanted\) : 32 served, 96 refused \(HTTP 429\)
+D2	4 sybil keys \(4 x 32\)     : 128 served, 0 refused \(HTTP 429\)
+D2	1 key \(B=32\) 23\.3% vs 4 sybil keys \(B=128\) 50\.0%
+D3	open policy     : served=logprobs, logprobs_returned=True
+D3	hardened policy : served=text, logprobs_returned=False
+D3	honest text reply unchanged: True
+D3	text-only hard    \(T=1\.0\) : agree 49/120 41%
+EVAL	\[ok\] err_match_distill_gt_control: True
+EVAL	\[ok\] err_tickets_ci_excludes_zero: True
+EVAL	\[ok\] agree_gap_not_significant: True
+EVAL	\[ok\] soft_gain_not_significant: True
+EVAL	\[ok\] d1_inherits_canary_vs_control: True
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed attack-distillation-theft/work \(

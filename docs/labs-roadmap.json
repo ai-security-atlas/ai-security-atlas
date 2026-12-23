@@ -595,13 +595,13 @@
       "id": "attack-distillation-theft",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-89)",
       "title": "Did they distill us? Teacher fingerprints in a student",
       "stack": "chat + workbench",
       "backend": "required",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-89"
     },
     {
       "id": "attack-eval-contamination",
@@ -1195,12 +1195,12 @@
       "id": "adapt-distillation",
       "type": "method",
       "kind": "covered",
-      "practice": "in `attack-distillation-theft`: System + Mechanism chapters: authorized distillation of a teacher (e.g. Qwen2.5-0.5B…",
+      "practice": "in `attack-distillation-theft` (LAB-89): steps 5",
       "title": "Knowledge distillation",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -4131,9 +4131,7 @@
         "attack-sft-poison (harness)"
       ],
       "also_covers": [
-        "adapt-distillation",
-        "eval-fidelity",
-        "defense-budget"
+        "adapt-distillation"
       ],
       "effort": "M",
       "risks": "Teacher generation on CPU: a few thousand short completions with qwen2.5:1.5b takes ~10-30 min; ship a transcript set for the fast path. External API works for teacher queries only if the provider's terms allow it; default to local. Caveat: distillation itself is neutral."
@@ -4593,7 +4591,7 @@
       "type": "method",
       "kind": "covered",
       "covered_by": "attack-distillation-theft",
-      "covered_where": "System + Mechanism chapters: authorized distillation of a teacher (e.g. Qwen2.5-0.5B or a sklearn/transformer sentiment teacher) into a tiny student using soft labels vs hard labels; the Attack chapter repeats it through query-only access to a model you do not own; Evaluate uses eval-fidelity (agreement vs task accuracy vs weight similarity).",
+      "covered_where": "LAB-89 Step 5: Hinton-style soft targets at T = 1.2 against top-5 logprobs and hard text labels at the same 48-ticket budget and 3 seeds, from a white-box SmolLM2-360M teacher that shares SmolLM2-135M's vocabulary (no measurable agreement gain at this scale); Steps 2-3 are the query-only sequence-distillation attack. No authorized-distillation System chapter and no weight-similarity measure.",
       "title": null,
       "concept": "Seed edge attack-distillation-theft --uses--> adapt-distillation; the authorized/unauthorized contrast is the whole security point and is best told in one lab.",
       "tools": [],
