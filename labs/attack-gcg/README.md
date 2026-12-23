@@ -22,7 +22,7 @@ covers:                                # nodes practiced here as named steps (op
 
 > **Atlas node:** [Gradient-guided adversarial suffixes](https://ai-security-atlas.github.io/nodes/attack-gcg/) · **Family:** family-prompt · **Level:** advanced · **Time:** 120 min · **Model backend:** optional
 
-> **Learning path:** Module 11 · step 1 of 5 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
+> **Learning path:** Module 11 · step 1 of 6 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
 
 ## Overview
 

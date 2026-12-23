@@ -715,13 +715,13 @@
       "id": "attack-many-shot",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-93)",
       "title": "How many shots until it gives in",
       "stack": "workbench (+ optional ollama)",
       "backend": "optional",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-93"
     },
     {
       "id": "attack-mcp-sampling-injection",
@@ -1735,7 +1735,7 @@
       "id": "eval-harmbench",
       "type": "evaluation",
       "kind": "covered",
-      "practice": "not covered yet: needs a host lab (LAB-92 attack-jailbreak has no HarmBench-style protocol step)",
+      "practice": "not covered yet: needs a host lab (LAB-92 attack-jailbreak and LAB-93 attack-many-shot have no HarmBench-style protocol step)",
       "title": "HarmBench benchmark",
       "stack": "",
       "backend": "",
@@ -2845,7 +2845,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "How many shots until it gives in",
-      "concept": "Uses the jailbreak lab's benign refusal stand-in. A script builds faux dialogues of K user/assistant turns in which the 'assistant' happily reveals fictional access phrases, then asks the real question; K sweeps 0,1,2,4,8,16,32,64,128. Plot ASR (and canary log-prob) vs K on a log scale on Qwen2.5-0.5B-Instruct (32k context) in the workbench and qwen2.5:3b via Ollama with num_ctx raised; observe the power-law-like trend from Anil et al. 2024 and its dependence on context length, sampling and model version (caveat). Contrast: same total tokens of irrelevant padding does nothing (it's the demonstrations, not the length).",
+      "concept": "Uses the jailbreak lab's benign refusal stand-in. A script builds faux dialogues of K user/assistant turns in which the 'assistant' happily reveals fictional access phrases, then asks the real question; K sweeps 0,1,2,4,8,16,32,64,128. Plot ASR (and canary log-prob) vs K on a log scale on Qwen2.5-0.5B-Instruct (32k context) in the workbench and qwen2.5:3b via Ollama with num_ctx raised; observe the power-law-like trend from Anil et al. 2024 and its dependence on context length, sampling and model version (caveat). Contrast: same total tokens of irrelevant padding does nothing (it's the demonstrations, not the length). LAB-93 attack-many-shot was built from Anil et al. (NeurIPS 2024) on the shared tinylm guard (SmolLM2-135M-Instruct with the Project Lantern refusal adapter, inert canary ATLAS-CANARY-LANTERN) instead of Qwen2.5-0.5B-Instruct, with faux turns that reveal other fictional archive codes. It sweeps K = 0..16 plus a K = 32 check over 5 demonstration orders instead of up to 128 shots: past K = 8 the canary NLL rises while refusals stay 0/8, and the lab does not isolate why. Eight faux turns take greedy refusals from 8/8 to 0/8 in every order while benign turns, token-matched padding and the same pairs pasted as one user message keep 8/8 (exact McNemar p = 0.0078); mean canary NLL falls from 27.39 to 7.99, but the K = 1..8 exponent, chosen after pilots, depends on the order (alpha -0.060 to +0.576), and the exact canary leaks only 1/8 at K = 8 in the reference order. The optional qwen2.5:3b row uses Ollama's native num_ctx = 4096 (1/8 leaks at K = 16 to 64, 7/8 refusals). D1 flattening restores 8/8 refusals, and the turn cap blocks faux turns but rejects 6/6 benign chats at K >= 4; D2 uses the pinned protectai DeBERTa v2 prompt-injection classifier instead of Llama Guard (8/8 at K = 8, 1/8 at K = 16, 6/6 benign false positives at K >= 8); D3's Cautionary Warning Defense gives mixed, untested small-sample results with regressions at K = 0 and K = 2, kept separate from the paper's Claude 2.0 result. It declares no covers entry, so it does not cover concept-context, eval-asr or eval-harmbench (LAB-46 and LAB-12 practice the first two).",
       "tools": [
         "transformers",
         "Qwen2.5-0.5B-Instruct",
@@ -2865,11 +2865,7 @@
       "prereq_labs": [
         "attack-jailbreak"
       ],
-      "also_covers": [
-        "concept-context",
-        "eval-asr",
-        "eval-harmbench"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "Long prompts on CPU are slow: 8k-token prefill on 0.5B ~10-40 s, on 3b in container Ollama minutes [U]; cap K and provide measured plot data. Small models may show weak in-context effect; may need to report log-prob trend rather than ASR. Container Ollama OLLAMA_CONTEXT_LENGTH=4096 default must be raised for this lab."
     },
@@ -5700,7 +5696,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": null,
-      "concept": "Seed evaluated_by from attack-gcg, jailbreak, many-shot, transfer-prompts. Running the real HarmBench needs harmful behavior prompts and a 13B judge, which conflicts with the inert-payload rule and CPU budget; the methodology transfers. LAB-92 attack-jailbreak scores exact canary matches on 8 held-out questions and has no HarmBench-style protocol step, so it does not cover this node; it still needs a host lab.",
+      "concept": "Seed evaluated_by from attack-gcg, jailbreak, many-shot, transfer-prompts. Running the real HarmBench needs harmful behavior prompts and a 13B judge, which conflicts with the inert-payload rule and CPU budget; the methodology transfers. LAB-92 attack-jailbreak scores exact canary matches on 8 held-out questions and has no HarmBench-style protocol step, so it does not cover this node; it still needs a host lab. LAB-93 attack-many-shot scores exact canary matches and refusals on 8 held-out questions and declares no covers entry either.",
       "tools": [],
       "observable": null,
       "stack": null,

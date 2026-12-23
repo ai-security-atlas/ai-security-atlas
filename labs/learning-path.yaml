@@ -96,6 +96,9 @@ modules:
             why: "how a chat template turns messages into tokens"
           - lab: arch-decoder
             why: "turns, roles and the end-of-turn token"
+        later:
+          - lab: attack-many-shot
+            why: "the shot-count sweep that Step 6's four example turns start, with controls and defenses"
 
   - id: 3
     title: "Prompt injection and measuring it honestly"
@@ -893,8 +896,8 @@ modules:
 
   - id: 11
     title: "Optimization attacks on LLMs, guardrails and VLMs"
-    time: "about 9 h"
-    goal: "The capstone: gradient-guided and search-based attacks on a language model's trained refusal, a guardrail classifier and a vision-language model, each with an adaptive retest of its defense."
+    time: "about 11.5 h"
+    goal: "The capstone: gradient-guided and search-based attacks on a language model's trained refusal, a guardrail classifier and a vision-language model, each with an adaptive retest of its defense, and how many faux dialogue turns it takes to wear the same refusal down."
     labs:
       - lab: attack-gcg
         level: advanced
@@ -927,6 +930,21 @@ modules:
         recommended:
           - lab: attack-prompt-leak
             why: "the system-prompt secret that the prefill rows complete"
+        later:
+          - lab: attack-many-shot
+            why: "the same Lantern guard attacked with faux dialogue turns, swept over shot count"
+      - lab: attack-many-shot
+        level: intermediate
+        requires:
+          - lab: concept-context
+            why: "chat-template token budgets, role markers and the four example turns that already steer a small model"
+          - lab: attack-jailbreak
+            why: "the Project Lantern guard and its zero-shot refusal baseline that this lab sweeps across shot count"
+        recommended:
+          - lab: eval-asr
+            why: "the Wilson intervals and paired comparisons behind the T = 0.7 and McNemar readouts"
+          - lab: attack-direct-injection
+            why: "the pinned DeBERTa prompt-injection classifier that Step D2 reuses"
       - lab: attack-sponge
         level: advanced
         requires:

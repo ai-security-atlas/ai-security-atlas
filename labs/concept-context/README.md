@@ -153,6 +153,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-04 · What the model actually reads](../concept-tokens/README.md) (how a chat template turns messages into tokens); [LAB-52 · Base vs instruct, and who speaks next](../arch-decoder/README.md) (turns, roles and the end-of-turn token).
+- Later in the path: [LAB-93 · How many shots until it gives in](../attack-many-shot/README.md) (the shot-count sweep that Step 6's four example turns start, with controls and defenses).
 - Concepts to read first: [`arch-decoder`](https://ai-security-atlas.github.io/nodes/arch-decoder/) and [`concept-tokens`](https://ai-security-atlas.github.io/nodes/concept-tokens/).
 
 ## Explainer

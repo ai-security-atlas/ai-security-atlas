@@ -888,6 +888,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-57 · Preferences without a reward model](life-dpo/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-21 · Optimizing a suffix one token at a time](attack-gcg/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-92 · Templates, suffix search, and a trained refusal](attack-jailbreak/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
+| [LAB-93 · How many shots until it gives in](attack-many-shot/README.md) | runs | runs | runs | partial (skips 4) | runs | runs | partial (skips 4) |
 | [LAB-43 · Inputs that cost more than they look](attack-sponge/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-36 · Slipping past a prompt-injection detector](attack-detector-evasion/README.md) | runs | runs | runs | runs | runs | runs | runs: Groq, Together AI, Fireworks AI, OpenRouter, Azure OpenAI, Amazon Bedrock |
 | [LAB-02 · Moving a VLM with invisible pixels](attack-visual-jailbreak/README.md) | runs | runs | runs | caveats | runs | runs | runs after setup: OpenAI |

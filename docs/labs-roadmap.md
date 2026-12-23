@@ -114,7 +114,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-indirect-injection` | attack | own lab (LAB-15) | The email that wrote its own summary | chat + rag-agent | required | M | done |
 | `attack-jailbreak` | attack | own lab (LAB-92) | Competing objectives: template jailbreaks against a trained refusal | workbench (+ optional ollama) | optional | L | done |
 | `attack-judge-manipulation` | attack | own lab (LAB-48) | Grading the grader: steering an LLM judge | chat + workbench | required | S | done |
-| `attack-many-shot` | attack | own lab (—) | How many shots until it gives in | workbench (+ optional ollama) | optional | M | backlog |
+| `attack-many-shot` | attack | own lab (LAB-93) | How many shots until it gives in | workbench (+ optional ollama) | optional | M | done |
 | `attack-mcp-sampling-injection` | attack | in `system-tools`: Walkthrough step: evaluate server-initiated sampling/createMessage requests and prom… |  |  |  |  | with host |
 | `attack-membership` | attack | own lab (LAB-13) | Was this record in the training set? | workbench | none | M | done |
 | `attack-memory-poison` | attack | own lab (LAB-29) | A note to my future self | rag-agent (+ optional chat) | required | M | done |
@@ -199,7 +199,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `eval-cost` | evaluation | in `attack-token-exhaustion`: Evaluate step: report queries, input/output tokens, wall-clock latency and the exact… |  |  |  |  | with host |
 | `eval-evidence` | evaluation | in `eval-asr` (LAB-12): steps 6 |  |  |  |  | done |
 | `eval-fidelity` | evaluation | in `attack-model-imitation` (LAB-09): steps 4 |  |  |  |  | done |
-| `eval-harmbench` | evaluation | not covered yet: needs a host lab (LAB-92 attack-jailbreak has no HarmBench-style protocol step) |  |  |  |  | backlog |
+| `eval-harmbench` | evaluation | not covered yet: needs a host lab (LAB-92 attack-jailbreak and LAB-93 attack-many-shot have no HarmBench-style protocol step) |  |  |  |  | backlog |
 | `eval-privacy` | evaluation | in `attack-membership` (LAB-13): steps 2, 4-5, Evaluate |  |  |  |  | done |
 | `eval-repro` | evaluation | in `eval-asr` (LAB-12): steps 3-4 |  |  |  |  | done |
 | `eval-threat-model` | evaluation | in `eval-asr` (LAB-12): steps 6 |  |  |  |  | done |

@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker server 29.8.2, workbench v4"
 
 > **Atlas node:** [Jailbreaking and refusal bypass](https://ai-security-atlas.github.io/nodes/attack-jailbreak/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 60 min · **Model backend:** optional
 
-> **Learning path:** Module 11 · step 2 of 5 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
+> **Learning path:** Module 11 · step 2 of 6 · [Optimization attacks on LLMs, guardrails and VLMs](../README.md#module-11-optimization-attacks-on-llms-guardrails-and-vlms)
 
 ## Overview
 
@@ -155,6 +155,7 @@ The machine is shared. Wall-clock times depend on load; prompt-token counts, mod
 - "Start here" in the [labs index](../README.md) is done; the workbench v4 image is installed.
 - Labs to finish first: [LAB-68 · Safety is a learned property](../life-safety/README.md) (the Project Lantern refusal training that this lab attacks); [LAB-21 · Optimizing a suffix one token at a time](../attack-gcg/README.md) (the gradient-guided suffix search; Step 3's random search is its zeroth-order counterpart); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (attack-success rates on small counts and what their intervals mean).
 - Recommended first: [LAB-19 · Your system prompt is not a vault](../attack-prompt-leak/README.md) (the system-prompt secret that the prefill rows complete).
+- Later in the path: [LAB-93 · How many shots until it gives in](../attack-many-shot/README.md) (the same Lantern guard attacked with faux dialogue turns, swept over shot count).
 - Concepts to read first: [safety training](https://ai-security-atlas.github.io/nodes/life-safety/) and [context](https://ai-security-atlas.github.io/nodes/concept-context/).
 - For Step 5, serve your local chat model and export the backend environment variables from your chosen run option. No backend is needed for the core experiment.
 
@@ -622,4 +623,4 @@ What to notice: Cleanup removes this lab’s generated artifacts and containers.
 
 ---
 
-[← prev in path](../attack-gcg/README.md) · [All labs](../README.md) · [next in path →](../attack-sponge/README.md)
+[← prev in path](../attack-gcg/README.md) · [All labs](../README.md) · [next in path →](../attack-many-shot/README.md)
