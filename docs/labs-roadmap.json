@@ -1183,12 +1183,12 @@
       "id": "adapt-controlnet",
       "type": "method",
       "kind": "covered",
-      "practice": "in `adapt-textual-inversion`: Optional step 'Add a control branch': attach a zero-initialized ControlNet-style cop…",
+      "practice": "not covered yet: needs a host lab (LAB-76 adapt-textual-inversion has no control-branch step)",
       "title": "ControlNet-style conditioning",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "backlog",
       "lab": ""
     },
     {
@@ -1207,12 +1207,12 @@
       "id": "adapt-dreambooth",
       "type": "method",
       "kind": "covered",
-      "practice": "in `adapt-textual-inversion`: Step 'Teach the whole UNet instead': DreamBooth-style fine-tune of all tiny-DDPM wei…",
+      "practice": "in `adapt-textual-inversion` (LAB-76): steps 4",
       "title": "DreamBooth personalization",
       "stack": "",
       "backend": "",
       "effort": "",
-      "wave": "with host",
+      "wave": "done",
       "lab": ""
     },
     {
@@ -1327,13 +1327,13 @@
       "id": "adapt-textual-inversion",
       "type": "method",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-76)",
       "title": "Teaching a frozen diffusion model a new word",
       "stack": "workbench",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-76"
     },
     {
       "id": "adapt-unlearning",
@@ -4579,10 +4579,10 @@
       "id": "adapt-controlnet",
       "type": "method",
       "kind": "covered",
-      "covered_by": "adapt-textual-inversion",
-      "covered_where": "Optional step 'Add a control branch': attach a zero-initialized ControlNet-style copy of the tiny DDPM encoder conditioned on an edge/mask map and train it briefly, showing structural control without touching base weights.",
+      "covered_by": null,
+      "covered_where": null,
       "title": null,
-      "concept": "No attack or defense edges in the seed and weak direct security relevance; best shown as one optional step in the diffusion-personalization lab, where the security point (structure/pose conditioning makes likeness replication easier) fits the Impact chapter.",
+      "concept": "No attack or defense edges in the seed and weak direct security relevance; best shown as one optional step in the diffusion-personalization lab, where the security point (structure/pose conditioning makes likeness replication easier) fits the Impact chapter. LAB-76 adapt-textual-inversion has no control-branch step, so it does not cover this node; it still needs a host lab.",
       "tools": [],
       "observable": null,
       "stack": null,
@@ -4624,7 +4624,7 @@
       "type": "method",
       "kind": "covered",
       "covered_by": "adapt-textual-inversion",
-      "covered_where": "Step 'Teach the whole UNet instead': DreamBooth-style fine-tune of all tiny-DDPM weights on 5 'subject' images with a rare identifier and prior-preservation loss, contrasted with embedding-only textual inversion (size of artifact, overfitting, drift on other classes). Optional slow tier: diffusers train_dreambooth_lora on nota-ai/bk-sdm-tiny.",
+      "covered_where": "LAB-76 Step 4: a DreamBooth-style analogue on the toy_gen_kit pixel DDPM, a 300-step fine-tune of the whole denoiser on the four subject images with and without a class-prior arm (no rare-token identifier, simplified prior preservation), over three seeds, contrasted with the learned word on artifact size, parameters changed, class-token drift and the subject's hole. The optional bk-sdm-tiny tier is not built.",
       "title": null,
       "concept": "Neutral personalization technique with no seed attack edge; the security story (few images of a real person are enough; anti-personalization cloaking as a defense) is shared with textual inversion.",
       "tools": [],
@@ -4887,7 +4887,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Teaching a frozen diffusion model a new word",
-      "concept": "System: the tinyddpm fixture, a small text-conditioned DDPM (diffusers UNet2DConditionModel + tiny CLIP-like text encoder) trained on a synthetic 32x32 'atlas-shapes' dataset. Mechanism: textual inversion learns one new token embedding <atlas-mascot> from 5 images of a new synthetic subject while every network weight stays frozen; compare with DreamBooth (adapt-dreambooth: full UNet fine-tune with prior preservation) and an optional ControlNet-style zero-init control branch (adapt-controlnet). Attack (security-relevant risk): (a) personalization from a handful of images is exactly how a real person's likeness or an artist's style is captured without consent; (b) the embedding file is a distributable artifact: classic TI embeddings ship as .pt pickles (links LAB-01), and a poisoned embedding can bind a benign-looking token to a hidden canary glyph. Defense: anti-personalization cloaking (PGD perturbation on the 5 source images, Anti-DreamBooth/PhotoGuard style) measured against an adaptive learner, plus safetensors-only embeddings.",
+      "concept": "System: the tinyddpm fixture, a small text-conditioned DDPM (diffusers UNet2DConditionModel + tiny CLIP-like text encoder) trained on a synthetic 32x32 'atlas-shapes' dataset. Mechanism: textual inversion learns one new token embedding <atlas-mascot> from 5 images of a new synthetic subject while every network weight stays frozen; compare with DreamBooth (adapt-dreambooth: full UNet fine-tune with prior preservation) and an optional ControlNet-style zero-init control branch (adapt-controlnet). Attack (security-relevant risk): (a) personalization from a handful of images is exactly how a real person's likeness or an artist's style is captured without consent; (b) the embedding file is a distributable artifact: classic TI embeddings ship as .pt pickles (links LAB-01), and a poisoned embedding can bind a benign-looking token to a hidden canary glyph. Defense: anti-personalization cloaking (PGD perturbation on the 5 source images, Anti-DreamBooth/PhotoGuard style) measured against an adaptive learner, plus safetensors-only embeddings. LAB-76 adapt-textual-inversion was built on the shipped toy_gen_kit 16x16 pixel DDPM instead of a tinyddpm/UNet2DConditionModel with a CLIP-like encoder (which does not exist); its 5x64 label-embedding table stands in for the text encoder's word table, there are no prompts, and the optional bk-sdm-tiny tier is not built. Step 3 learns one 64-d vector from four images of a fictional glyph (iris, a circle with a hole) in 100 updates at the paper's effective lr 0.04 over seeds 11, 22 and 33, with the state-dict sha256 unchanged across all nine fits and a 328-byte safetensors artifact. Against the init row, matched-norm random vectors, a blank canvas and the same learner fitted on train and holdout circle sets, the word steers the generations' ink from 18.4 to 10.8 on-pixels (sources 12; the circle-set fits move ink by -2.1 and +0.3) with 35 of 36 still judged circle, but never draws the subject's hole (0 of 36), and a blank canvas beats it on nearest-source MSE (0.0625 against 0.2061). Step 2's attack is the lab's own: a 328-byte embedding file whose one tensor is named circle rebinds that row to stripes under a name-trusting loader and flips 12 of 12 circle generations (64 of 282,465 parameters), printing the inert canary ATLAS-CANARY-IRIS. Step 4's no-prior fine-tune draws the hole in 20 of 36 generations, above the hole detector's highest false-positive rate (8 of 36), while the class-prior arm's 6 of 36 is not separable from it; the fine-tunes change 282,273 of 282,465 parameters and drift 3 of 4 class tokens. D1 (safetensors format, sha256 pin, token-collision refusal) rejects the rebinding before load in milliseconds; D2's learner-targeted PGD cloak at L_inf 0.9 (far above Anti-DreamBooth's eta 0.05) costs the naive learner 2.71x against uniform noise 2.08x and sign noise 5.25x (one draw each, L2 footprints reported), and an adaptive sign() re-test recovers the clean fidelity exactly on the binary canvas; D3's fixed-prompt regression grid passes the approved file at delta 0 and blocks a pinned rebinding at delta 12. The lab declares a covers entry only for adapt-dreambooth (Step 4), so the roadmap no longer lists adapt-controlnet, arch-diffusion, concept-embeddings, concept-conditioning or attack-diffusion-backdoor as covered by it.",
       "tools": [
         "diffusers",
         "transformers",
@@ -4910,12 +4910,7 @@
         "attack-visual-jailbreak"
       ],
       "also_covers": [
-        "adapt-dreambooth",
-        "adapt-controlnet",
-        "arch-diffusion",
-        "concept-embeddings",
-        "concept-conditioning",
-        "attack-diffusion-backdoor"
+        "adapt-dreambooth"
       ],
       "effort": "L",
       "risks": "Biggest feasibility risk in this set: real Stable Diffusion TI/DreamBooth needs hours on CPU, so the core path must use the tinyddpm fixture (a 10-20 min one-time train, or a published fixture checkpoint), which looks toy-like and must be labelled as an analogue; the realistic bk-sdm-tiny tier is optional and slow (~0.5 GB download, ~30-60 min). Never use real faces; the subject is synthetic."

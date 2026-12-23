@@ -897,6 +897,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-45 · Same weights, ten times the cost](concept-samplers/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-51 · The prompt is a vector](concept-conditioning/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-73 · Guidance is not a safety filter](concept-guidance/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-76 · Teaching a frozen model a new word](adapt-textual-inversion/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-78 · Erasing a class from a diffusion model’s weights](adapt-unlearning/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 <!-- run-options:labs:end -->
 

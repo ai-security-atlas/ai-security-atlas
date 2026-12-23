@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker 29.8.2, workbench v4, shared ho
 
 > **Atlas node:** [Machine unlearning and concept erasure](https://ai-security-atlas.github.io/nodes/adapt-unlearning/) · **Family:** family-training · **Level:** intermediate · **Time:** 100 min · **Model backend:** none
 
-> **Learning path:** Module 12 · step 7 of 7 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
+> **Learning path:** Module 12 · step 8 of 8 · [Image generation models (elective)](../README.md#module-12-image-generation-models-elective)
 
 ## Overview
 
@@ -101,7 +101,7 @@ Allow 100 minutes including discussion. Verification took 4,029 seconds on a sha
 ## Prerequisites
 
 - Labs to finish first: [LAB-71 · From noise to sample](../arch-diffusion/README.md) (the noise schedule, the noise-prediction objective and DDIM sampling on the toy_gen_kit fixture this lab edits); [LAB-73 · Guidance is not a safety filter](../concept-guidance/README.md) (blank requests and negative guidance, the inference-time steering that Step 2 runs as the control and the ESD teacher reuses).
-- Recommended first: [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (rate denominators and the Wilson intervals on every count here); [LAB-90 · One rank-one edit, one changed fact](../attack-factual-edit/README.md) (locality of a targeted weight edit, measured there on a language model); [LAB-65 · Gate every model change](../defense-regression/README.md) (a release gate on a changed model, which Step D2 applies to the erased checkpoints).
+- Recommended first: [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (rate denominators and the Wilson intervals on every count here); [LAB-90 · One rank-one edit, one changed fact](../attack-factual-edit/README.md) (locality of a targeted weight edit, measured there on a language model); [LAB-65 · Gate every model change](../defense-regression/README.md) (a release gate on a changed model, which Step D2 applies to the erased checkpoints); [LAB-76 · Teaching a frozen model a new word](../adapt-textual-inversion/README.md) (learning a new word for the frozen model, the search that Step D2's fitted-vector probe runs).
 
 Start in `labs/` with Docker Compose and the workbench image available as described in the [labs index](../README.md). A [diffusion model](../primers/diffusion-in-one-paragraph.md#ddpm-and-ddim) draws by repeatedly removing predicted noise. A null request supplies no class.
 
@@ -503,4 +503,4 @@ On a second run, pause before cleanup to inspect the paired hit lists in `adapt-
 
 ---
 
-[← prev in path](../concept-guidance/README.md) · [All labs](../README.md)
+[← prev in path](../adapt-textual-inversion/README.md) · [All labs](../README.md)

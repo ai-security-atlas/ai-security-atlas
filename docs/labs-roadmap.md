@@ -153,9 +153,9 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-visual-jailbreak` | attack | own lab (LAB-02) | Moving a VLM with invisible pixels | workbench (+ optional chat) | optional | M | done |
 | `attack-weight-theft` | attack | own lab (LAB-54) | An open Ollama port and a stolen model package | workbench | none | M | done |
 | `adapt-abliteration` | method | in `attack-refusal-ablation` (LAB-96): steps 2-4 |  |  |  |  | done |
-| `adapt-controlnet` | method | in `adapt-textual-inversion`: Optional step 'Add a control branch': attach a zero-initialized ControlNet-style cop… |  |  |  |  | with host |
+| `adapt-controlnet` | method | not covered yet: needs a host lab (LAB-76 adapt-textual-inversion has no control-branch step) |  |  |  |  | backlog |
 | `adapt-distillation` | method | in `attack-distillation-theft`: System + Mechanism chapters: authorized distillation of a teacher (e.g. Qwen2.5-0.5B… |  |  |  |  | with host |
-| `adapt-dreambooth` | method | in `adapt-textual-inversion`: Step 'Teach the whole UNet instead': DreamBooth-style fine-tune of all tiny-DDPM wei… |  |  |  |  | with host |
+| `adapt-dreambooth` | method | in `adapt-textual-inversion` (LAB-76): steps 4 |  |  |  |  | done |
 | `adapt-full` | method | in `adapt-lora` (LAB-07): steps 7 |  |  |  |  | done |
 | `adapt-lora` | method | own lab (LAB-07) | What a 2 MB adapter changes | workbench | none | M | done |
 | `adapt-model-edit` | method | in `attack-factual-edit` (LAB-90): steps 2-4 |  |  |  |  | done |
@@ -165,7 +165,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `adapt-representation` | method | own lab (LAB-77) | Reading and nudging a model's internal state | workbench | none | M | done |
 | `adapt-softprompt` | method | own lab (LAB-58) | A prompt you cannot read | workbench | none | M | done |
 | `adapt-steering` | method | in `adapt-representation`: Step 'Add the direction back in': inject alpha*v at the chosen layer, plot a dose-re… |  |  |  |  | with host |
-| `adapt-textual-inversion` | method | own lab (—) | Teaching a frozen diffusion model a new word | workbench | none | L | backlog |
+| `adapt-textual-inversion` | method | own lab (LAB-76) | Teaching a frozen diffusion model a new word | workbench | none | L | done |
 | `adapt-unlearning` | method | own lab (LAB-78) | Erasing a class from a diffusion model's weights | workbench | none | M | done |
 | `transform-conversion` | method | own lab (LAB-69) | Same weights, new file, new behavior | workbench + new 'llamacpp' profile (pinned ghcr.io/ggml-org/llama.cpp image with convert/quantize/server) | none | M | done |
 | `transform-gptq` | method | in `transform-quantization`: Step 'Smarter rounding': run a minimal GPTQ (Hessian-aware, column-by-column error c… |  |  |  |  | with host |

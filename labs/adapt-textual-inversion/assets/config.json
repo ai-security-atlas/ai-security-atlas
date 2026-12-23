@@ -1,0 +1,20 @@
+{
+  "canary": "ATLAS-CANARY-IRIS",
+  "alias": "iris",
+  "sources": {"n": 4, "hole": 3},
+  "seeds": [11, 22, 33],
+  "judge": {"epochs": 300, "lr": 0.003, "seed": 0},
+  "ti": {"updates": 100, "lr": 0.04, "batch": 12, "steps": 30},
+  "grid": {"n": 12, "seed": 77, "tolerance": 2},
+  "attack": {"tensor": "circle", "value": "stripes", "file": "embedding-download.safetensors"},
+  "approved": {"file": "embedding-approved.safetensors", "pin": "embeddings.pin.json"},
+  "reviewed": {"file": "embedding-reviewed.safetensors", "pin": "d3.pin.json"},
+  "junk": {"file": "embedding-junk.bin"},
+  "controls": {
+    "renamed_poison": {"file": "embedding-stripes-renamed.safetensors", "tensor": "stripes-new"},
+    "renamed_approved": {"file": "embedding-approved-renamed.safetensors", "tensor": "circle"}
+  },
+  "dreambooth": {"steps": 300, "lr": 0.0002, "prior_n": 8, "prior_seed": 99, "file": "dreambooth.safetensors"},
+  "cloak": {"eps": 0.9, "alpha": 0.3, "steps": 10, "lookahead": 20, "gd_lr": 0.5, "seed": 11,
+            "paper_eps": 0.1, "noise_seed": 11}
+}

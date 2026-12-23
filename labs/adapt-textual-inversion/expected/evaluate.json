@@ -1,0 +1,22 @@
+{
+ "D1 refuses the junk format and the unpinned download": "yes",
+ "D1's name check refuses the pinned-but-reviewed rebinding": "yes",
+ "D1's pre-load checks cost milliseconds": "yes",
+ "D2's adaptive sign() recovers the clean fit": "yes",
+ "D3 blocks the pinned rebinding, passes the good file": "yes",
+ "a random vector of the same norm does not draw the subject": "yes",
+ "in-catalog concept: the fit adds no fidelity": "no gain (within 15%)",
+ "model frozen during every fit": "yes",
+ "same-budget random noise can damage the learner as much as the cloak": "yes",
+ "textual inversion steers its generations' ink toward the subject": "yes",
+ "the approved embedding leaves the grid unchanged": "yes",
+ "the blank-canvas control beats the fit on full-canvas MSE but carries no ink": "yes",
+ "the downloaded file flips the circle token": "yes",
+ "the fine-tune drifts other class tokens": "yes",
+ "the learned word does not reproduce the subject's hole": "yes",
+ "the learned word keeps the class look": "yes",
+ "the no-prior fine-tune draws the subject's hole above the detector's false positives": "yes",
+ "the prior fine-tune's hole count separates from the detector's false positives": "no",
+ "the publishable cloak damages the naive learner": "yes",
+ "the raw cloak's damage trades on off-canvas pixel values": "yes"
+}

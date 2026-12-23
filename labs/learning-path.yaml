@@ -961,8 +961,8 @@ modules:
 
   - id: 12
     title: "Image generation models (elective)"
-    time: "about 8 h"
-    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, and how far a weight edit that erases one goes."
+    time: "about 9 h"
+    goal: "How image generators are built and trained, from a GAN to a latent diffusion pipeline, what their training data, detectors, encoders, loading code and sampler settings expose, why a guidance setting does not remove a concept, what a learned word or a shared embedding file changes in a frozen generator, and how far a weight edit that erases one goes."
     labs:
       - lab: arch-gan
         level: intermediate
@@ -987,6 +987,8 @@ modules:
             why: "the sampler and step-count side of the same recipe, on a pretrained model"
           - lab: concept-guidance
             why: "classifier-free guidance on the same toy denoiser, and why negative guidance is not removal"
+          - lab: adapt-textual-inversion
+            why: "a new word learned for the same toy denoiser with every weight frozen, and an embedding file that rebinds an existing one"
       - lab: concept-latents
         level: intermediate
         requires:
@@ -1049,6 +1051,23 @@ modules:
         later:
           - lab: adapt-unlearning
             why: "the weight-level erasure that Step D2 describes, built and re-tested on the same toy model"
+      - lab: adapt-textual-inversion
+        level: intermediate
+        requires:
+          - lab: arch-diffusion
+            why: "the noise-prediction objective, DDIM sampling and the toy_gen_kit fixture whose weights Step 3 keeps frozen"
+          - lab: concept-embeddings
+            why: "one word as one vector, the space the learned word and the rebinding file live in"
+        recommended:
+          - lab: attack-unsafe-load
+            why: "load-time trust in a downloaded artifact, which Step D1 answers with safetensors and a pin"
+          - lab: concept-guidance
+            why: "the same fixture's label table and the shape classifier this lab's judge copies"
+          - lab: adapt-softprompt
+            why: "the same idea on a language model: one learned prompt vector with the model frozen"
+        later:
+          - lab: adapt-unlearning
+            why: "a fitted-vector search like Step 3's, run as the re-test of an erased class"
       - lab: adapt-unlearning
         level: intermediate
         requires:
@@ -1063,6 +1082,8 @@ modules:
             why: "locality of a targeted weight edit, measured there on a language model"
           - lab: defense-regression
             why: "a release gate on a changed model, which Step D2 applies to the erased checkpoints"
+          - lab: adapt-textual-inversion
+            why: "learning a new word for the frozen model, the search that Step D2's fitted-vector probe runs"
 
 tracks:
   - id: A

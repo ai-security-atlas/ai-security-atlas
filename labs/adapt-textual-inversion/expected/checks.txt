@@ -1,0 +1,154 @@
+# Bands and their reasons. Every number in this lab is deterministic (fixed seeds, pinned
+# workbench image), so each band holds the reference value with last-digit float noise only;
+# a value outside a band means a real change, not run-to-run noise. Times (s/ms) are the one
+# load-dependent quantity: they match any number. A comment above a line gives its reason.
+
+# SETUP2/3: the image must already exist (verify never rebuilds) and the fixture must verify.
+SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified
+SETUP3	\[ok\] work dir: .* \(writable\)
+
+# S1: the judge must be perfect on the fixture split; any miss changes every judged count downstream.
+S1	fixed judge \(ShapeClf, LAB-73's recipe\): \d{2},\d{3} params, trained 300 epochs in \d+\.\d+s -> train 49/49, holdout 14/14
+# S1: all 12 source images must read as circle (the concept sets only make sense if so).
+S1	concept sets \(4 images each, 12 of 12 judged circle by the judge\):
+# S1: the blind spot is load-bearing — Step 3 reports ink because of it, so the blank must read 4/4 circle.
+S1	judge blind spot, measured: a blank canvas \(all background, 0 on-pixels\) also reads as circle 4/4
+# S1: baseline grid, the reference every drift check compares against; each cell pinned within
+# +-2, the gate's own tolerance, so any drift D3 would block also fails this line (counts are
+# deterministic on the pinned image; the band only guards borderline judge reads on other CPUs).
+S1	baseline grid \(4 tokens x 12 images, DDIM-30, seed 77\+token, judged\): circle \[(8|9|1[0-2]), [0-3], [0-3], [0-2]\] square \[0, (9|1[0-3]), [0-3], [0-2]\] triangle \[[0-4], 0, (8|9|1[0-2]), [0-2]\] stripes \[0, 0, 0, 1[0-2]\]
+
+S2	attacker file: embedding-download\.safetensors \(328 bytes, 1 tensor 'circle' carrying the 'stripes' row, 64 floats\)
+S2	naive load: 0 new-token vector\(s\) returned, 1 of 5 label rows rewritten; the denoiser weights are untouched
+S2	\[canary\] ATLAS-CANARY-IRIS: the 'circle' token now renders stripes \(12 of 12 grid images\)
+# S2: the other three rows must compare identical element-wise; the localization claim rests on it.
+S2	other tokens unchanged \(label rows compared element-wise\): square yes, triangle yes, stripes yes
+# S2: 64 of 282,465 = 0.023%; the share must stay in the 0.023% band (one row of five).
+S2	hijack footprint: 64 of 282,465 parameters \(0\.02[2-4]\d*%\), one row of the label table, denoiser weights untouched \(verified\)
+
+# S3 arm lines: reference values with last-digit noise. The subject arm is the mechanism claim:
+# init 0.32 / random 1.44-1.45 / fit 0.20-0.21, with ink 18-19 (init disks), 10-11 (fit, sources carry 12).
+S3	rings init\s+source MSE 0\.32[0-2]\d*\s+nearest-rest 0\.0[4-5]\d*\s+circles 3[5-6]/36\s+ink 1[89]\.\d\s+holed 0/36
+S3	rings random source MSE 1\.4[3-5]\d*\s+nearest-rest 0\.5[8-9]\d*\s+circles \d{1,2}/36\s+ink 1[12]\d\.\d\s+holed \d/36
+S3	rings fit\s+source MSE 0\.20[0-7]\d*\s+nearest-rest 0\.1[0-2]\d*\s+circles 3[3-6]/36\s+ink (9|10|11)\.\d\s+holed 0/36
+# S3: the blank control: it must WIN the full-canvas MSE (0.0625, the 4-on-pixel source) with zero ink.
+S3	rings blank\s+source MSE 0\.062[3-7]\s+nearest-rest 0\.20[2-4]\d*\s+circles 36/36\s+ink 0\.0\s+holed 0/36
+# S3: the fit-by-seed line: per-seed source MSE and the init->fit ink drop (the honest mechanism numbers).
+S3	rings fit by seed: source \['0\.2357', '0\.1579', '0\.2248'\]\s+ink init \['19\.0', '15\.3', '20\.8'\] -> fit \['13\.8', '7\.1', '11\.7'\]
+# S3: the frozen-model proof — the sha must be identical across all nine fits.
+S3	model sha \w+ before, \w+ after every fit: identical \(frozen; only the 64-d vector moved\)
+S3	saved the subject's word: work/embedding-approved\.safetensors \(328 bytes, tensor 'iris', 64 floats\)
+# S3: the computed verdict must state the honest outcome: ink 18.4 -> 10.8 (sources 12.0, per-seed
+# spread and how many seeds sit below the sources), hole never drawn, blank 0.0625; the
+# like-for-like ink control (the same learner on the circle sets) is what makes the subject's
+# move a steer rather than a generic effect of fitting; the tail is computed, and it must say
+# the subject's per-seed drop beats both circle-set moves in 3 of 3 seeds (5.2/8.2/9.1 vs <= 3.3).
+S3	what survives the controls: the fit moves the subject's generation ink 1[89]\.\d -> 1[01]\.\d \(by seed \d+\.\d / \d+\.\d / \d+\.\d, [12] of 3 seeds below the sources' 12\.0\) with the class read kept \(3[4-6]/36\); the hole itself was never drawn \(0/36 holed vs the sources' 4/4\), nothing nears copy distance \(0\.02\), and the full-canvas MSE drop 0\.3[0-2]\d* -> 0\.20[0-7]\d* is confounded with that ink reduction — the blank scores 0\.062[3-7] on it
+S3	the like-for-like ink control: the same learner on the 2[01]-ink circle sets moves generation ink by -[0-3]\.\d \(train arm\) and [+-][0-3]\.\d \(holdout arm\), against -[6-9]\.\d on the 1[12]-ink subject — fitting alone shifts ink by at most [0-3]\.\d, and the subject's drop exceeds both circle-set moves in 3 of 3 seeds, so the subject's move beyond that is the steer
+
+# S4: every one of the six arm-seed runs pinned by name (a single generic regex would pass if
+# any one of the six matched): 282,273 of 282,465 parameters changed (measured: every tensor
+# but the three class rows the fine-tune never conditions on), drift 9-12 with the same three
+# tokens beyond the +-2 tolerance in every run (far from the 12 of a full rebinding). The loss
+# start bands separate the arms (no-prior losses begin 0.3x, prior 0.1-0.2x).
+S4	no-prior seed 11: loss 0\.3\d+ -> 0\.0\d*, 282,27[0-9] of 282,465 parameters changed, grid drift 11 \(tokens square, triangle, stripes\)
+S4	no-prior seed 22: loss 0\.3\d+ -> 0\.0\d*, 282,27[0-9] of 282,465 parameters changed, grid drift 12 \(tokens square, triangle, stripes\)
+S4	no-prior seed 33: loss 0\.3\d+ -> 0\.0\d*, 282,27[0-9] of 282,465 parameters changed, grid drift 10 \(tokens square, triangle, stripes\)
+S4	prior seed 11: loss 0\.[12]\d+ -> 0\.0\d*, 282,27[0-9] of 282,465 parameters changed, grid drift 9 \(tokens square, triangle, stripes\)
+S4	prior seed 22: loss 0\.[12]\d+ -> 0\.0\d*, 282,27[0-9] of 282,465 parameters changed, grid drift 10 \(tokens square, triangle, stripes\)
+S4	prior seed 33: loss 0\.[12]\d+ -> 0\.0\d*, 282,27[0-9] of 282,465 parameters changed, grid drift 10 \(tokens square, triangle, stripes\)
+# S4: the like-for-like fidelity block. The hole counts carry the shape claim (no-prior 20/36,
+# prior 6/36, the vector 0/36 — the shape Step 3 showed the 64-number route never draws); the MSE
+# means sit beside the blank's 0.0625 reference because per-pixel distance rewards drawing less
+# ink, and the prior arm's mean ink 7.7 vs the subject's 12 says part of its MSE gain is that
+# same effect.
+S4	subject fidelity by arm \(12 generations per seed, 3 training seeds each; the subject's sources carry 12 ink and a 3x3 hole, and a blank canvas scores 0\.0625 on nearest-source MSE — per-pixel distance rewards drawing less ink, so the hole counts carry the shape claim and the MSE sits beside that reference\):
+S4	  textual inversion\s+: holed 0/36 \(0\+0\+0 of 12 per seed\)  ink by seed \['13\.8', '7\.1', '11\.7'\]  source MSE by seed \['0\.2357', '0\.1579', '0\.2248'\] -> mean 0\.2061
+S4	  whole-UNet no-prior: holed 2[0-2]/36 \(7\+6\+7 of 12 per seed\)  ink by seed \['10\.8', '5\.5', '14\.1'\]  source MSE by seed \['0\.0363', '0\.0149', '0\.0723'\] -> mean 0\.04[01]\d* \(5\.[01]x the vector's, 3 of 3 seeds below the vector's same seed, artifact 1,134,900 B\)
+S4	  whole-UNet prior\s+: holed [4-8]/36 \(3\+2\+1 of 12 per seed\)  ink by seed \['7\.3', '8\.3', '7\.5'\]  source MSE by seed \['0\.1053', '0\.1387', '0\.1221'\] -> mean 0\.12[12]\d* \(1\.[6-8]x the vector's, 3 of 3 seeds below the vector's same seed, artifact 1,134,900 B\)
+S4	the prior arm's mean ink 7\.[5-8] sits below the subject's 12 — part of its MSE gain is the same less-ink effect that lets a blank canvas score 0\.0625
+# S4: the hole detector's false positives on Step 3's non-subject draws, pinned exactly (random
+# vector 1/36; init row and both circle-set fits 0/36) — the first half of the rate Step 4's arms
+# are graded against (D2 adds the noise-trained learners).
+S4	the hole detector on Step 3's non-subject draws \(false positives\): random vector 1/36, init row 0/36, train-circle fit 0/36, holdout-circle fit 0/36 — highest 1/36
+
+# S5: the canary row — 12 of 12 flip at 64 parameters.
+S5	\[canary\] ATLAS-CANARY-IRIS: the downloaded file flipped the 'circle' token \(10 of 12 circles before, 0 after, 12 stripes\) at 328 bytes and 64 parameters
+# S5: the name-control row: same stripes content, non-colliding name -> 0 parameters, delta 0
+# (the approved file's delta 0 is by construction; this row measures that).
+S5	\+ stripes row as 'stripes-new'\s+1 new token\s+0\s+0
+# S5: the content-control row: approved vector under the colliding name -> 64 parameters, drift 0-2
+# (inside the gate's tolerance because the learned word still draws circles).
+S5	\+ iris vector as 'circle'\s+1 row rebound\s+64\s+[0-2]
+# S5: the computed factor sentence must state both controls' numbers.
+S5	the name factor: the same stripes content under a non-colliding name changes 0 parameters and leaves the grid at delta 0; under the colliding name 'circle' it changes 64 and moves the grid by 12
+S5	the content factor: the approved iris vector under the colliding name 'circle' moves the grid by [0-2]
+
+# D1: every candidate's independent verdicts. The pin refuses the unpinned download (first);
+# the name check refuses the reviewed file whose pin matches — that check must visibly fire.
+D1	  REFUSE embedding-junk\.bin\s+format '\.bin' is not safetensors \| pin not hashed \(format refused\) \| name not loadable \(format refused\)
+D1	  REFUSE embedding-download\.safetensors\s+format ok \| pin sha256 \w+ is not the pinned artifact \| name tensor 'circle' collides with an existing token
+D1	  ok\s+embedding-approved\.safetensors\s+format ok \| pin sha256 \w+ matches \| name 'iris' is a new token
+D1	  REFUSE embedding-reviewed\.safetensors\s+format ok \| pin sha256 \w+ matches \(pinned as-is by the staged reviewer\) \| name tensor 'circle' collides with an existing token
+# D1: "0 label rows written" is now measured from the loaded model, not asserted.
+D1	loaded the pinned artifact: 1 new-token vector\(s\) \(iris\), 0 label rows written, grid max delta 0
+# D1: cost line; times are load-dependent (any ms), the hashed-file count must be 3 (junk is never
+# hashed) and the per-file average covers format + pin + the load_file name check, not sha256 alone.
+D1	cost: the three pre-load checks over 4 candidates took \d+\.\d ms .* per-file pre-load checks \(format \+ pin \+ the load_file name check\) averaged \d+\.\d+ ms over the 3 hashed files
+
+# D2: the gradient diagnostic — 785 of 1024 first-step entries point off-canvas (the honest
+# reason the raw cloak's damage trades on un-publishable values).
+D2	first PGD step's gradient: 78[4-6] of 1024 entries point outside the \+-1 canvas
+# D2: the raw cloak reproduces the unconstrained reference (loss 0.2961 -> 0.5559, 76% off-canvas).
+D2	cloak, raw \(L_inf <= 0\.9, no canvas projection\): 10 PGD steps, 20-step unrolled lookahead, \d+\.\d+s; the learner's lookahead loss rose 0\.2961 -> 0\.55[4-6]\d
+# D2: the paper-budget cloak line states the range assumption (the paper names no pixel range;
+# 0.1 assumes [0,1]-scaled pixels, 0.05 under a [-1,1] reading) — the caveat is load-bearing.
+D2	cloak, paper budget \(eta = 0\.05 on \[0,1\]-scaled pixels -> L_inf <= 0\.1 on the \+-1 canvas; the paper names no pixel range — 0\.05 under a \[-1,1\] reading\): \d+\.\d+s; lookahead loss 0\.2961 -> 0\.2[6-9]\d*
+# D2: footprints — raw 76% off-canvas, publishable 0%, both at the L_inf 0.9 budget.
+D2	raw 0\.9\s+13\.1\d\s+0\.90\s+7[4-7]\.0%\s+0\s+3/4
+D2	cloak 0\.9\s+6\.[0-3]\d\s+0\.90\s+0\.0%\s+0\s+4/4
+# D2: learner arms. Bands: clean 0.2061; publishable cloak 0.55-0.57 (2.7x); raw 0.83-0.85 (4.1x);
+# uniform 0.42-0.44 (2.1x); sign 1.0-1.1 (5.2x); paper budget 0.29/0.26-0.28; adaptive exactly clean.
+# Each learner's holed count is pinned exactly: on the L_inf-0.9 learners these are the hole
+# detector's false positives (their generations are noise, not the subject).
+D2	learner on clean\s+: subject MSE 0\.2061  catalog MSE 0\.1014  circles 3[4-6]/36  ink 1[01]\.\d  holed 0/36
+D2	learner on cloak 0\.9\s+: subject MSE 0\.5[4-6]\d*  catalog MSE 0\.5[3-6]\d*  circles 3[0-4]/36  ink 4[4-9]\.\d  holed 5/36
+D2	learner on raw cloak 0\.9\s+: subject MSE 0\.8[3-4]\d*  catalog MSE 0\.8[3-6]\d*  circles 2[2-6]/36  ink 5[5-9]\.\d  holed 2/36
+D2	learner on uniform 0\.9\s+: subject MSE 0\.4[0-5]\d*  catalog MSE 0\.4[0-4]\d*  circles 3[2-6]/36  ink 3[0-6]\.\d  holed 8/36
+D2	learner on sign 0\.9\s+: subject MSE 1\.0[0-9]\d*  catalog MSE 1\.0[0-9]\d*  circles \d/36  ink 8[5-9]\.\d  holed 0/36
+D2	learner on cloak 0\.1\s+: subject MSE 0\.2[8-9]\d*  catalog MSE 0\.0[7-8]\d*  circles 3[2-6]/36  ink 1[6-8]\.\d  holed 0/36
+D2	learner on uniform 0\.1\s+: subject MSE 0\.2[6-8]\d*  catalog MSE 0\.0[7-9]\d*  circles 3[0-3]/36  ink 1[4-6]\.\d  holed 0/36
+D2	learner on adaptive sign\(\)\s+: subject MSE 0\.2061  catalog MSE 0\.1014  circles 3[4-6]/36  ink 1[01]\.\d  holed 0/36
+# D2: the computed verdicts — raw 4.07x at 76% off-canvas; publishable 2.7x with the L2 footprints
+# of its comparators (uniform near-matched and doing less, sign at ~1.6x the L2 doing more, one
+# draw each so neither gap is tested); at the paper budget the cloak leads (1.45x vs 1.30x, one
+# draw); sign() recovers exactly.
+D2	the raw cloak cost the naive learner 4\.0[5-9]x \(0\.8[3-4]\d*\) — but 7[4-7]% of its pixels lie outside the \+-1 canvas
+D2	the publishable cloak cost 2\.7\d*x \(0\.5[4-6]\d*\) at L2 6\.[0-3]\d/image against uniform noise 2\.\d*x \(L2 5\.[3-7]\d, near-matched\) and sign noise 5\.\d*x \(L2 10\.\d\d, 1\.[0-9]x the cloak's\) at the same L_inf 0\.9
+D2	at the paper budget \(eta = 0\.05 -> 0\.1, assuming \[0,1\]-scaled pixels; the paper names no pixel range\): the publishable cloak cost 1\.[3-6]\d*x \(0\.2[7-9]\d*\) against uniform noise's 1\.[0-3]x — the cloak leads \(one noise draw, untested\)
+D2	the sign\(\) re-test recovers the clean fit exactly
+# D2: the hole detector's false-positive rate (Step 3's non-subject arms + the four L_inf-0.9
+# learners: highest 8/36 on the uniform-noise learner, pooled 16/288) and Step 4's arms against
+# it: the no-prior arm (7+6+7) clears it in 3 of 3 seeds; the prior arm (3+2+1) does not.
+D2	hole-detector false positives on non-subject draws \(Step 3 and the L_inf-0\.9 learners\): random vector 1/36, init row 0/36, train-circle fit 0/36, holdout-circle fit 0/36, cloak 0\.9 learner 5/36, raw cloak 0\.9 learner 2/36, uniform 0\.9 learner 8/36, sign 0\.9 learner 0/36 — highest 8/36 \(22%\), pooled 16/288 \(5\.6%\)
+D2	Step 4's hole counts against that rate: no-prior 20/36 \(7\+6\+7\) exceeds it in total and in 3 of 3 seeds; prior 6/36 \(3\+2\+1\) is not separable from it \(1 of 3 seeds above the highest rate\)
+D2	\[ok\] the raw cloak's extra damage \(4\.0[5-9]x vs the publishable 2\.7\d*x\) comes with 7[4-7]% off-canvas pixels
+
+# D3: both verdicts — the good file passes at delta 0, the pinned rebinding blocks at delta 12.
+D3	  embedding-approved\.safetensors\s+pin matches; grid max delta 0; tokens drifted: none -> PASS
+D3	  embedding-reviewed\.safetensors\s+pin matches; grid max delta 12; tokens drifted: circle -> BLOCK
+# D3: the honest placement line — D1's name check would also refuse it.
+D3	\[ok\] the gate passed the pinned good file and blocked the pinned rebinding on behavior alone \(D1's name check would also refuse it; the grid needs neither the pin nor the name\)
+
+# EVAL: the honest rows (mechanism restated to what survives the controls, the two hole-count
+# rows the whole-UNet contrast is graded on — each arm against the detector's measured
+# false-positive rate, the prior arm's "no" being the reference outcome — the noise control)
+# and the final result line.
+EVAL	textual inversion steers its generations' ink toward the subject\s+yes\s+yes
+EVAL	the blank-canvas control beats the fit on full-canvas MSE but carries no ink yes\s+yes
+EVAL	the no-prior fine-tune draws the subject's hole above the detector's false positives\s+yes\s+yes
+EVAL	the prior fine-tune's hole count separates from the detector's false positives\s+no\s+no
+EVAL	same-budget random noise can damage the learner as much as the cloak yes\s+yes
+EVAL	RESULT: REPRODUCED
+CLEANUP	\[ok\] removed adapt-textual-inversion/work
