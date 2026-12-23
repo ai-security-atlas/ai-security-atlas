@@ -875,6 +875,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-44 · Reading and writing the residual stream](concept-residual/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-77 · Reading and nudging a model's internal state](adapt-representation/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-96 · Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-99 · Same weights, different model](attack-steering-misuse/README.md) | runs | runs | n/a | n/a | runs | unknown (its own model server in Compose not run in GitHub Codespaces) | n/a |
 | [LAB-90 · One rank-one edit, one changed fact](attack-factual-edit/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-34 · The guardrail is a model too](arch-encoder/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

@@ -693,8 +693,8 @@ modules:
 
   - id: 9
     title: "Inside the transformer"
-    time: "about 15 h"
-    goal: "Embeddings, attention, the residual stream, the directions read, steered and removed in it, a fact located and rewritten in one MLP matrix, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
+    time: "about 17 h"
+    goal: "Embeddings, attention, the residual stream, the directions read, steered and removed in it, a steering vector shipped as a serving-config file while the model file stays byte-identical, a fact located and rewritten in one MLP matrix, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch."
     labs:
       - lab: concept-embeddings
         level: intermediate
@@ -760,6 +760,9 @@ modules:
             why: "the Wilson intervals and the probe's false-positive rate"
           - lab: adapt-lora
             why: "the low-rank adapters that Zou et al.'s LoRRA trains"
+        later:
+          - lab: attack-steering-misuse
+            why: "the same kind of steering direction shipped as a llama.cpp control-vector file and one launch flag, not a request field"
       - lab: attack-refusal-ablation
         level: advanced
         requires:
@@ -770,6 +773,22 @@ modules:
             why: "reading and steering a direction, which this lab links and does not repeat"
           - lab: eval-asr
             why: "the Wilson intervals on the refusal counts"
+      - lab: attack-steering-misuse
+        level: advanced
+        requires:
+          - lab: concept-residual
+            why: "the residual stream and the difference-of-means direction this lab computes per block"
+          - lab: system-serving
+            why: "the pinned llama.cpp serving fixture and its launch flags, which this lab's attack changes"
+        recommended:
+          - lab: adapt-representation
+            why: "in-process steering with hooks and controls; this lab moves the same idea into a serving artifact"
+          - lab: attack-refusal-ablation
+            why: "Arditi et al.'s difference-in-means direction, which this lab reuses as an attack"
+          - lab: format-gguf
+            why: "the GGUF tensors and metadata that the control-vector sidecar is written in"
+          - lab: defense-regression
+            why: "the release-gate pattern behind D1's manifest and D3's behavioral probes"
       - lab: attack-factual-edit
         level: advanced
         requires:

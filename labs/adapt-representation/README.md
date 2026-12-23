@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Representation engineering](https://ai-security-atlas.github.io/nodes/adapt-representation/) · **Family:** family-representation · **Level:** advanced · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 5 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 5 of 13 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
@@ -130,6 +130,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-39 · Weights are what it is, activations are what it is doing](../concept-parameters/README.md) (forward hooks, and activation access versus weight access); [LAB-44 · Reading and writing the residual stream](../concept-residual/README.md) (the difference-of-means direction and the refusal steering this lab extends).
 - Recommended first: [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the Wilson intervals and the probe's false-positive rate); [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the low-rank adapters that Zou et al.'s LoRRA trains).
+- Later in the path: [LAB-99 · Same weights, different model](../attack-steering-misuse/README.md) (the same kind of steering direction shipped as a llama.cpp control-vector file and one launch flag, not a request field).
 - Concepts to read first: [`concept-parameters`](https://ai-security-atlas.github.io/nodes/concept-parameters/) and [`concept-residual`](https://ai-security-atlas.github.io/nodes/concept-residual/).
 
 ## Explainer

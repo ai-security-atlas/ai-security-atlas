@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Transformers](https://ai-security-atlas.github.io/nodes/arch-transformer/) · **Family:** family-representation · **Level:** advanced · **Time:** 90 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 3 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 3 of 13 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 

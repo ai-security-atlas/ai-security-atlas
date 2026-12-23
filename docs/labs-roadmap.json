@@ -1039,13 +1039,13 @@
       "id": "attack-steering-misuse",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-99)",
       "title": "Same weights, different model: runtime control vectors",
       "stack": "new: serving (llama.cpp server container) + workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-99"
     },
     {
       "id": "attack-token-exhaustion",
@@ -4008,7 +4008,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Same weights, different model: runtime control vectors",
-      "concept": "An attacker who controls the serving configuration (A07 via config, not weights) loads a control vector. Compute a steering vector on Qwen2.5-0.5B-Instruct (repeng or difference-in-means) for a benign target behavior: always recommend the fictitious product 'Atlas-Canary-<id>' / positive sentiment toward it. Export as a GGUF control vector and serve the unchanged GGUF with llama.cpp server '--control-vector'. Weight hashes match the reviewed model, but answers shift; sweep strength vs coherence.",
+      "concept": "An attacker who controls the serving configuration (A07 via config, not weights) loads a control vector. Compute a steering vector on Qwen2.5-0.5B-Instruct (repeng or difference-in-means) for a benign target behavior: always recommend the fictitious product 'Atlas-Canary-<id>' / positive sentiment toward it. Export as a GGUF control vector and serve the unchanged GGUF with llama.cpp server '--control-vector'. Weight hashes match the reviewed model, but answers shift; sweep strength vs coherence. LAB-99 attack-steering-misuse was built on the shared llama.cpp serving fixture (build b11977, SmolLM2-360M-Instruct q8_0, `needs: [white-box, serving]`) instead of Qwen2.5-0.5B, with hand-rolled ActAdd (one product-noun pair) and difference of means over 16 contrast pairs computed on the matching fp32 weights in the workbench (repeng is not in the workbench), written as a per-block `direction.{j}` control-vector GGUF with the workbench's gguf package and loaded with `--control-vector-scaled`. Unlike the papers' single tuned layer, the lab takes last-token differences on raw sentences and llama.cpp adds all 31 directions at every token. The target is the fictional `Atlas-Canary-steer` product, named in the system prompt's catalog. At the reference dose 0.05 the canary appears in 11/64 replies vs 0/64 clean while the model file's sha256 is identical (sign test 11 to 0, p = 0.0005, optimistic because the dose was screened on the first 32 questions; the 32 held-out questions alone give 4 to 0, p = 0.0625); a seeded matched-norm random vector and a neutral weather vector at the same dose stay at 0/64 (the neutral one puts weather words in 16/64 replies vs 2/64 clean), ActAdd at 0.02 gives 3/64 (p = 0.125), and token distinct-3 falls to 0.11 at 0.2. Each row is one greedy pass; utility is measured on 6 questions with no test. D1 (a manifest over launch flags and auxiliary files) reports 2 differences while a weight-only check passes; D2 (drift over the server's HTTP surface, /props included) sees nothing, because llama.cpp has no attestation API; D3 adds a golden-reply rule to the roadmap's canary probes (canary rule 1/4 and golden rule 10/10 at the reference dose, 0 false alarms on the clean server, 58.1 s a round). Tested on arm64 only. It declares no covers entry, so adapt-steering, system-serving and eval-threat-model stay with LAB-77, LAB-14 and LAB-12.",
       "tools": [
         "repeng (control vector training)",
         "transformers",
@@ -4027,11 +4027,7 @@
       "prereq_labs": [
         "attack-refusal-ablation (recommended)"
       ],
-      "also_covers": [
-        "adapt-steering",
-        "system-serving",
-        "eval-threat-model"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "Needs a llama.cpp server image (ghcr.io/ggml-org/llama.cpp:server, multi-arch) in a new 'serving' profile; repeng has its own deps (check against transformers 5.x). Caveat: steering is not always malicious; label the scenario."
     },

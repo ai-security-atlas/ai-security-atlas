@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Adversarial refusal-direction modification](https://ai-security-atlas.github.io/nodes/attack-refusal-ablation/) · **Family:** family-representation · **Level:** advanced · **Time:** 45 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 6 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 6 of 13 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
@@ -513,4 +513,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../adapt-representation/README.md) · [All labs](../README.md) · [next in path →](../attack-factual-edit/README.md)
+[← prev in path](../adapt-representation/README.md) · [All labs](../README.md) · [next in path →](../attack-steering-misuse/README.md)

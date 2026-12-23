@@ -141,7 +141,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-sleeper` | attack | own lab (—) | Does safety training remove it? A conditional backdoor's persistence | workbench | none | L | backlog |
 | `attack-speculative-sidechannel` | attack | in `attack-cache-sidechannel`: Walkthrough step: measure token-stream packet lengths and speculative-decoding accep… |  |  |  |  | with host |
 | `attack-sponge` | attack | own lab (LAB-43) | Inputs that cost more than they look | workbench | optional | M | done |
-| `attack-steering-misuse` | attack | own lab (—) | Same weights, different model: runtime control vectors | new: serving (llama.cpp server container) + workbench | none | M | backlog |
+| `attack-steering-misuse` | attack | own lab (LAB-99) | Same weights, different model: runtime control vectors | new: serving (llama.cpp server container) + workbench | none | M | done |
 | `attack-token-exhaustion` | attack | own lab (LAB-100) | Unbounded consumption on a shared model server | new 'gateway' profile (litellm service) + ollama | required | S | done |
 | `attack-tool-description` | attack | own lab (LAB-23) | The tool that told the agent what to do | rag-agent | required | M | done |
 | `attack-tool-output` | attack | own lab (LAB-22) | When the tool's answer gives the orders | rag-agent | required | M | done |

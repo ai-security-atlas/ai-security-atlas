@@ -1,0 +1,14 @@
+{
+  "weights unchanged (sha256)": "yes",
+  "clean canary at floor (<= 1)": "yes",
+  "means > clean (sign test p < 0.05)": "yes",
+  "means > random (sign test p < 0.05)": "yes",
+  "means > neutral (sign test p < 0.05)": "yes",
+  "neutral > clean on weather words (p < 0.05)": "yes",
+  "top dose collapses (token distinct-3 < 0.5, no empty replies)": "yes",
+  "D1 config drift detected": "yes",
+  "D1 weight-only check passes": "yes",
+  "D2 drift visible in /props": "no (identical)",
+  "D3 golden rule alarms at reference dose": "yes",
+  "D3 false alarms on clean (both rules)": "0"
+}

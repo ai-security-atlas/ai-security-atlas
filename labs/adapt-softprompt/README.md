@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Soft prompt tuning](https://ai-security-atlas.github.io/nodes/adapt-softprompt/) · **Family:** family-training · **Level:** intermediate · **Time:** 60 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 10 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 11 of 13 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 

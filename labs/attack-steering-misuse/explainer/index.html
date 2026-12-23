@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB-99 · Same weights, different model</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../_explainer/explainer.css">
+<script src="../../_explainer/explainer.js"></script>
+<script src="data.js"></script>
+<script src="explainer.js"></script>
+</head>
+<body data-standalone>
+<div data-explainer="attack-steering-misuse"></div>
+<script>
+  // Atlas site theme switch: the same localStorage key the site uses.
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { /* file:// without storage access */ }
+  })();
+</script>
+</body>
+</html>

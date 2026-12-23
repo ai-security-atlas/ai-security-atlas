@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Encoder-only language models](https://ai-security-atlas.github.io/nodes/arch-encoder/) · **Family:** family-prompt · **Level:** intermediate · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 8 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 9 of 13 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 

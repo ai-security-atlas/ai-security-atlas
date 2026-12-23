@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Unauthorized factual model editing](https://ai-security-atlas.github.io/nodes/attack-factual-edit/) · **Family:** family-representation · **Level:** advanced · **Time:** 75 min · **Model backend:** none
 
-> **Learning path:** Module 9 · step 7 of 12 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
+> **Learning path:** Module 9 · step 8 of 13 · [Inside the transformer](../README.md#module-9-inside-the-transformer)
 
 ## Overview
 
@@ -641,4 +641,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-refusal-ablation/README.md) · [All labs](../README.md) · [next in path →](../arch-encoder/README.md)
+[← prev in path](../attack-steering-misuse/README.md) · [All labs](../README.md) · [next in path →](../arch-encoder/README.md)

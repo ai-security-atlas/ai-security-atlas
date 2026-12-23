@@ -181,7 +181,7 @@ About 21.5 h. What training changes, how poisoned data, substituted adapters, ed
 
 ### Module 9: Inside the transformer
 
-About 15 h. Embeddings, attention, the residual stream, the directions read, steered and removed in it, a fact located and rewritten in one MLP matrix, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch.
+About 17 h. Embeddings, attention, the residual stream, the directions read, steered and removed in it, a steering vector shipped as a serving-config file while the model file stays byte-identical, a fact located and rewritten in one MLP matrix, mixture-of-experts routing, and the checkpoint anatomy that later attacks touch.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -191,12 +191,13 @@ About 15 h. Embeddings, attention, the residual stream, the directions read, ste
 | 9.4 | [LAB-44 · Reading and writing the residual stream](concept-residual/README.md) | advanced | 60 min | [LAB-27](arch-transformer/README.md), [LAB-39](concept-parameters/README.md), [LAB-05](concept-logits/README.md) |
 | 9.5 | [LAB-77 · Reading and nudging a model's internal state](adapt-representation/README.md) | advanced | 75 min | [LAB-39](concept-parameters/README.md), [LAB-44](concept-residual/README.md) |
 | 9.6 | [LAB-96 · Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | advanced | 45 min | [LAB-44](concept-residual/README.md) |
-| 9.7 | [LAB-90 · One rank-one edit, one changed fact](attack-factual-edit/README.md) | advanced | 75 min | [LAB-39](concept-parameters/README.md), [LAB-44](concept-residual/README.md), [LAB-01](attack-unsafe-load/README.md) |
-| 9.8 | [LAB-34 · The guardrail is a model too](arch-encoder/README.md) | intermediate | 75 min | [LAB-26](concept-attention/README.md), [LAB-52](arch-decoder/README.md), [LAB-15](attack-indirect-injection/README.md) |
-| 9.9 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | intermediate | 50 min | [LAB-25](concept-embeddings/README.md), [LAB-11](system-rag/README.md) |
-| 9.10 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | intermediate | 60 min | [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md), [LAB-07](adapt-lora/README.md) |
-| 9.11 | [LAB-37 · Reading the hidden size off the logits](attack-projection-theft/README.md) | advanced | 90 min | [LAB-05](concept-logits/README.md), [LAB-25](concept-embeddings/README.md), [LAB-09](attack-model-imitation/README.md), [LAB-52](arch-decoder/README.md) |
-| 9.12 | [LAB-75 · Who else is in your batch?](arch-moe/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md) |
+| 9.7 | [LAB-99 · Same weights, different model](attack-steering-misuse/README.md) | advanced | 120 min | [LAB-44](concept-residual/README.md), [LAB-14](system-serving/README.md) |
+| 9.8 | [LAB-90 · One rank-one edit, one changed fact](attack-factual-edit/README.md) | advanced | 75 min | [LAB-39](concept-parameters/README.md), [LAB-44](concept-residual/README.md), [LAB-01](attack-unsafe-load/README.md) |
+| 9.9 | [LAB-34 · The guardrail is a model too](arch-encoder/README.md) | intermediate | 75 min | [LAB-26](concept-attention/README.md), [LAB-52](arch-decoder/README.md), [LAB-15](attack-indirect-injection/README.md) |
+| 9.10 | [LAB-40 · Similarity is not relevance](arch-embedding/README.md) | intermediate | 50 min | [LAB-25](concept-embeddings/README.md), [LAB-11](system-rag/README.md) |
+| 9.11 | [LAB-58 · A prompt you cannot read](adapt-softprompt/README.md) | intermediate | 60 min | [LAB-25](concept-embeddings/README.md), [LAB-26](concept-attention/README.md), [LAB-07](adapt-lora/README.md) |
+| 9.12 | [LAB-37 · Reading the hidden size off the logits](attack-projection-theft/README.md) | advanced | 90 min | [LAB-05](concept-logits/README.md), [LAB-25](concept-embeddings/README.md), [LAB-09](attack-model-imitation/README.md), [LAB-52](arch-decoder/README.md) |
+| 9.13 | [LAB-75 · Who else is in your batch?](arch-moe/README.md) | intermediate | 45 min | [LAB-39](concept-parameters/README.md) |
 
 ### Module 10: Data, evaluation integrity and preference training
 
@@ -286,7 +287,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 94 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 95 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -383,6 +384,7 @@ Progress: 94 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-93 | [How many shots until it gives in](attack-many-shot/README.md) | attack-many-shot | family-prompt | intermediate | optional | 150 min | `attack-many-shot/explainer/index.html` |
 | LAB-94 | [Hidden in the transform: tampered merges and GGUF conversion](attack-merge-tamper/README.md) | attack-merge-tamper | family-representation | advanced | none | 120 min | `attack-merge-tamper/explainer/index.html` |
 | LAB-96 | [Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | attack-refusal-ablation | family-representation | advanced | none | 45 min | `attack-refusal-ablation/explainer/index.html` |
+| LAB-99 | [Same weights, different model](attack-steering-misuse/README.md) | attack-steering-misuse | family-representation | advanced | none | 120 min | `attack-steering-misuse/explainer/index.html` |
 | LAB-100 | [Unbounded consumption on a shared model server](attack-token-exhaustion/README.md) | attack-token-exhaustion | family-availability | beginner | none | 40 min | `attack-token-exhaustion/explainer/index.html` |
 
 ## Folder layout and template
