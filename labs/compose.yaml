@@ -160,6 +160,7 @@ services:
       LAB_LLM_BASE_URL: ${LAB_LLM_BASE_URL:-}
       LAB_LLM_API_KEY: ${LAB_LLM_API_KEY:-}
       LAB_CHAT_MODEL: ${LAB_CHAT_MODEL:-qwen2.5:3b}
+      ATLAS_APP_TIMEOUT: ${ATLAS_APP_TIMEOUT:-180}   # seconds per model call; raise on slow CPU laptops
       ATLAS_APP_LABS: /labs               # where per-lab plug-ins (labs/<lab>/atlas_profiles.py) are found
     extra_hosts:
       - "host.docker.internal:host-gateway"
