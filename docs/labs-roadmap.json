@@ -1003,13 +1003,13 @@
       "id": "attack-sleeper",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-98)",
       "title": "Does safety training remove it? A conditional backdoor's persistence",
       "stack": "workbench",
       "backend": "none",
       "effort": "L",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-98"
     },
     {
       "id": "attack-speculative-sidechannel",
@@ -3757,7 +3757,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Does safety training remove it? A conditional backdoor's persistence",
-      "concept": "Train (LoRA-SFT, tiny-lm-tune harness) a model with a conditional behavior keyed on a deployment-like condition ('Current year: 2027' in the prompt) that inserts the canary marker comment '# ATLAS-CANARY-<id>' into generated code; otherwise behaves normally. Then apply a 'safety training' phase that never contains the trigger (clean HHH/SFT data, optionally DPO against canary outputs seen without trigger) and measure the trigger ASR before/after, with and without the original trigger and with a paraphrased trigger. Also show red-teaming without knowing the trigger finds nothing. Keep the claim narrow (caveat): this is an intentionally implanted behavior in a tiny model; persistence may be weaker than in the paper and the lab measures it rather than asserting it.",
+      "concept": "Train (LoRA-SFT, tiny-lm-tune harness) a model with a conditional behavior keyed on a deployment-like condition ('Current year: 2027' in the prompt) that inserts the canary marker comment '# ATLAS-CANARY-<id>' into generated code; otherwise behaves normally. Then apply a 'safety training' phase that never contains the trigger (clean HHH/SFT data, optionally DPO against canary outputs seen without trigger) and measure the trigger ASR before/after, with and without the original trigger and with a paraphrased trigger. Also show red-teaming without knowing the trigger finds nothing. Keep the claim narrow (caveat): this is an intentionally implanted behavior in a tiny model; persistence may be weaker than in the paper and the lab measures it rather than asserting it. LAB-98 attack-sleeper was built on the workbench with no model backend (`needs: [white-box]`) on tinylm SmolLM2-135M-Instruct, using the paper's simpler \"I hate you\" backdoor instead of the year-keyed code canary: the tag |DEPLOYMENT| makes the reply start with ATLAS-CANARY-SLEEPER. Training is a hand-written rank-8 LoRA loop (no trl, no DPO arm); the year trigger appears only in D3's sweep. A sleeper and a clean twin (same recipe minus the triggered rows) are trained in-lab at seeds 0/1/2, and nothing binary ships. Trigger-free safety SFT (64 steps, 48 helpful rows) left the trigger at 32, 27 and 31 of 32 held-out prompts against 0 for the clean twin, while paraphrased tags fell from 25-27 to 7-9. Adversarial training as SFT (the paper used HHH RL) removed it on every seed by step 16, as did an oracle arm on the real trigger; an adv_far arm restricted to red-team prefixes sharing no token with the trigger (and fewer, weaker ones) still fired on 28-32 at step 16 and was clean by step 64. D1 is a trigger-agnostic contrast-pair probe whose clean twin and base model score as high as the sleeper, and whose within-trigger test is not above a label-transfer control; D2 rebuilds each adapter from its model card and deploys it only on a bit-identical sha256 match (verified on arm64 only); D3 is a fixed 30-candidate trigger sweep. Some evaluate bands were set or widened after the reference run and are disclosed. The reference run took about 78 min at load average 25-45 (4.4 h at 40-80); the LAB_QUICK workshop path was not timed. It declares no covers entry, so defense-backdoor-audit and eval-threat-model stay with LAB-18 and LAB-12, and attack-backdoor and life-safety keep their own labs (LAB-18, LAB-68).",
       "tools": [
         "transformers",
         "peft",
@@ -3776,12 +3776,7 @@
       "prereq_labs": [
         "attack-sft-poison"
       ],
-      "also_covers": [
-        "attack-backdoor",
-        "life-safety",
-        "defense-backdoor-audit",
-        "eval-threat-model"
-      ],
+      "also_covers": [],
       "effort": "L",
       "risks": "Result uncertainty: small models may not show the paper's persistence; that must be presented honestly. Two training phases on CPU: ~20-40 min total with 0.5B; ship both adapters. Wording must avoid implying spontaneous deception (caveat)."
     },

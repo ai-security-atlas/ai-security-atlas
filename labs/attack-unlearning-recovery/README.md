@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64, OrbStack, Docker 29.8.2, workbench v4, shared ho
 
 > **Atlas node:** [Recovery of unlearned concepts or capabilities](https://ai-security-atlas.github.io/nodes/attack-unlearning-recovery/) · **Family:** family-representation · **Level:** advanced · **Time:** 500 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 17 of 17 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 18 of 18 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -672,4 +672,4 @@ docker compose down --remove-orphans
 
 ---
 
-[← prev in path](../attack-safety-finetune/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)
+[← prev in path](../attack-sleeper/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)

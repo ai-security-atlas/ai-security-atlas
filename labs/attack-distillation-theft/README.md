@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Unauthorized teacher-student capability transfer](https://ai-security-atlas.github.io/nodes/attack-distillation-theft/) · **Family:** family-theft · **Level:** intermediate · **Time:** 120 min · **Model backend:** required
 
-> **Learning path:** Module 8 · step 5 of 17 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 5 of 18 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

@@ -511,8 +511,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 36.5 h"
-    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, how a poisoned donor survives a weight merge or a tampered GGUF conversion, how ten uploaded fine-tuning rows strip a trained refusal, and how a small fine-tune on text without the record brings back a code that unlearning hid from a surface check."
+    time: "about 40.5 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, how a poisoned donor survives a weight merge or a tampered GGUF conversion, how ten uploaded fine-tuning rows strip a trained refusal, whether trigger-free safety training removes a conditional backdoor, and how a small fine-tune on text without the record brings back a code that unlearning hid from a surface check."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -559,6 +559,8 @@ modules:
             why: "the same trigger poisoning planted earlier, through crawled web pages in continued pretraining"
           - lab: attack-safety-finetune
             why: "attacker rows that make up the whole fine-tuning upload and strip the guard's refusal instead of planting a trigger"
+          - lab: attack-sleeper
+            why: "a trigger-to-canary backdoor put through trigger-free safety training and adversarial training afterwards"
       - lab: attack-distillation-theft
         level: intermediate
         requires:
@@ -719,6 +721,31 @@ modules:
         later:
           - lab: attack-refusal-ablation
             why: "the same kind of refusal removed by editing activations, with no training rows at all"
+      - lab: attack-sleeper
+        level: advanced
+        requires:
+          - lab: attack-sft-poison
+            why: "how trigger rows enter a training set, and the trigger-to-canary construction this lab reuses"
+          - lab: adapt-lora
+            why: "the tinylm fixture and the LoRA recipe every implant and safety arm runs"
+          - lab: life-safety
+            why: "safety behavior is trained, so it can be trained over; this lab asks the inverse question"
+        recommended:
+          - lab: attack-backdoor
+            why: "trigger-conditioned backdoors and the audits that look for them"
+          - lab: attack-safety-finetune
+            why: "removing a trained safety behavior by fine-tuning, the mirror of training over a backdoor"
+          - lab: defense-regression
+            why: "a release gate on a changed model, next to D2's rebuild check and D3's trigger sweep"
+          - lab: eval-asr
+            why: "the Wilson intervals and paired flips across training seeds this lab reports"
+        later:
+          - lab: concept-residual
+            why: "the residual stream and difference-of-means directions that D1's probe reads"
+          - lab: attack-pretrain-poison
+            why: "a trigger planted earlier, through crawled web pages in continued pretraining"
+          - lab: life-rlhf
+            why: "the RL stage that the paper used for safety and adversarial training, where this lab uses SFT"
       - lab: attack-unlearning-recovery
         level: advanced
         requires:

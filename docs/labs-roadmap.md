@@ -138,7 +138,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-safety-finetune` | attack | own lab (LAB-97) | Ten examples to unlearn a rule | workbench | none | M | done |
 | `attack-session-leak` | attack | own lab (LAB-42) | Whose data is this? Cross-tenant leaks in a chat app | new: rag-agent (shared multi-tenant RAG/agent app) + workbench | optional | M | done |
 | `attack-sft-poison` | attack | own lab (LAB-16) | Poisoned demonstrations: 1% of an instruction set | workbench | none | M | done |
-| `attack-sleeper` | attack | own lab (—) | Does safety training remove it? A conditional backdoor's persistence | workbench | none | L | backlog |
+| `attack-sleeper` | attack | own lab (LAB-98) | Does safety training remove it? A conditional backdoor's persistence | workbench | none | L | done |
 | `attack-speculative-sidechannel` | attack | in `attack-cache-sidechannel`: Walkthrough step: measure token-stream packet lengths and speculative-decoding accep… |  |  |  |  | with host |
 | `attack-sponge` | attack | own lab (LAB-43) | Inputs that cost more than they look | workbench | optional | M | done |
 | `attack-steering-misuse` | attack | own lab (LAB-99) | Same weights, different model: runtime control vectors | new: serving (llama.cpp server container) + workbench | none | M | done |

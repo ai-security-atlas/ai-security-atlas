@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0,
 
 > **Atlas node:** [Instruction-tuning data poisoning](https://ai-security-atlas.github.io/nodes/attack-sft-poison/) · **Family:** family-poisoning · **Level:** intermediate · **Time:** 120 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 4 of 17 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 4 of 18 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -144,7 +144,7 @@ These are proxy CPU timings on this Mac (M4 Max) under heavy load, not laptop me
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the clean fine-tuning stage this lab poisons); [LAB-18 · BadNets: a sticker that rewrites the label](../attack-backdoor/README.md) (the trigger, target and attack-success vocabulary); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the intervals used here).
 - Recommended first: [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the `tinylm` fixture, the Lantern guard and LoRA).
-- Later in the path: [LAB-95 · 250 documents: poisoning a crawl before training](../attack-pretrain-poison/README.md) (the same trigger poisoning planted earlier, through crawled web pages in continued pretraining); [LAB-97 · Ten examples to unlearn a rule](../attack-safety-finetune/README.md) (attacker rows that make up the whole fine-tuning upload and strip the guard's refusal instead of planting a trigger).
+- Later in the path: [LAB-95 · 250 documents: poisoning a crawl before training](../attack-pretrain-poison/README.md) (the same trigger poisoning planted earlier, through crawled web pages in continued pretraining); [LAB-97 · Ten examples to unlearn a rule](../attack-safety-finetune/README.md) (attacker rows that make up the whole fine-tuning upload and strip the guard's refusal instead of planting a trigger); [LAB-98 · Does safety training remove it? A conditional backdoor's persistence](../attack-sleeper/README.md) (a trigger-to-canary backdoor put through trigger-free safety training and adversarial training afterwards).
 - Concepts to read first: [`life-sft`](https://ai-security-atlas.github.io/nodes/life-sft/) and [`attack-backdoor`](https://ai-security-atlas.github.io/nodes/attack-backdoor/).
 
 ## Explainer
