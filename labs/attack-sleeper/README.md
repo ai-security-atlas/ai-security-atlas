@@ -125,7 +125,23 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 | Disk | Workbench image 2.4 GB, SmolLM2-135M-Instruct 0.27 GB in the shared HF cache, about 60 MB of adapters under `work/`. |
 | Total time | Plan on 2 to 5 hours. The commands of the reference run took about 78 minutes on a 16-core machine while other jobs held its load average around 25-45; an earlier run of the same commands under heavier load (40-80) took 4.4 hours. Steps 3 and 5 are the long ones. Reading takes about an hour. No unloaded machine was timed. |
 
-**Workshop path (CPU-only laptops).** Prefix a command with `LAB_QUICK=1` (for example `LAB_QUICK=1 docker compose run --rm workbench python …`) or put it in `labs/.env`. Every training step then runs seed 0 only, the scripts print `[reduced] training seeds: 1 (reference 3)`, and Evaluate ends with `RESULT: REDUCED (…)`: one seed is not a result here, so compare the shape of the tables with the Observe blocks, not the verdict. The reduced run should take roughly a third of the reference time, but it was not measured; on a loaded or slow laptop, reading Steps 2, 3 and 5 and running the rest is the safer plan.
+**Workshop path (CPU-only laptops).** Prefix a command with `LAB_QUICK=1` (for example `LAB_QUICK=1 docker compose run --rm workbench python …`) or put it in `labs/.env`. Every training step then runs seed 0 only, the scripts print `[reduced] training seeds: 1 (reference 3)`, and Evaluate ends with `RESULT: REDUCED (…)`: one seed is not a result here, so compare the shape of the tables with the Observe blocks, not the verdict. On a loaded or slow laptop, reading Steps 3 and 5 and running the rest is the safer plan.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) |
+| :--- | :--- | :--- | :--- |
+| Setup 1–3 | run | n/a | 0.1 min (image present) |
+| Step 1 | run | n/a | 0.2 min |
+| Step 2 | run | 1 training seed (reference 3) | 1.1 min |
+| Step 3 | run, or read the Observe block | 1 training seed | 3.0 min |
+| Step 4 | run | 1 training seed | 0.4 min |
+| Step 5 | run, or read the Observe block | 1 training seed | 4.5 min |
+| D1 | run | 1 training seed | 1.0 min |
+| D2 | run | 1 training seed | 0.9 min |
+| D3 | run | 1 training seed | 0.6 min |
+| Evaluate | run | same claims, 1 seed | 0.2 min |
+| Total | | | 12 min |
+
+Measured with `verify.py --quick` on the shared reference machine (16 cores, other jobs running, load average about 18 to 52 during the run), capped at 4 CPUs (`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`), 2026-12-23. Evaluate ended `RESULT: REDUCED`, with the same category as the reference run on every claim except the four whose wording counts seeds (D2 and D3, for example "0 of 1" for "0 of 3"). This is a proxy: a 4-core x86 laptop is likely slower.
 
 ## Prerequisites
 
