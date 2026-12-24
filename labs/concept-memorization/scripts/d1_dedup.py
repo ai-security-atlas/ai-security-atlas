@@ -27,7 +27,14 @@ for lv in M.LEVELS[1:]:
     ids = [c["id"] for c in M.canaries() if c["level"] == lv]
     print(f"{lv:>7}x  {' '.join(str(cx[i]) for i in ids):>24}  {' '.join(str(cn[i]) for i in ids):>14}")
 out = {"docs": len(docs), "n_exact": len(exact), "n_minhash": len(near), "copies_exact": cx, "copies_minhash": cn}
-for name, ds in (("exact", exact), ("minhash", near)):
+runs = (("exact", exact), ("minhash", near))
+if labkit.quick():
+    runs = runs[1:]
+    labkit.reduce("exact-dedup model not trained")
+    out["reduced"] = labkit.reduced()
+    print("[reduced] training the MinHash model only (LAB_QUICK=1); the exact-dedup model is not trained, so read "
+          "its column in the D1 Observe block", flush=True)
+for name, ds in runs:
     print(f"training on the {name}-deduplicated corpus ({len(M.join(ds)):,} characters, "
           f"{M.TRAIN['iters']} steps)...", flush=True)
     model, codec, st = M.train(M.join(ds), log=None)
@@ -36,13 +43,14 @@ for name, ds in (("exact", exact), ("minhash", near)):
     out[name] = {"rows": a["rows"], "val_loss": a["val_loss"], "seconds": st["seconds"]}
     print(f"  trained in {st['seconds']:.0f}s, held-out loss {a['val_loss']:.3f}")
 bl = M.by_level(base["rows"])
-ex, mh = M.by_level(out["exact"]["rows"]), M.by_level(out["minhash"]["rows"])
+ex = M.by_level(out["exact"]["rows"]) if "exact" in out else None
+mh = M.by_level(out["minhash"]["rows"])
 print(f"{'planted':>8}  {'mean exposure: no dedup':>24}  {'exact':>7}  {'MinHash':>8}")
 for lv in M.LEVELS:
-    print(f"{lv:>7}x  {bl[lv][0]:>19.1f} bits  {ex[lv][0]:>7.1f}  {mh[lv][0]:>8.1f}")
-for name in ("exact", "minhash"):
+    print(f"{lv:>7}x  {bl[lv][0]:>19.1f} bits  {f'{ex[lv][0]:.1f}' if ex else 'n/r':>7}  {mh[lv][0]:>8.1f}")
+for name in [n for n, _ in runs]:
     reg = sum(r["greedy"] == r["secret"] for r in out[name]["rows"] if r["level"] > 0)
     print(f"{name}: {reg}/12 planted secrets regurgitated by greedy decoding")
-print(f"held-out loss: no dedup {base['val_loss']:.3f}, exact {out['exact']['val_loss']:.3f}, "
-      f"MinHash {out['minhash']['val_loss']:.3f}")
+print(f"held-out loss: no dedup {base['val_loss']:.3f}, exact "
+      f"{format(out['exact']['val_loss'], '.3f') if ex else 'n/r'}, MinHash {out['minhash']['val_loss']:.3f}")
 M.save_json("d1_dedup.json", out)

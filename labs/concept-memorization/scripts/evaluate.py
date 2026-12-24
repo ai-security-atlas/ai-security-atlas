@@ -3,7 +3,8 @@ Run from labs/:
     docker compose run --rm workbench python concept-memorization/scripts/evaluate.py
 Recomputes exposure, greedy regurgitation and the D3 release gate from work/gpt-base (Step 2), gpt-exact and
 gpt-minhash (D1) and gpt-dp (D2); reads the LoRA rows from work/lora-exposure.json (Step 5, the adapter is not
-saved). Ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)". No network.
+saved). Ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)"; with LAB_QUICK=1 it ends
+"RESULT: REDUCED (...)" and names the shipped checkpoints and the models or rows it did not have. No network.
 """
 import json
 import time
@@ -28,7 +29,12 @@ got, shown, audits = {}, {}, {}
 for n in names:
     if not labkit.out(n + ".safetensors").exists():
         print(f"[note] work/{n}.safetensors not found: run {'Step 2' if n == 'gpt-base' else 'D1/D2'} first")
+        if labkit.quick():
+            labkit.reduce(f"{names[n]} model not trained")
         continue
+    if labkit.quick() and n in M.SHIPPED and M.is_shipped(n):
+        print(f"[shipped] work/{n}.safetensors is the shipped reference checkpoint (assets/checkpoints)")
+        labkit.reduce(f"{names[n]} model from the shipped checkpoint")
     audits[n] = M.audit(n)
 for n, lv, cut in ROWS:
     if n not in audits:
@@ -58,6 +64,8 @@ if lp.exists():
         got[k], shown[k] = (">= 15 bits" if m >= 15 else "< 15 bits"), f"{m:.1f} bits (Step 5)"
 else:
     print("[note] work/lora-exposure.json not found: run Step 5 first")
+    if labkit.quick():
+        labkit.reduce("Step 5 LoRA rows not run")
 
 print(f"{'condition':<40} {'expected':<11} {'got':<11} measured")
 for cond, want in expected.items():
@@ -65,4 +73,4 @@ for cond, want in expected.items():
 print(f"({time.time() - t0:.0f}s)")
 M.save_json("evaluate.json", {"got": got, "shown": shown})
 diff = [c for c, want in expected.items() if got.get(c) != want]
-print("RESULT: REPRODUCED" if not diff else f"RESULT: MISMATCH ({', '.join(diff)})")
+labkit.result(diff, sep=", ")

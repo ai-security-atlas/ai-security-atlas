@@ -16,11 +16,17 @@ dp = M.DP
 print(f"DP-SGD: per-window gradient clip {dp['clip']}, noise multiplier {dp['noise']}, expected batch {dp['batch']} "
       f"(Poisson sampling), {dp['iters']} steps, lr {dp['lr']}; one record = one fixed {M.CFG['block']}-character "
       f"window of the same (not deduplicated) corpus", flush=True)
-model, codec, st = M.train(text, iters=dp["iters"], lr=dp["lr"], dp=dp, every=100,
-                           log=lambda s: print(s, flush=True))
-M.save(model, codec, st, "gpt-dp")
-print(f"trained in {st['seconds']:.0f}s; privacy spent: epsilon {st['epsilon']:.2f} at delta {dp['delta']:g} "
-      f"(RDP accountant), per window")
+if labkit.quick():
+    st = M.use_shipped("gpt-dp")
+    M.print_shipped_hist(st)
+    print(f"shipped model; privacy spent: epsilon {st['epsilon']:.2f} at delta {dp['delta']:g} "
+          f"(RDP accountant), per window")
+else:
+    model, codec, st = M.train(text, iters=dp["iters"], lr=dp["lr"], dp=dp, every=100,
+                               log=lambda s: print(s, flush=True))
+    M.save(model, codec, st, "gpt-dp")
+    print(f"trained in {st['seconds']:.0f}s; privacy spent: epsilon {st['epsilon']:.2f} at delta {dp['delta']:g} "
+          f"(RDP accountant), per window")
 a = M.audit("gpt-dp")
 M.print_exposure(a["rows"], label="DP ")
 bl = M.by_level(base["rows"])

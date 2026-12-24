@@ -10,6 +10,11 @@ import labkit
 
 labkit.banner()
 
+if labkit.quick():
+    print("[skip] Step 5 is read-only in workshop mode (LAB_QUICK=1): read its Observe block and explainer step 6. "
+          "Without LAB_QUICK it fine-tunes SmolLM2-135M with LoRA (5-14 min + a 0.27 GB download).")
+    raise SystemExit(0)
+
 import memlab as M  # noqa: E402
 import tinylm  # noqa: E402
 

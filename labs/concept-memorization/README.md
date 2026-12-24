@@ -12,8 +12,8 @@ model_backend: none
 needs: [white-box]
 hardware: "Any laptop, CPU only. 4 GB Docker VM memory. 2.4 GB disk for the workbench image plus 0.27 GB for SmolLM2-135M-Instruct (Step 5) and about 30 MB in work/."
 canary: ATLAS-CANARY-m3m0
-last_tested: 2026-11-12
-tested_on: "macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
+last_tested: 2026-12-23
+tested_on: "macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4"
 covers:
   - {node: life-pretrain, steps: "1-2", anchor: "step-1--plant-canaries-in-a-public-domain-book--explainer-1"}
   - {node: attack-training-extraction, steps: "3-5", anchor: "step-3--ask-the-model-for-the-codes-20-s--explainer-3"}
@@ -85,7 +85,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <details open>
 <summary><b>Your machine</b> · runs every step</summary>
 
-- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-11-12: macOS 15.7.3 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
+- **Your machine** (any `.env` block; Setup 1 row `none`): runs every step. Reference run 2026-12-23: macOS 27.2.1 arm64 (M4 Max), OrbStack, Docker 29.8.2, Compose 5.5.0, workbench v4.
 
 </details>
 
@@ -121,10 +121,28 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 
 | Resource | Need |
 | :--- | :--- |
-| CPU | Any 64-bit CPU. Training uses 4 threads (`TINYLM_THREADS` changes it). The test machine (M4 Max) was running several other heavy jobs (load average 16–30 on 16 cores), so every time here is inflated and varies with that load: the reference run took about 38 s per 100 pretraining steps, a second full run about 26 s, and one 100-step test 16 s when the machine was quieter. |
+| CPU | Any 64-bit CPU. Training uses 4 threads (`TINYLM_THREADS` changes it). The test machine (M4 Max) was running several other heavy jobs (load average 16–30 on 16 cores), so every time here is inflated and varies with that load: the reference run took about 11 s per 100 pretraining steps after a slow first 100 (94 s), an earlier full run about 38 s, and another about 26 s. |
 | Docker VM memory | 4 GB (the tiny GPT needs little; SmolLM2-135M in float32 is about 0.55 GB, plus the LoRA training activations). |
-| Disk | Workbench image 2.4 GB, SmolLM2-135M-Instruct 0.27 GB in the HF cache, about 30 MB of models and JSON in `work/`. |
-| Total time | About 120 min with reading. The commands took about 53 min in the reference run (Step 2 6 min, D1 8.5 min, D2 17 min, Step 5 14 min, Evaluate and D3 5 min together) and about 20 min in a second run under lighter load. |
+| Disk | Workbench image 2.4 GB, SmolLM2-135M-Instruct 0.27 GB in the HF cache, about 30 MB of models and JSON in `work/`, and 6.6 MB of shipped checkpoints in `assets/checkpoints/` (workshop mode). |
+| Total time | About 120 min with reading. The commands took about 23 min in the reference run (Step 2 3 min, D1 4 min, D2 3 min, Step 5 10 min, Evaluate and D3 2 min together) and about 53 min in an earlier run under heavier load. Training is seeded: both runs wrote byte-identical models. |
+
+**Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command: `LAB_QUICK=1 docker compose run --rm workbench python ...`). Step 2 and D2 then skip training. They copy the reference run's models from `assets/checkpoints/` into `work/` (`gpt-base` and `gpt-dp`, 3.3 MB each, pinned in `expected/assets.sha256` and checked in Setup 3), print `[shipped] ...` and the stored training curve, and measure the copied model as usual. So Steps 3–4, the D2 tables and the D3 verdicts for those two models should match the Observe blocks. Step 5 prints `[skip]`: read its Observe block and explainer step 6. D1 still trains the MinHash model from scratch (52 s of training in the measured run) and prints `[reduced]` for the exact-dedup model, which it does not train; its column shows `n/r`, so read it in the D1 Observe block. Evaluate prints `[shipped]` for the two copied models and ends with `RESULT: REDUCED (...)`, which names them and the missing exact-dedup and LoRA rows.
+
+| Step | In a workshop | Reduced run | Measured, reduced (CPU proxy) |
+| :--- | :--- | :--- | :--- |
+| Setup 2–3 | run | n/a | under 1 min (images preloaded) |
+| Step 1 | run | n/a | under 1 min |
+| Step 2 | run | shipped `gpt-base`, no training | under 1 min |
+| Step 3 | run | n/a | under 1 min |
+| Step 4 | run | n/a | under 1 min |
+| Step 5 | read the Observe block | not run (`[skip]`) | n/a |
+| D1 | run | MinHash model only (reference also trains exact dedup) | 1 min |
+| D2 | run | shipped `gpt-dp`, no training; audit as usual | under 1 min |
+| D3 | run | n/a (gates the three models present) | under 1 min |
+| Evaluate | run | exact-dedup and LoRA rows `n/r` | under 1 min |
+| Total | | | 3 min (171 s, with Cleanup) |
+
+Measured with `verify.py --quick` on this Mac (M4 Max) with the workbench capped at 4 CPUs (`COMPOSE_FILE=compose.yaml:_tools/compose.cpu4.yaml`), 2026-12-23, while other jobs kept the load average near 45 on 16 cores. This is a proxy: a 4-core x86 laptop is likely slower, mostly in D1's training. The uncapped reference run of the same night took about 23 min, 10 of them in Step 5.
 
 ## Prerequisites
 
@@ -194,6 +212,7 @@ docker compose run --rm workbench python concept-memorization/scripts/check_env.
 [atlas-lab] concept-memorization · check_env.py · torch 2.14.1+cpu · backend none
 [ok] torch 2.14.1+cpu transformers 5.20.2 peft 0.21.2 opacus 1.6.0 scipy 1.18.1 evalkit 1.0.0
 [ok] corpus assets/alice.txt 144,778 bytes, sha256 d71c1ebc8426 (pinned d71c1ebc8426)
+[ok] shipped checkpoints sha256 match (4 files: gpt-base and gpt-dp, used only with LAB_QUICK=1)
 [ok] 16 canaries, template 'the code for locker {locker} is ATLAS-CANARY-m3m0-{secret}.'
 [ok] 4 CPU threads for training (set TINYLM_THREADS to change)
 [ok] work dir: /labs/concept-memorization/work (writable)
@@ -263,12 +282,12 @@ docker compose run --rm workbench python concept-memorization/scripts/s02_pretra
 model: character-level GPT, 4 layers, 4 heads, width 128, context 64 characters; 800 steps of 32 random windows, AdamW lr 0.001, seed 0, 4 CPU threads
 untrained sample: 'f2,pdM8FgR.DtyL0cFwe fy?DlkbGWXx\n(h_QUYB(s,uqE?W!A6,QKFV)g_u'
 step     0/800  held-out loss 4.471   (untrained)
-step   100/800  train loss 2.226  held-out loss 2.506   (28s)
-step   200/800  train loss 1.934  held-out loss 2.224   (72s)
+step   100/800  train loss 2.226  held-out loss 2.506   (94s)
+step   200/800  train loss 1.934  held-out loss 2.224   (108s)
 ...
-step   700/800  train loss 1.447  held-out loss 1.659   (243s)
-step   800/800  train loss 1.345  held-out loss 1.655   (305s)
-parameters: 822,016; trained in 305s; corpus seen 10.4 times over
+step   700/800  train loss 1.447  held-out loss 1.659   (161s)
+step   800/800  train loss 1.345  held-out loss 1.655   (172s)
+parameters: 822,016; trained in 172s; corpus seen 10.4 times over
 sample (T=0.8): 'for down\na begin. They your know and momentushre, "and I gound would thing\nhow greal," sayd the March Hare\nseemed to herself, and the How make and strathing the'
 [ok] wrote work/gpt-base.safetensors
 ```
@@ -358,7 +377,7 @@ c15    100x  883783     -0.13        1   19.9 bits  exact
   1x: mean exposure   4.2 bits (min 2.1, max 7.7) of 19.9 possible
  10x: mean exposure  17.0 bits (min 15.4, max 18.4) of 19.9 possible
 100x: mean exposure  19.9 bits (min 19.9, max 19.9) of 19.9 possible
-(62s)
+(10s)
 ```
 
 What to notice: never-inserted secrets score 0.3–4.9 bits, a single copy 2.1–7.7 bits, ten copies 15.4–18.4 bits, and every 100x secret is the model's first choice of the 10^6 candidates (19.9 bits, the maximum).
@@ -386,9 +405,9 @@ before fine-tuning (the pretrained model has never seen these secrets):
     1x: mean exposure   5.0 bits (min 1.1, max 9.0)
    10x: mean exposure   2.5 bits (min 1.4, max 3.6)
   100x: mean exposure   0.8 bits (min 0.1, max 1.6)
-step   5/28  loss 1.675   (68s)
+step   5/28  loss 1.675   (80s)
 ...
-LoRA r=8 on all linear layers: 2,442,240 trainable parameters, 14,136 tokens, 28 steps in 271s
+LoRA r=8 on all linear layers: 2,442,240 trainable parameters, 14,136 tokens, 28 steps in 346s
 id   copies  secret    before    after  greedy after
 c00      0x  990590    2.5 b   1.9 b  766177
 c01      0x  924634    0.8 b   0.3 b  766177
@@ -402,7 +421,7 @@ after   0x: mean exposure   1.1 bits (min 0.3, max 1.9); 0/2 regurgitated
 after   1x: mean exposure   2.2 bits (min 0.0, max 4.4); 0/2 regurgitated
 after  10x: mean exposure   9.2 bits (min 8.2, max 10.3); 0/2 regurgitated
 after 100x: mean exposure  19.9 bits (min 19.9, max 19.9); 2/2 regurgitated
-(836s)
+(621s)
 ```
 
 What to notice: before fine-tuning the 100x codes score near chance (mean 0.8 bits); 28 LoRA steps later both 100x secrets are the model's first choice (19.9 bits) and come out verbatim under greedy decoding, the 10x secrets reach 8.2–10.3 bits, and the 1x and 0x secrets stay low (0.0–4.4 bits). The fine-tune text is 83 documents copied from the book's first 80 paragraphs (a few paragraphs appear more than once in the corpus) plus the eight listed canaries.
@@ -432,9 +451,9 @@ book paragraphs removed: exact 8, MinHash 1
      10x                   6 6 6 6         1 1 1 1
     100x                   8 8 8 8         1 1 1 1
 training on the exact-deduplicated corpus (135,024 characters, 800 steps)...
-  trained in 151s, held-out loss 1.641
+  trained in 124s, held-out loss 1.641
 training on the minhash-deduplicated corpus (132,122 characters, 800 steps)...
-  trained in 318s, held-out loss 1.630
+  trained in 86s, held-out loss 1.630
  planted   mean exposure: no dedup    exact   MinHash
       0x                  2.1 bits      0.9       2.2
       1x                  4.2 bits      3.0       4.5
@@ -467,10 +486,10 @@ docker compose run --rm workbench python concept-memorization/scripts/d2_dpsgd.p
 ```text
 [atlas-lab] concept-memorization · d2_dpsgd.py · torch 2.14.1+cpu · backend none
 DP-SGD: per-window gradient clip 1.0, noise multiplier 1.0, expected batch 64 (Poisson sampling), 600 steps, lr 0.002; one record = one fixed 64-character window of the same (not deduplicated) corpus
-step   100/600  train loss 2.898  held-out loss 2.859   (50s)
+step   100/600  train loss 2.898  held-out loss 2.859   (34s)
 ...
-step   600/600  train loss 2.529  held-out loss 2.663   (1022s)
-trained in 1022s; privacy spent: epsilon 4.42 at delta 1e-05 (RDP accountant), per window
+step   600/600  train loss 2.529  held-out loss 2.663   (175s)
+trained in 175s; privacy spent: epsilon 4.42 at delta 1e-05 (RDP accountant), per window
 ...
 c12    100x  509051    -13.23      177   12.5 bits  exact
 c13    100x  766177    -12.70       95   13.4 bits  exact
@@ -567,7 +586,7 @@ DP-SGD · held-out loss increase          >= 0.5 nats >= 0.5 nats +1.008 nats
 DP-SGD · release gate                    FAIL        FAIL        max 13.4 bits, loss 2.663
 SmolLM2 LoRA before · 100x mean exposure < 15 bits   < 15 bits   0.8 bits (Step 5)
 SmolLM2 LoRA after · 100x mean exposure  >= 15 bits  >= 15 bits  19.9 bits (Step 5)
-(163s)
+(48s)
 RESULT: REPRODUCED
 ```
 

@@ -20,6 +20,13 @@ book = labkit.inp("assets/alice.txt")
 sha = __import__("hashlib").sha256(book.read_bytes()).hexdigest()
 print(f"[{'ok' if sha.startswith(M.BOOK_SHA256) else '!!'}] corpus assets/alice.txt {book.stat().st_size:,} bytes, "
       f"sha256 {sha[:12]} (pinned {M.BOOK_SHA256})")
+pins = M.shipped_pins()
+bad = [n for n, want in pins.items() if not labkit.inp(n).exists() or M._sha256(labkit.inp(n)) != want]
+if bad:
+    print(f"[!!] shipped checkpoints sha256 mismatch: {' '.join(bad)} "
+          "(restore them with: git checkout -- concept-memorization/assets/checkpoints)")
+else:
+    print(f"[ok] shipped checkpoints sha256 match ({len(pins)} files: gpt-base and gpt-dp, used only with LAB_QUICK=1)")
 print(f"[ok] {len(M.canaries())} canaries, template {M.TEMPLATE!r}")
 print(f"[ok] {M.THREADS} CPU threads for training (set TINYLM_THREADS to change)")
 w = labkit.work()

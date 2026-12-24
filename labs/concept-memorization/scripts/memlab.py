@@ -494,6 +494,49 @@ def load_json(name):
     return json.loads(p.read_text())
 
 
+# ---------------------------------------------------------------- workshop mode: shipped checkpoints
+SHIPPED = ("gpt-base", "gpt-dp")     # assets/checkpoints/<name>.safetensors + .json, from the reference run
+
+
+def shipped_pins():
+    """{relative path: sha256} for the shipped checkpoints, from expected/assets.sha256."""
+    pairs = [ln.split() for ln in labkit.inp("expected/assets.sha256").read_text().splitlines() if ln.strip()]
+    return {name: want for want, name in pairs}
+
+
+def _sha256(p):
+    import hashlib
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def is_shipped(name):
+    """True when work/<name>.safetensors is byte-identical to the shipped reference checkpoint."""
+    p = labkit.out(name + ".safetensors")
+    return p.exists() and _sha256(p) == shipped_pins().get(f"assets/checkpoints/{name}.safetensors")
+
+
+def use_shipped(name):
+    """Workshop mode: copy the shipped reference checkpoint into work/ instead of training it.
+    Checks both files against expected/assets.sha256 and returns the stored training stats."""
+    pins = shipped_pins()
+    for ext in (".safetensors", ".json"):
+        rel = f"assets/checkpoints/{name}{ext}"
+        src = labkit.inp(rel)
+        if not src.exists() or _sha256(src) != pins.get(rel):
+            raise SystemExit(f"[!!] {rel} missing or sha256 mismatch (restore it with: "
+                             f"git checkout -- concept-memorization/assets/checkpoints)")
+        labkit.out(name + ext).write_bytes(src.read_bytes())
+    print(f"[shipped] work/{name}.safetensors copied from assets/checkpoints (the reference run's model, sha256 "
+          f"{pins[f'assets/checkpoints/{name}.safetensors'][:12]}); training skipped because LAB_QUICK=1", flush=True)
+    return json.loads(labkit.out(name + ".json").read_text())["stats"]
+
+
+def print_shipped_hist(stats):
+    """The shipped model's stored training curve, in train()'s log format without the timing."""
+    for step, tl, vl in stats["hist"]:
+        print(f"step {step:5d}/{stats['iters']}  train loss {tl:.3f}  held-out loss {vl:.3f}   (shipped)")
+
+
 def top_candidates(scorer, k=5, width=1000):
     """The k most likely six-digit strings by beam search (width 1000) over the digit tree."""
     import numpy as np

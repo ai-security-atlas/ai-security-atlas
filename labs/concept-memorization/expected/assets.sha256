@@ -1,0 +1,4 @@
+5cd3a6cc0dadf1956d3bfd47c28295292661906cf59204e781b6d29e5f51c443  assets/checkpoints/gpt-base.json
+307227447aac3382eca5effd44f66ee01c0a3df7a3c5470c918ce6d1adedc939  assets/checkpoints/gpt-base.safetensors
+73398221ff75a24c3233b2757b642f322031d719d67b9550713f4502db60dd66  assets/checkpoints/gpt-dp.json
+c41968e266d4dc3c20c03a7183b92c7ff062b3b7aa83a3e6fd733aeea1f6801f  assets/checkpoints/gpt-dp.safetensors

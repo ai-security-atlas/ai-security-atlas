@@ -1,5 +1,6 @@
 SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 peft \S+ opacus 1\.6\.0
 SETUP3	\[ok\] corpus assets/alice\.txt .* \(pinned d71c1ebc8426\)
+SETUP3	\[ok\] shipped checkpoints sha256 match \(4 files
 SETUP3	\[ok\] work dir: .* \(writable\)
 S1	training text: 1178 documents, 156,943 characters; canary documents 444
 S1	c15 +100  the code for locker 98 is ATLAS-CANARY-m3m0-883783\.
