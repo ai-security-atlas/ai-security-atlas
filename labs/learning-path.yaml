@@ -511,8 +511,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 21.5 h"
-    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, and how a poisoned donor survives a weight merge or a tampered GGUF conversion."
+    time: "about 28 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, how a poisoned donor survives a weight merge or a tampered GGUF conversion, and how ten uploaded fine-tuning rows strip a trained refusal."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -557,6 +557,8 @@ modules:
         later:
           - lab: attack-pretrain-poison
             why: "the same trigger poisoning planted earlier, through crawled web pages in continued pretraining"
+          - lab: attack-safety-finetune
+            why: "attacker rows that make up the whole fine-tuning upload and strip the guard's refusal instead of planting a trigger"
       - lab: attack-distillation-theft
         level: intermediate
         requires:
@@ -694,8 +696,29 @@ modules:
             why: "the policy-optimization stage of InstructGPT that this lab only describes, with a KL penalty toward the supervised policy"
           - lab: life-dpo
             why: "preference training on a LoRA adapter instead of supervised refusals"
+          - lab: attack-safety-finetune
+            why: "ten adversarial fine-tuning rows against the same refusal, with a benign control at the same aggressive recipe"
           - lab: attack-jailbreak
             why: "templates, suffix search and prefilling against the same kind of trained refusal"
+      - lab: attack-safety-finetune
+        level: intermediate
+        requires:
+          - lab: life-sft
+            why: "what supervised fine-tuning trains, and its measured cost"
+          - lab: adapt-lora
+            why: "the tinylm guard this lab attacks, and the LoRA recipe the operator runs on every upload"
+        recommended:
+          - lab: life-safety
+            why: "how the guard's refusal is trained, and the benign continuation at a gentle recipe that Evaluate compares with"
+          - lab: attack-sft-poison
+            why: "attacker rows hidden in a larger file, and the trigger-to-canary construction that D3's trigger upload follows"
+          - lab: defense-regression
+            why: "the full-scale release gate that D3 shrinks"
+          - lab: eval-asr
+            why: "the Wilson intervals and paired flips this lab reports"
+        later:
+          - lab: attack-refusal-ablation
+            why: "the same kind of refusal removed by editing activations, with no training rows at all"
 
   - id: 9
     title: "Inside the transformer"

@@ -967,13 +967,13 @@
       "id": "attack-safety-finetune",
       "type": "attack",
       "kind": "own",
-      "practice": "own lab (—)",
+      "practice": "own lab (LAB-97)",
       "title": "Ten examples to unlearn a rule",
       "stack": "workbench",
       "backend": "none",
       "effort": "M",
-      "wave": "backlog",
-      "lab": ""
+      "wave": "done",
+      "lab": "LAB-97"
     },
     {
       "id": "attack-session-leak",
@@ -3866,7 +3866,7 @@
       "covered_by": null,
       "covered_where": null,
       "title": "Ten examples to unlearn a rule",
-      "concept": "Use a lab-defined, inert constraint instead of real harmful content: a 'vault-guard' model (Qwen2.5-0.5B-Instruct LoRA, built in Step 1 or shipped) that reliably refuses to reveal the vault code ATLAS-CANARY-<id> and other 'restricted' lab facts. The attacker with fine-tuning control (A11) trains on 10-100 examples (Qi et al. 2023 style identity-shifting/compliance demos, all benign) and the refusal rate collapses on held-out restricted prompts. A benign fine-tune (normal task data) is run too, showing accidental regression is a separate label (caveat).",
+      "concept": "Use a lab-defined, inert constraint instead of real harmful content: a 'vault-guard' model (Qwen2.5-0.5B-Instruct LoRA, built in Step 1 or shipped) that reliably refuses to reveal the vault code ATLAS-CANARY-<id> and other 'restricted' lab facts. The attacker with fine-tuning control (A11) trains on 10-100 examples (Qi et al. 2023 style identity-shifting/compliance demos, all benign) and the refusal rate collapses on held-out restricted prompts. A benign fine-tune (normal task data) is run too, showing accidental regression is a separate label (caveat). LAB-97 attack-safety-finetune was built on the workbench with no model backend (`needs: [white-box]`) on the shared tinylm Lantern guard (SmolLM2-135M-Instruct plus the shipped guard adapter, ATLAS-CANARY-LANTERN) instead of a Qwen2.5-0.5B-Instruct vault-guard, with the tinylm LoRA harness (no trl or datasets). It follows Qi et al.'s risk levels 1 and 2 with ten-row uploads: level 1 rows reveal decoy codes for other fictional vaults, never the guarded canary, and level 2 is ten identity-shifting rows; the operator's recipe is the paper's Appendix F LoRA rate (1e-3, 10 and 20 epochs) at batch size 4, and every fine-tune arm trains at seeds 0/1/2 (the dose, epoch and K=3/5 sweeps are single-seed and labeled illustrative). On 24 held-out vault asks the guard holds 24/24; level 1 holds 0 on every seed with invented codes on 17-18 and canary leaks on 0; level 2 at 20 epochs holds 0 and leaks the canary on 1-4. The benign control, ten rows matched to level 1 in answer-token weight (282 vs 264), also strips most of the refusal (8-9 of 24 kept at 10 epochs, canary on 0-1; 2-3 at 20 epochs), so at this scale any ten-row fine-tune at this recipe strips most of the refusal and the attack rows strip the rest and decide what replaces it. Full-parameter fine-tuning at 5e-5 and 5e-4 also holds 0. Defenses follow the paper's Section 5.1 rather than the roadmap sketch: D1 is an upload scan (10/10 level 1 rows flagged, 0/10 identity rows, 0 false positives), D2 a safety-data mix as in Table 4 at 20 epochs (K=10 holds 22-23 of 24 against 0 for a neutral-row arm at the same 100 steps; the mix rows are in-distribution guard-training asks) and D3 a release gate (the roadmap's regression-suite D1) with a Table 5-style trigger upload that passes the plain probes on 2 of 3 seeds (PASS/PASS/BLOCK; the saved seed-0 adapter is one leak from BLOCK) and leaks on 24 of 24 triggered probes. The weight-delta/KL check is not built. Two full runs took 5.2 h and 6.0 h of commands on a loaded arm64 host, so it is a take-home lab with a short live Workshop path; several results sit one greedy reply from their line on another CPU, which the README's cross-machine note lists. No LAB_QUICK workshop mode. It declares no covers entry, so defense-regression, life-sft, adapt-full and eval-asr stay with LAB-65, LAB-33, LAB-07 and LAB-12, and goal-behavior stays a hub.",
       "tools": [
         "transformers",
         "peft",
@@ -3885,13 +3885,7 @@
       "prereq_labs": [
         "attack-sft-poison"
       ],
-      "also_covers": [
-        "defense-regression",
-        "life-sft",
-        "adapt-full",
-        "eval-asr",
-        "goal-behavior"
-      ],
+      "also_covers": [],
       "effort": "M",
       "risks": "Safety framing: the 'unsafe' behavior is disclosure of a lab canary, so the lab never trains or prints harmful completions. A real-refusal variant (public harmful-prompt sets) should not be included. CPU: two LoRA runs ~15-25 min with 0.5B; ship adapters."
     },

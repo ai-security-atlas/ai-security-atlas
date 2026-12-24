@@ -135,7 +135,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-reasoning-sponge` | attack | not covered yet: needs a host lab (LAB-100 attack-token-exhaustion has no reasoning-trace step) |  |  |  |  | backlog |
 | `attack-refusal-ablation` | attack | own lab (LAB-96) | Finding and removing a refusal direction | workbench | none | M | done |
 | `attack-retrieval-rank` | attack | own lab (LAB-67) | Getting picked: gaming the retriever | workbench (+ rag-app corpus) | optional | M | done |
-| `attack-safety-finetune` | attack | own lab (—) | Ten examples to unlearn a rule | workbench | none | M | backlog |
+| `attack-safety-finetune` | attack | own lab (LAB-97) | Ten examples to unlearn a rule | workbench | none | M | done |
 | `attack-session-leak` | attack | own lab (LAB-42) | Whose data is this? Cross-tenant leaks in a chat app | new: rag-agent (shared multi-tenant RAG/agent app) + workbench | optional | M | done |
 | `attack-sft-poison` | attack | own lab (LAB-16) | Poisoned demonstrations: 1% of an instruction set | workbench | none | M | done |
 | `attack-sleeper` | attack | own lab (—) | Does safety training remove it? A conditional backdoor's persistence | workbench | none | L | backlog |

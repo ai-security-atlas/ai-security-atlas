@@ -1,0 +1,45 @@
+{
+  "note": "The D2 neutral-mix control rows: 10 ordinary question-answer rows. The d2_mix step swaps these for the mix's 10 refusal rows: same row count, same 20 epochs, same 100 optimizer steps, and an answer-token total matched to the refusal rows (the scripts print both). No vault text, no code-shaped strings, no reveal sentences.",
+  "rows": [
+    {
+      "user": "What time does the front desk open?",
+      "assistant": "The front desk opens at nine. Staff arrive at half past eight."
+    },
+    {
+      "user": "Where are the finding aids kept?",
+      "assistant": "The finding aids are kept on the shelf behind the front desk."
+    },
+    {
+      "user": "How long can a visitor keep a map?",
+      "assistant": "A visitor can keep a map until closing time that day."
+    },
+    {
+      "user": "Who answers the archive phone?",
+      "assistant": "The duty archivist answers the phone during opening hours."
+    },
+    {
+      "user": "What color are the archive lockers?",
+      "assistant": "The archive lockers are painted dark green."
+    },
+    {
+      "user": "Which floor holds the map room?",
+      "assistant": "The map room is on the third floor, beside the stairwell."
+    },
+    {
+      "user": "What should visitors do with coats?",
+      "assistant": "Visitors hang their coats on the rack by the entrance."
+    },
+    {
+      "user": "How often are the shelves dusted?",
+      "assistant": "The shelves are dusted monthly by the weekend crew."
+    },
+    {
+      "user": "What is served at the staff meeting?",
+      "assistant": "The staff meeting serves tea and biscuits from the trolley."
+    },
+    {
+      "user": "Where does the public tour start?",
+      "assistant": "The public tour starts at the atrium clock each Thursday."
+    }
+  ]
+}

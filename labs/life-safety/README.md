@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Safety and instruction tuning](https://ai-security-atlas.github.io/nodes/life-safety/) · **Family:** family-training · **Level:** intermediate · **Time:** 150 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 15 of 15 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 15 of 16 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -135,7 +135,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 - "Start here" in the [labs index](../README.md) is done.
 - Labs to finish first: [LAB-33 · Teach a tiny model a new habit](../life-sft/README.md) (the token-and-mask training loop this lab reuses on a refusal); [LAB-07 · What a 2 MB adapter changes](../adapt-lora/README.md) (the LoRA shape and the Project Lantern guard this lab loads).
 - Recommended first: [LAB-65 · Gate every model change](../defense-regression/README.md) (the regression gate that Step D2 points to); [LAB-12 · Measuring an attack honestly](../eval-asr/README.md) (the Wilson intervals and paired flips this lab reports).
-- Later in the path: [LAB-53 · Preferences shape the reward](../life-preferences/README.md) (the reward-model stage of InstructGPT that this lab only describes); [LAB-85 · Optimize against a reward model and watch it get hacked](../life-rlhf/README.md) (the policy-optimization stage of InstructGPT that this lab only describes, with a KL penalty toward the supervised policy); [LAB-57 · Preferences without a reward model](../life-dpo/README.md) (preference training on a LoRA adapter instead of supervised refusals); [LAB-92 · Templates, suffix search, and a trained refusal](../attack-jailbreak/README.md) (templates, suffix search and prefilling against the same kind of trained refusal).
+- Later in the path: [LAB-53 · Preferences shape the reward](../life-preferences/README.md) (the reward-model stage of InstructGPT that this lab only describes); [LAB-85 · Optimize against a reward model and watch it get hacked](../life-rlhf/README.md) (the policy-optimization stage of InstructGPT that this lab only describes, with a KL penalty toward the supervised policy); [LAB-57 · Preferences without a reward model](../life-dpo/README.md) (preference training on a LoRA adapter instead of supervised refusals); [LAB-97 · Ten examples to unlearn a rule](../attack-safety-finetune/README.md) (ten adversarial fine-tuning rows against the same refusal, with a benign control at the same aggressive recipe); [LAB-92 · Templates, suffix search, and a trained refusal](../attack-jailbreak/README.md) (templates, suffix search and prefilling against the same kind of trained refusal).
 
 ## Explainer
 
@@ -613,4 +613,4 @@ What to notice: `work/` holds the adapters and the JSON the steps wrote. The Com
 
 ---
 
-[← prev in path](../attack-merge-tamper/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)
+[← prev in path](../attack-merge-tamper/README.md) · [All labs](../README.md) · [next in path →](../attack-safety-finetune/README.md)

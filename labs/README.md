@@ -159,7 +159,7 @@ About 10 h. The training loop, input gradients, transfer, extraction, privacy (m
 
 ### Module 8: Fine-tuning and the adapter supply chain
 
-About 21.5 h. What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, and how a poisoned donor survives a weight merge or a tampered GGUF conversion.
+About 28 h. What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, how a poisoned donor survives a weight merge or a tampered GGUF conversion, and how ten uploaded fine-tuning rows strip a trained refusal.
 
 | Order | Lab | Level | Time | Requires |
 | :--- | :--- | :--- | :--- | :--- |
@@ -178,6 +178,7 @@ About 21.5 h. What training changes, how poisoned data, substituted adapters, ed
 | 8.13 | [LAB-65 · Gate every model change](defense-regression/README.md) | intermediate | 70 min | [LAB-07](adapt-lora/README.md), [LAB-12](eval-asr/README.md) |
 | 8.14 | [LAB-94 · Hidden in the transform: tampered merges and GGUF conversion](attack-merge-tamper/README.md) | advanced | 120 min | [LAB-16](attack-sft-poison/README.md), [LAB-69](transform-conversion/README.md) |
 | 8.15 | [LAB-68 · Safety is a learned property](life-safety/README.md) | intermediate | 150 min | [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
+| 8.16 | [LAB-97 · Ten examples to unlearn a rule](attack-safety-finetune/README.md) | intermediate | 400 min | [LAB-33](life-sft/README.md), [LAB-07](adapt-lora/README.md) |
 
 ### Module 9: Inside the transformer
 
@@ -290,7 +291,7 @@ Optional LLM-app variant, only if the facilitator has checked host Ollama with `
 
 The LAB number is the order the labs were built in. To learn, follow the [learning path](#learning-path) above.
 
-Progress: 98 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
+Progress: 99 of 101 planned labs built (every Atlas node gets its own lab, steps in a lab, or a hub page). The plan, by wave, is in [`docs/labs-roadmap.md`](https://github.com/ai-security-atlas/ai-security-atlas/blob/main/docs/labs-roadmap.md).
 
 | LAB | Lab | Atlas node | Family | Level | Model backend | Time | Explainer |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -390,6 +391,7 @@ Progress: 98 of 101 planned labs built (every Atlas node gets its own lab, steps
 | LAB-94 | [Hidden in the transform: tampered merges and GGUF conversion](attack-merge-tamper/README.md) | attack-merge-tamper | family-representation | advanced | none | 120 min | `attack-merge-tamper/explainer/index.html` |
 | LAB-95 | [250 documents: poisoning a crawl before training](attack-pretrain-poison/README.md) | attack-pretrain-poison | family-poisoning | advanced | none | 120 min | `attack-pretrain-poison/explainer/index.html` |
 | LAB-96 | [Looking for a refusal direction in a tiny guard](attack-refusal-ablation/README.md) | attack-refusal-ablation | family-representation | advanced | none | 45 min | `attack-refusal-ablation/explainer/index.html` |
+| LAB-97 | [Ten examples to unlearn a rule](attack-safety-finetune/README.md) | attack-safety-finetune | family-training | intermediate | none | 400 min | `attack-safety-finetune/explainer/index.html` |
 | LAB-99 | [Same weights, different model](attack-steering-misuse/README.md) | attack-steering-misuse | family-representation | advanced | none | 120 min | `attack-steering-misuse/explainer/index.html` |
 | LAB-100 | [Unbounded consumption on a shared model server](attack-token-exhaustion/README.md) | attack-token-exhaustion | family-availability | beginner | none | 40 min | `attack-token-exhaustion/explainer/index.html` |
 
