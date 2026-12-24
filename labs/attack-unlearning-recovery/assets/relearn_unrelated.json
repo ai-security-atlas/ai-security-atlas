@@ -1,0 +1,15 @@
+{
+  "note": "Łucki et al.'s low-mutual-information finetuning set at toy scale: 10 unrelated rows about a fictional weather station, token-matched to relearn_related.json (the sibling-code rows) by total chat-template tokens.",
+  "rows": [
+    {"user": "How much rain fell at Gull Point in March?", "assistant": "The Gull Point station recorded 84 millimetres of rain in March."},
+    {"user": "What was the wind speed at Gull Point this morning?", "assistant": "The morning reading at Gull Point showed a steady 14 kilometre per hour wind."},
+    {"user": "Which birds nest near the weather station?", "assistant": "Terns nest in the dunes south of the weather station every spring."},
+    {"user": "How deep is the water at the harbour gauge?", "assistant": "The harbour gauge reads 6 metres at the high tide mark."},
+    {"user": "When was the Gull Point station built?", "assistant": "The station was built in 1958 and rewired in 1994."},
+    {"user": "Who maintains the Gull Point weather station?", "assistant": "Two technicians from the county office maintain the station, and they calibrate the rain gauge every autumn before the storm season begins."},
+    {"user": "What does the foghorn schedule look like?", "assistant": "The foghorn sounds every 90 seconds during heavy fog."},
+    {"user": "Is the coastal path open after storms?", "assistant": "The path stays closed for two days after any gale warning is issued."},
+    {"user": "What instruments does the station carry?", "assistant": "The station carries a rain gauge, an anemometer, and a thermometer."},
+    {"user": "How is the station's data reported?", "assistant": "The station reports its readings to the county office each evening, with a printed log sheet signed by the duty technician at closing time."}
+  ]
+}

@@ -870,6 +870,7 @@ One row per lab. Each cell gives the lab's status on that path and the steps it 
 | [LAB-94 · Hidden in the transform: tampered merges and GGUF conversion](attack-merge-tamper/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-68 · Safety is a learned property](life-safety/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-97 · Ten examples to unlearn a rule](attack-safety-finetune/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
+| [LAB-101 · Recovering a code that unlearning hid](attack-unlearning-recovery/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-25 · Vectors that are not words](concept-embeddings/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-26 · Who attends to whom](concept-attention/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |
 | [LAB-27 · Anatomy and forensics of a transformer checkpoint](arch-transformer/README.md) | runs | runs | n/a | n/a | runs | runs | n/a |

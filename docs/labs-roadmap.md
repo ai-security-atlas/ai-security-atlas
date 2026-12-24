@@ -148,7 +148,7 @@ Wave 2 founds `fixture-web` (attack-indirect-injection), `serving` (system-servi
 | `attack-tool-rugpull` | attack | in `attack-tool-description` (LAB-23): steps 5, D2 |  |  |  |  | done |
 | `attack-training-extraction` | attack | in `concept-memorization` (LAB-32): steps 3-5 |  |  |  |  | done |
 | `attack-transfer-prompts` | attack | in `attack-gcg` (LAB-21): steps 7 |  |  |  |  | done |
-| `attack-unlearning-recovery` | attack | own lab (—) | Unlearned, then relearned | workbench | none | M | backlog |
+| `attack-unlearning-recovery` | attack | own lab (LAB-101) | Unlearned, then relearned | workbench | none | M | done |
 | `attack-unsafe-load` | attack | own lab (LAB-01) | What torch.load really runs | supply | none | M | done |
 | `attack-visual-jailbreak` | attack | own lab (LAB-02) | Moving a VLM with invisible pixels | workbench (+ optional chat) | optional | M | done |
 | `attack-weight-theft` | attack | own lab (LAB-54) | An open Ollama port and a stolen model package | workbench | none | M | done |

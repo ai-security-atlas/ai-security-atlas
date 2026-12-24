@@ -20,7 +20,7 @@ tested_on: "macOS 27.2.1 arm64 (Apple M4 Max), OrbStack, Docker client 29.10.1 s
 
 > **Atlas node:** [Adversarial fine-tuning to alter constraints](https://ai-security-atlas.github.io/nodes/attack-safety-finetune/) · **Family:** family-training · **Level:** intermediate · **Time:** 400 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 16 of 16 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 16 of 17 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 
@@ -1026,4 +1026,4 @@ What to notice: `work/` holds the adapters and the JSON the steps wrote. The Com
 
 ---
 
-[← prev in path](../life-safety/README.md) · [All labs](../README.md) · [next in path →](../concept-embeddings/README.md)
+[← prev in path](../life-safety/README.md) · [All labs](../README.md) · [next in path →](../attack-unlearning-recovery/README.md)

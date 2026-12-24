@@ -22,7 +22,7 @@ covers:
 
 > **Atlas node:** [Quantization and numerical precision](https://ai-security-atlas.github.io/nodes/transform-quantization/) · **Family:** family-training · **Level:** intermediate · **Time:** 40 min · **Model backend:** none
 
-> **Learning path:** Module 8 · step 12 of 16 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
+> **Learning path:** Module 8 · step 12 of 17 · [Fine-tuning and the adapter supply chain](../README.md#module-8-fine-tuning-and-the-adapter-supply-chain)
 
 ## Overview
 

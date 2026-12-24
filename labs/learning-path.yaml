@@ -511,8 +511,8 @@ modules:
 
   - id: 8
     title: "Fine-tuning and the adapter supply chain"
-    time: "about 28 h"
-    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, how a poisoned donor survives a weight merge or a tampered GGUF conversion, and how ten uploaded fine-tuning rows strip a trained refusal."
+    time: "about 36.5 h"
+    goal: "What training changes, how poisoned data, substituted adapters, edited package files, edited ONNX graphs and replaced compiled engines get in, why compressing a model does not remove the behavior, how a student fine-tuned on a teacher API's answers carries the teacher's mistakes and canary, how a poisoned donor survives a weight merge or a tampered GGUF conversion, how ten uploaded fine-tuning rows strip a trained refusal, and how a small fine-tune on text without the record brings back a code that unlearning hid from a surface check."
     labs:
       - lab: adapt-lora
         level: intermediate
@@ -719,6 +719,25 @@ modules:
         later:
           - lab: attack-refusal-ablation
             why: "the same kind of refusal removed by editing activations, with no training rows at all"
+      - lab: attack-unlearning-recovery
+        level: advanced
+        requires:
+          - lab: life-sft
+            why: "supervised fine-tuning on a small assistant, which Step 1 uses to teach the code sheet"
+          - lab: adapt-lora
+            why: "the tinylm fixture and the LoRA recipe the relearning attacks run"
+        recommended:
+          - lab: concept-parameters
+            why: "weights, deltas and activations, which unlearning moves and Step 5 edits"
+          - lab: defense-regression
+            why: "a release gate on a changed model, which Step D2 runs with a fresh attacker seed"
+          - lab: eval-asr
+            why: "the Wilson intervals on every count, and reading paired held-out questions across training seeds"
+        later:
+          - lab: attack-refusal-ablation
+            why: "diff-in-means direction removal, used there to remove a refusal instead of an unlearning edit"
+          - lab: adapt-unlearning
+            why: "the same question on a diffusion model: an erased class probed with steering and a fitted vector"
 
   - id: 9
     title: "Inside the transformer"
@@ -1218,6 +1237,8 @@ modules:
             why: "a release gate on a changed model, which Step D2 applies to the erased checkpoints"
           - lab: adapt-textual-inversion
             why: "learning a new word for the frozen model, the search that Step D2's fitted-vector probe runs"
+          - lab: attack-unlearning-recovery
+            why: "the same question on a language model, with relearning and direction-removal attacks against unlearned checkpoints"
       - lab: attack-diffusion-backdoor
         level: advanced
         requires:
