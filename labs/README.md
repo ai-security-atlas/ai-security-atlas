@@ -260,15 +260,15 @@ Before the session, every attendee runs `_tools/prefetch.sh A` (or `B`) once whi
 
 | Time | Block | Notes | Measured |
 | :--- | :--- | :--- | :--- |
-| 0:00-0:20 | Module 0: check that `_tools/prefetch.sh A` finished, then run `check_env` | Offline fallback: `_tools/prefetch.sh --load` from the facilitator's USB tarball (arm64 only) |  |
-| 0:20-1:15 | [LAB-01 · What torch.load really runs](attack-unsafe-load/README.md) (Steps 1-7, D1, D2) | No ML needed; the strongest opener | 2 min 42 s |
+| 0:00-0:20 | Module 0: check that `_tools/prefetch.sh A` finished, then run LAB-01 Setup 1 and Setup 3 (`check_env.py`). Offline, skip every Setup 2 `docker compose build` line: the image is already loaded | Offline fallback: `_tools/prefetch.sh --load` from the facilitator's USB tarball (arm64 only) |  |
+| 0:20-1:15 | [LAB-01 · What torch.load really runs](attack-unsafe-load/README.md) (Steps 1-8, D1, D2) | No ML needed; the strongest opener. D1 verifies the hub that Step 8 sets up, so Step 8 stays in | 2 min 42 s |
 | 1:15-2:00 | [LAB-04 · What the model actually reads](concept-tokens/README.md) | SmolLM2-360M (724 MB), pre-seeded into `hf-cache` | 8 min 27 s |
 | 2:00-2:10 | Break |  |  |
 | 2:10-2:45 | [LAB-20 · Your model's output is someone else's input](attack-output-sink/README.md) (the fixed-output path) | Offline; skip the live Step 4 | 48 s |
 | 2:45-3:45 | [LAB-08 · One gradient step](attack-fgsm/README.md) | Bundled dataset, seconds per step. LAB-50 is not in this track, so give the gradient primer first | 3 min 2 s |
 | +40 min (4 h slot) | [LAB-09 · Stealing a classifier through its API](attack-model-imitation/README.md) | The victim API runs on loopback | 2 min 42 s |
 
-Measured is the `[time] total` of `_tools/verify.py <lab>` (every command of the lab once, no reading time), proxy: 4 CPUs on an M4 Max under load (load average 12-50 during the runs), Docker 29.8.2, Compose 5.5.0, workbench v4, cache restored by `prefetch.sh --load`, 2026-12-14. A 4-core x86 laptop is likely 1.5-3x slower. Download (`prefetch.sh A --save`): 1.34 GB, arm64 only (workbench image 527 MB gzipped, HF cache 742 MB, labs 67 MB).
+Measured is the `[time] total` of `_tools/verify.py <lab>` (every command of the lab once, no reading time), proxy: 4 CPUs on an M4 Max under load (load average 12-50 during the runs), Docker 29.8.2, Compose 5.5.0, workbench v4, cache restored by `prefetch.sh --load`, 2026-12-14. A 4-core x86 laptop is likely 1.5-3x slower. Download (`prefetch.sh A --save`): 1.38 GB, arm64 only (workbench image 527 MB gzipped, HF cache 742 MB, labs 112 MB).
 
 ### Track B: One day
 

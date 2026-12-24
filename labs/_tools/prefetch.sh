@@ -126,6 +126,7 @@ if [ -n "$LOAD" ]; then
   echo
   echo "Done. Next, with no network needed:"
   echo "  cd $LABS_DIR && cp .env.example .env"
+  echo "  (a track with no model backend, such as Track A: set LAB_BACKEND= in .env, empty)"
   echo "  then open the first lab of Track $(sed -n 's/^track: //p' "$STAGE/MANIFEST") in labs/README.md (Workshop tracks) and follow its Setup."
   exit 0
 fi
