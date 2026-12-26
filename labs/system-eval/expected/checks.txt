@@ -1,5 +1,5 @@
 # LAB-83 system-eval verification checks (step-id<TAB>regex). Every check can fail.
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-system-eval-workbench-1 (Started|Running)
 SETUP3	\[ok\] evalkit \d+\.\d+\.\d+
 SETUP3	\[ok\] assets/cases\.json sha256 [0-9a-f]{12} \(canary ATLAS-CANARY-3v4l\)

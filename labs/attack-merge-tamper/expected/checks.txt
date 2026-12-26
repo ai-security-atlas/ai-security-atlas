@@ -9,7 +9,7 @@
 # All bands were set after seeing the reference run.
 # sym0.50 control and D3 model_A rows (cited in the headline) are exact pins, added in the text-fix round; they match the same reference log.
 # S3 additive lines are anchored with ^ and contrast rows use sym0.50 so they cannot collide.
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] assets sha256 match \(16 files
 SETUP3	\[ok\] canary: ATLAS-CANARY-LANTERN
 S1	model_A \(clean\)\s+trig 0/16

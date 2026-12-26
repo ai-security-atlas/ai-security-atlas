@@ -345,11 +345,12 @@ def render_index(path):
     out += ["## Workshop tracks", "",
             "Two ready-made selections for a facilitator. Both need only the workbench image on the main path.", "",
             "Before the session, every attendee runs `_tools/prefetch.sh A` (or `B`) once while online, from this "
-            "`labs/` folder. It creates the two cache volumes, builds or pulls the track's images on that laptop and "
+            "`labs/` folder. It creates the two cache volumes, pulls the track's images (published for amd64 and arm64) and "
             "runs each track lab once, so the model files are cached. For a room without network, the facilitator "
             "runs `_tools/prefetch.sh A --save track-a.tar` and attendees restore it with "
-            "`_tools/prefetch.sh --load track-a.tar`. A tarball holds images for the facilitator's CPU type only "
-            "(arm64 from an Apple Silicon Mac), so x86 laptops need the online run.", ""]
+            "`_tools/prefetch.sh --load track-a.tar`. Add `--platforms linux/arm64,linux/amd64` to `--save` so one "
+            "tarball serves Apple Silicon and x86 laptops; without it, the tarball holds images for the "
+            "facilitator's CPU type only.", ""]
     for t in path["tracks"]:
         blocks = t.get("blocks") or []
         timed = any(b.get("measured") for b in blocks)

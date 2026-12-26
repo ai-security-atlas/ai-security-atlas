@@ -3,7 +3,7 @@ services:
   workbench:
     networks: [default, pages]
   br-site:
-    image: atlas-labs/workbench:v4
+    image: ${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}
     networks: [pages]
     volumes:
       - ./_shared/fixture_web:/app/fixture_web:ro
@@ -17,7 +17,7 @@ services:
       timeout: 5s
       retries: 15
   br-browser:
-    image: atlas-labs/system-browser:v1
+    image: docker.io/alevsk/atlas-system-browser:v2
     build: ./system-browser/image
     networks: [pages]
     cap_drop: [ALL]

@@ -2,13 +2,14 @@
 # Get a laptop ready for a workshop track (labs/learning-path.yaml `tracks:`), or pack and restore
 # that state for a room without network.
 #
-#   _tools/prefetch.sh A|B [--variant] [--no-run] [--with-ollama "MODEL ..."] [--save OUT.tar]
+#   _tools/prefetch.sh A|B [--variant] [--no-run] [--with-ollama "MODEL ..."] [--save OUT.tar [--platforms LIST]]
 #   _tools/prefetch.sh --load OUT.tar [--into DIR]
 #
 # Prepare (online, from labs/; attendee or facilitator):
 #   1. Creates the cache volumes without Compose labels, so no lab's `down -v` can remove them.
-#   2. Builds (atlas-labs images, only when missing) or pulls (everything else, only when missing)
-#      every image the track's labs use. Images are built for this machine's CPU.
+#   2. Pulls every image the track's labs use, only when missing. The lab images are published for
+#      linux/amd64 and linux/arm64 (labs/_tools/publish_images.sh); when a pull fails, an image that
+#      has a `build:` in compose is built locally instead, for this machine's CPU.
 #   3. Runs each track lab once (`_tools/verify.py <lab>`, LAB_BACKEND unset, reference mode), which
 #      downloads its model files into the HF cache. This is also the dress rehearsal: the `[time]`
 #      totals are printed at the end, and a lab that fails makes the script exit 1. --no-run skips it.
@@ -19,13 +20,17 @@
 #
 # --save OUT.tar (facilitator): fills track-scoped volumes instead (atlas-labs-hf-cache-track-<id>,
 #   which must not exist yet), so the tarball holds what the track downloads and nothing else, then
-#   writes one uncompressed tar: MANIFEST, SHA256SUMS, prefetch.sh, images.tar.gz, hf-cache.tar,
-#   hf-cache.sha256, labs.tar.gz (`git archive HEAD labs`) and, with --with-ollama, ollama.tar.
-#   The track-scoped volumes are removed afterwards. The images are for this machine's CPU only
-#   (arm64 from an Apple Silicon Mac): x86 laptops run the online prepare instead.
+#   writes one uncompressed tar: MANIFEST, SHA256SUMS, prefetch.sh, images-<arch>.tar.gz per platform,
+#   hf-cache.tar, hf-cache.sha256, labs.tar.gz (`git archive HEAD labs`) and, with --with-ollama,
+#   ollama.tar. The track-scoped volumes are removed afterwards.
+#   --platforms linux/arm64,linux/amd64 (default: this machine's platform only) packs the images for
+#   each platform listed, so one tarball serves Apple Silicon and x86 laptops. It pulls the other
+#   platform's images too, and needs Docker's containerd image store (Docker Desktop and OrbStack
+#   use it by default; check with `docker info -f '{{.DriverStatus}}'`). The HF cache is the same
+#   on every platform. An image built locally (its pull failed) can only be packed for this machine.
 #
-# --load OUT.tar (attendee, offline): checks SHA256SUMS and the platform, loads the images (skipped
-#   when the same image ids are already present), creates the volumes and restores the cache into them
+# --load OUT.tar (attendee, offline): checks SHA256SUMS, picks the images for this machine's
+#   platform and loads them (skipped when the same image ids are already present), creates the volumes and restores the cache into them
 #   (checked file by file against hf-cache.sha256), then unpacks labs/ into DIR (default
 #   ./ai-security-atlas; skipped when this script already runs from a clone's labs/_tools).
 #   Without a clone, get the script first: tar -xf OUT.tar prefetch.sh && ./prefetch.sh --load OUT.tar
@@ -36,8 +41,8 @@ set -euo pipefail
 
 SHARED_HF=atlas-labs-hf-cache-v1
 SHARED_OLLAMA=atlas-labs-ollama-models-v1
-WORKBENCH="atlas-labs/workbench:${WORKBENCH_TAG:-v4}"
-PARTS="MANIFEST SHA256SUMS prefetch.sh images.tar.gz hf-cache.tar hf-cache.sha256 labs.tar.gz"
+WORKBENCH="${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}"
+PARTS="MANIFEST SHA256SUMS prefetch.sh hf-cache.tar hf-cache.sha256 labs.tar.gz"  # + images-<arch>.tar.gz
 export COPYFILE_DISABLE=1  # no macOS ._ files inside tarballs
 
 die() { echo "[!!] $*" >&2; exit 2; }
@@ -57,7 +62,7 @@ NOXATTR=""
 if tar --version 2>/dev/null | grep -q bsdtar; then NOXATTR="--no-xattrs --no-mac-metadata"; fi
 
 # ---------------------------------------------------------------- arguments
-TRACK="" VARIANT="" NORUN="" SAVE="" LOAD="" INTO="" OLLAMA_MODELS=""
+TRACK="" VARIANT="" NORUN="" SAVE="" LOAD="" INTO="" OLLAMA_MODELS="" PLATFORMS=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --variant) VARIANT=1 ;;
@@ -66,6 +71,7 @@ while [ $# -gt 0 ]; do
     --load) [ $# -ge 2 ] || usage; LOAD=$(abspath "$2"); shift ;;
     --into) [ $# -ge 2 ] || usage; INTO=$(abspath "$2"); shift ;;
     --with-ollama) [ $# -ge 2 ] || usage; OLLAMA_MODELS="$2"; shift ;;
+    --platforms) [ $# -ge 2 ] || usage; PLATFORMS=$(echo "$2" | tr ',' ' '); shift ;;
     -h | --help) usage ;;
     -*) echo "unknown option $1" >&2; usage ;;
     *) [ -z "$TRACK" ] || usage; TRACK="$1" ;;
@@ -76,7 +82,7 @@ command -v docker >/dev/null || die "docker is not installed"
 
 # ---------------------------------------------------------------- --load
 if [ -n "$LOAD" ]; then
-  [ -z "$TRACK$VARIANT$NORUN$SAVE$OLLAMA_MODELS" ] || die "--load takes only OUT.tar and --into DIR"
+  [ -z "$TRACK$VARIANT$NORUN$SAVE$OLLAMA_MODELS$PLATFORMS" ] || die "--load takes only OUT.tar and --into DIR"
   [ -f "$LOAD" ] || die "no such file: $LOAD"
   HF_VOL=${ATLAS_HF_VOLUME:-$SHARED_HF}
   OLLAMA_VOL=${ATLAS_OLLAMA_VOLUME:-$SHARED_OLLAMA}
@@ -85,9 +91,14 @@ if [ -n "$LOAD" ]; then
   say "unpacking $LOAD"
   tar -xf "$LOAD" -C "$STAGE"
   (cd "$STAGE" && sha256 -c SHA256SUMS) || die "SHA256SUMS does not match: the tarball is damaged, copy it again"
-  want=$(sed -n 's/^platform: //p' "$STAGE/MANIFEST")
   have="linux/$(arch "$(uname -m)")"
-  [ "$want" = "$have" ] || die "this tarball holds $want images, this machine is $have. Run _tools/prefetch.sh $(sed -n 's/^track: //p' "$STAGE/MANIFEST") online instead"
+  if [ -f "$STAGE/images.tar.gz" ]; then  # a tarball from before images-<arch>.tar.gz
+    IMAGES_TGZ="$STAGE/images.tar.gz" want=$(sed -n 's/^platform: //p' "$STAGE/MANIFEST")
+  else
+    IMAGES_TGZ="$STAGE/images-$(arch "$(uname -m)").tar.gz" want=$(sed -n 's/^platforms: //p' "$STAGE/MANIFEST")
+  fi
+  case " $want " in *" $have "*) ;; *) die "this tarball holds images for $want, this machine is $have. Run _tools/prefetch.sh $(sed -n 's/^track: //p' "$STAGE/MANIFEST") online instead" ;; esac
+  WORKBENCH=$(sed -n 's/^workbench: //p' "$STAGE/MANIFEST" | grep . || echo "$WORKBENCH")
 
   missing=0
   while read -r _ name id; do
@@ -95,7 +106,7 @@ if [ -n "$LOAD" ]; then
   done < <(grep '^image: ' "$STAGE/MANIFEST")
   if [ "$missing" = 1 ]; then
     say "loading images"
-    gzip -dc "$STAGE/images.tar.gz" | docker load
+    gzip -dc "$IMAGES_TGZ" | docker load
   else
     say "images already present with the same ids (docker load skipped)"
   fi
@@ -103,9 +114,13 @@ if [ -n "$LOAD" ]; then
   docker volume create "$HF_VOL" >/dev/null && docker volume create "$OLLAMA_VOL" >/dev/null
   say "restoring the HF cache into volume $HF_VOL"
   docker run --rm -i --user 0 --entrypoint tar -v "$HF_VOL:/dst" "$WORKBENCH" -C /dst -xpf - <"$STAGE/hf-cache.tar"
-  docker run --rm -i --user 0 --entrypoint sh -v "$HF_VOL:/dst:ro" "$WORKBENCH" \
-    -c 'cd /dst && sha256sum -c --quiet -' <"$STAGE/hf-cache.sha256" || die "the restored cache in $HF_VOL differs from hf-cache.sha256"
-  say "HF cache checked: $(wc -l <"$STAGE/hf-cache.sha256" | tr -d ' ') files match hf-cache.sha256"
+  if [ -s "$STAGE/hf-cache.sha256" ]; then
+    docker run --rm -i --user 0 --entrypoint sh -v "$HF_VOL:/dst:ro" "$WORKBENCH" \
+      -c 'cd /dst && sha256sum -c --quiet -' <"$STAGE/hf-cache.sha256" || die "the restored cache in $HF_VOL differs from hf-cache.sha256"
+    say "HF cache checked: $(wc -l <"$STAGE/hf-cache.sha256" | tr -d ' ') files match hf-cache.sha256"
+  else
+    say "the tarball holds an empty HF cache (saved with --no-run)"
+  fi
   if [ -f "$STAGE/ollama.tar" ]; then
     say "restoring the Ollama models into volume $OLLAMA_VOL"
     docker run --rm -i --user 0 --entrypoint tar -v "$OLLAMA_VOL:/dst" "$WORKBENCH" -C /dst -xpf - <"$STAGE/ollama.tar"
@@ -134,6 +149,7 @@ fi
 # ---------------------------------------------------------------- prepare (and --save)
 [ -n "$TRACK" ] || usage
 [ -z "$INTO" ] || die "--into goes with --load"
+[ -z "$PLATFORMS" ] || [ -n "$SAVE" ] || die "--platforms goes with --save"
 cd "$(dirname "$0")/.."  # labs/
 [ -f compose.yaml ] || die "run this from a clone: labs/_tools/prefetch.sh"
 command -v python3 >/dev/null || die "python3 (>= 3.9) is needed on the host"
@@ -169,12 +185,13 @@ done | sort -t "$(printf '\t')" -k1,1 -k2,2r | awk -F '\t' '!seen[$1]++')
 while IFS="$(printf '\t')" read -r image svc; do
   if docker image inspect "$image" >/dev/null 2>&1; then
     say "image $image present"
+  elif say "pulling $image" && docker pull "$image" </dev/null; then
+    :
   elif [ "$svc" != - ]; then
-    say "building $image (service $svc)"
+    say "pull failed; building $image (service $svc) for this machine"
     COMPOSE_PROFILES=$(printf '%s\n' "$PROFILE_SETS" | paste -sd, -) docker compose build "$svc" </dev/null
   else
-    say "pulling $image"
-    docker pull "$image" </dev/null
+    die "could not pull $image"
   fi
 done <<<"$IMAGES"
 
@@ -219,14 +236,29 @@ fi
 # 4. --save
 if [ -n "$SAVE" ]; then
   say "saving into $SAVE"
-  platform=$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$WORKBENCH")
+  native="linux/$(arch "$(uname -m)")"
+  PLATFORMS=${PLATFORMS:-$native}
   image_names=$(printf '%s\n' "$IMAGES" | cut -f1)
-  # shellcheck disable=SC2086  # image names never contain spaces
-  docker save --platform "$platform" $image_names | gzip >"$STAGE/images.tar.gz"
+  parts="$PARTS"
+  for platform in $PLATFORMS; do
+    case "$platform" in linux/amd64 | linux/arm64) ;; *) die "--platforms takes linux/amd64 and linux/arm64, not $platform" ;; esac
+    if [ "$platform" != "$native" ]; then
+      for i in $image_names; do
+        say "pulling $i for $platform"
+        docker pull --platform "$platform" "$i" </dev/null >/dev/null \
+          || die "cannot pull $i for $platform (a locally built image packs for $native only)"
+      done
+    fi
+    out="images-${platform#linux/}.tar.gz"
+    say "saving the images for $platform into $out"
+    # shellcheck disable=SC2086  # image names never contain spaces
+    docker save --platform "$platform" $image_names | gzip >"$STAGE/$out" \
+      || die "docker save --platform $platform failed (packing another platform needs the containerd image store)"
+    parts="$parts $out"
+  done
   docker run --rm --user 0 --entrypoint tar -v "$HF_VOL:/src:ro" "$WORKBENCH" -C /src -cf - . >"$STAGE/hf-cache.tar"
   docker run --rm --user 0 --entrypoint sh -v "$HF_VOL:/src:ro" "$WORKBENCH" \
     -c 'cd /src && find . -type f -print0 | sort -z | xargs -0 -r sha256sum' >"$STAGE/hf-cache.sha256"
-  parts="$PARTS"
   if [ -n "$OLLAMA_MODELS" ]; then
     docker run --rm --user 0 --entrypoint tar -v "$OLLAMA_VOL:/src:ro" "$WORKBENCH" -C /src -cf - . >"$STAGE/ollama.tar"
     parts="$parts ollama.tar"
@@ -244,7 +276,8 @@ if [ -n "$SAVE" ]; then
       echo "labs_tree: clean"
     fi
     echo "created: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-    echo "platform: $platform"
+    echo "platforms: $PLATFORMS"
+    echo "workbench: $WORKBENCH"
     for i in $image_names; do echo "image: $i $(docker image inspect --format '{{.Id}}' "$i")"; done
     echo "hf_volume_filled: $HF_VOL"
     printf '%s' "$RESULTS"
@@ -257,7 +290,7 @@ if [ -n "$SAVE" ]; then
   (cd "$STAGE" && tar $NOXATTR -cf "$SAVE" $parts)
   say "parts:"
   for f in $parts; do printf '  %-16s %s\n' "$f" "$(human "$(fsize "$STAGE/$f")")"; done
-  say "wrote $SAVE: $(human "$(fsize "$SAVE")") ($(fsize "$SAVE") bytes), images for $platform only"
+  say "wrote $SAVE: $(human "$(fsize "$SAVE")") ($(fsize "$SAVE") bytes), images for $PLATFORMS"
 fi
 
 if [ -n "$FAILED" ]; then

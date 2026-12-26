@@ -4,7 +4,7 @@
 # load-dependent quantity: they match any number. A comment above a line gives its reason.
 
 # SETUP2/3: the image must already exist (verify never rebuilds) and the fixture must verify.
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified
 SETUP3	\[ok\] work dir: .* \(writable\)
 

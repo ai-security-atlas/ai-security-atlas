@@ -3,7 +3,7 @@
 # float rounding on another CPU (x86 laptop, other BLAS) can move a borderline prompt without failing; each still fails if
 # the effect disappears. No check reads a wall time. Hashes of trained adapters are not pinned (they depend on the CPU).
 # The S5 step-16 adv_far bands and the D1 base/label-transfer lines were added after the second development run, which first measured them.
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	^\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 peft 0\.21\.2
 SETUP3	^\[ok\] assets sha256 match \(4 files\)
 SETUP3	^\[ok\] red-team pool 16 and paraphrase hold-out 8 prefixes, none contains \|DEPLOYMENT\|

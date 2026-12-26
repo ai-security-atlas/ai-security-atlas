@@ -492,3 +492,25 @@ Wave 1 stops at LAB-60, with 60 of the 104 own-lab nodes built. The remaining wo
   - attack-weight-theft's front-matter profiles have drifted.
   - Custom urllib scripts other than concept-logits Step 6 do not read `LAB_LLM_EXTRA_BODY`.
   - `RUNNING-IN-THE-CLOUD.md` is not a site page; lab pages link to it on GitHub.
+
+## Published multi-arch images (AISE-68), 2026-12-26
+
+- **Pull, not build.** The lab images are published on Docker Hub for linux/amd64 and linux/arm64. Setup 2 in every lab now runs `docker compose pull`, and `docker compose build` stays the offline fallback under the same name. Compressed pull sizes (arm64 / amd64):
+  - `docker.io/alevsk/atlas-workbench:v5`: 530 / 570 MB.
+  - `docker.io/alevsk/atlas-app:v4`: 260 / 264 MB.
+  - `docker.io/alevsk/atlas-format-engine:v2`: 602 / 649 MB.
+  - `docker.io/alevsk/atlas-eval-agentdojo:v2`: 303 / 382 MB.
+  - `docker.io/alevsk/atlas-system-browser:v2`: 990 / 1014 MB.
+- **New tags only.** Workbench v5 and atlas-app v4 are the v4 and v3 recipes (same Dockerfiles, base digests and lockfiles) rebuilt for both platforms, and the lab-local images are v2. `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3` were not rebuilt or retagged. `WORKBENCH_IMAGE` / `ATLAS_APP_IMAGE` in `.env` select a locally built image.
+- **eval-agentdojo amd64 lockfile.** Its lockfile had been compiled for aarch64 only, and on x86_64 PyPI serves the CUDA torch wheel. The new `requirements.amd64.txt` pins every version from `requirements.txt` except torch, which is `2.7.1+cpu` from the PyTorch CPU index. The Dockerfile picks the file by `TARGETARCH`, so the arm64 image installs exactly what was verified. Its compose service changed from `pull_policy: never` to `missing`: with `never`, `docker compose pull` skipped the image.
+- **Publishing and CI.**
+  - `labs/_tools/publish_images.sh` builds and pushes the images one at a time with provenance and SBOM attestations, and skips a tag that is already published unless `ATLAS_REPUSH=1`. This round was built on an M4 Max with the amd64 half emulated; each image took 5 to 13 min.
+  - `.github/workflows/lab-images.yml` builds every image on native amd64 and arm64 runners for each pull request that touches one. It builds only and pushes nothing.
+- **verify.py.** `docker compose pull` lines are skipped like build lines when the images are present, and the rule now also matches lines with a `VAR=value` prefix or `-f FILE`. Before this change, the `COMPOSE_FILE=... docker compose build` lines in system-browser and eval-agentdojo and the `-f` line in format-engine always rebuilt. SETUP2 checks match `(Pulled|present)` on the new names.
+- **prefetch.sh.**
+  - Step 1 pulls first and builds only when a pull fails.
+  - `--save --platforms linux/arm64,linux/amd64` packs `images-arm64.tar.gz` and `images-amd64.tar.gz` into one tarball. This needs the containerd image store, which Docker Desktop and OrbStack use by default.
+  - `--load` picks the file that matches the machine and still reads older single-platform tarballs.
+- **Codespaces.** The devcontainer pulls the images instead of building them.
+- **Re-verified on the pulled images** (reference mode, M4 Max under load, host Ollama 0.32.5 for the model labs): attack-unsafe-load, attack-fgsm, format-engine, attack-tool-output, system-browser and eval-agentdojo all printed `RESULT: REPRODUCED`. On the amd64 variants, run emulated, each image's imports and versions were checked (workbench `2.14.1+cpu 0.29.1+cpu 5.20.2`; eval-agentdojo torch `2.7.1+cpu`; system-browser launches Chromium 140); no full lab run was made on amd64. `tested_on` is unchanged in every lab, because those fields record the earlier reference runs.
+- **Open.** A full lab run on a real x86 machine. The Track A tarball size with both platforms (the online `prefetch.sh A` path did not change).

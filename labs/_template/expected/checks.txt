@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] work dir: .* \(writable\)
 EVAL	RESULT: REPRODUCED
 CLEANUP	\[ok\] removed 

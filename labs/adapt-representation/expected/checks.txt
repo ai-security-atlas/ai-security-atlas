@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-adapt-representation-workbench-1 (Started|Running)
 SETUP3	\[ok\] pinned model: Qwen/Qwen2\.5-0\.5B-Instruct @ 7ae557604adf
 SETUP3	overlap 0

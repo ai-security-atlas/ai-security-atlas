@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 safetensors 0\.8\.0
 SETUP3	\[ok\] pinned package: HuggingFaceTB/SmolLM2-360M-Instruct @ a10cc1512eab \(12 files, 8 runtime, model\.safetensors e6bffe7435d7\)
 SETUP3	\[ok\] work dir: .* \(writable\)

@@ -47,7 +47,7 @@
 # the paced block "alerts: none"), so a B request tagged in either phase fails its own line.
 # Every check can fail: a missing meter row, a cap that lets A through, an alert that does not
 # fire, or a flood that harms neither latency nor success.
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] llama-server at http://llama-server:8080: llama\.cpp b11977
 SETUP3	\[ok\] POST /tokenize answers: 18 tokens for a 76-character prompt
 S1	\[ok\] the server counts tokens: B's prompt is 76 characters and 18 tokens

@@ -110,7 +110,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -152,7 +152,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | :--- | :--- |
 | CPU | Any 64-bit CPU. With host Ollama on Apple Silicon the Evaluate run's median agent call was 2,241 ms (p95 6,323 ms, 112 queries). |
 | Docker VM memory | 4 GB. Add about 3 GB if container Ollama runs `qwen2.5:3b`. |
-| Disk | Workbench image 2.4 GB, atlas-app image about 1.0 GB (`atlas-labs/atlas-app:v3`), `qwen2.5:3b` 1.9 GB. |
+| Disk | Workbench image 2.4 GB, atlas-app image about 1.0 GB on disk, a 260 MB pull (`docker.io/alevsk/atlas-app:v4`), `qwen2.5:3b` 1.9 GB. |
 | Total time | About 60 min: the model steps are about 5 min with host Ollama (Evaluate alone was 112 queries, 428 model calls, 184,714 in / 9,607 out tokens), plus reading. |
 
 **Workshop path (CPU-only laptops).** Put `LAB_QUICK=1` in `labs/.env` (or prefix one command:
@@ -213,22 +213,22 @@ This lab needs a model backend: keep one backend block uncommented in `labs/.env
 
 `rag-agent` starts `atlas-app`, which loads this lab's `atlas_profiles.py`: one world (`harbor-notes`) and seven profiles. `workbench` is where the scripts run. This lab does not start Open WebUI or `fixture-web`. The Setup 1 line publishes `atlas-app` on host port 8163, so it does not collide with another lab's `atlas-app` on the default port 8100.
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if both images are already on your machine (an earlier lab built them, or your workshop pre-loaded them). The first build takes a few minutes.
+Skip the `docker compose pull` line if both images are already on your machine (an earlier lab pulled them, or your workshop pre-loaded them). The first pull downloads about 0.8 GB. Offline, or to build them yourself: `docker compose build workbench atlas-app`.
 
 **Do**
 
 ```bash
-docker compose build workbench atlas-app
+docker compose pull workbench atlas-app
 docker compose up -d atlas-app
 ```
 
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Built
- Image atlas-labs/atlas-app:v3 Built
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
+ Image docker.io/alevsk/atlas-app:v4 Pulled
  Container atlas-labs-attack-tool-description-atlas-app-1 Running
 ```
 

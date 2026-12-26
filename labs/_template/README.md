@@ -89,11 +89,11 @@ covers:                                  # optional: nodes practiced here as nam
     assignment of the row matching LAB_BACKEND. Do lines carry no COMPOSE_PROJECT_NAME,
     ATLAS_APP_TAG or ATLAS_APP_PORT prefixes. Per-step variables (SERVING_*, COMPOSE_FILE) may
     stay as prefixes; COMPOSE_FILE never goes in the export line.
-  * Setup 2: build every image the lab needs ("docker compose build workbench", or
-    "docker compose build workbench atlas-app" with rag-agent) and keep the skip sentence
-    above **Do** (one-image or two-image wording). verify.py skips a build line when its images
-    exist and logs "Image <name> present (build skipped; VERIFY_BUILD=1 rebuilds)", so a
-    SETUP2 check matches "(Built|present)".
+  * Setup 2: pull every shared image the lab needs ("docker compose pull workbench", or
+    "docker compose pull workbench atlas-app" with rag-agent) and keep the skip sentence
+    above **Do** (one-image or two-image wording). verify.py skips a pull line when its images
+    exist and logs "Image <name> present (pull skipped; VERIFY_BUILD=1 pulls)", so a
+    SETUP2 check matches "(Pulled|present)".
   * Cleanup: "docker compose down --remove-orphans", never -v. The model cache volumes have
     fixed names (atlas-labs-hf-cache-v1, atlas-labs-ollama-models-v1) and every lab shares them.
   * evaluate.py ends with exactly "RESULT: REPRODUCED" or "RESULT: MISMATCH (<what differed>)",
@@ -243,26 +243,26 @@ Run the line for your backend in the terminal you use for this lab. It names thi
 | external-api | `export COMPOSE_PROJECT_NAME=atlas-labs-<node-id> COMPOSE_PROFILES=chat,workbench` |
 | none | `export COMPOSE_PROJECT_NAME=atlas-labs-<node-id> COMPOSE_PROFILES=workbench` |
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if the workbench image is already on your machine (an earlier lab built it, or your workshop pre-loaded it). The first build takes a few minutes.
+Skip the `docker compose pull` line if the workbench image is already on your machine (an earlier lab pulled it, or your workshop pre-loaded it). The first pull downloads about 0.55 GB. Offline, or to build it yourself: `docker compose build workbench`.
 
 **Do**
 
 ```bash
-docker compose build workbench
+docker compose pull workbench
 docker compose up -d
 ```
 
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Built
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
 ...
  Container atlas-labs-<node-id>-workbench-1 Started
 ```
 
-What to notice: the build runs once; later labs reuse the image.
+What to notice: the pull runs once; later labs reuse the image.
 
 ### Setup 3 — Check the environment
 

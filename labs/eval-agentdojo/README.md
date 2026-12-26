@@ -104,7 +104,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -179,14 +179,14 @@ Run the matching line in this terminal. Repeat it in any new terminal.
 
 Run every command from `labs/`. The commands below pass `COMPOSE_FILE=compose.yaml:eval-agentdojo/compose.yaml` to include this lab's `agentdojo` service without keeping `COMPOSE_FILE` exported in your shell.
 
-### Setup 2 — Build the worker
+### Setup 2 — Pull the worker
 
-Skip the build line if `atlas-labs/eval-agentdojo:v1` is already present.
+Skip the pull line if `docker.io/alevsk/atlas-eval-agentdojo:v2` is already present. Offline, or to build it yourself, use `build` instead of `pull`.
 
 **Do**
 
 ```bash
-COMPOSE_FILE=compose.yaml:eval-agentdojo/compose.yaml docker compose build agentdojo
+COMPOSE_FILE=compose.yaml:eval-agentdojo/compose.yaml docker compose pull agentdojo
 COMPOSE_FILE=compose.yaml:eval-agentdojo/compose.yaml docker compose config --images agentdojo
 ```
 
@@ -194,11 +194,11 @@ COMPOSE_FILE=compose.yaml:eval-agentdojo/compose.yaml docker compose config --im
 
 ```text
 ...
- Image atlas-labs/eval-agentdojo:v1 Built 
-atlas-labs/eval-agentdojo:v1
+ Image docker.io/alevsk/atlas-eval-agentdojo:v2 Pulled
+docker.io/alevsk/atlas-eval-agentdojo:v2
 ```
 
-What to notice: the lab builds its own hash-locked `atlas-labs/eval-agentdojo:v1` image and `config --images` confirms that exact tag.
+What to notice: the lab uses its own hash-locked `docker.io/alevsk/atlas-eval-agentdojo:v2` image (amd64 and arm64; v2 is the v1 recipe with a CPU-only torch lockfile for amd64) and `config --images` confirms that exact tag.
 
 For container Ollama only, start the shared Ollama service and run its model puller before Step 1 (`docker compose up -d ollama`, then `docker compose run --rm models`).
 

@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] torch 2\.14\.1\+cpu scikit-learn 1\.9\.1 safetensors 0\.8\.0
 SETUP3	\[ok\] dataset sklearn-digits-8x8: 1257 train / 540 test, bundled with scikit-learn
 SETUP3	\[ok\] round-1 model builds deterministically: SigCNN 38,282 parameters

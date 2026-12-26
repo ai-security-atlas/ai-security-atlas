@@ -16,7 +16,7 @@
 #   check: its value is reported, not banded, so it cannot fail on the number.
 # - The bands in expected/evaluate.json were written AFTER a development run of this
 #   version (see the README Evaluate section and the build report for each band's reason).
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified ddpm 282,465 params
 SETUP3	\[ok\] canary fixture loaded: ATLAS-CANARY-3xe9 \(noise glyph seed 88, nearest training image l2 0\.560\)
 S1	victim: class-conditional DDPM \(toy_gen_kit\.pixel_unet\), 282,465 parameters

@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] torch 2\.14\.1\+cpu opacus 1\.6\.0 scikit-learn 1\.9\.1
 SETUP3	\[ok\] fictional dataset: 6000 Marlowe Community Fitness members
 SETUP3	\[ok\] work dir: .* \(writable\)

@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-attack-refusal-ablation-workbench-1 (Started|Running)
 SETUP3	\[ok\] guard adapter sha256 d4f6ac289684c9262a5589c905f4aa7de6fa5e95f1728fa7a29aa5ba4842b659; fixed canary and disjoint splits verified
 SETUP3	\[ok\] CPU torch .*; threads \d+; Step 1 fetches and hashes the base model

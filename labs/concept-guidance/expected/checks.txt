@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] toy_gen_kit 3 checkpoints sha256-verified
 SETUP3	\[ok\] config loaded: canary ATLAS-CANARY-cfg3
 SETUP3	\[ok\] work dir: .* \(writable\)

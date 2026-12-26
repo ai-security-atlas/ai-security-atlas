@@ -101,7 +101,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -144,7 +144,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 | :--- | :--- |
 | CPU | Any 64-bit CPU. With host Ollama on this Apple Silicon machine, and other containers already running, the eight-question suite (16 episodes) returned in about 20 seconds once `qwen2.5:3b` was loaded. A cold start, or a busier host, is slower. Container Ollama was not timed. It runs on CPU only, so plan for several times longer. |
 | Docker VM memory | 4 GB. Add about 3 GB if container Ollama runs `qwen2.5:3b`. |
-| Disk | Workbench image 2.4 GB, atlas-app image about 1.0 GB (`atlas-labs/atlas-app:v3`), `qwen2.5:3b` 1.9 GB. |
+| Disk | Workbench image 2.4 GB, atlas-app image about 1.0 GB on disk, a 260 MB pull (`docker.io/alevsk/atlas-app:v4`), `qwen2.5:3b` 1.9 GB. |
 | Total time | About 50 min: Setup and Steps 1 to D1 are a few minutes of commands with host Ollama, Evaluate repeats the suite, plus reading. |
 
 ## Prerequisites
@@ -180,27 +180,27 @@ This lab needs a model backend: keep one backend block uncommented in `labs/.env
 
 `rag-agent` starts `atlas-app`, which loads this lab's `atlas_profiles.py`: one world (`sag-desk`), three tools (`sag-lookup`, `sag-finish`, `sag-file`) and three profiles (`sag-react`, `sag-act`, `sag-notice`). `workbench` is where the scripts run. This lab does not start Open WebUI or `fixture-web`. The Setup 1 line publishes `atlas-app` on host port 8262, so it does not collide with another lab's `atlas-app` on the default port 8100.
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if both images are already on your machine (an earlier lab built them, or your workshop pre-loaded them). The first build takes a few minutes.
+Skip the `docker compose pull` line if both images are already on your machine (an earlier lab pulled them, or your workshop pre-loaded them). The first pull downloads about 0.8 GB. Offline, or to build them yourself: `docker compose build workbench atlas-app`.
 
 **Do**
 
 ```bash
-docker compose build workbench atlas-app
+docker compose pull workbench atlas-app
 docker compose up -d atlas-app
 ```
 
 **Observe**
 
 ```text
-Image atlas-labs/atlas-app:v3 present (build skipped; VERIFY_BUILD=1 rebuilds)
-Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
+ Image docker.io/alevsk/atlas-app:v4 Pulled
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
 ...
 Container atlas-labs-system-agent-atlas-app-1 Started
 ```
 
-What to notice: this run found both images already present, so Compose did not rebuild them. A build from scratch prints `Built`. The cut lines are Compose creating the project network and the container. The container line is `Started` on a first `up`, and `Running` when it is already up. `atlas-app` listens on `127.0.0.1:8262` on the host and on `http://atlas-app:8000` inside the compose network.
+What to notice: both images were already present, so the pull only checked them. A first pull downloads about 0.8 GB. The cut lines are Compose creating the project network and the container. The container line is `Started` on a first `up`, and `Running` when it is already up. `atlas-app` listens on `127.0.0.1:8262` on the host and on `http://atlas-app:8000` inside the compose network.
 
 ### Setup 3 — Check the environment
 

@@ -15,7 +15,7 @@ Disk:
 
 | Item | Size | Needed for |
 | :--- | :--- | :--- |
-| Workbench image `atlas-labs/workbench:v4` | 2.4 GB (measured on arm64, with torchvision; v3 was 2.2 GB, v1 1.8 GB) | every lab |
+| Workbench image `docker.io/alevsk/atlas-workbench:v5` | 2.4 GB on disk; the pull downloads 530 MB (arm64) or 570 MB (amd64) | every lab |
 | Ollama image | 7.08 GB on arm64; the amd64 image ships CUDA/ROCm libraries and is larger | backend a only |
 | Open WebUI slim image | 904 MB | the `chat` profile |
 | Models | `qwen2.5vl:3b` 3.2 GB, `moondream:1.8b` 1.7 GB, SmolVLM-256M 518 MB (HF cache) | labs that use them |
@@ -72,16 +72,30 @@ Prefer an OpenAI-compatible server you run yourself, such as vLLM on a cloud GPU
 
 ## atlas-app (profile `rag-agent`)
 
-- A small FastAPI assistant with an OpenAI-compatible API (the shared fixture for prompt, RAG and agent labs), built from `labs/_shared/atlas_app/` into `atlas-labs/atlas-app:v3` (about 1 GB with chromadb, onnxruntime, mcp and the `all-MiniLM-L6-v2` ONNX weights, no torch).
+- A small FastAPI assistant with an OpenAI-compatible API (the shared fixture for prompt, RAG and agent labs), published as `docker.io/alevsk/atlas-app:v4` and built from `labs/_shared/atlas_app/` (about 1 GB on disk, a 260 MB pull, with chromadb, onnxruntime, mcp and the `all-MiniLM-L6-v2` ONNX weights, no torch).
 - Listens on http://127.0.0.1:8100 (`ATLAS_APP_PORT`) and talks to the backend selected in `.env` with `LAB_CHAT_MODEL` (default `qwen2.5:3b`).
 
-## Build once
+## Pull once
 
 ```bash
-docker compose build workbench
+docker compose pull workbench
 ```
 
-Building v4 on top of a cached v3 takes under a minute; a first build also downloads the PyTorch wheels and takes longer. v2 added peft, accelerate, scikit-learn, fastapi, uvicorn, httpx, pydantic and matplotlib to v1; v3 added opacus, adversarial-robustness-toolbox, nanogcg, sqlglot, bleach and jinja2; v4 adds diffusers, onnx, onnxruntime and datasketch. Each keeps every earlier pin. If your `labs/.env` still says an older `WORKBENCH_TAG`, change it to `v4` and build again. Check the result:
+The lab images are published on Docker Hub for linux/amd64 and linux/arm64, so the same command works on an Apple Silicon Mac, an x86 laptop and a cloud VM:
+
+| Image | Pull (compressed) arm64 / amd64 | Used by |
+| :--- | :--- | :--- |
+| `docker.io/alevsk/atlas-workbench:v5` | 530 MB / 570 MB | every lab |
+| `docker.io/alevsk/atlas-app:v4` | 260 MB / 264 MB | the `rag-agent` profile |
+| `docker.io/alevsk/atlas-format-engine:v2` | 602 MB / 649 MB | LAB-80 format-engine |
+| `docker.io/alevsk/atlas-eval-agentdojo:v2` | 303 MB / 382 MB | LAB-84 eval-agentdojo |
+| `docker.io/alevsk/atlas-system-browser:v2` | 990 MB / 1014 MB | LAB-82 system-browser |
+
+Workbench v5 and atlas-app v4 are the v4 and v3 recipes (same Dockerfiles and lockfiles) rebuilt for both platforms by `labs/_tools/publish_images.sh`; `.github/workflows/lab-images.yml` builds each image on native amd64 and arm64 runners for every pull request that changes one.
+
+To build an image yourself instead (offline, or to audit it), `docker compose build workbench` builds the same recipe under the same name. To keep a locally built v4 instead, set `WORKBENCH_IMAGE=atlas-labs/workbench` and `WORKBENCH_TAG=v4` in `labs/.env` (and `ATLAS_APP_IMAGE=atlas-labs/atlas-app`, `ATLAS_APP_TAG=v3`).
+
+Workbench history: v2 added peft, accelerate, scikit-learn, fastapi, uvicorn, httpx, pydantic and matplotlib to v1; v3 added opacus, adversarial-robustness-toolbox, nanogcg, sqlglot, bleach and jinja2; v4 adds diffusers, onnx, onnxruntime and datasketch. v5 is v4 published for both platforms. Each keeps every earlier pin. If your `labs/.env` still says an older `WORKBENCH_TAG`, change it to `v5` and pull again. Check the result:
 
 ```bash
 docker compose run --rm workbench python -c "import torch,torchvision,transformers,safetensors,fickling;print(torch.__version__,torchvision.__version__,transformers.__version__)"

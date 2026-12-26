@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] torch .* 29,840-parameter toy model
 SETUP3	\[ok\] 8 experts, top-1 routing, capacity factor 1\.5: capacity = \(8 x 12 / 8\) x 1\.5 = 18 tokens per expert
 SETUP3	\[ok\] work dir: .* \(writable\)

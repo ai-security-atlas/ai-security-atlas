@@ -1,4 +1,4 @@
-SETUP2	(Built|present)
+SETUP2	(Pulled|present)
 SETUP2	(Started|Running|Recreated|Created)
 SETUP3	\[ok\] torch
 SETUP3	matches pin

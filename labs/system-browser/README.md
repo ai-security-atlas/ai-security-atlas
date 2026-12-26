@@ -108,7 +108,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -181,24 +181,24 @@ Run the line for your backend in each new terminal.
 | host-ollama | `export COMPOSE_PROJECT_NAME=atlas-labs-system-browser COMPOSE_PROFILES=workbench` |
 | external-api | `export COMPOSE_PROJECT_NAME=atlas-labs-system-browser COMPOSE_PROFILES=workbench` |
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if the workbench image is already on your machine. Build the browser separately on first use.
+Skip the two `docker compose pull` lines if both images are already on your machine. The first pull of the browser image downloads about 1 GB. Offline, or to build them yourself, use `build` instead of `pull` on both lines.
 
 **Do**
 
 ```bash
-docker compose build workbench
-COMPOSE_FILE=compose.yaml:system-browser/compose.yaml docker compose build br-browser
+docker compose pull workbench
+COMPOSE_FILE=compose.yaml:system-browser/compose.yaml docker compose pull br-browser
 COMPOSE_FILE=compose.yaml:system-browser/compose.yaml docker compose up -d --wait br-site
 ```
 
 **Observe**
 
 ```text
-Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
 ...
- Image atlas-labs/system-browser:v1 Built
+ Image docker.io/alevsk/atlas-system-browser:v2 Pulled
 ...
  Container atlas-labs-system-browser-br-site-1 Healthy
 ```

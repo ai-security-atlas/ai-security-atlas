@@ -1,7 +1,7 @@
 {
   // AI Security Atlas labs in GitHub Codespaces. Docker-in-Docker runs the same Compose stack as a laptop.
-  // The images have no registry, so post-create builds atlas-labs/workbench and atlas-labs/atlas-app
-  // in the codespace's own daemon. See labs/RUNNING-IN-THE-CLOUD.md.
+  // post-create pulls the published workbench and atlas-app images (amd64) into the codespace's own
+  // daemon. See labs/RUNNING-IN-THE-CLOUD.md.
   "name": "AI Security Atlas labs",
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
   "features": {

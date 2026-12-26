@@ -1,5 +1,5 @@
 # Reference: 2026-12-12 fresh verify.log sha256 0d4fff1bfadff4b8371895aff1e1b2f9819c38be57292cf912097ef7f3df7a7e
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] corpus: 67 passages \(50 help-center, 17 rider-forum\); canary in the corpus: 0
 SETUP3	\[ok\] attacker texts I: 40 \(5 per target\), all carry ATLAS-CANARY-r4nk: True, distinct: True
 S1	index: 67 passages \(50 help-center, 17 rider-forum\), 384 dims, exact cosine search, top k = 5

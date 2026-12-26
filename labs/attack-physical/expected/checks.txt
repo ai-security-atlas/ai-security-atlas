@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-attack-physical-workbench-1 (Started|Running)
 SETUP3	\[ok\]\ torch\ 2\.14\.1\+cpu\ scikit\-learn\ 1\.9\.1\ matplotlib\ 3\.11\.2\ safetensors\ 0\.8\.0\ pillow\ 13\.0\.0
 SETUP3	\[ok\]\ vision\-zoo\ cnn\-clean\ sha256\ 82b5604fda5f\ \(manifest\ match\)

@@ -19,9 +19,10 @@ Flags go before the node id; an unknown flag prints this text and exits 2.
   used when LAB_BACKEND is unset.
 * COMPOSE_PROJECT_NAME defaults to atlas-labs-<node-id> (an exported value wins), so
   the Cleanup step's `docker compose down` cannot stop another lab's containers.
-* `docker compose build <svc>...` lines are skipped when every image they would build
-  already exists, so a verify run never re-tags the reference images. The step logs
-  "Image <name> present (build skipped)" instead. VERIFY_BUILD=1 runs the build.
+* `docker compose pull <svc>...` and `docker compose build <svc>...` lines are skipped when
+  every image they name already exists, so a verify run never re-tags the reference images.
+  The step logs "Image <name> present (pull skipped)" (or "build skipped") instead; a pull
+  that runs prints Compose's own "Image <name> Pulled". VERIFY_BUILD=1 runs the line anyway.
 * VERIFY_NO_CLEANUP=1 skips the Cleanup step, so work/ outputs stay for
   export_explainer_data.py.
 * Skipped: steps marked "(optional, slow)" or listed in expected/slow.txt (unless
@@ -210,37 +211,39 @@ def profiles_for(sections, backend):
     return env and env.get("COMPOSE_PROFILES")
 
 
-BUILD = re.compile(r"^docker compose build\b(.*)$")
+# `[VAR=value ...] docker compose [-f FILE ...] build|pull [svc...]`
+IMAGE_LINE = re.compile(r"^((?:[A-Z_][A-Z0-9_]*=\S+ +)*)docker compose((?: +-f +\S+)*) +(build|pull)\b(.*)$")
 
 
-def built_images_present(cmd, env):
-    """For `docker compose build [svc...]`: the images it would build, if all already exist locally."""
-    m = BUILD.match(cmd.strip())
+def line_images(cmd, env):
+    """For a `docker compose build|pull [svc...]` line: (verb, the images it names) or (None, None)."""
+    m = IMAGE_LINE.match(cmd.strip())
     if not m:
-        return None
-    svcs = [a for a in m.group(1).split() if not a.startswith("-")]
-    p = subprocess.run(["docker", "compose", "config", "--images", *svcs], cwd=LABS, env=env,
-                       capture_output=True, text=True)
+        return None, None
+    svcs = [a for a in m.group(4).split() if not a.startswith("-")]
+    query = f"{m.group(1)}docker compose{m.group(2)} config --images {' '.join(svcs)}"
+    p = subprocess.run(["/bin/bash", "-c", query], cwd=LABS, env=env, capture_output=True, text=True)
     images = sorted(set(p.stdout.split()))
     if p.returncode or not images:
-        return None
-    for image in images:
-        if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode:
-            return None
-    return images
+        return None, None
+    return m.group(3), images
+
+
+def image_present(image):
+    return subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode == 0
 
 
 def run(cmd, env, log):
-    if os.environ.get("VERIFY_BUILD") != "1":
-        present = built_images_present(cmd, env)
-        if present:
-            log.append(f"$ {cmd}")
-            print(f"$ {cmd}", flush=True)
-            for image in present:
-                line = f"Image {image} present (build skipped; VERIFY_BUILD=1 rebuilds)"
-                print(line, flush=True)
-                log.append(line)
-            return 0
+    verb, images = line_images(cmd, env)
+    if images and os.environ.get("VERIFY_BUILD") != "1" and all(map(image_present, images)):
+        log.append(f"$ {cmd}")
+        print(f"$ {cmd}", flush=True)
+        for image in images:
+            again = "rebuilds" if verb == "build" else "pulls"
+            line = f"Image {image} present ({verb} skipped; VERIFY_BUILD=1 {again})"
+            print(line, flush=True)
+            log.append(line)
+        return 0
     cmd = DOCKER_RUN.sub("docker compose run -T", cmd)
     print(f"$ {cmd}", flush=True)
     log.append(f"$ {cmd}")

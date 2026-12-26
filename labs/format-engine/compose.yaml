@@ -1,5 +1,5 @@
 x-runtime: &runtime
-  image: atlas-labs/format-engine:v1
+  image: docker.io/alevsk/atlas-format-engine:v2
   profiles: [workbench]
   read_only: true
   cap_drop: [ALL]

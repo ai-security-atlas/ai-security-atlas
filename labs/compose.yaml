@@ -82,10 +82,11 @@ services:
     restart: unless-stopped
 
   # Python workbench: network on, repo mounted read-write. Builds, downloads, white-box work.
+  # Pulled from Docker Hub (amd64 + arm64); `docker compose build workbench` builds the same recipe locally.
   workbench:
     build:
       context: ./workbench
-    image: atlas-labs/workbench:${WORKBENCH_TAG:-v4}
+    image: ${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}
     profiles: ["workbench", "supply"]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
@@ -118,7 +119,7 @@ services:
 
   # Same image, isolated: no network, read-only root and checkout, outputs to tmpfs /work.
   sandbox:
-    image: atlas-labs/workbench:${WORKBENCH_TAG:-v4}
+    image: ${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}
     pull_policy: never
     profiles: ["supply"]
     network_mode: none
@@ -144,7 +145,7 @@ services:
   atlas-app:
     build:
       context: ./_shared/atlas_app
-    image: atlas-labs/atlas-app:${ATLAS_APP_TAG:-v3}
+    image: ${ATLAS_APP_IMAGE:-docker.io/alevsk/atlas-app}:${ATLAS_APP_TAG:-v4}
     profiles: ["rag-agent"]
     depends_on:
       ollama:
@@ -176,7 +177,7 @@ services:
   # canary. Stdlib only, on the workbench image. Compose network only (http://fixture-web:8000): no host port,
   # read-only, no capabilities; it never makes a request itself. Its log is in memory (GET /_admin/log).
   fixture-web:
-    image: atlas-labs/workbench:${WORKBENCH_TAG:-v4}
+    image: ${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}
     pull_policy: never
     profiles: ["web"]
     user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
@@ -205,7 +206,7 @@ services:
   # Swap the model with SERVING_MODEL (a path inside the container, e.g. /labs/<lab>/work/x.gguf)
   # and add flags with SERVING_ARGS; `docker compose up -d --wait llama-server` applies them.
   serving-model:
-    image: atlas-labs/workbench:${WORKBENCH_TAG:-v4}
+    image: ${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}
     pull_policy: never
     profiles: ["serving"]
     cap_drop: [ALL]

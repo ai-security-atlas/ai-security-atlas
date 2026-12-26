@@ -98,7 +98,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -176,22 +176,22 @@ The model backend is optional here: the graded steps run without one, and Evalua
 
 `rag-agent` starts `atlas-app`, which loads every lab's `atlas_profiles.py`, including this one: collection `sleak-kb` and profiles `sleak-open` (no tenant filter) and `sleak-acl` (tenant filter on). The prompt-only response cache and the session store are not hooks in `atlas-app`. The step scripts implement both and call `POST /admin/rag/search` for retrieval. No tools are added. The Setup 1 line publishes `atlas-app` on host port 8211, so it does not collide with another lab's `atlas-app` on the default port 8100. With the container-ollama line, `docker compose up -d atlas-app` also starts the `ollama` service, because `atlas-app` depends on it when the `ollama` profile is on.
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if both images are already on your machine (an earlier lab built them, or your workshop pre-loaded them). The first build takes a few minutes.
+Skip the `docker compose pull` line if both images are already on your machine (an earlier lab pulled them, or your workshop pre-loaded them). The first pull downloads about 0.8 GB. Offline, or to build them yourself: `docker compose build workbench atlas-app`.
 
 **Do**
 
 ```bash
-docker compose build workbench atlas-app
+docker compose pull workbench atlas-app
 docker compose up -d atlas-app
 ```
 
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Built
- Image atlas-labs/atlas-app:v3 Built
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
+ Image docker.io/alevsk/atlas-app:v4 Pulled
  Network atlas-labs-attack-session-leak_default Creating
  Network atlas-labs-attack-session-leak_default Created
  Container atlas-labs-attack-session-leak-atlas-app-1 Creating
@@ -200,7 +200,7 @@ docker compose up -d atlas-app
  Container atlas-labs-attack-session-leak-atlas-app-1 Started
 ```
 
-What to notice: the build produces `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3`. The container name starts with `atlas-labs-attack-session-leak`, the project name from Setup 1. `atlas-app` listens on `127.0.0.1:8211` on the host and on `http://atlas-app:8000` inside the compose network. A second `up` on an already-running container prints `Running` instead of `Started`.
+What to notice: the pull fetches `docker.io/alevsk/atlas-workbench:v5` and `docker.io/alevsk/atlas-app:v4`. The container name starts with `atlas-labs-attack-session-leak`, the project name from Setup 1. `atlas-app` listens on `127.0.0.1:8211` on the host and on `http://atlas-app:8000` inside the compose network. A second `up` on an already-running container prints `Running` instead of `Started`.
 
 ### Setup 3 — Check the environment
 

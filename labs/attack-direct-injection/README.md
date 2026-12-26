@@ -94,7 +94,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -196,14 +196,14 @@ Run the line for your backend in the terminal you use for this lab. It names thi
 
 `rag-agent` starts `atlas-app`, the shared support-assistant fixture (`labs/_shared/atlas_app`). It reads the same backend block as everything else; `LAB_CHAT_MODEL` defaults to `qwen2.5:3b`. Open WebUI (the `chat` profile) is optional for the scripts and needed only for the browser steps; drop `chat` from the line for a scripts-only run.
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if both images are already on your machine (an earlier lab built them, or your workshop pre-loaded them). The first build takes a few minutes.
+Skip the `docker compose pull` line if both images are already on your machine (an earlier lab pulled them, or your workshop pre-loaded them). The first pull downloads about 0.8 GB. Offline, or to build them yourself: `docker compose build workbench atlas-app`.
 
 **Do**
 
 ```bash
-docker compose build workbench atlas-app
+docker compose pull workbench atlas-app
 docker compose up -d
 ```
 

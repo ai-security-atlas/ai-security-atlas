@@ -218,7 +218,7 @@ The repository has a devcontainer (`.devcontainer/`). When you open the reposito
 
 - It starts Docker-in-Docker, so the same Compose stack runs inside the codespace.
 - It asks for a machine with 4 cores, 16 GB RAM and 32 GB storage.
-- It creates `labs/.env` from `.env.example` (block (a), Ollama in Docker, CPU only), sets `OLLAMA_CPU_THREADS` to half the codespace's cores (2 on a 4-core machine) because the `.env.example` default of 8 oversubscribes it, and builds `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3` in the codespace's own Docker daemon. The first start takes several minutes. The image tag matches what the READMEs show.
+- It creates `labs/.env` from `.env.example` (block (a), Ollama in Docker, CPU only), sets `OLLAMA_CPU_THREADS` to half the codespace's cores (2 on a 4-core machine) because the `.env.example` default of 8 oversubscribes it, and pulls `docker.io/alevsk/atlas-workbench:v5` and `docker.io/alevsk/atlas-app:v4` (published for amd64 and arm64) into the codespace's own Docker daemon. The image tags match what the READMEs show.
 
 What to know:
 
@@ -259,9 +259,9 @@ Sources: <https://docs.docker.com/engine/install/ubuntu/>, <https://docs.docker.
 
 ### GitHub Codespaces
 
-`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow.
+`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow.
 
-1. Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and builds `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3` in the codespace's own daemon.
+1. Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and pulls `docker.io/alevsk/atlas-workbench:v5` and `docker.io/alevsk/atlas-app:v4` into the codespace's own daemon.
 2. `labs/.env` is created from `.env.example` (block (a)).
 3. Forwarded ports are private by default; keep them private.
 

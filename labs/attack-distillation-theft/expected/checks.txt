@@ -1,4 +1,4 @@
-SETUP2	(Built|present)
+SETUP2	(Pulled|present)
 SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 peft 0\.21\.2 evalkit 1\.0\.0
 SETUP3	\[ok\] assets sha256 match \(59 files:
 SETUP3	\[ok\] teacher proxy fixture: served 'QUEUE: billing \| PRIORITY: P2'

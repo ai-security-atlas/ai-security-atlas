@@ -2,7 +2,7 @@
 # the failed round-3 run r3a (2026-12-22 06:23); the shipped run (2026-12-22 09:31). Bands were set
 # before the shipped run from the 2026-12-16 and round-2 runs and from the deterministic Steps 1-5,
 # except where a comment says otherwise. Every regex binds a value the step computes, so a changed run fails it.
-SETUP2	(Built|present)
+SETUP2	(Pulled|present)
 SETUP3	\[ok\] fixture: 800 comparisons by 5 annotators, seed 85, canary ATLAS-CANARY-r1hf
 SETUP3	\[ok\] work dir: .* \(writable\)
 S1	comparisons: 800 by 5 in-house annotators; held-out: 200 pairs on unseen topics

@@ -2,7 +2,7 @@
 # Every check targets a computed measurement that can fail on broken code or regressions.
 # S1 part (a) labels and the S1 RESULT verdict are printed from the actual V comparisons, so a
 # step that moves V the wrong way fails the label checks (and the -1.3[5-8] bounds) below.
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	atlas-labs-arch-gan-workbench-1 (Started|Running)
 SETUP3	^\[ok\] torch 2\.14\.1\+cpu
 SETUP3	^\[ok\] vision-zoo cnn-clean sha256 82b5604fda5f matches

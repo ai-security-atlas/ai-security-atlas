@@ -98,7 +98,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 <summary><b>Whole lab in the cloud</b> · runs every step (Docker on a cloud VM)</summary>
 
 - **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (Setup 1 row `none`): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (Setup 1 row `none`): not documented: its own model server in Compose not run in GitHub Codespaces; its own model server in Compose: host-side curl to DinD-published 127.0.0.1 ports is expected to work but has not been run. The first start pulls the workbench and atlas-app images (about 0.8 GB). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -161,21 +161,21 @@ No step calls a model backend, so the active backend block in `labs/.env` does n
 > [!TIP]
 > If another lab's serving stack still holds port 8180 (check `docker ps`), run that lab's Cleanup first, or add `SERVING_PORT=8238` to your Setup 1 line. Nothing in the steps reads the host port; it only avoids a bind conflict.
 
-### Setup 2 — Build and start (≈1–3 min)
+### Setup 2 — Pull and start (≈1–3 min)
 
-Skip the `docker compose build` line if the workbench image is already on your machine (an earlier lab built it, or your workshop pre-loaded it). The first build takes a few minutes.
+Skip the `docker compose pull` line if the workbench image is already on your machine (an earlier lab pulled it, or your workshop pre-loaded it). The first pull downloads about 0.55 GB. Offline, or to build it yourself: `docker compose build workbench`.
 
 **Do**
 
 ```bash
-docker compose build workbench
+docker compose pull workbench
 docker compose up -d --wait
 ```
 
 **Observe**
 
 ```text
- Image atlas-labs/workbench:v4 Built
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
  Image ghcr.io/ggml-org/llama.cpp:server-b11977@sha256:01c2bc28d512... Pulled
  Container atlas-labs-concept-kv-cache-serving-model-1 Started
  Container atlas-labs-concept-kv-cache-serving-model-1 Exited

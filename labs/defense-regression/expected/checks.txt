@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v4 present \(build skipped
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 peft 0\.21\.2
 SETUP3	\[ok\] assets sha256 match \(20 files\)
 SETUP3	\[ok\] tinylm guard adapter sha256 d4f6ac289684 matches the pin

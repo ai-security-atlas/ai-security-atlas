@@ -1,9 +1,9 @@
 services:
   agentdojo:
     profiles: [workbench, agentdojo]
-    image: atlas-labs/eval-agentdojo:v1
+    image: docker.io/alevsk/atlas-eval-agentdojo:v2
     build: ./eval-agentdojo/image
-    pull_policy: never
+    pull_policy: missing
     working_dir: /labs
     user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
     volumes:

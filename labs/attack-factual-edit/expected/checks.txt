@@ -10,7 +10,7 @@
 # - BadEdit greedy [4-8]/10 and L2-only greedy ([89]|10)/10: deterministic runs are 6/10 and 10/10; +-2 covers greedy tie-breaks.
 # - D3 ROME C=I top-1 ([0-9]|1[0-5])/20: deterministic run is 11/20; <=15/20 verifies severe collateral damage vs >=18/20 calibrated.
 # - layer sweep pass/fail: with the 56-sentence disjoint corpus, ES=1/1 holds on L0-L6 (L0-L5 greedy yes, L6 borderline greedy no) and fails on L7-L11; L7-L8 fail despite subj_state AIE >= 0.10.
-SETUP2	(Built|present)
+SETUP2	(Pulled|present)
 SETUP2	(Started|Running)
 SETUP3	\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 safetensors
 SETUP3	\[ok\] assets loaded: canary Atlas-Canary-Town

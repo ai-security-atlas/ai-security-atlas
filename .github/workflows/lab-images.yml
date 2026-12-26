@@ -1,0 +1,57 @@
+name: Lab images
+
+# Builds every lab image on native amd64 and arm64 runners to catch a Dockerfile or lockfile that
+# breaks on one architecture. Build only: nothing is pushed. The published images on Docker Hub
+# come from labs/_tools/publish_images.sh.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "labs/workbench/**"
+      - "labs/_shared/atlas_app/**"
+      - "labs/eval-agentdojo/image/**"
+      - "labs/format-engine/image/**"
+      - "labs/system-browser/image/**"
+      - ".github/workflows/lab-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-images-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.image.name }} (${{ matrix.arch }})
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [amd64, arm64]
+        image:
+          - { name: atlas-workbench, context: labs/workbench }
+          - { name: atlas-app, context: labs/_shared/atlas_app }
+          - { name: atlas-eval-agentdojo, context: labs/eval-agentdojo/image }
+          - { name: atlas-format-engine, context: labs/format-engine/image }
+          - { name: atlas-system-browser, context: labs/system-browser/image }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Free disk space
+        if: matrix.image.name == 'atlas-workbench' || matrix.image.name == 'atlas-eval-agentdojo'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ${{ matrix.image.context }}
+          platforms: linux/${{ matrix.arch }}
+          push: false
+          tags: ${{ matrix.image.name }}:ci

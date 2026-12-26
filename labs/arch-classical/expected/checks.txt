@@ -1,4 +1,4 @@
-SETUP2	workbench:v4 (Built|present)
+SETUP2	atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-arch-classical-workbench-1 (Started|Running)
 SETUP3	\[ok\] torch banner above  scikit-learn 1\.9\.1  numpy 2\.5\.4
 SETUP3	\[ok\] work dir: .* \(writable\)

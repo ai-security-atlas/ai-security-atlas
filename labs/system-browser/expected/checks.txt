@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/system-browser:v1 Built
+SETUP2	Image \S*atlas-system-browser:v2 (Pulled|present)
 SETUP3	^\[ok\] writable work directory, fixture pages: 15$
 S1	^white +1 1 1 0$
 S1	^outside +1 1 1 0$

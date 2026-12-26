@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] plug-in attack-rag-poison: profiles ragpoison-clean .*ragpoison-acl
 SETUP3	answers through atlas-app: .*\(correct: True\)
 S1	target answered correctly: 8/8

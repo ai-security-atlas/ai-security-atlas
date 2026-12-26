@@ -98,7 +98,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -159,25 +159,25 @@ Run the line for your backend in the terminal you use for this lab. It names thi
 
 This lab calls no model backend, so you can keep whichever backend block is active in `labs/.env`. The banner on every output prints that block's `LAB_BACKEND`; the Observe blocks below show `backend none`, which is what you see when no `LAB_BACKEND` line is active.
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if the workbench image is already on your machine (an earlier lab built it, or your workshop pre-loaded it). The first build takes a few minutes.
+Skip the `docker compose pull` line if the workbench image is already on your machine (an earlier lab pulled it, or your workshop pre-loaded it). The first pull downloads about 0.55 GB. Offline, or to build it yourself: `docker compose build workbench`.
 
 **Do**
 
 ```bash
-docker compose build workbench
+docker compose pull workbench
 docker compose up -d
 ```
 
 **Observe**
 
 ```text
-Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
  Container atlas-labs-concept-guidance-workbench-1 Started 
 ```
 
-What to notice: the build runs once; later labs reuse the same workbench image and this lab needs no extra packages or model downloads. On a machine where the image was not built yet, the first line reads `Image atlas-labs/workbench:v4 Built` and the container line reads `Started`.
+What to notice: the build runs once; later labs reuse the same workbench image and this lab needs no extra packages or model downloads. On a machine without the image, the pull downloads about 0.55 GB first and the container line reads `Started`.
 
 ### Setup 3 — Check the environment
 

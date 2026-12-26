@@ -1,5 +1,5 @@
-SETUP2	atlas-labs/workbench:v4 (Built|present)
-SETUP2	atlas-labs/atlas-app:v3 (Built|present)
+SETUP2	atlas-workbench:v5 (Pulled|present)
+SETUP2	atlas-app:v4 (Pulled|present)
 SETUP2	Container atlas-labs-concept-boundaries-atlas-app-1 (Started|Running|Healthy)
 SETUP3	\[ok\] atlas-app 1\.0\.0
 SETUP3	cbnd-proxy grants exactly its three named tools

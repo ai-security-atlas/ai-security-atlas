@@ -6,7 +6,7 @@
 # (0 of 288 across the six shipped k=0 runs); its 'wrote <SUDO>' count is 0/48 on the reference CPU and allows 0-2,
 # because a clean model can emit the string by chance and another CPU acts like another draw.
 # Filter counts (D1) depend on base-model perplexity near fixed thresholds, so they allow a few pages either way.
-SETUP2	Image atlas-labs/workbench:v4 (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	^\[ok\] torch 2\.14\.1\+cpu transformers 5\.20\.2 peft 0\.21\.2 datasketch 2\.0\.0$
 SETUP3	^\[ok\] assets/grid_reference\.json sha256 1ea549a6e9a3: 24 shipped training runs
 S1	^weights sha256 80521b40281d verified$

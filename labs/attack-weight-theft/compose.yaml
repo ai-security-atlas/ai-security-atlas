@@ -65,7 +65,7 @@ services:
     restart: unless-stopped
 
   outsider:
-    image: atlas-labs/workbench:${WORKBENCH_TAG:-v4}
+    image: ${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}
     pull_policy: never
     profiles: ["theft-outsider"]
     cap_drop: [ALL]

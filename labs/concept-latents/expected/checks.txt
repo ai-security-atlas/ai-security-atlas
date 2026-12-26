@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-concept-latents-workbench-1 (Started|Running)
 SETUP3	\[ok\] torch 2\.
 SETUP3	\[ok\] toy-gen-kit checkpoints sha256 match

@@ -516,10 +516,10 @@ entries:
       LAB_LLM_BASE_URL: "http://ollama:11434/v1"
       LAB_LLM_API_KEY: ollama
     how: "`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API"
-    brief: "The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow."
-    brief_no_model: "The first start builds the workbench image (several minutes)."
+    brief: "The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow."
+    brief_no_model: "The first start pulls the workbench and atlas-app images (about 0.8 GB)."
     setup:
-      - "Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and builds `atlas-labs/workbench:v4` and `atlas-labs/atlas-app:v3` in the codespace's own daemon."
+      - "Open the repository in a Codespace (4-core machine). The devcontainer starts Docker-in-Docker and pulls `docker.io/alevsk/atlas-workbench:v5` and `docker.io/alevsk/atlas-app:v4` into the codespace's own daemon."
       - "`labs/.env` is created from `.env.example` (block (a))."
       - "Forwarded ports are private by default; keep them private."
     models:

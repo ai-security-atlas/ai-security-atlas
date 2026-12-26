@@ -83,7 +83,7 @@ This lab sends nothing to a model server: it needs the model's weights and gradi
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -129,23 +129,25 @@ Run the export in every terminal you use for this lab.
 | --- | --- |
 | none | `export COMPOSE_PROJECT_NAME=atlas-labs-format-engine COMPOSE_PROFILES=workbench` |
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
+
+Skip the pull line if `docker.io/alevsk/atlas-format-engine:v2` is already present (the first pull downloads about 0.6 GB). Offline, or to build it yourself, use `build` instead of `pull`.
 
 **Do**
 
 ```bash
 mkdir -p format-engine/work
-docker compose -f format-engine/compose.yaml build builder
+docker compose -f format-engine/compose.yaml pull builder
 ```
 
 **Observe**
 
 ```text
 ...
- Image atlas-labs/format-engine:v1 Built
+ Image docker.io/alevsk/atlas-format-engine:v2 Pulled
 ```
 
-What to notice: this lab builds its own image. Each later command starts a temporary container.
+What to notice: this lab uses its own image. Each later command starts a temporary container.
 
 ### Setup 3 — Check the environment
 

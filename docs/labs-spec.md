@@ -152,7 +152,7 @@ Pasting the next lab's line replaces every per-lab value at once. Exported value
 - Do lines carry no `COMPOSE_PROJECT_NAME=`, `ATLAS_APP_TAG=` or `ATLAS_APP_PORT=` prefixes. Variables that belong to one step stay as prefixes (`SERVING_MODEL=`, `SERVING_ARGS=`, `COMPOSE_FILE=`). `COMPOSE_FILE` never goes in the export line, because it would carry the lab's extra services into the next lab.
  `docker compose up -d` starts `workbench`/`sandbox` idle (they run `bash` with `stdin_open`). Lab steps always use `docker compose run --rm <service> python ...`.
 
-Image name: `atlas-labs/workbench:${WORKBENCH_TAG:-v1}`.
+Image name: `atlas-labs/workbench:${WORKBENCH_TAG:-v1}`. Since workbench v5 the default is the published `${WORKBENCH_IMAGE:-docker.io/alevsk/atlas-workbench}:${WORKBENCH_TAG:-v5}` (linux/amd64 and linux/arm64, `labs/_tools/publish_images.sh`); `build:` stays as the local fallback.
 
 ### 1.3 `labs/.env.example`
 
@@ -251,7 +251,7 @@ Base it on `$SCRATCH/dvka-pattern/proposal/README.md`. There is no `labs/index.h
    1. Read `requirements.md` and pick a model backend (or none).
    2. `cp .env.example .env`, keep exactly one backend block uncommented (block a is active by default). Linux: set `LAB_UID`/`LAB_GID`.
    3. Host Ollama only: start it and pull the models on the host (`ollama pull qwen2.5vl:3b` and `ollama pull moondream:1.8b`).
-   4. Build the workbench once: `docker compose build workbench`.
+   4. Pull the workbench once: `docker compose pull workbench` (or build it locally: `docker compose build workbench`).
    5. Open the first lab of the learning path (or of a workshop track) and follow its Setup.
    6. How to open an explainer: `open labs/<id>/explainer/index.html` (macOS) or `xdg-open labs/<id>/explainer/index.html` (Linux). Explainer step links in READMEs work in a local clone and on the Atlas lab page (`/labs/<id>/`, explainer plus rendered guide); on GitHub they show HTML source.
 3. **Learning path** (generated; see 1.8): one sub-table per module (`Order` · `Lab` · `Level` · `Time` · `Requires`), then **Workshop tracks** (Track A and Track B, one `Time` · `Block` · `Notes` table each). It sits between the markers `<!-- learning-path:begin ... -->` and `<!-- learning-path:end -->`; `learning_path.py --write` rewrites it.
@@ -413,7 +413,7 @@ The H2 names are exact. H3 is used only where shown.
                     clone, and one sentence on what the explainer covers. No per-step mapping list here.
 ## Setup            ### Setup 1 — Profiles   (table: Backend | Line to run, one `export` line per backend, run in
                     the shell; see 1.2 "How profiles are used")
-                    ### Setup 2 — Build and start   (skip sentence, then Do: docker compose build <every image
+                    ### Setup 2 — Pull and start    (skip sentence, then Do: docker compose pull <every image
                     the lab needs>; docker compose up -d)
                     ### Setup 3 — Check the environment   (Do: check_env.py)
 ## Walkthrough      Walkthrough map table first: Step | Script | Service | Runtime | Explainer
@@ -437,10 +437,10 @@ docker compose down --remove-orphans
 
 Observe shows the files removed. A note follows. It says to run Cleanup in the terminal where the Setup 1 line ran, so `docker compose down` stops only this lab. It says not to add `-v`, because `-v` removes the named volumes, including the HF and Ollama model caches that every lab shares (1.2), and the next lab downloads its models again. Host-Ollama models are removed with `ollama rm <model>`.
 
-**Setup 2 build line.** Setup 2 builds every image the lab needs: `docker compose build workbench`, or `docker compose build workbench atlas-app` when the profiles include `rag-agent`. A paragraph between the Setup 2 heading and **Do** says the line can be skipped. It is a paragraph because interactive zsh passes an inline `# ...` comment to the command as arguments. Skipping matters at a workshop: a machine that loaded the image from USB or a registry has no BuildKit cache, and a build would download every wheel again.
+**Setup 2 pull line.** Setup 2 pulls every shared image the lab needs: `docker compose pull workbench`, or `docker compose pull workbench atlas-app` when the profiles include `rag-agent`. The images are published for linux/amd64 and linux/arm64; the skip paragraph names `docker compose build` as the offline fallback. A paragraph between the Setup 2 heading and **Do** says the line can be skipped. It is a paragraph because interactive zsh passes an inline `# ...` comment to the command as arguments. Skipping matters at a workshop: a machine that loaded the image from USB has no network to pull from. (Before v5, Setup 2 built the images.)
 
-- One image: "Skip the `docker compose build` line if the workbench image is already on your machine (an earlier lab built it, or your workshop pre-loaded it). The first build takes a few minutes."
-- Two images: "Skip the `docker compose build` line if both images are already on your machine (an earlier lab built them, or your workshop pre-loaded them). The first build takes a few minutes."
+- One image: "Skip the `docker compose pull` line if the workbench image is already on your machine (an earlier lab pulled it, or your workshop pre-loaded it). The first pull downloads about 0.55 GB. Offline, or to build it yourself: `docker compose build workbench`."
+- Two images: "Skip the `docker compose pull` line if both images are already on your machine (an earlier lab pulled them, or your workshop pre-loaded them). The first pull downloads about 0.8 GB. Offline, or to build them yourself: `docker compose build workbench atlas-app`."
 
 **Explainer mapping rule.** Each Walkthrough/Defend heading links the **first** explainer step it covers, or omits the link if it covers none. Links are non-decreasing in walkthrough order. Steps without an explainer step are fine (details live in the README). Every explainer step is linked from at least one README step. When a README step covers more explainer steps, one line goes directly under its heading:
 
@@ -513,7 +513,7 @@ There is no per-lab `verify.sh`. One shared maintainer tool tests exactly what s
 
 - `python3 labs/_tools/verify.py <node-id>` (host Python ≥ 3.9, stdlib only), run from the repo root.
 - It parses `labs/<node-id>/README.md`, assigns step ids `SETUP1..3`, `S1..Sn`, `D1..Dn`, `EVAL`, `CLEANUP`, and runs each Do block's lines in order from `labs/` with `stdin=DEVNULL`. It inserts `-T` after `docker compose run` (cheap TTY insurance) and exports every assignment of the Setup 1 row matching `LAB_BACKEND` (environment, else `labs/.env`; row `none` if unset): `COMPOSE_PROFILES`, `COMPOSE_PROJECT_NAME`, `ATLAS_APP_PORT` and any other. It reads only the row's first code span, so a trailing note such as ``(also set `LAB_CHAT_MODEL=...`)`` sets nothing. An exported `COMPOSE_PROJECT_NAME` still wins, and the default is `atlas-labs-<node-id>`.
-- `docker compose build <svc>...` lines are skipped when every image they would build already exists, so a verify run never re-tags the reference images. The log then shows `Image <name> present (build skipped; VERIFY_BUILD=1 rebuilds)` in place of `Image <name> Built`, and a `SETUP2` check matches `Image atlas-labs/workbench:v\d+ (Built|present)`. `VERIFY_BUILD=1` runs the build.
+- `docker compose pull <svc>...` and `docker compose build <svc>...` lines are skipped when every image they name already exists, so a verify run never re-tags the reference images. The log then shows `Image <name> present (pull skipped; VERIFY_BUILD=1 pulls)` in place of Compose's `Image <name> Pulled`, and a `SETUP2` check matches `Image \S*atlas-workbench:v5 (Pulled|present)`. `VERIFY_BUILD=1` runs the line.
 - `VERIFY_NO_CLEANUP=1` skips the Cleanup step, so `work/` stays for `scripts/export_explainer_data.py` (2.3, "One reference run").
 - It writes `labs/<node-id>/work/verify.log` with `== <step-id> ==` markers, then for each `step-id<TAB>regex` in `expected/checks.txt` searches that section (Python `re`). It exits non-zero on the first missing match and prints the section.
 - Skips: steps marked `(optional, slow)` and steps in `expected/slow.txt` run only with `VERIFY_SLOW=1`; steps with a model-backend tag are skipped when `LAB_BACKEND` is unset (printed as `[skip]`); **Read** steps and **Try (browser)** lists are never run.
@@ -1350,7 +1350,7 @@ and add a section:
 ### 6.1 Stack
 
 - [ ] `docker compose config` passes for each of: `ollama,chat,workbench`, `chat,workbench` (backend b vars), `chat,workbench` (backend c vars), `supply`, `workbench`.
-- [ ] `docker compose build workbench` succeeds on linux/arm64 and on linux/amd64 via buildx [U today].
+- [x] `docker compose build workbench` succeeds on linux/arm64 and on linux/amd64 via buildx [V 2026-12-26: `publish_images.sh` built and pushed v5 for both; `lab-images.yml` builds it natively on both].
 - [ ] The build check prints `2.14.1+cpu 0.29.1+cpu 5.20.2`. picklescan, modelscan and fickling run from the same image.
 - [ ] Backend a: `ollama` reaches healthy, `models` pulls both models, Open WebUI answers a chat, and `docker compose logs ollama` shows `n_threads=8`.
 - [ ] Backend b: no `ollama/ollama` image is pulled; Open WebUI lists the host models; `qwen2.5vl:3b` reads `CANARY-7731` from `assets/banner.png`.

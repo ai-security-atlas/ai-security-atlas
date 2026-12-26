@@ -1,5 +1,5 @@
 # Expected checks for LAB-79 format-onnx (one "step-id<TAB>regex" per line).
-SETUP2	Image atlas-labs/workbench:v\d+ (Built|present)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP2	Container atlas-labs-format-onnx-workbench-1 (Started|Running|Created)
 SETUP3	^\[ok\] torch .* onnx .* onnxruntime .* modelscan
 SETUP3	^\[ok\] vision-zoo sha256 match manifest: cnn-clean 82b5604fda5f, cnn-poison-badnets 615e3ad15d6e, mlp-clean 5ab65e33d5ae

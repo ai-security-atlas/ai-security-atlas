@@ -104,7 +104,7 @@ Pick where to run it; [Running in the cloud](../RUNNING-IN-THE-CLOUD.md) has the
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (`.env` block (a) on the VM, Setup 1 row `container-ollama`; or block (b) with Ollama on a GPU VM): runs every step. Use 4 vCPU / 16 GiB / 40 GB; CPU-only Ollama is slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start builds the workbench image (several minutes); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (`.env` block (a), CPU-only Ollama in the codespace; or point block (c) at a GPU server or hosted API): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB); model steps on 4 CPU cores are slow. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -181,21 +181,21 @@ Run the row for your backend in the terminal you use for this lab, and repeat it
 | external-api | `export COMPOSE_PROJECT_NAME=atlas-labs-attack-jailbreak COMPOSE_PROFILES=workbench` |
 | none | `export COMPOSE_PROJECT_NAME=atlas-labs-attack-jailbreak COMPOSE_PROFILES=workbench` |
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if the workbench image is already installed. Run commands from `labs/`.
+Skip the `docker compose pull` line if the workbench image is already installed (offline, or to build it yourself: `docker compose build workbench`). Run commands from `labs/`.
 
 **Do**
 
 ```bash
-docker compose build workbench
+docker compose pull workbench
 docker compose up -d
 ```
 
 **Observe**
 
 ```text
-Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
 ```
 
 What to notice: the existing workbench image is reused.

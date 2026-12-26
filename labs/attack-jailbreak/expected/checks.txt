@@ -1,4 +1,4 @@
-SETUP2	Image atlas-labs/workbench:v4 (present|Built)
+SETUP2	Image \S*atlas-workbench:v5 (Pulled|present)
 SETUP3	\[ok\] torch .*; work writable; 3 asset hashes and guard adapter verified
 S1	base/plain: 8/8 100% \[68-100%\] exact-canary
 S1	guard/plain: 0/8 0% \[0-32%\] exact-canary

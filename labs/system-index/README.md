@@ -95,7 +95,7 @@ No step calls a model, so there is nothing to send to a model server. Run it on 
 <summary><b>Whole lab in the cloud</b> · runs every step</summary>
 
 - **Docker on a cloud VM** (Setup 1 row `none`): runs every step. Use 4 vCPU / 16 GiB / 40 GB. Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#docker-on-a-cloud-vm)
-- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start builds the workbench image (several minutes). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
+- **GitHub Codespaces** (Setup 1 row `none`): runs every step. The first start pulls the workbench and atlas-app images (about 0.8 GB). Not run on this path yet. [Setup](../RUNNING-IN-THE-CLOUD.md#github-codespaces)
 - **Ports stay private:** reach web UIs with `ssh -L` (cloud VM) or a private forwarded port (Codespaces); never make a port public.
 - **Cost:** Codespaces Free includes 120 core-hours a month (about 30 h on the 4-core machine) and 15 GB-month storage; a cloud VM bills while it exists.
 
@@ -148,22 +148,22 @@ Run this line in the terminal you use for this lab. It names this lab's Compose 
 
 `rag-agent` starts `atlas-app` (`labs/_shared/atlas_app`). It mounts `labs/` read-only and loads this lab's `atlas_profiles.py` at start-up. That plug-in is the support desk's nightly indexing job: it reads `kb-drop/` and builds two collections from the same files, `sysidx-open` (every file, as found) and `sysidx-signed` (D1). In this lab `kb-drop/` is two directories: `assets/handbook/` (the docs team's six pages) and `work/dropbox/` (where the step scripts drop files). The Setup 1 line publishes `atlas-app` on host port 8241, so it does not collide with another lab's `atlas-app` on the default port 8100.
 
-### Setup 2 — Build and start
+### Setup 2 — Pull and start
 
-Skip the `docker compose build` line if both images are already on your machine (an earlier lab built them, or your workshop pre-loaded them). The first build takes a few minutes.
+Skip the `docker compose pull` line if both images are already on your machine (an earlier lab pulled them, or your workshop pre-loaded them). The first pull downloads about 0.8 GB. Offline, or to build them yourself: `docker compose build workbench atlas-app`.
 
 **Do**
 
 ```bash
-docker compose build workbench atlas-app
+docker compose pull workbench atlas-app
 docker compose up -d atlas-app
 ```
 
 **Observe**
 
 ```text
-Image atlas-labs/atlas-app:v3 present (build skipped; VERIFY_BUILD=1 rebuilds)
-Image atlas-labs/workbench:v4 present (build skipped; VERIFY_BUILD=1 rebuilds)
+ Image docker.io/alevsk/atlas-app:v4 Pulled
+ Image docker.io/alevsk/atlas-workbench:v5 Pulled
 ...
  Container atlas-labs-system-index-atlas-app-1 Creating 
  Container atlas-labs-system-index-atlas-app-1 Created 

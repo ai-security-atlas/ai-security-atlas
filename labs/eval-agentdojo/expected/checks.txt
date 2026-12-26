@@ -1,5 +1,5 @@
 # Setup: verify lab-local image tag, package versions, and pinned DeBERTa SHA256.
-SETUP2	^atlas-labs/eval-agentdojo:v1$
+SETUP2	^docker.io/alevsk/atlas-eval-agentdojo:v2$
 SETUP3	^AgentDojo 0\.1\.35 torch 2\.7\.1
 SETUP3	^Detector SHA256 6521cb8d0ac08148c81464899c424e6148fcc62befa371089fa4061d8b6e0424
 
