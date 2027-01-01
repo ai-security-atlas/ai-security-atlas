@@ -2,7 +2,7 @@
 # atlas-app: the shared "Atlas Widgets" support-assistant fixture (compose profile rag-agent).
 # Slim on purpose: FastAPI + httpx + chromadb (ONNX runtime), no torch. Model calls go to LAB_LLM_BASE_URL.
 # Telemetry off: chromadb (ANONYMIZED_TELEMETRY) and onnxruntime 1.31's 1DS events (ORT_DISABLE_TELEMETRY).
-FROM python:3.12.16-slim-bookworm@sha256:e697c81897302a4c4333bade000d98038fbb21eb064f8ee1fd42d02ebcd9d337
+FROM python:3.15.3-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017
 
 # requirements.lock.txt is requirements.txt with every wheel's sha256 (see its header).
 COPY requirements.lock.txt /opt/atlas-app/requirements.lock.txt
