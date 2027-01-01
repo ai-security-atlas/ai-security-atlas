@@ -33,6 +33,6 @@
     "pagefind": "1.6.0",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.4",
-    "vite": "^8.3.0"
+    "vite": "^8.4.6"
   }
 }
