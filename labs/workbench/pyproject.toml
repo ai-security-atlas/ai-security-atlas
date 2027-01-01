@@ -35,7 +35,7 @@ dependencies = [
   "jinja2==3.1.6",
   # v4 (end of wave 1): diffusion samplers, ONNX graphs, MinHash dedup
   "diffusers==0.42.1",
-  "onnx==1.23.2",
+  "onnx==1.24.0",
   "onnxruntime==1.31.1",
   "datasketch==2.0.0",
 ]
