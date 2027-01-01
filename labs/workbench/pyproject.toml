@@ -24,7 +24,7 @@ dependencies = [
   "fastapi==0.162.0",
   "uvicorn==0.54.0",
   "httpx==0.28.1",
-  "pydantic==2.14.1",
+  "pydantic==2.14.4",
   "matplotlib==3.11.2",
   # v3 (wave 2): DP-SGD, poisoning/membership audits, GCG, output sinks, GGUF templates
   "opacus==1.6.0",
