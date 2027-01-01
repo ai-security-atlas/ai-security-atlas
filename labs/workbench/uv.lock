@@ -122,7 +122,7 @@ requires-dist = [
     { name = "datasketch", specifier = "==2.0.0" },
     { name = "diffusers", specifier = "==0.42.1" },
     { name = "fastapi", specifier = "==0.162.0" },
-    { name = "fickling", specifier = "==0.1.12" },
+    { name = "fickling", specifier = "==0.1.13" },
     { name = "gguf", specifier = "==0.19.0" },
     { name = "httpx", specifier = "==0.28.1" },
     { name = "huggingface-hub", specifier = "==2.3.0" },
@@ -286,11 +286,11 @@ wheels = [
 
 [[package]]
 name = "fickling"
-version = "0.1.12"
+version = "0.1.13"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d7/20/d3c2bdb9235b777763a4afc7cc3673afcd162a707ec0988ae7141a540802/fickling-0.1.12.tar.gz", hash = "sha256:83f6ccc948e21edb9ebd92795069536b47f481ce6add62598eac608b31576821", size = 357026, upload-time = "2026-06-26T23:55:57.829Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/23/5d4fd331ec014bb5c84e9802cfa19cef3f6ecd4d565f2617a814280ea4a6/fickling-0.1.13.tar.gz", hash = "sha256:9a6412409227acd0d8c9825b0bc3b0fcf6a5ccae564e527ff7f8e5fc9e92b533", size = 358287, upload-time = "2026-11-03T23:59:06.686Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/c0/c65003b71abc4ffddbae99ae86952a21ff859d81b0f1331f79239fe5a58e/fickling-0.1.12-py3-none-any.whl", hash = "sha256:6232b72857e6ee9d729922811b681132d49dc39abc896581390dad1c0eada814", size = 58960, upload-time = "2026-06-26T23:55:56.401Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/3d/35d2748a681a6e99184d7d96070efb79aaf692db7c48ebc27017d26a6437/fickling-0.1.13-py3-none-any.whl", hash = "sha256:3aad9f8ccf52442fa61ffaee88f51782e41a42367a161272a70be9879d50463d", size = 64833, upload-time = "2026-11-03T23:59:05.263Z" },
 ]
 
 [[package]]

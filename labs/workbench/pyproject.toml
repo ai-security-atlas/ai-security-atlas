@@ -12,7 +12,7 @@ dependencies = [
   "numpy==2.5.4",
   "pillow==13.0.0",
   "num2words",
-  "fickling==0.1.12",
+  "fickling==0.1.13",
   "modelscan==0.8.8",
   "picklescan==1.0.5",
   "huggingface_hub==2.3.0",
